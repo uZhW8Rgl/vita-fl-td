@@ -353,3 +353,5 @@ Die GitHub-Actions-Datei `.github/workflows/ci.yml` führt bei Push und Pull Req
 Lint und die Offline-Tests des Treibers aus und stellt JUnit bereit. Echte
 Cloudversuche werden mit den obigen CLI-/SMEW-Aufrufen in der konfigurierten
 Testumgebung gestartet; sie laufen nicht automatisch bei jedem Commit.
+
+Independent verification of published AIR/TDX, Sello and SCITT evidence is described in [the transparency-audit guide](docs/transparency-audit.md). New cloud campaigns can require this audit with `inference.transparency_audit: true`.

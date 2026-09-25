@@ -603,6 +603,8 @@ def run(
     ui_client=None,
     scitt_client=None,
     receiver_connection_factory=None,
+    audit_policy=None,
+    vita_repo=None,
 ):
     """Execute all three probes; clients can be injected for offline tests only."""
     need(isinstance(payload, dict), "configuration", "object payload required")
@@ -717,6 +719,8 @@ def run(
                 scitt_development=scitt_development,
                 ui_client=ui_client,
                 scitt_client=scitt_client,
+                audit_policy=audit_policy,
+                vita_repo=vita_repo,
             )
             result["inference"] = inference
             result["agent_session_id"] = inference["agent_session_id"]
@@ -775,6 +779,8 @@ def main():
     parser.add_argument("--agent-url", required=True)
     parser.add_argument("--scitt-url", required=True)
     parser.add_argument("--scitt-development", action="store_true")
+    parser.add_argument("--audit-policy", type=Path)
+    parser.add_argument("--vita-repo", type=Path)
     args = parser.parse_args()
     try:
         raw = sys.stdin.buffer.read(1024 * 1024 + 1)
@@ -794,6 +800,8 @@ def main():
                 agent_url=args.agent_url,
                 scitt_url=args.scitt_url,
                 scitt_development=args.scitt_development,
+                audit_policy=args.audit_policy,
+                vita_repo=args.vita_repo,
             )
         finally:
             signal.setitimer(signal.ITIMER_REAL, 0)

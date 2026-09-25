@@ -1,9 +1,4 @@
-"""Drive the deployed agent and bind its verified result to published SCITT bytes.
-
-The deployed agent performs AIR, RA-TLS, DCAP, Sello and SCITT verification.
-This adapter independently checks authenticated UI records and ledger byte hashes;
-it does not perform a second cryptographic verification of those receipts.
-"""
+"""Drive the deployed agent and optionally reverify its published evidence locally."""
 
 from __future__ import annotations
 
@@ -660,6 +655,8 @@ def run(
     scitt_development=False,
     ui_client=None,
     scitt_client=None,
+    audit_policy=None,
+    vita_repo=None,
 ):
     """Run three deterministic skills; injected clients are for offline tests."""
     stage = "configuration"
@@ -710,6 +707,13 @@ def run(
     (output / "cloud-agent.json").unlink(missing_ok=True)
     start = time.monotonic()
     requests = _Requests(seconds)
+    if audit_policy is not None:
+        from .transparency_audit import AuditError, load_policy
+
+        try:
+            audit_policy = load_policy(audit_policy, scitt_url=scitt_url, vita_repo=vita_repo)
+        except AuditError as error:
+            raise BridgeError("audit-policy", str(error)) from None
 
     def observe(stage, **values):
         with observations.open("a") as file:
@@ -797,6 +801,30 @@ def run(
             require(type(duration) is int and duration >= 0, stage, "invalid inference duration")
             safe_verification["duration_microseconds"] = duration
             inference_seconds = time.monotonic() - start
+            transparency_audit = None
+            if audit_policy is not None:
+                from .transparency_audit import AuditError, audit_run
+
+                stage = "independent-transparency-audit"
+                try:
+                    transparency_audit = audit_run(
+                        payload,
+                        results,
+                        index["records"],
+                        policy=audit_policy,
+                        vita_repo=vita_repo,
+                        output=output,
+                        fetch=lambda tx: requests.read(
+                            scitt,
+                            "GET",
+                            scitt_url + f"/entries/{transaction(tx, stage)}/statement",
+                            stage,
+                            binary=True,
+                        ),
+                    )
+                except AuditError as error:
+                    raise BridgeError(stage, str(error)) from None
+                observe(stage, ok=True, checks=len(transparency_audit["checks"]))
             mutation_checks = []
             if payload["manipulation"]:
                 mutation_checks = _remote_mutations(
@@ -821,7 +849,10 @@ def run(
                 "agent_url": agent_url,
                 "scitt_url": scitt_url,
                 "scitt_development": bool(scitt_development),
-                "verification_boundary": BOUNDARY,
+                "verification_boundary": (
+                    BOUNDARY + "; independent-published-evidence-audit" if transparency_audit else BOUNDARY
+                ),
+                **({"transparency_audit": transparency_audit} if transparency_audit is not None else {}),
                 "receiver_identity": {
                     "origin": origin(
                         final["tool_receipt"]["attestation_session"].get("receiver_origin"), stage
@@ -876,6 +907,8 @@ def main():
     parser.add_argument("--agent-url", required=True)
     parser.add_argument("--scitt-url", required=True)
     parser.add_argument("--scitt-development", action="store_true")
+    parser.add_argument("--audit-policy", type=Path)
+    parser.add_argument("--vita-repo", type=Path)
     args = parser.parse_args()
     try:
         raw = sys.stdin.buffer.read(1024 * 1024 + 1)
@@ -897,6 +930,8 @@ def main():
                 agent_url=args.agent_url,
                 scitt_url=args.scitt_url,
                 scitt_development=args.scitt_development,
+                audit_policy=args.audit_policy,
+                vita_repo=args.vita_repo,
             )
         finally:
             signal.setitimer(signal.ITIMER_REAL, 0)

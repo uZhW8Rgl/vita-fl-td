@@ -49,6 +49,8 @@ def publish(directory: Path, destination: Path):
         "security-steps.jsonl",
         "cloud-agent.json",
         "cloud-agent-steps.jsonl",
+        "transparency-audit.json",
+        "transparency-evidence.zip",
         "observability.zip",
     )
     temporary = destination / "run-artifacts.zip.tmp"

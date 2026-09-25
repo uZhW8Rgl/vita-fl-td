@@ -305,6 +305,10 @@ class Config:
                 raise ValueError("cloud-agent uses the deployed agent's random sample; omit inference.index")
             if not settings.get("expected_image_digest"):
                 raise ValueError("cloud-agent requires inference.expected_image_digest as independent policy")
+        if "transparency_audit" in settings and type(settings["transparency_audit"]) is not bool:
+            raise ValueError("inference.transparency_audit must be boolean")
+        if settings.get("transparency_audit") and mode != "cloud-agent":
+            raise ValueError("independent transparency audit requires cloud-agent mode")
         if "require_dcap" in settings and type(settings["require_dcap"]) is not bool:
             raise ValueError("inference.require_dcap must be boolean")
         for key in ("timeout", "timeout_seconds"):

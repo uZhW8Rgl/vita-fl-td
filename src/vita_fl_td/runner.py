@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import io
+import json
 import math
 import os
 import re
@@ -580,7 +581,32 @@ class Runner:
             "session_id": report.get("agent_session_id"),
             "url": inference.get("agent_url"),
         }
+        self.record_transparency_audit(inference)
         self.results.observe("security_probes", report)
+
+    def record_transparency_audit(self, inference):
+        audit = inference.get("transparency_audit")
+        required = self.config.inference.get("transparency_audit", False)
+        if audit is None and not required:
+            return
+        self.results.check("independent_transparency_audit_present", isinstance(audit, dict))
+        self.results.data["transparency_audit"] = audit
+        self.results.check("independent_transparency_audit_pass", audit.get("status"), "PASS")
+        self.results.check("independent_transparency_audit_verified", audit.get("ok"), True)
+        checks = audit.get("checks", [])
+        self.results.check("independent_transparency_checks_present", isinstance(checks, list))
+        names = [check.get("name", "") for check in checks]
+        self.results.check("independent_transparency_checks_unique", len(set(names)), len(names))
+        for prefix, count in (("scitt:", 10), ("air-tdx", 1), ("session:", 3), ("sello:", 3)):
+            self.results.check(
+                "independent_transparency_count_" + prefix,
+                sum(name.startswith(prefix) for name in names),
+                count,
+            )
+        for check in checks:
+            self.results.check(
+                "independent_" + check["name"], check.get("passed") is True and check.get("status") == "PASS"
+            )
 
     def inference(self):
         finalized = self.chain.finalized()
@@ -592,6 +618,7 @@ class Runner:
             "expected_image_digest": settings.get("expected_image_digest"),
             "timeout_seconds": min(settings.get("timeout_seconds", 120), self.budget.remaining()),
             "manipulation": self.config.scenario == "manipulation",
+            "rpc_url": self.config.rpc_url,
             "expected_system": self.chain_identity or self.chain.connect(),
             "expected_model": finalized,
         }
@@ -607,6 +634,7 @@ class Runner:
             command_timeout,
             cwd=settings.get("workdir"),
         )
+        self.record_transparency_audit(inference)
         if settings.get("mode") == "cloud-agent":
             self.results.check(
                 "inference_executed_by_cloud_agent", inference.get("execution_mode"), "cloud-agent"
@@ -729,6 +757,12 @@ class Runner:
                 if self.results.data["status"] == "PASS":
                     self.results.data["status"] = "ERROR"
 
+            audit_path = self.results.directory / "transparency-audit.json"
+            if audit_path.is_file():
+                try:
+                    self.results.data["transparency_audit"] = json.loads(audit_path.read_text())
+                except (OSError, ValueError) as exc:
+                    artifact_error("transparency-audit", exc)
             if self.first_block is not None:
                 try:
                     self.results.write("chain-events.json", self.chain.logs(self.first_block))
