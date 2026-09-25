@@ -1,0 +1,28 @@
+scenario: normal
+control_url: http://127.0.0.1:8091
+rpc_url: http://127.0.0.1:8545
+gm_storage_address: ${VITA_FL_GM_STORAGE_ADDRESS}
+admin_token_env: CONTROL_ADMIN_TOKEN
+training:
+  worker_count: 6
+  client_limit: 5
+  rounds: 5
+  epoch: 1
+  model_submission_deadline_ms: 45000
+# Each campaign repetition needs an independent, dedicated test deployment.
+# This resets the training state through the existing Control API.
+reset: true
+scenario_timeout_seconds: 1800
+poll_seconds: 1
+verify_inference: true
+inference:
+  # Use the Python environment that has vita-fl/agent/requirements.txt and
+  # this package installed; retain the agent's identity/RA-TLS environment.
+  command: [python, -m, vita_fl_td.agent_bridge, --vita-repo, /home/ramon/master/Master-Thesis/vita-fl]
+  require_dcap: true
+  index: 0
+context:
+  sut_commit: SET_TO_TESTED_VITA_FL_COMMIT
+  worker_image_digest: SET_TO_DEPLOYED_DIGEST
+  contracts_image_digest: SET_TO_DEPLOYED_DIGEST
+  environment: local

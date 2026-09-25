@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+results/
+reports/
+scratch/
+*.env
+config.local.yaml
+dist/
+build/
+generated/

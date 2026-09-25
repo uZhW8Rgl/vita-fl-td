@@ -1,0 +1,46 @@
+# Replace UI/SCITT origins and the zero image-digest placeholder before a real run.
+# --scitt-development is only for the existing CCF development TLS profile.
+scenario: normal
+control_url: ${VITA_FL_CONTROL_URL}
+rpc_url: ${VITA_FL_RPC_URL}
+gm_storage_address: ${VITA_FL_GM_STORAGE_ADDRESS}
+admin_token_env: CONTROL_ADMIN_TOKEN
+training:
+  worker_count: 6
+  client_limit: 5
+  rounds: 5
+  epoch: 1
+  model_submission_deadline_ms: 45000
+reset: true
+scenario_timeout_seconds: 3600
+poll_seconds: 1
+verify_inference: true
+# Run the complete training stage also for inference/manipulation scenarios.
+train_before_inference: true
+verify_worker_participation: true
+# Requires EVALUATION_GATES_ENABLED=true in the measured Phala deployment.
+upload_gate:
+  kind: control
+faults:
+  kind: phala
+  api_key_env: PHALA_CLOUD_API_KEY
+inference:
+  mode: cloud-agent
+  command:
+  - python
+  - -m
+  - vita_fl_td.cloud_agent_bridge
+  - --agent-url
+  - https://YOUR-PHALA-UI
+  - --scitt-url
+  - https://YOUR-PHALA-SCITT
+  - --scitt-development
+  expected_image_digest: sha256:0000000000000000000000000000000000000000000000000000000000000000
+  require_dcap: true
+  timeout_seconds: 600
+context:
+  sut_commit: SET_TO_TESTED_VITA_FL_COMMIT
+  worker_image_digest: SET_TO_DEPLOYED_DIGEST
+  contracts_image_digest: SET_TO_DEPLOYED_DIGEST
+  environment: phala
+  agent_execution: cloud-agent
