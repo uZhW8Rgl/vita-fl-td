@@ -1,0 +1,9 @@
+schema_version: 1
+scenario: training-audit
+policy_file: /ABSOLUTE/PINNED/training-policy.json
+history_file: /ABSOLUTE/EXPORT/training-history.json
+artifact_directory: /ABSOLUTE/EXPORT/artifacts
+context:
+  environment: independent-export-audit
+  history_trust: independently-pinned-configured-rpc-export
+

@@ -69,6 +69,14 @@ monotone Uhr. Die Fristentscheidung bleibt im Aggregator.
 
 ## Implementierte Szenarien
 
+Die ergänzenden Tests für Schlüsselkontinuität, Workload-Varianten, gültigen
+PoP-Replay, Evidenzmutationen, öffentliche History-/Archiv-Audits und lokale
+Provenienz-/Authority-/Job-Prüfungen sind in
+[evaluation-tests.md](docs/evaluation-tests.md) beschrieben. Die neuen
+`component_suite`, `evaluation_suite`, `audit_cli` und `evaluation_render`
+erzeugen ebenfalls den SMEW/SMA-Ergebnisvertrag. Ihre Prüfgrenzen und noch
+benötigten Deployment-Adapter sind dort ausdrücklich aufgeführt.
+
 | CLI-Szenario | Durchführung und Orakel | Voraussetzung |
 |---|---|---|
 | `normal` | Bootstrap, angeforderte erfolgreiche Trainingsrunden, nichtleere geschlossene Eingaben, gleicher Input-Root/Count/Policy, signierte Veröffentlichung und verifizierte Inferenz | laufende Infrastruktur und Agentidentität |

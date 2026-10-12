@@ -71,7 +71,7 @@ def public_keyset(encoded):
     return raw
 
 
-def load_policy(path, *, scitt_url, vita_repo):
+def load_policy(path, *, scitt_url, vita_repo, require_owner=True):
     """Load public preselected trust material, never trust material from a receipt."""
     try:
         value = json.loads(Path(path).read_text())
@@ -110,10 +110,11 @@ def load_policy(path, *, scitt_url, vita_repo):
             isinstance(key_env, str) and re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", key_env),
             "owner key variable required",
         )
-        need(
-            bool(re.fullmatch(r"[0-9a-fA-F]{64}", os.environ.get(key_env, ""))),
-            "local owner decryption key is required",
-        )
+        if require_owner:
+            need(
+                bool(re.fullmatch(r"[0-9a-fA-F]{64}", os.environ.get(key_env, ""))),
+                "local owner decryption key is required",
+            )
         need(isinstance(value.get("allowed_platform_measurements"), list), "platform allowlist required")
         need(
             value.get("trust_bootstrap")

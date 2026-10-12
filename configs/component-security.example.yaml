@@ -1,0 +1,14 @@
+# Paths are resolved relative to this file. Set absolute executable paths for SMA.
+schema_version: 1
+scenario: component-security
+vita_repo: ../../vita-fl
+td_repo: ..
+node: node
+forge: forge
+solc: solc
+timeout_seconds: 1200
+context:
+  environment: local-component
+  hardware_appraisal: synthetic-provider-fixtures
+  sut_commit: REPLACE_WITH_TESTED_COMMIT_AND_DIRTY_SOURCE_HASHES
+

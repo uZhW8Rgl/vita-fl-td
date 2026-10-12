@@ -6,9 +6,32 @@ import json
 import os
 import signal
 import subprocess
+from contextlib import contextmanager
 from pathlib import Path
 
 from .results import ScenarioTimeout
+
+
+@contextmanager
+def cancellation_signals():
+    """Let CLI cancellation reach finally/cleanup before the supervisor's kill."""
+    from .results import Cancelled
+
+    old, interrupted = {}, False
+
+    def cancel(signum, frame):
+        nonlocal interrupted
+        if not interrupted:
+            interrupted = True
+            raise Cancelled("evaluation cancelled")
+
+    for sig in (signal.SIGINT, signal.SIGTERM):
+        old[sig] = signal.signal(sig, cancel)
+    try:
+        yield
+    finally:
+        for sig, handler in old.items():
+            signal.signal(sig, handler)
 
 
 def terminate(process):
@@ -64,5 +87,10 @@ def run_json_command(command, payload, output: Path, timeout: float, *, cwd=None
     value = json.loads(stdout)
     if not isinstance(value, dict):
         raise ValueError("inference command must return a JSON object")
-    output.write_text(json.dumps(value, indent=2) + "\n")
+    if output.name.endswith(".private.json"):
+        with output.open("w") as private:
+            os.chmod(output, 0o600)
+            private.write(json.dumps(value, indent=2) + "\n")
+    else:
+        output.write_text(json.dumps(value, indent=2) + "\n")
     return value

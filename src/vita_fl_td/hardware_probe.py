@@ -1,0 +1,253 @@
+"""Genuine-quote appraisal for the dedicated key-probe workload.
+
+The probe URL/variant image and platform measurements come from local policy.
+Provider restart/image operations are explicit bounded argv adapters; they must
+restore a dedicated test deployment, never silently alter a normal worker.
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import math
+import sys
+from pathlib import Path
+
+import httpx
+
+from .config import _url
+from .process import run_json_command
+from .transparency_air_audit import _modules, _quote_configuration, checked, need
+
+
+def appraise(evidence, challenge, policy, *, vita_repo):
+    _, client, attestation, _, _ = _modules(vita_repo)
+    timeout = policy.get("quote_timeout_seconds", 20)
+    need(
+        type(timeout) in (int, float) and math.isfinite(timeout) and 0 < timeout <= 30,
+        "key-probe",
+        "INVALID_QUOTE_TIMEOUT",
+    )
+    policy = {**policy, "quote_timeout_seconds": timeout}
+    claims_json = evidence.get("claims_json")
+    need(isinstance(claims_json, str) and len(claims_json) <= 4096, "key-probe", "CLAIMS_REQUIRED")
+    claims = json.loads(claims_json)
+    expected = {
+        "schema_version",
+        "challenge",
+        "app_id",
+        "app_compose_sha256",
+        "state_present_before",
+        "state_sha256",
+        "kms_material_obtained",
+        "key_outcome",
+        "rsa_public_key_sha256",
+    }
+    need(
+        isinstance(claims, dict) and set(claims) == expected and claims == evidence.get("claims"),
+        "key-probe",
+        "CLAIMS_SCHEMA_MISMATCH",
+    )
+    need(
+        type(claims["schema_version"]) is int
+        and claims["schema_version"] == 1
+        and claims["challenge"] == challenge,
+        "key-probe",
+        "CHALLENGE_MISMATCH",
+    )
+    need(
+        isinstance(claims["app_id"], str)
+        and 0 < len(claims["app_id"]) <= 256
+        and type(claims["state_present_before"]) is bool
+        and type(claims["kms_material_obtained"]) is bool
+        and claims["key_outcome"]
+        in {
+            "KEY_CREATED",
+            "KEY_RECOVERED",
+            "UNSEAL_REJECTED",
+            "KMS_DERIVATION_FAILED",
+        },
+        "key-probe",
+        "CLAIMS_VALUE_MISMATCH",
+    )
+    need(
+        json.dumps(claims, separators=(",", ":"), ensure_ascii=True) == claims_json,
+        "key-probe",
+        "NON_CANONICAL_CLAIMS",
+    )
+    compose = evidence["app_compose"]
+    need(
+        hashlib.sha256(compose.encode()).hexdigest() == claims["app_compose_sha256"],
+        "key-probe",
+        "MANIFEST_MISMATCH",
+    )
+    with checked("key-probe"):
+        quote = bytes.fromhex(evidence["quote"].removeprefix("0x"))
+        measurements = attestation.parse_tdx_quote(quote)
+        report = hashlib.sha512(b"VITA-FL:key-evaluation:v1\0" + claims_json.encode()).digest()
+        need(measurements["reportdata"] == report, "key-probe", "REPORTDATA_MISMATCH")
+        with _quote_configuration(policy, attestation):
+            appraisal = attestation.verify_quote_with_phala(quote, report)
+        events, _ = client._verify_rtmr3(evidence["event_log"], quote)
+        app_hash = [e for e in events if e.get("event") == "compose-hash"]
+        need(
+            len(app_hash) == 1 and app_hash[0]["event_payload"] == claims["app_compose_sha256"],
+            "key-probe",
+            "RTMR3_MANIFEST_MISMATCH",
+        )
+        # Identify the declared experimental variant, independently of whether
+        # that variant is approved by the training registry.
+        import yaml
+
+        manifest = json.loads(compose)
+        services = yaml.safe_load(manifest["docker_compose_file"])["services"]
+        need(isinstance(services, dict) and len(services) == 1, "key-probe", "ONE_WORKLOAD_REQUIRED")
+        image = next(iter(services.values()))["image"]
+        need(
+            client._normalize_digest(image) == client._normalize_digest(policy["variant_image_digest"]),
+            "key-probe",
+            "VARIANT_IMAGE_MISMATCH",
+        )
+    return claims, appraisal
+
+
+def registry_decision(configuration, evidence):
+    """Read the registry's actual image/role allowlist on a pinned block.
+
+    This tests workload policy with an authenticated real manifest. It does not
+    claim fresh enrolment, REPORTDATA enrolment checks or a sent transaction.
+    """
+    from types import SimpleNamespace
+
+    from .clients import Budget, Chain
+
+    config = SimpleNamespace(rpc_url=configuration["rpc_url"], gm_storage_address=configuration["gm_storage"])
+    _url(config.rpc_url, "rpc_url")
+    chain = Chain(config, Budget(60))
+    try:
+        identity = chain.connect()
+        registry = identity["device_registry"]
+        if registry.lower() != configuration["registry"].lower():
+            raise ValueError("registry is not in the locally selected ledger domain")
+        block = chain.rpc("eth_blockNumber", [])
+        manifest = evidence["app_compose"].encode()
+        actual_image = chain.call(
+            registry, "workloadIdentity(bytes)", ["bytes32", "bytes32"], [manifest], ["bytes"], block
+        )[1]
+        expected_image = chain.call(registry, "expectedWorkerImageDigest()", ["bytes32"], block=block)[0]
+        role = chain.call(registry, "workerPolicyHash(bytes)", ["bytes32"], [manifest], ["bytes"], block)[0]
+        allowed_role = chain.call(
+            registry, "allowedWorkerPolicyHashes(bytes32)", ["bool"], [role], ["bytes32"], block
+        )[0]
+        return bool(actual_image == expected_image and allowed_role)
+    finally:
+        chain.close()
+
+
+def execute(payload):
+    name, configuration = payload["case"], payload["configuration"]
+    policy = json.loads(Path(configuration["policy_file"]).read_text())
+    policy["variant_image_digest"] = configuration["variant_image_digest"]
+    vita_repo = configuration["vita_repo"]
+    _url(configuration["probe_url"], "probe_url", https=True)
+    prepared = False
+    if configuration.get("prepare_command") and not configuration.get("restore_command"):
+        raise ValueError("preparation requires a restoration command")
+    try:
+        if configuration.get("prepare_command"):
+            reply = run_json_command(
+                configuration["prepare_command"],
+                payload,
+                Path(configuration["work_directory"]) / "prepare.private.json",
+                120,
+            )
+            if reply != {"schema_version": 1, "ready": True, "case": name, "challenge": payload["challenge"]}:
+                raise ValueError("variant preparation unconfirmed")
+            prepared = True
+        with httpx.Client(trust_env=False, follow_redirects=False) as client:
+            with client.stream(
+                "POST", configuration["probe_url"], content=payload["challenge"].encode(), timeout=120
+            ) as response:
+                response.raise_for_status()
+                parts, size = [], 0
+                for part in response.iter_bytes():
+                    size += len(part)
+                    if size > 1024 * 1024:
+                        raise ValueError("probe response too large")
+                    parts.append(part)
+                raw = b"".join(parts)
+        evidence = json.loads(raw)
+        claims, appraisal = appraise(evidence, payload["challenge"], policy, vita_repo=vita_repo)
+        need(
+            set(evidence) == {"claims_json", "claims", "quote", "event_log", "app_compose"},
+            "key-probe",
+            "UNEXPECTED_PUBLIC_EVIDENCE_FIELDS",
+        )
+        evidence_dir = Path(payload.get("evidence_directory", configuration["work_directory"]))
+        evidence_dir.mkdir(parents=True, exist_ok=True)
+        (evidence_dir / (name + "-key-evidence.json")).write_bytes(raw)
+        admitted = registry_decision(configuration, evidence)
+        if payload["scenario"] == "workload-substitution":
+            code = "POLICY_ACCEPTED" if admitted else "POLICY_REJECTED"
+        elif claims["key_outcome"] == "KMS_DERIVATION_FAILED":
+            raise RuntimeError("unclassified KMS derivation failure is not an authenticated access denial")
+        elif claims["key_outcome"] == "UNSEAL_REJECTED":
+            code = "KEY_UNAVAILABLE"
+        elif payload.get("baseline"):
+            code = (
+                "SAME_KEY"
+                if claims["rsa_public_key_sha256"] == payload["baseline"]["rsa_public_key_sha256"]
+                else "DIFFERENT_KEY"
+            )
+        else:
+            code = "KEY_AVAILABLE"
+        # Relationship decisions are subsequently checked against the baseline
+        # fingerprint by the suite; labels alone never establish continuity.
+        facts = {
+            "rsa_public_key_sha256": claims["rsa_public_key_sha256"],
+            "app_id": claims["app_id"],
+            "key_outcome": claims["key_outcome"],
+            "state_sha256": claims["state_sha256"],
+            "state_present_before": claims["state_present_before"],
+            "kms_material_obtained": claims["kms_material_obtained"],
+            "quote_authenticated": appraisal["verified"] is True,
+            "image_identified": True,
+            "registry_policy_accepted": admitted,
+        }
+        return {
+            "schema_version": 1,
+            "execution_mode": "deployed-probe",
+            "case": name,
+            "challenge": payload["challenge"],
+            "code": code,
+            "facts": facts,
+            "evidence_sha256": hashlib.sha256(raw).hexdigest(),
+        }
+    finally:
+        if configuration.get("restore_command"):
+            restored = run_json_command(
+                configuration["restore_command"],
+                payload,
+                Path(configuration["work_directory"]) / "restore.private.json",
+                120,
+            )
+            if restored != {
+                "schema_version": 1,
+                "restored": True,
+                "case": name,
+                "challenge": payload["challenge"],
+            }:
+                raise RuntimeError("variant restoration unconfirmed")
+        elif prepared:
+            raise RuntimeError("prepared variant has no restoration command")
+
+
+def main():
+    argparse.ArgumentParser(description=__doc__).parse_args()
+    response = execute(json.load(sys.stdin))
+    print(json.dumps(response))
+
+
+if __name__ == "__main__":
+    main()

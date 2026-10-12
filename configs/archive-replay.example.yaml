@@ -1,0 +1,12 @@
+schema_version: 1
+scenario: archive-replay
+policy_file: /ABSOLUTE/PINNED/verification-policy.json
+# Also supply verification-policy.json.receiver.json as an independent local pin.
+archive_file: /ABSOLUTE/EXPORT/run-artifacts.zip
+vita_repo: /ABSOLUTE/vita-fl
+owner: false
+trust_log_time: false
+context:
+  environment: independent-archive-audit
+  original_transport_observed: false
+

@@ -1,0 +1,23 @@
+Lokale Validierung vom 12.10.2026
+
+Component Runner: PASS; 297 Einzeltests, keine ausgelassenen Fälle.
+Boundary: local-component-tests-with-synthetic-provider-boundaries
+Run-ID: e3429414428d4c2abb4aa14c1a461dc3
+
+Breite Python-Regression: 1016 passed, 8 skipped, 109 subtests passed.
+Prüfumfang: TD, Agent, TEE Receiver, Transport, neue Provenienz-/Metriktests und
+bestehende Training-Optimizations. Die optionalen Skips betreffen fehlende native
+Modell-/Testumgebungs-Fixtures; sie zählen nicht als bestandene Hardwaretests.
+
+Foundry: 146 passed, 0 failed, 0 skipped, einschließlich gültiger alter Signatur
+nach Rundenabbruch. Node-Key-Suites: 5 passed. TypeScript-Build: bestanden.
+
+Alle Tests lokal ausgeführt. Quote-/Providergrenzen sind in den Komponenten-
+Fixtures synthetisch. Kein neues Image deployt, keine reale Phala-CVM angehalten,
+kein KMS-Neustart-/Imagewechsel-Ergebnis gemessen, kein Live-Registry-Eintrag
+verändert. Die neuen Live-Probes benötigen die in docs/evaluation-tests.md
+beschriebenen dedizierten Deployments und umgebungsspezifischen Adapter.
+
+Portable Component-Ergebnisse: result.json, junit.xml, run-artifacts.zip.
+Rohe Diagnosen und vorangehende Entwicklungsversuche bleiben unter /tmp;
+sie wurden nicht als Cloud-Ergebnisse oder als neue Thesis-Evidenz übernommen.

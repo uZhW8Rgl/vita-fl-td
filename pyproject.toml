@@ -7,13 +7,19 @@ name = "vita-fl-td"
 version = "0.1.0"
 description = "External scenario driver for VITA-FL, SMA and SMEW"
 requires-python = ">=3.11"
-dependencies = ["httpx>=0.28,<1", "PyYAML>=6,<7", "eth-abi>=5,<7", "eth-utils>=5,<6", "eth-hash[pycryptodome]>=0.7,<1", "cbor2>=5.6,<6", "cryptography>=43,<47"]
+dependencies = ["httpx>=0.28,<1", "PyYAML>=6,<7", "eth-abi>=5,<7", "eth-utils>=5,<6", "eth-keys>=0.8,<0.9", "eth-hash[pycryptodome]>=0.7,<1", "cbor2>=5.6,<6", "cryptography>=43,<47"]
 
 [project.optional-dependencies]
 test = ["pytest>=8", "ruff>=0.9"]
+audit = ["pyscitt @ https://github.com/microsoft/scitt-ccf-ledger/archive/b6ebc0518b59795147538bcc0cc7f67079a82d63.tar.gz#subdirectory=pyscitt"]
 
 [project.scripts]
 vita-fl-td = "vita_fl_td.cli:main"
+vita-fl-component-tests = "vita_fl_td.component_suite:main"
+vita-fl-evaluation-suite = "vita_fl_td.evaluation_suite:main"
+vita-fl-audit = "vita_fl_td.audit_cli:main"
+vita-fl-training-export = "vita_fl_td.training_export:main"
+vita-fl-evaluation-render = "vita_fl_td.evaluation_render:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

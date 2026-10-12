@@ -52,6 +52,11 @@ def publish(directory: Path, destination: Path):
         "transparency-audit.json",
         "transparency-evidence.zip",
         "observability.zip",
+        "training-audit.json",
+        "archive-replay.json",
+        "training-history.json",
+        "training-policy.json",
+        "evaluation-evidence.zip",
     )
     temporary = destination / "run-artifacts.zip.tmp"
     with zipfile.ZipFile(temporary, "w", zipfile.ZIP_DEFLATED) as archive:

@@ -1,0 +1,77 @@
+# Template only: replace all pins, endpoints and deployment-specific adapters.
+schema_version: 1
+scenario: workload-substitution
+probe_command:
+- python
+- -m
+- vita_fl_td.hardware_probe
+timeout_seconds: 7200
+case_timeout_seconds: 900
+cleanup_command:
+- /ABSOLUTE/evaluation-adapters/restore
+cases:
+  approved_workload:
+    vita_repo: /ABSOLUTE/vita-fl
+    policy_file: /ABSOLUTE/PINNED/hardware-policy.json
+    variant_image_digest: sha256:0000000000000000000000000000000000000000000000000000000000000000
+    probe_url: https://YOUR-DEDICATED-TEST-CVM/v1/evaluation/key
+    rpc_url: https://YOUR-DEDICATED-TEST-RPC
+    gm_storage: '0x0000000000000000000000000000000000000000'
+    registry: '0x0000000000000000000000000000000000000000'
+    work_directory: /ABSOLUTE/PRIVATE/probe-work
+  different_image:
+    vita_repo: /ABSOLUTE/vita-fl
+    policy_file: /ABSOLUTE/PINNED/hardware-policy.json
+    variant_image_digest: sha256:0000000000000000000000000000000000000000000000000000000000000000
+    probe_url: https://YOUR-DEDICATED-TEST-CVM/v1/evaluation/key
+    rpc_url: https://YOUR-DEDICATED-TEST-RPC
+    gm_storage: '0x0000000000000000000000000000000000000000'
+    registry: '0x0000000000000000000000000000000000000000'
+    work_directory: /ABSOLUTE/PRIVATE/probe-work
+    prepare_command:
+    - /ABSOLUTE/evaluation-adapters/prepare
+    restore_command:
+    - /ABSOLUTE/evaluation-adapters/restore
+  different_startup:
+    vita_repo: /ABSOLUTE/vita-fl
+    policy_file: /ABSOLUTE/PINNED/hardware-policy.json
+    variant_image_digest: sha256:0000000000000000000000000000000000000000000000000000000000000000
+    probe_url: https://YOUR-DEDICATED-TEST-CVM/v1/evaluation/key
+    rpc_url: https://YOUR-DEDICATED-TEST-RPC
+    gm_storage: '0x0000000000000000000000000000000000000000'
+    registry: '0x0000000000000000000000000000000000000000'
+    work_directory: /ABSOLUTE/PRIVATE/probe-work
+    prepare_command:
+    - /ABSOLUTE/evaluation-adapters/prepare
+    restore_command:
+    - /ABSOLUTE/evaluation-adapters/restore
+  wrong_role:
+    vita_repo: /ABSOLUTE/vita-fl
+    policy_file: /ABSOLUTE/PINNED/hardware-policy.json
+    variant_image_digest: sha256:0000000000000000000000000000000000000000000000000000000000000000
+    probe_url: https://YOUR-DEDICATED-TEST-CVM/v1/evaluation/key
+    rpc_url: https://YOUR-DEDICATED-TEST-RPC
+    gm_storage: '0x0000000000000000000000000000000000000000'
+    registry: '0x0000000000000000000000000000000000000000'
+    work_directory: /ABSOLUTE/PRIVATE/probe-work
+    prepare_command:
+    - /ABSOLUTE/evaluation-adapters/prepare
+    restore_command:
+    - /ABSOLUTE/evaluation-adapters/restore
+  wrong_domain:
+    vita_repo: /ABSOLUTE/vita-fl
+    policy_file: /ABSOLUTE/PINNED/hardware-policy.json
+    variant_image_digest: sha256:0000000000000000000000000000000000000000000000000000000000000000
+    probe_url: https://YOUR-DEDICATED-TEST-CVM/v1/evaluation/key
+    rpc_url: https://YOUR-DEDICATED-TEST-RPC
+    gm_storage: '0x0000000000000000000000000000000000000000'
+    registry: '0x0000000000000000000000000000000000000000'
+    work_directory: /ABSOLUTE/PRIVATE/probe-work
+    prepare_command:
+    - /ABSOLUTE/evaluation-adapters/prepare
+    restore_command:
+    - /ABSOLUTE/evaluation-adapters/restore
+context:
+  environment: dedicated-phala-test
+  sut_commit: REPLACE_WITH_TESTED_COMMIT
+  image_digest: REPLACE_WITH_DEPLOYED_DIGEST

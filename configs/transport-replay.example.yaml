@@ -1,0 +1,80 @@
+# Template only: replace all pins, endpoints and deployment-specific adapters.
+schema_version: 1
+scenario: transport-replay
+probe_command:
+- python
+- -m
+- vita_fl_td.remote_probe
+timeout_seconds: 7200
+case_timeout_seconds: 900
+cleanup_command:
+- /ABSOLUTE/evaluation-adapters/restore
+cases:
+  valid_request:
+    agent_url: https://YOUR-TEST-UI
+    agent_session_id: REPLACE_WITH_12_HEX_ID
+    timeout_seconds: 600
+    work_directory: /ABSOLUTE/PRIVATE/transport-work
+  same_proof_twice:
+    agent_url: https://YOUR-TEST-UI
+    agent_session_id: REPLACE_WITH_12_HEX_ID
+    timeout_seconds: 600
+    work_directory: /ABSOLUTE/PRIVATE/transport-work
+  concurrent_same_proof:
+    agent_url: https://YOUR-TEST-UI
+    agent_session_id: REPLACE_WITH_12_HEX_ID
+    timeout_seconds: 600
+    work_directory: /ABSOLUTE/PRIVATE/transport-work
+  changed_body:
+    agent_url: https://YOUR-TEST-UI
+    agent_session_id: REPLACE_WITH_12_HEX_ID
+    timeout_seconds: 600
+    work_directory: /ABSOLUTE/PRIVATE/transport-work
+  changed_method:
+    agent_url: https://YOUR-TEST-UI
+    agent_session_id: REPLACE_WITH_12_HEX_ID
+    timeout_seconds: 600
+    work_directory: /ABSOLUTE/PRIVATE/transport-work
+  changed_url:
+    agent_url: https://YOUR-TEST-UI
+    agent_session_id: REPLACE_WITH_12_HEX_ID
+    timeout_seconds: 600
+    work_directory: /ABSOLUTE/PRIVATE/transport-work
+  changed_token:
+    agent_url: https://YOUR-TEST-UI
+    agent_session_id: REPLACE_WITH_12_HEX_ID
+    timeout_seconds: 600
+    work_directory: /ABSOLUTE/PRIVATE/transport-work
+  changed_session:
+    agent_url: https://YOUR-TEST-UI
+    agent_session_id: REPLACE_WITH_12_HEX_ID
+    timeout_seconds: 600
+    work_directory: /ABSOLUTE/PRIVATE/transport-work
+  expired_proof:
+    agent_url: https://YOUR-TEST-UI
+    agent_session_id: REPLACE_WITH_12_HEX_ID
+    timeout_seconds: 600
+    work_directory: /ABSOLUTE/PRIVATE/transport-work
+  expired_token:
+    agent_url: https://YOUR-TEST-UI
+    agent_session_id: REPLACE_WITH_12_HEX_ID
+    timeout_seconds: 600
+    work_directory: /ABSOLUTE/PRIVATE/transport-work
+  expired_session:
+    agent_url: https://YOUR-TEST-UI
+    agent_session_id: REPLACE_WITH_12_HEX_ID
+    timeout_seconds: 600
+    work_directory: /ABSOLUTE/PRIVATE/transport-work
+  restart_old_session:
+    agent_url: https://YOUR-TEST-UI
+    agent_session_id: REPLACE_WITH_12_HEX_ID
+    timeout_seconds: 600
+    work_directory: /ABSOLUTE/PRIVATE/transport-work
+    prepare_command:
+    - /ABSOLUTE/evaluation-adapters/restart-receiver
+    restore_command:
+    - /ABSOLUTE/evaluation-adapters/restore
+context:
+  environment: dedicated-phala-test
+  sut_commit: REPLACE_WITH_TESTED_COMMIT
+  image_digest: REPLACE_WITH_DEPLOYED_DIGEST
