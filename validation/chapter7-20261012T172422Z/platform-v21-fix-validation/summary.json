@@ -1,0 +1,11 @@
+{
+  "scope": "local regression after exact platform pre-launch v0.0.21 compatibility fix",
+  "foundry_passed": 149,
+  "foundry_failed": 0,
+  "node_passed": 108,
+  "node_failed": 0,
+  "node_skipped": 0,
+  "node_integration": "REQUIRE_ANVIL_TESTS=1",
+  "deployed_to_phala": false,
+  "worker_policy_hash": "0x40ac342d778573bc32ac684bacb0828285d30b120533f257d0509fd6ef8b5961"
+}

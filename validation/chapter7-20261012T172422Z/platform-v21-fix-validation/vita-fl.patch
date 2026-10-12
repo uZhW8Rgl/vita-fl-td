@@ -1,0 +1,259 @@
+diff --git a/.github/workflows/ci.yml b/.github/workflows/ci.yml
+index 9d5e0548..cf33e13b 100644
+--- a/.github/workflows/ci.yml
++++ b/.github/workflows/ci.yml
+@@ -72,10 +72,13 @@ jobs:
+           python -m pip install -e dfl/neural_network
+ 
+       - name: Run Ruff lint
+-        run: ruff check agent control_api zk_inference dfl/neural_network phala/*.py transparency_log pki transport_security
++        run: ruff check agent control_api zk_inference dfl/neural_network phala/*.py transparency_log pki transport_security ui_redirect
+ 
+       - name: Check formatting
+-        run: ruff format --check agent control_api zk_inference dfl/neural_network phala/*.py transparency_log pki transport_security
++        run: ruff format --check agent control_api zk_inference dfl/neural_network phala/*.py transparency_log pki transport_security ui_redirect
++
++      - name: Test stable UI redirect
++        run: PYTHONPATH=. python -m unittest ui_redirect.test_pages -v
+ 
+       - name: Python syntax smoke check
+         run: |
+diff --git a/README.md b/README.md
+index f8d35bc4..495605ab 100644
+--- a/README.md
++++ b/README.md
+@@ -126,3 +126,35 @@ flowchart TB
+ 
+   Artifacts --> MCP
+ ```
++
++## Stable UI address through GitHub Pages
++
++The `Publish Phala UI Redirect` workflow publishes a small redirect at
++`https://uzhw8rgl.github.io/vita-fl/`. It runs after successful Phala image
++publish/deploy workflows and reads the latest successful deployment's public
++UI endpoint from its Actions logs. Deployment completion time determines the
++target, so builds that finish out of order cannot select an older runtime.
++Stale-build skips do not supply a new endpoint. Before publishing, the workflow
++checks `/ui-health`; an unavailable UI leaves the existing Pages deployment in
++place and fails the redirect workflow.
++
++One-time setup, after pushing the redirect workflow to the default branch:
++
++1. Open **Settings → Pages → Build and deployment** and select **GitHub Actions**
++   as the source.
++2. In **Actions → Publish Phala UI Redirect**, choose **Run workflow** to publish
++   the current UI without redeploying Phala. Pushing changes to the redirect
++   builder also starts this workflow.
++3. Use `https://uzhw8rgl.github.io/vita-fl/` as the stable entry point. The browser
++   then switches to the current Phala URL; the existing UI login still applies.
++
++The artifact contains only `index.html`, `endpoint.json`, and `.nojekyll`.
++It contains no deployment configuration, Terraform state, credentials or logs.
++No DuckDNS token or additional cloud server is needed. Redirect code changes
++are outside the Phala image publishers' path filters, so updating this entry
++point does not itself deploy or reset the runtime. GitHub Pages changes can
++take a few minutes to propagate, and a fresh Phala runtime can be unavailable
++during recreation. Local deployments require a separate Pages workflow run;
++this redirect discovers deployments completed through GitHub Actions.
++
++See [GitHub Pages custom workflows](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages).
+diff --git a/dfl/node_server/dist/worker_policy.js b/dfl/node_server/dist/worker_policy.js
+index a13184ed..61cf145e 100644
+--- a/dfl/node_server/dist/worker_policy.js
++++ b/dfl/node_server/dist/worker_policy.js
+@@ -12,6 +12,7 @@ const MAX_ENVIRONMENT_KEYS = 128;
+ const PLATFORM_PRE_LAUNCH_SHA256 = new Set([
+     "cec8f68ce6185b912023d886bba20cd06386dd9751af904e6107e758b9d68983",
+     "982181610f70be9087b1c69b36b719b47b82d37fcef8acc9289ed3bb3095ffe8",
++    "2589e09ed5910ec59c62ae7260d1b95f1ed56c04bcef07b4bd5f62985b2392f2",
+ ]);
+ const OUTER_MANIFEST_FIELDS = new Set([
+     "docker_compose_file",
+diff --git a/dfl/node_server/src/worker_policy.ts b/dfl/node_server/src/worker_policy.ts
+index d0440891..9964d6dc 100644
+--- a/dfl/node_server/src/worker_policy.ts
++++ b/dfl/node_server/src/worker_policy.ts
+@@ -13,6 +13,7 @@ const MAX_ENVIRONMENT_KEYS = 128;
+ const PLATFORM_PRE_LAUNCH_SHA256 = new Set([
+     "cec8f68ce6185b912023d886bba20cd06386dd9751af904e6107e758b9d68983",
+     "982181610f70be9087b1c69b36b719b47b82d37fcef8acc9289ed3bb3095ffe8",
++    "2589e09ed5910ec59c62ae7260d1b95f1ed56c04bcef07b4bd5f62985b2392f2",
+ ]);
+ 
+ const OUTER_MANIFEST_FIELDS = new Set([
+diff --git a/dfl/node_server/test/worker_policy.test.js b/dfl/node_server/test/worker_policy.test.js
+index 5df174d8..522692a8 100644
+--- a/dfl/node_server/test/worker_policy.test.js
++++ b/dfl/node_server/test/worker_policy.test.js
+@@ -36,7 +36,7 @@ test("policy derivation matches the on-chain golden vector", () => {
+     });
+     assert.equal(
+         deriveWorkerPolicyIdentity(canonical).workerPolicyHash,
+-        "0x25d1e3de9e6a91c4f672c49e60294b8ed0ef865b86370a1706908180f94c1059",
++        "0x40ac342d778573bc32ac684bacb0828285d30b120533f257d0509fd6ef8b5961",
+     );
+ });
+ 
+diff --git a/dfl/node_server/test/worker_policy_outer_manifest.test.js b/dfl/node_server/test/worker_policy_outer_manifest.test.js
+index eb818ba4..289ca292 100644
+--- a/dfl/node_server/test/worker_policy_outer_manifest.test.js
++++ b/dfl/node_server/test/worker_policy_outer_manifest.test.js
+@@ -8,7 +8,7 @@ const IMAGE =
+     "ghcr.io/uzhw8rgl/master-thesis-dfl-worker@sha256:"
+     + "4c7c8c396efc41715d27794b831c40f9e02d34bffbfd3cc2586afc6ac448d553";
+ const POLICY_V2_GOLDEN =
+-    "0x25d1e3de9e6a91c4f672c49e60294b8ed0ef865b86370a1706908180f94c1059";
++    "0x40ac342d778573bc32ac684bacb0828285d30b120533f257d0509fd6ef8b5961";
+ 
+ const dockerCompose = [
+     "services:",
+@@ -26,7 +26,6 @@ const manifest = (overrides = {}) => JSON.stringify({
+     runner: "docker-compose",
+     ...overrides,
+ });
+-const exportedAppCodeUrl = new URL("../../../phala/app_code.txt", import.meta.url);
+ 
+ test("outer-manifest policy v2 matches the Solidity golden vector", () => {
+     assert.equal(
+@@ -56,21 +55,34 @@ test("worker name and safe platform metadata do not change policy", () => {
+     assert.equal(platform, base);
+ });
+ 
+-test("real exported Phala platform pre-launch is accepted and normalized", {
+-    skip: !fs.existsSync(exportedAppCodeUrl)
+-        ? "local ignored phala/app_code.txt export is unavailable"
+-        : false,
+-}, () => {
+-    const appCode = JSON.parse(fs.readFileSync(exportedAppCodeUrl, "utf8"));
+-    const withPlatformScript = deriveWorkerPolicyIdentity(
+-        JSON.stringify(appCode),
+-    ).workerPolicyHash;
+-    delete appCode.pre_launch_script;
+-    appCode.name = "a-different-worker-name";
+-    const providerDefault = deriveWorkerPolicyIdentity(
+-        JSON.stringify(appCode),
+-    ).workerPolicyHash;
+-    assert.equal(withPlatformScript, providerDefault);
++for (const version of ["v0.0.20", "v0.0.21"]) {
++    test(`reviewed Phala pre-launch ${version} is accepted and normalized`, () => {
++        const fixture = new URL(
++            `../../../smart_contracts/data/platform-prelaunch/${version}.json`,
++            import.meta.url,
++        );
++        const appCode = JSON.parse(fs.readFileSync(fixture, "utf8"));
++        assert.equal(
++            deriveWorkerPolicyIdentity(JSON.stringify(appCode)).workerPolicyHash,
++            POLICY_V2_GOLDEN,
++        );
++        delete appCode.pre_launch_script;
++        assert.equal(
++            deriveWorkerPolicyIdentity(JSON.stringify(appCode)).workerPolicyHash,
++            POLICY_V2_GOLDEN,
++        );
++    });
++}
++
++test("modified platform pre-launch is rejected", () => {
++    const fixture = new URL(
++        "../../../smart_contracts/data/platform-prelaunch/v0.0.21-modified.json",
++        import.meta.url,
++    );
++    assert.throws(
++        () => deriveWorkerPolicyIdentity(fs.readFileSync(fixture, "utf8")),
++        /user pre-launch script not allowed/,
++    );
+ });
+ 
+ test("custom root code and alternate runners are rejected", () => {
+diff --git a/smart_contracts/src/attestation/AppComposeImage.sol b/smart_contracts/src/attestation/AppComposeImage.sol
+index d7b56a8a..6d242d97 100644
+--- a/smart_contracts/src/attestation/AppComposeImage.sol
++++ b/smart_contracts/src/attestation/AppComposeImage.sol
+@@ -47,17 +47,20 @@ library AppComposeImage {
+     uint8 private constant OUTER_TPROXY_ENABLED = 17;
+ 
+     // SHA-256 digests of the decoded Phala Cloud platform pre-launch scripts
+-    // observed in the reproducible run (v0.0.19) and current deployments
+-    // (v0.0.20). User-supplied pre-launch code is rejected.
++    // explicitly reviewed for v0.0.19, v0.0.20 and v0.0.21. The last adds
++    // a pull timeout; any other user-supplied pre-launch code is rejected.
+     bytes32 private constant PHALA_PLATFORM_PRE_LAUNCH_V0_0_19 =
+         0xcec8f68ce6185b912023d886bba20cd06386dd9751af904e6107e758b9d68983;
+     bytes32 private constant PHALA_PLATFORM_PRE_LAUNCH_V0_0_20 =
+         0x982181610f70be9087b1c69b36b719b47b82d37fcef8acc9289ed3bb3095ffe8;
++    bytes32 private constant PHALA_PLATFORM_PRE_LAUNCH_V0_0_21 =
++        0x2589e09ed5910ec59c62ae7260d1b95f1ed56c04bcef07b4bd5f62985b2392f2;
+     bytes32 private constant PHALA_PLATFORM_PRE_LAUNCH_POLICY =
+         keccak256(
+             abi.encode(
+                 PHALA_PLATFORM_PRE_LAUNCH_V0_0_19,
+-                PHALA_PLATFORM_PRE_LAUNCH_V0_0_20
++                PHALA_PLATFORM_PRE_LAUNCH_V0_0_20,
++                PHALA_PLATFORM_PRE_LAUNCH_V0_0_21
+             )
+         );
+     bytes private constant SERVICES = "services:";
+@@ -274,7 +277,8 @@ library AppComposeImage {
+             require(
+                 script.length == 0
+                     || scriptHash == PHALA_PLATFORM_PRE_LAUNCH_V0_0_19
+-                    || scriptHash == PHALA_PLATFORM_PRE_LAUNCH_V0_0_20,
++                    || scriptHash == PHALA_PLATFORM_PRE_LAUNCH_V0_0_20
++                    || scriptHash == PHALA_PLATFORM_PRE_LAUNCH_V0_0_21,
+                 "user pre-launch script not allowed"
+             );
+             return next;
+diff --git a/smart_contracts/test/AppComposePolicyV2.t.sol b/smart_contracts/test/AppComposePolicyV2.t.sol
+index 5320e43b..27f02cca 100644
+--- a/smart_contracts/test/AppComposePolicyV2.t.sol
++++ b/smart_contracts/test/AppComposePolicyV2.t.sol
+@@ -13,7 +13,7 @@ contract AppComposePolicyV2Test is Test {
+     bytes32 private constant IMAGE_DIGEST =
+         0x4c7c8c396efc41715d27794b831c40f9e02d34bffbfd3cc2586afc6ac448d553;
+     bytes32 private constant POLICY_V2_GOLDEN =
+-        0x25d1e3de9e6a91c4f672c49e60294b8ed0ef865b86370a1706908180f94c1059;
++        0x40ac342d778573bc32ac684bacb0828285d30b120533f257d0509fd6ef8b5961;
+ 
+     function setUp() public {
+         policy = new AppComposePolicy();
+@@ -48,6 +48,26 @@ contract AppComposePolicyV2Test is Test {
+         assertEq(minimalPolicy, platformPolicy);
+     }
+ 
++    function testReviewedPlatformPreLaunchV20() public view {
++        (, bytes32 policyHash) = policy.identity(
++            bytes(vm.readFile("data/platform-prelaunch/v0.0.20.json"))
++        );
++        assertEq(policyHash, POLICY_V2_GOLDEN);
++    }
++
++    function testReviewedPlatformPreLaunchV21() public view {
++        (, bytes32 policyHash) = policy.identity(
++            bytes(vm.readFile("data/platform-prelaunch/v0.0.21.json"))
++        );
++        assertEq(policyHash, POLICY_V2_GOLDEN);
++    }
++
++    function testRejectsModifiedPlatformPreLaunch() public {
++        bytes memory manifest = bytes(vm.readFile("data/platform-prelaunch/v0.0.21-modified.json"));
++        vm.expectRevert(bytes("user pre-launch script not allowed"));
++        policy.identity(manifest);
++    }
++
+     function testRuntimeRpcEndpointChangesPolicyHash() public view {
+         (, bytes32 trustedPolicy) = policy.identity(_withRpc("https://trusted-runtime.example"));
+         (, bytes32 proxyPolicy) = policy.identity(_withRpc("https://participant-proxy.example"));
+diff --git a/smart_contracts/test/DeviceRegistryAttestationBinding.t.sol b/smart_contracts/test/DeviceRegistryAttestationBinding.t.sol
+index 907ea14f..0db302ef 100644
+--- a/smart_contracts/test/DeviceRegistryAttestationBinding.t.sol
++++ b/smart_contracts/test/DeviceRegistryAttestationBinding.t.sol
+@@ -64,7 +64,7 @@ contract DeviceRegistryAttestationBindingTest is Test {
+         assertEq(composeHash, sha256(appCompose));
+         assertEq(derivedImageDigest, imageDigest);
+         assertEq(
+-            registry.workerPolicyHash(appCompose), 0x25d1e3de9e6a91c4f672c49e60294b8ed0ef865b86370a1706908180f94c1059
++            registry.workerPolicyHash(appCompose), 0x40ac342d778573bc32ac684bacb0828285d30b120533f257d0509fd6ef8b5961
+         );
+     }
+ 

@@ -44,7 +44,9 @@ def render(kind, config_path, destination, prometheus, *, repetitions=3, cleanup
     destination.mkdir(parents=True, exist_ok=True)
     command = shlex.join(
         [
-            str(Path(sys.executable).resolve()),
+            # Resolving a venv interpreter symlink selects the base Python and
+            # loses the installed driver and its dependencies in SMA children.
+            str(Path(sys.executable).absolute()),
             "-m",
             "vita_fl_td." + module,
             "--config",

@@ -1,0 +1,31 @@
+{
+  "repetitions": [
+    {
+      "run_id": "098832bce68d4d7cb2106e6f6e647f52",
+      "status": "PASS",
+      "elapsed_seconds": 54.732921078801155,
+      "boundary": "local-component-tests-with-synthetic-provider-boundaries",
+      "source": "components-smew-corrected/reports/2026_10_12_19_29_57_a26eac2e/subprocess_output/result.json"
+    },
+    {
+      "run_id": "aade3382d46543268ea7832358135d72",
+      "status": "PASS",
+      "elapsed_seconds": 54.68764287233353,
+      "boundary": "local-component-tests-with-synthetic-provider-boundaries",
+      "source": "components-smew-corrected/reports/2026_10_12_19_31_14_b73cca27/subprocess_output/result.json"
+    },
+    {
+      "run_id": "1c05a161492a48139ac79effecc47b41",
+      "status": "PASS",
+      "elapsed_seconds": 54.75002448260784,
+      "boundary": "local-component-tests-with-synthetic-provider-boundaries",
+      "source": "components-smew-corrected/reports/2026_10_12_19_32_30_4c002670/subprocess_output/result.json"
+    }
+  ],
+  "python_cases": 126,
+  "python_subtests": 20,
+  "node_cases": 5,
+  "foundry_cases": 146,
+  "junit_cases_per_repetition": 297,
+  "failed_launcher_attempts_retained": 3
+}

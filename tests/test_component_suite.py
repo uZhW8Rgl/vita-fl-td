@@ -1,6 +1,7 @@
 """Real local workload/report execution; no fake cloud status."""
 
 import json
+import shlex
 import sys
 from pathlib import Path
 
@@ -63,3 +64,17 @@ def test_render_uses_new_entry_point_and_serial_repeated_campaign(tmp_path):
     campaign = yaml.safe_load((base.parent / "campaign.yaml").read_text())
     assert campaign["repetitions"] == 3
     assert campaign["exclusive"] == ["vita-fl-test-deployment"]
+
+
+def test_render_preserves_virtual_environment_interpreter(tmp_path, monkeypatch):
+    from dataclasses import asdict
+
+    interpreter = tmp_path / "venv" / "bin" / "python"
+    interpreter.parent.mkdir(parents=True)
+    interpreter.symlink_to(Path(sys.executable).resolve())
+    monkeypatch.setattr(sys, "executable", str(interpreter))
+    source = tmp_path / "component.yaml"
+    source.write_text(yaml.safe_dump({"schema_version": 1, **asdict(config())}))
+    base = render("component", source, tmp_path / "generated", "http://127.0.0.1:9090")
+    command = yaml.safe_load(base.read_text())["sma"]["modules"]["subprocess"]["config"]["treatment_command"]
+    assert shlex.split(command)[0] == str(interpreter)

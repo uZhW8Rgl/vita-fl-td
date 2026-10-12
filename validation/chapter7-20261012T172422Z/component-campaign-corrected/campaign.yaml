@@ -1,0 +1,50 @@
+campaign: vita-fl-component-security
+base_config: /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-20261012T172422Z/component-campaign-corrected/sma.yaml
+repetitions: 3
+seed: 20261012
+context:
+  environment: local-component
+  hardware_appraisal: synthetic-provider-fixtures
+  vita-fl_commit: e61fc5868d993575e11ff6a2abf11c6b3e90a19a
+  vita-fl_tracked_diff_sha256: 8f12047af3fe892f101af512fd5bcfe1dd46e7766f32052a345428aacf977e95
+  vita-fl-td_commit: 4c401eb3a4d14c63f8679fc0764864bf540ad77a
+  vita-fl-td_tracked_diff_sha256: e0f7d4bd94715ea7f798f625d67dc18bf6d83af97ccd3e2a7348504187f1f4fd
+  SMEW_commit: ccf44ceb797fbc49c21b1ead15254f8ecf19c758
+  SMEW_tracked_diff_sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+  sustainability-measurement-agent_commit: 2fbc202e9a1caca3f8c6221b1f48fd9fd6fae716
+  sustainability-measurement-agent_tracked_diff_sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+  evaluation_kind: component
+  condition:
+    vita_repo: /home/ramon/master/Master-Thesis/vita-fl
+    td_repo: /home/ramon/master/Master-Thesis/vita-fl-td
+    python: /tmp/vita-fl-ci-quality312/bin/python
+    node: /tmp/node-v24.18.0-linux-x64/bin/node
+    forge: /home/ramon/.local/bin/forge
+    solc: /tmp/vita-fl-foundry-home/.svm/0.8.34/solc-0.8.34
+    groups:
+    - evidence-mutation
+    - transport-context
+    - artifact-failure
+    - input-provenance
+    - learning-metrics
+    - history-audit
+    - archive-replay
+    - suite-oracles
+    - key-sealing
+    - score-authority
+    timeout_seconds: 1200
+    context:
+      environment: local-component
+      hardware_appraisal: synthetic-provider-fixtures
+      vita-fl_commit: e61fc5868d993575e11ff6a2abf11c6b3e90a19a
+      vita-fl_tracked_diff_sha256: 8f12047af3fe892f101af512fd5bcfe1dd46e7766f32052a345428aacf977e95
+      vita-fl-td_commit: 4c401eb3a4d14c63f8679fc0764864bf540ad77a
+      vita-fl-td_tracked_diff_sha256: e0f7d4bd94715ea7f798f625d67dc18bf6d83af97ccd3e2a7348504187f1f4fd
+      SMEW_commit: ccf44ceb797fbc49c21b1ead15254f8ecf19c758
+      SMEW_tracked_diff_sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+      sustainability-measurement-agent_commit: 2fbc202e9a1caca3f8c6221b1f48fd9fd6fae716
+      sustainability-measurement-agent_tracked_diff_sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+    scenario: component-security
+axes: {}
+exclusive:
+- vita-fl-test-deployment

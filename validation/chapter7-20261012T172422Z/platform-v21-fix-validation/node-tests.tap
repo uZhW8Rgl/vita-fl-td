@@ -1,0 +1,677 @@
+TAP version 13
+# NOTE: web3.js is running without provider. You need to pass a provider in order to interact with the network!
+# Subtest: dstack-backed action key remains stable across process restarts and signs raw digests
+ok 1 - dstack-backed action key remains stable across process restarts and signs raw digests
+  ---
+  duration_ms: 111.880512
+  type: 'test'
+  ...
+# Subtest: a different dstack application key derives a different action address
+ok 2 - a different dstack application key derives a different action address
+  ---
+  duration_ms: 3.120206
+  type: 'test'
+  ...
+# Subtest: participant, chain, and registry are part of the action-key derivation context
+ok 3 - participant, chain, and registry are part of the action-key derivation context
+  ---
+  duration_ms: 5.613254
+  type: 'test'
+  ...
+# Subtest: action signer accepts only fully local contract calls and no value transfer
+ok 4 - action signer accepts only fully local contract calls and no value transfer
+  ---
+  duration_ms: 11.293542
+  type: 'test'
+  ...
+# Subtest: Phala never falls back to an environment action key
+ok 5 - Phala never falls back to an environment action key
+  ---
+  duration_ms: 0.371544
+  type: 'test'
+  ...
+# Subtest: local action key is restricted to mock mode
+ok 6 - local action key is restricted to mock mode
+  ---
+  duration_ms: 1.646293
+  type: 'test'
+  ...
+# Subtest: destroy disables the reconstructed authority and prevents further signing
+ok 7 - destroy disables the reconstructed authority and prevents further signing
+  ---
+  duration_ms: 1.255363
+  type: 'test'
+  ...
+# Subtest: RSA and Ethereum action derivation contexts are distinct
+ok 8 - RSA and Ethereum action derivation contexts are distinct
+  ---
+  duration_ms: 0.558318
+  type: 'test'
+  ...
+# Subtest: aggregator starts at the selected client target before the deadline
+ok 9 - aggregator starts at the selected client target before the deadline
+  ---
+  duration_ms: 1.48057
+  type: 'test'
+  ...
+# Subtest: local timer releases a partial set while the latest block never advances
+ok 10 - local timer releases a partial set while the latest block never advances
+  ---
+  duration_ms: 1.401867
+  type: 'test'
+  ...
+# Subtest: restarting the wait after expiry preserves the existing round deadline
+ok 11 - restarting the wait after expiry preserves the existing round deadline
+  ---
+  duration_ms: 1.036539
+  type: 'test'
+  ...
+# Subtest: deadline with zero submissions ends waiting without fabricating an aggregation
+ok 12 - deadline with zero submissions ends waiting without fabricating an aggregation
+  ---
+  duration_ms: 0.691218
+  type: 'test'
+  ...
+# Subtest: local deadline cannot bypass missing authenticated model files
+ok 13 - local deadline cannot bypass missing authenticated model files
+  ---
+  duration_ms: 0.235748
+  type: 'test'
+  ...
+# Subtest: publication uses the actual closed count and preserves the bootstrap exception
+ok 14 - publication uses the actual closed count and preserves the bootstrap exception
+  ---
+  duration_ms: 0.289958
+  type: 'test'
+  ...
+# Subtest: expired collection gets an aggregation allowance before timeout reporting
+ok 15 - expired collection gets an aggregation allowance before timeout reporting
+  ---
+  duration_ms: 0.234518
+  type: 'test'
+  ...
+# Subtest: aggregator authenticates the active parent model fail-closed
+ok 16 - aggregator authenticates the active parent model fail-closed
+  ---
+  duration_ms: 1.307697
+  type: 'test'
+  ...
+# Subtest: aggregator prepares the parent before opening round submissions
+ok 17 - aggregator prepares the parent before opening round submissions
+  ---
+  duration_ms: 0.347328
+  type: 'test'
+  ...
+# Subtest: aggregator restores and authenticates the parent after AGGREGATING restart
+ok 18 - aggregator restores and authenticates the parent after AGGREGATING restart
+  ---
+  duration_ms: 0.302603
+  type: 'test'
+  ...
+# Subtest: round-0 snapshot freezes exact addresses and registered RSA DER keys
+ok 19 - round-0 snapshot freezes exact addresses and registered RSA DER keys
+  ---
+  duration_ms: 54.859138
+  type: 'test'
+  ...
+# Subtest: round-0 snapshot is bound to the immutable on-chain roster digest and order
+ok 20 - round-0 snapshot is bound to the immutable on-chain roster digest and order
+  ---
+  duration_ms: 84.114372
+  type: 'test'
+  ...
+# Subtest: round-0 snapshot recovery has no mutable MFS generation binding
+ok 21 - round-0 snapshot recovery has no mutable MFS generation binding
+  ---
+  duration_ms: 198.553349
+  type: 'test'
+  ...
+# Subtest: legacy snapshots fail closed instead of re-reading keys or MFS
+ok 22 - legacy snapshots fail closed instead of re-reading keys or MFS
+  ---
+  duration_ms: 0.232271
+  type: 'test'
+  ...
+# Subtest: snapshot recovery rejects a locally substituted recipient RSA key
+ok 23 - snapshot recovery rejects a locally substituted recipient RSA key
+  ---
+  duration_ms: 251.296825
+  type: 'test'
+  ...
+# Subtest: registration ABIs bind the logical participant to its TEE action key
+ok 24 - registration ABIs bind the logical participant to its TEE action key
+  ---
+  duration_ms: 2.854017
+  type: 'test'
+  ...
+# Subtest: model-submission ABIs require the worker action-key commitment
+ok 25 - model-submission ABIs require the worker action-key commitment
+  ---
+  duration_ms: 0.386587
+  type: 'test'
+  ...
+# Subtest: aggregation ABIs require atomic policy-bound finalization
+ok 26 - aggregation ABIs require atomic policy-bound finalization
+  ---
+  duration_ms: 0.535811
+  type: 'test'
+  ...
+# Subtest: disabled receiver gate performs no external call
+ok 27 - disabled receiver gate performs no external call
+  ---
+  duration_ms: 2.22801
+  type: 'test'
+  ...
+# Subtest: authenticated participant decision uses pinned origin/run and blocks without forwarding credentials
+ok 28 - authenticated participant decision uses pinned origin/run and blocks without forwarding credentials
+  ---
+  duration_ms: 39.408524
+  type: 'test'
+  ...
+# Subtest: enabled gate fails closed on unavailable, stale and mismatched decisions
+ok 29 - enabled gate fails closed on unavailable, stale and mismatched decisions
+  ---
+  duration_ms: 3.497413
+  type: 'test'
+  ...
+# Subtest: release and later rounds cannot remain blocked by the round-one gate
+ok 30 - release and later rounds cannot remain blocked by the round-one gate
+  ---
+  duration_ms: 0.826284
+  type: 'test'
+  ...
+# Subtest: later rounds perform no gate I/O even when the control service is unavailable
+ok 31 - later rounds perform no gate I/O even when the control service is unavailable
+  ---
+  duration_ms: 0.362416
+  type: 'test'
+  ...
+# Subtest: probe is opt-in and challenges are bounded
+ok 32 - probe is opt-in and challenges are bounded
+  ---
+  duration_ms: 1.787203
+  type: 'test'
+  ...
+# Subtest: same wrapping material and sealed state recover key; changed root fails without replacing state
+ok 33 - same wrapping material and sealed state recover key; changed root fails without replacing state
+  ---
+  duration_ms: 767.333106
+  type: 'test'
+  ...
+# Subtest: round evaluations transmit micro F1 and exact match without changing their scales
+ok 34 - round evaluations transmit micro F1 and exact match without changing their scales
+  ---
+  duration_ms: 2.446297
+  type: 'test'
+  ...
+# Subtest: missing or invalid evaluation values are not reported as measured zeroes
+ok 35 - missing or invalid evaluation values are not reported as measured zeroes
+  ---
+  duration_ms: 0.345524
+  type: 'test'
+  ...
+# Subtest: UPDATING recovery accepts only a published and completed source round
+ok 36 - UPDATING recovery accepts only a published and completed source round
+  ---
+  duration_ms: 1.157226
+  type: 'test'
+  ...
+# Subtest: duplicate update reconciliation rejects published metadata from an aborted round
+ok 37 - duplicate update reconciliation rejects published metadata from an aborted round
+  ---
+  duration_ms: 0.213067
+  type: 'test'
+  ...
+# Subtest: output bundle hash uses domain-separated length framing for every artifact
+ok 38 - output bundle hash uses domain-separated length framing for every artifact
+  ---
+  duration_ms: 2.440995
+  type: 'test'
+  ...
+# Subtest: output bundle hash framing prevents concatenation-boundary ambiguity
+ok 39 - output bundle hash framing prevents concatenation-boundary ambiguity
+  ---
+  duration_ms: 0.388795
+  type: 'test'
+  ...
+# Subtest: gm crypto roundtrip encrypts once and decrypts for the intended recipient
+ok 40 - gm crypto roundtrip encrypts once and decrypts for the intended recipient
+  ---
+  duration_ms: 54.313782
+  type: 'test'
+  ...
+# Subtest: gm crypto rejects non-JSON aggregation evidence before publication
+ok 41 - gm crypto rejects non-JSON aggregation evidence before publication
+  ---
+  duration_ms: 49.422986
+  type: 'test'
+  ...
+# Subtest: gm crypto rejects decryption for participants without a wrapped key
+ok 42 - gm crypto rejects decryption for participants without a wrapped key
+  ---
+  duration_ms: 164.965232
+  type: 'test'
+  ...
+# Subtest: gm crypto rejects empty recipient sets, including bootstrap
+ok 43 - gm crypto rejects empty recipient sets, including bootstrap
+  ---
+  duration_ms: 35.479595
+  type: 'test'
+  ...
+# Subtest: unsigned bootstrap model is protected by the W0 encrypted-bundle signature
+ok 44 - unsigned bootstrap model is protected by the W0 encrypted-bundle signature
+  ---
+  duration_ms: 87.983068
+  type: 'test'
+  ...
+# Subtest: decryption binds payload and key-bundle rounds to the finalized on-chain round
+ok 45 - decryption binds payload and key-bundle rounds to the finalized on-chain round
+  ---
+  duration_ms: 142.988686
+  type: 'test'
+  ...
+# Subtest: empty plaintext signatures are rejected outside bootstrap model round 1
+ok 46 - empty plaintext signatures are rejected outside bootstrap model round 1
+  ---
+  duration_ms: 62.22555
+  type: 'test'
+  ...
+# Subtest: reconciliation preserves verified decrypted metadata with authoritative identity
+ok 47 - reconciliation preserves verified decrypted metadata with authoritative identity
+  ---
+  duration_ms: 2.337211
+  type: 'test'
+  ...
+# Subtest: reconciliation carries verified learned-model evidence without arbitrary fields
+ok 48 - reconciliation carries verified learned-model evidence without arbitrary fields
+  ---
+  duration_ms: 0.278082
+  type: 'test'
+  ...
+# Subtest: reconciliation rejects a finalized model-round mismatch
+ok 49 - reconciliation rejects a finalized model-round mismatch
+  ---
+  duration_ms: 0.563117
+  type: 'test'
+  ...
+# Subtest: reconciliation requires verified signature-presence metadata
+ok 50 - reconciliation requires verified signature-presence metadata
+  ---
+  duration_ms: 0.251176
+  type: 'test'
+  ...
+# Subtest: publisher key normalization accepts a non-empty DER byte string
+ok 51 - publisher key normalization accepts a non-empty DER byte string
+  ---
+  duration_ms: 1.441252
+  type: 'test'
+  ...
+# Subtest: publisher key normalization rejects missing or malformed on-chain bytes
+ok 52 - publisher key normalization rejects missing or malformed on-chain bytes
+  ---
+  duration_ms: 0.877352
+  type: 'test'
+  ...
+# Subtest: current finalized model round is accepted without an abort gap
+ok 53 - current finalized model round is accepted without an abort gap
+  ---
+  duration_ms: 2.119861
+  type: 'test'
+  ...
+# Subtest: older finalized model is accepted only across explicitly aborted attempts
+ok 54 - older finalized model is accepted only across explicitly aborted attempts
+  ---
+  duration_ms: 0.351808
+  type: 'test'
+  ...
+# Subtest: older finalized model fails closed when an intervening attempt is unresolved
+ok 55 - older finalized model fails closed when an intervening attempt is unresolved
+  ---
+  duration_ms: 0.545813
+  type: 'test'
+  ...
+# Subtest: future and invalid model rounds fail closed
+ok 56 - future and invalid model rounds fail closed
+  ---
+  duration_ms: 0.496114
+  type: 'test'
+  ...
+# Subtest: dstack participant RSA key is sealed, stable across restart, and fail-closed
+ok 57 - dstack participant RSA key is sealed, stable across restart, and fail-closed
+  ---
+  duration_ms: 709.980808
+  type: 'test'
+  ...
+# Subtest: Phala never falls back to legacy RSA environment keys
+ok 58 - Phala never falls back to legacy RSA environment keys
+  ---
+  duration_ms: 4.564495
+  type: 'test'
+  ...
+# Subtest: local development requires the explicit file provider
+ok 59 - local development requires the explicit file provider
+  ---
+  duration_ms: 58.280125
+  type: 'test'
+  ...
+# NOTE: web3.js is running without provider. You need to pass a provider in order to interact with the network!
+# Subtest: model-submission EIP-712 digest matches the independent Foundry vector
+ok 60 - model-submission EIP-712 digest matches the independent Foundry vector
+  ---
+  duration_ms: 5.213189
+  type: 'test'
+  ...
+# Subtest: model-submission digest rejects malformed domain and commitment fields
+ok 61 - model-submission digest rejects malformed domain and commitment fields
+  ---
+  duration_ms: 1.307195
+  type: 'test'
+  ...
+# Subtest: aggregation policy constants match the Solidity protocol constants
+ok 62 - aggregation policy constants match the Solidity protocol constants
+  ---
+  duration_ms: 0.167861
+  type: 'test'
+  ...
+# Subtest: FedAvg round policy hash binds its zeroed extension fields
+ok 63 - FedAvg round policy hash binds its zeroed extension fields
+  ---
+  duration_ms: 8.960387
+  type: 'test'
+  ...
+# Subtest: aggregation-statement EIP-712 digest matches the independent ABI vector
+ok 64 - aggregation-statement EIP-712 digest matches the independent ABI vector
+  ---
+  duration_ms: 1.154611
+  type: 'test'
+  ...
+# Subtest: every aggregation-statement and EIP-712 domain field changes the digest
+ok 65 - every aggregation-statement and EIP-712 domain field changes the digest
+  ---
+  duration_ms: 13.768547
+  type: 'test'
+  ...
+# Subtest: aggregation-statement digest rejects malformed fields
+ok 66 - aggregation-statement digest rejects malformed fields
+  ---
+  duration_ms: 1.451603
+  type: 'test'
+  ...
+# Subtest: publication hash matches Solidity abi.encode for the three exact CID strings
+ok 67 - publication hash matches Solidity abi.encode for the three exact CID strings
+  ---
+  duration_ms: 1.916633
+  type: 'test'
+  ...
+# Subtest: publication hash preserves ABI string boundaries and rejects empty CIDs
+ok 68 - publication hash preserves ABI string boundaries and rejects empty CIDs
+  ---
+  duration_ms: 0.979024
+  type: 'test'
+  ...
+# Subtest: dstack inference endpoint is derived from the live app id
+ok 69 - dstack inference endpoint is derived from the live app id
+  ---
+  duration_ms: 1.323414
+  type: 'test'
+  ...
+# Subtest: dstack endpoint derivation rejects malformed identity inputs
+ok 70 - dstack endpoint derivation rejects malformed identity inputs
+  ---
+  duration_ms: 0.700699
+  type: 'test'
+  ...
+# Subtest: Sello derivation matches the Python cross-language vector
+ok 71 - Sello derivation matches the Python cross-language vector
+  ---
+  duration_ms: 4.171217
+  type: 'test'
+  ...
+# Subtest: Worker 0 exposes only the public receipt key for registration
+ok 72 - Worker 0 exposes only the public receipt key for registration
+  ---
+  duration_ms: 0.767694
+  type: 'test'
+  ...
+# Subtest: Phala cannot fall back to an environment-provisioned Sello key
+ok 73 - Phala cannot fall back to an environment-provisioned Sello key
+  ---
+  duration_ms: 0.689723
+  type: 'test'
+  ...
+# Subtest: deriveTimingConfig uses safe defaults for invalid env values
+ok 74 - deriveTimingConfig uses safe defaults for invalid env values
+  ---
+  duration_ms: 1.66218
+  type: 'test'
+  ...
+# Subtest: deriveTimingConfig accepts integer timing values from env
+ok 75 - deriveTimingConfig accepts integer timing values from env
+  ---
+  duration_ms: 0.206277
+  type: 'test'
+  ...
+# Subtest: validateTimingConfig flags a worker failover window that is too short
+ok 76 - validateTimingConfig flags a worker failover window that is too short
+  ---
+  duration_ms: 0.319317
+  type: 'test'
+  ...
+# Subtest: validateTimingConfig accepts a wider timing budget
+ok 77 - validateTimingConfig accepts a wider timing budget
+  ---
+  duration_ms: 0.632185
+  type: 'test'
+  ...
+# Subtest: docker .env timing profile has enough worker failover budget
+ok 78 - docker .env timing profile has enough worker failover budget
+  ---
+  duration_ms: 0.630952
+  type: 'test'
+  ...
+# Subtest: shouldStartAggregation waits until all models arrive or the deadline expires
+ok 79 - shouldStartAggregation waits until all models arrive or the deadline expires
+  ---
+  duration_ms: 0.156717
+  type: 'test'
+  ...
+# Subtest: nextGMTimeoutState reports only after the configured number of missed loops
+ok 80 - nextGMTimeoutState reports only after the configured number of missed loops
+  ---
+  duration_ms: 0.299038
+  type: 'test'
+  ...
+# Subtest: timeout tracking preserves the observed round and aggregator instead of retargeting a successor
+ok 81 - timeout tracking preserves the observed round and aggregator instead of retargeting a successor
+  ---
+  duration_ms: 0.269469
+  type: 'test'
+  ...
+# Subtest: model-transfer failures use the same bounded timeout progression as missing model updates
+ok 82 - model-transfer failures use the same bounded timeout progression as missing model updates
+  ---
+  duration_ms: 0.333759
+  type: 'test'
+  ...
+# Subtest: requiredTimeoutReports mirrors the on-chain percentage threshold
+ok 83 - requiredTimeoutReports mirrors the on-chain percentage threshold
+  ---
+  duration_ms: 3.490123
+  type: 'test'
+  ...
+# Subtest: selection-gap recovery is attempted only after a completed round advanced beyond its selection marker
+ok 84 - selection-gap recovery is attempted only after a completed round advanced beyond its selection marker
+  ---
+  duration_ms: 0.261314
+  type: 'test'
+  ...
+# NOTE: web3.js is running without provider. You need to pass a provider in order to interact with the network!
+# {"timestamp_unix_ms":1791828914077,"kind":"gas_cost","scope":"worker","operation":"contract_transaction","phase":"","gasUsed":"44194","effectiveGasPriceWei":"3376746309","costWei":"149231926379946","costGwei":"149231.926379946","costEth":"0.000149231926379946","costEur":"0.447695779139838","costUsd":"","effectiveGasPriceGwei":"3.376746309","ethEurPrice":"3000","ethUsdPrice":"","feeBasis":"receipt.effectiveGasPrice","valuationKind":"receipt_fee_fiat_estimate","exchangeRateSource":"manual_configuration","exchangeRateTimestampUtc":"","referenceGasPriceGwei":"","referenceGasPriceSource":"","referenceGasPriceTimestampUtc":"","mainnetEstimateWei":"","mainnetEstimateGwei":"","mainnetEstimateEth":"","mainnetEstimateEur":"","mainnetEstimateUsd":"","mainnetEstimateKind":"","transactionHash":"0x811859c67b5a22cc5399ce611a854f83fc997557bffc972f11012789c887423b","blockNumber":2,"from":"0x19e7e376e7c213b7e7e7e46cc70a5dd086daff2a","to":"0x5fbdb2315678afecb367f032d93f642f64180aa3"}
+# Transaction receipt:  {
+#   type: 0n,
+#   status: 1n,
+#   cumulativeGasUsed: 44194n,
+#   logs: [],
+#   logsBloom: '0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000',
+#   transactionHash: '0x811859c67b5a22cc5399ce611a854f83fc997557bffc972f11012789c887423b',
+#   transactionIndex: 0n,
+#   blockHash: '0xbd34badb8e9afb449364b4b635e91d30c80129bf96dd59ffe0c20e2cf130d8bd',
+#   blockNumber: 2n,
+#   gasUsed: 44194n,
+#   effectiveGasPrice: 3376746309n,
+#   from: '0x19e7e376e7c213b7e7e7e46cc70a5dd086daff2a',
+#   to: '0x5fbdb2315678afecb367f032d93f642f64180aa3'
+# }
+# Subtest: timeout report estimates the pending block when Anvil latest predates its deadline
+ok 85 - timeout report estimates the pending block when Anvil latest predates its deadline
+  ---
+  duration_ms: 2428.043093
+  type: 'test'
+  ...
+# Subtest: transaction costs retain exact wei and decimal values
+ok 86 - transaction costs retain exact wei and decimal values
+  ---
+  duration_ms: 2.487256
+  type: 'test'
+  ...
+# Subtest: large integer values are never rounded through JavaScript Number
+ok 87 - large integer values are never rounded through JavaScript Number
+  ---
+  duration_ms: 0.247323
+  type: 'test'
+  ...
+# Subtest: exchange rates reject exponent notation and signed values
+ok 88 - exchange rates reject exponent notation and signed values
+  ---
+  duration_ms: 0.591979
+  type: 'test'
+  ...
+# Subtest: a fractional Gwei reference price converts exactly to integer wei
+ok 89 - a fractional Gwei reference price converts exactly to integer wei
+  ---
+  duration_ms: 0.265812
+  type: 'test'
+  ...
+# Subtest: collection cutoff aborts incomplete HTTP bodies but drains complete queued uploads
+ok 90 - collection cutoff aborts incomplete HTTP bodies but drains complete queued uploads
+  ---
+  duration_ms: 35.740337
+  type: 'test'
+  ...
+# Subtest: policy derivation matches the on-chain golden vector
+ok 91 - policy derivation matches the on-chain golden vector
+  ---
+  duration_ms: 6.221128
+  type: 'test'
+  ...
+# Subtest: known variable environment values do not change the worker policy
+ok 92 - known variable environment values do not change the worker policy
+  ---
+  duration_ms: 9.431625
+  type: 'test'
+  ...
+# Subtest: runtime RPC endpoint is bound into the worker policy
+ok 93 - runtime RPC endpoint is bound into the worker policy
+  ---
+  duration_ms: 4.593462
+  type: 'test'
+  ...
+# Subtest: unknown environment values are hashed into the worker policy
+ok 94 - unknown environment values are hashed into the worker policy
+  ---
+  duration_ms: 3.623508
+  type: 'test'
+  ...
+# Subtest: duplicate environment keys are rejected
+ok 95 - duplicate environment keys are rejected
+  ---
+  duration_ms: 0.798106
+  type: 'test'
+  ...
+# Subtest: unknown service-level keys are rejected
+ok 96 - unknown service-level keys are rejected
+  ---
+  duration_ms: 0.377502
+  type: 'test'
+  ...
+# Subtest: duplicate top-level services fields are rejected
+ok 97 - duplicate top-level services fields are rejected
+  ---
+  duration_ms: 8.962802
+  type: 'test'
+  ...
+# Subtest: top-level named volume cannot be redefined as a host bind
+ok 98 - top-level named volume cannot be redefined as a host bind
+  ---
+  duration_ms: 2.492285
+  type: 'test'
+  ...
+# Subtest: training and inference compose roles derive distinct policies
+ok 99 - training and inference compose roles derive distinct policies
+  ---
+  duration_ms: 5.862419
+  type: 'test'
+  ...
+# Subtest: evaluation generation is variable but the gate origin is fixed by admission policy
+ok 100 - evaluation generation is variable but the gate origin is fixed by admission policy
+  ---
+  duration_ms: 5.785456
+  type: 'test'
+  ...
+# Subtest: outer-manifest policy v2 matches the Solidity golden vector
+ok 101 - outer-manifest policy v2 matches the Solidity golden vector
+  ---
+  duration_ms: 4.924963
+  type: 'test'
+  ...
+# Subtest: worker name and safe platform metadata do not change policy
+ok 102 - worker name and safe platform metadata do not change policy
+  ---
+  duration_ms: 7.293109
+  type: 'test'
+  ...
+# Subtest: reviewed Phala pre-launch v0.0.20 is accepted and normalized
+ok 103 - reviewed Phala pre-launch v0.0.20 is accepted and normalized
+  ---
+  duration_ms: 4.084512
+  type: 'test'
+  ...
+# Subtest: reviewed Phala pre-launch v0.0.21 is accepted and normalized
+ok 104 - reviewed Phala pre-launch v0.0.21 is accepted and normalized
+  ---
+  duration_ms: 4.784295
+  type: 'test'
+  ...
+# Subtest: modified platform pre-launch is rejected
+ok 105 - modified platform pre-launch is rejected
+  ---
+  duration_ms: 0.752972
+  type: 'test'
+  ...
+# Subtest: custom root code and alternate runners are rejected
+ok 106 - custom root code and alternate runners are rejected
+  ---
+  duration_ms: 0.444384
+  type: 'test'
+  ...
+# Subtest: unsafe outer admin inputs and duplicate fields are rejected
+ok 107 - unsafe outer admin inputs and duplicate fields are rejected
+  ---
+  duration_ms: 0.378151
+  type: 'test'
+  ...
+# Subtest: manifest version 2 and docker-compose runner are mandatory
+ok 108 - manifest version 2 and docker-compose runner are mandatory
+  ---
+  duration_ms: 0.264935
+  type: 'test'
+  ...
+1..108
+# tests 108
+# suites 0
+# pass 108
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3205.393082

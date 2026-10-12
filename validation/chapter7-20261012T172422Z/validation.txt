@@ -1,0 +1,29 @@
+Chapter 7 evaluation – 12 October 2026
+
+Local component campaign through SMEW/SMA: 3/3 PASS.
+Each repetition: 126 Python tests, 20 Python subtests, 5 Node tests, 146 Foundry tests (297 JUnit cases).
+Boundary: real local components with synthetic hardware-appraisal fixtures.
+No Phala resource/energy measurement is inferred from these local repetitions.
+Three preceding launcher errors are retained under components-smew.
+Renderer correction: preserve the virtual-environment interpreter rather than resolving its symlink.
+The correction is checked by an added regression test and the three supervised runs.
+
+Live campaign: six workers, five planned learned rounds, external security checks and independent receipt audit.
+Outcome: BLOCKED_AT_ADMISSION; no training round completed and no worker registered.
+The deployed Registry rejects the provider-injected pre-launch script v0.0.21 with “user pre-launch script not allowed”.
+SMA was cooperatively cancelled after the deterministic cause was identified. Its report labels the cancellation timeout; the driver records ERROR with Cancelled: received SIGTERM. Neither is a successful cloud result.
+The pinned published worker image reached local ML-service readiness in an isolated Docker container without production credentials.
+Evidence: live-admission-diagnosis.json, saved configuration, chain events, observation trace, observability ZIP, SMA report and pre-cleanup snapshots.
+Public provider script v0.0.21 differs from the independently checked previously trusted v0.0.20 baseline only by its version banner and an image-pull timeout.
+
+Compatibility correction prepared locally in both Solidity and TypeScript: exact reviewed v0.0.21 SHA-256 only, with modified-root-script rejection regressions and shared public fixtures.
+New policy hash: 0x40ac342d778573bc32ac684bacb0828285d30b120533f257d0509fd6ef8b5961.
+Post-fix local validation: 149/149 Foundry tests, 108/108 Node tests including required Anvil integration; no skipped Node tests.
+Evidence: platform-v21-fix-validation/. This correction has NOT been deployed to Phala.
+Worker and smart-contract images must both be rebuilt and deployed before a new live evaluation; collect fresh log trust anchors after the reset.
+
+Missing dedicated live-test prerequisites are listed in coverage-gaps.json.
+Real training/inference/security/audit, key continuity, workload substitution and gated fault scenarios remain unmeasured.
+Results and assertions are scoped to their actual test boundary; NOT_RUN is not PASS.
+
+Cleanup verified: six evaluation-created workers removed, runtime returned to setup, no failed contracts; post-cleanup-status.json retained. The client reset request timed out while the server continued successfully.

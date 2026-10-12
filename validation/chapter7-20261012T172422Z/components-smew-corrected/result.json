@@ -1,0 +1,300 @@
+{
+  "schema_version": 1,
+  "run_id": "1c05a161492a48139ac79effecc47b41",
+  "scenario": "component-security",
+  "condition_id": "be1a60e33e48e43845d369c1ca4894ddfdce26f3ac6846be944a57e2fe0f44af",
+  "condition": {
+    "vita_repo": "/home/ramon/master/Master-Thesis/vita-fl",
+    "td_repo": "/home/ramon/master/Master-Thesis/vita-fl-td",
+    "python": "/tmp/vita-fl-ci-quality312/bin/python",
+    "node": "/tmp/node-v24.18.0-linux-x64/bin/node",
+    "forge": "/home/ramon/.local/bin/forge",
+    "solc": "/tmp/vita-fl-foundry-home/.svm/0.8.34/solc-0.8.34",
+    "groups": [
+      "evidence-mutation",
+      "transport-context",
+      "artifact-failure",
+      "input-provenance",
+      "learning-metrics",
+      "history-audit",
+      "archive-replay",
+      "suite-oracles",
+      "key-sealing",
+      "score-authority"
+    ],
+    "timeout_seconds": 1200,
+    "context": {
+      "environment": "local-component",
+      "hardware_appraisal": "synthetic-provider-fixtures",
+      "vita-fl_commit": "e61fc5868d993575e11ff6a2abf11c6b3e90a19a",
+      "vita-fl_tracked_diff_sha256": "8f12047af3fe892f101af512fd5bcfe1dd46e7766f32052a345428aacf977e95",
+      "vita-fl-td_commit": "4c401eb3a4d14c63f8679fc0764864bf540ad77a",
+      "vita-fl-td_tracked_diff_sha256": "e0f7d4bd94715ea7f798f625d67dc18bf6d83af97ccd3e2a7348504187f1f4fd",
+      "SMEW_commit": "ccf44ceb797fbc49c21b1ead15254f8ecf19c758",
+      "SMEW_tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sustainability-measurement-agent_commit": "2fbc202e9a1caca3f8c6221b1f48fd9fd6fae716",
+      "sustainability-measurement-agent_tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "scenario": "component-security"
+  },
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "evidence-mutation:no_errors",
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "name": "evidence-mutation:no_skipped_cases",
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "name": "evidence-mutation:no_failures",
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "name": "evidence-mutation:exit_0",
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "name": "transport-context:no_errors",
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "name": "transport-context:no_skipped_cases",
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "name": "transport-context:no_failures",
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "name": "transport-context:exit_0",
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "name": "artifact-failure:no_errors",
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "name": "artifact-failure:no_skipped_cases",
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "name": "artifact-failure:no_failures",
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "name": "artifact-failure:exit_0",
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "name": "input-provenance:no_errors",
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "name": "input-provenance:no_skipped_cases",
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "name": "input-provenance:no_failures",
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "name": "input-provenance:exit_0",
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "name": "learning-metrics:no_errors",
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "name": "learning-metrics:no_skipped_cases",
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "name": "learning-metrics:no_failures",
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "name": "learning-metrics:exit_0",
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "name": "history-audit:no_errors",
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "name": "history-audit:no_skipped_cases",
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "name": "history-audit:no_failures",
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "name": "history-audit:exit_0",
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "name": "archive-replay:no_errors",
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "name": "archive-replay:no_skipped_cases",
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "name": "archive-replay:no_failures",
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "name": "archive-replay:exit_0",
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "name": "suite-oracles:no_errors",
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "name": "suite-oracles:no_skipped_cases",
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "name": "suite-oracles:no_failures",
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "name": "suite-oracles:exit_0",
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "name": "key-sealing:exit_0",
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "name": "key-sealing:exit_1",
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "name": "score-authority:no_errors",
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "name": "score-authority:no_skipped_cases",
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "name": "score-authority:no_failures",
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "name": "score-authority:exit_0",
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    }
+  ],
+  "started_at": "2026-10-12T17:32:41.060160+00:00",
+  "timings_seconds": {
+    "evidence-mutation": 1.0213207006454468,
+    "transport-context": 2.3704153895378113,
+    "artifact-failure": 2.3201314955949783,
+    "input-provenance": 2.470553621649742,
+    "learning-metrics": 1.7695319205522537,
+    "history-audit": 1.0679845809936523,
+    "archive-replay": 1.4686469435691833,
+    "suite-oracles": 0.8931677788496017,
+    "key-sealing": 0.8322705030441284,
+    "score-authority": 40.534123569726944
+  },
+  "errors": [],
+  "measurement_errors": [],
+  "boundary": "local-component-tests-with-synthetic-provider-boundaries",
+  "context": {
+    "environment": "local-component",
+    "hardware_appraisal": "synthetic-provider-fixtures",
+    "vita-fl_commit": "e61fc5868d993575e11ff6a2abf11c6b3e90a19a",
+    "vita-fl_tracked_diff_sha256": "8f12047af3fe892f101af512fd5bcfe1dd46e7766f32052a345428aacf977e95",
+    "vita-fl-td_commit": "4c401eb3a4d14c63f8679fc0764864bf540ad77a",
+    "vita-fl-td_tracked_diff_sha256": "e0f7d4bd94715ea7f798f625d67dc18bf6d83af97ccd3e2a7348504187f1f4fd",
+    "SMEW_commit": "ccf44ceb797fbc49c21b1ead15254f8ecf19c758",
+    "SMEW_tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "sustainability-measurement-agent_commit": "2fbc202e9a1caca3f8c6221b1f48fd9fd6fae716",
+    "sustainability-measurement-agent_tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "elapsed_seconds": 54.75002448260784
+}

@@ -1,0 +1,47 @@
+[
+  {
+    "id": "E01",
+    "status": "NOT_RUN",
+    "reason": "No dedicated key-probe CVM or image/restart/state lifecycle adapters deployed."
+  },
+  {
+    "id": "E02",
+    "status": "NOT_RUN",
+    "reason": "No separately deployed genuine workload variants and admission probes."
+  },
+  {
+    "id": "E03",
+    "status": "NOT_RUN",
+    "reason": "AGENT_EVALUATION_ENABLED is not wired/enabled in the runtime Compose; dedicated replay endpoint unavailable."
+  },
+  {
+    "id": "E04",
+    "status": "NOT_RUN",
+    "reason": "Bound live evidence-mutation endpoint requires the same missing agent opt-in."
+  },
+  {
+    "id": "E07",
+    "status": "NOT_RUN",
+    "reason": "No deployment-specific artifact/log/appraisal fault adapters configured."
+  },
+  {
+    "id": "E08-live",
+    "status": "NOT_RUN",
+    "reason": "Local contract suite covers authority/score guards; dedicated live transaction adapters absent."
+  },
+  {
+    "id": "E09-live",
+    "status": "NOT_RUN",
+    "reason": "No measured deployment with input-provenance variants."
+  },
+  {
+    "id": "E10-live",
+    "status": "NOT_RUN",
+    "reason": "No dedicated job-context fault adapters."
+  },
+  {
+    "id": "early-partial-zero",
+    "status": "NOT_RUN",
+    "reason": "Control endpoint confirms evaluation gates are disabled (HTTP 404); gate trials cannot be executed honestly."
+  }
+]

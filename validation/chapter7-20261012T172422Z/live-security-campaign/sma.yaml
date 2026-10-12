@@ -1,0 +1,56 @@
+sma:
+  version: 0.2.0
+  services:
+    prometheus:
+      address: https://a2ef1b195f05d021a243d691f543118fbdf8422b-8088.dstack-pha-prod9.phala.network/grafana/api/datasources/proxy/uid/Prometheus
+  modules:
+    subprocess:
+      module: SubprocessRunner
+      config:
+        workdir: .
+        treatment_command: /home/ramon/master/Master-Thesis/vita-fl-td/.venv/bin/python
+          -m vita_fl_td run --config /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-20261012T172422Z/live-security-config.yaml
+          --publish-artifacts .
+        treatment_parameters:
+          scenario: security
+          worker_count: 6
+          client_limit: 5
+          rounds: 5
+          epoch: 1
+          model_submission_deadline_ms: 45000
+          allowed_clients: 2
+        output_files:
+        - result.json
+        - junit.xml
+        - run-artifacts.zip
+        result_status_file: result.json
+        termination_grace_seconds: 90
+  observation:
+    mode: module
+    module_trigger: subprocess
+    max_duration: 3690s
+    window:
+      left: 10s
+      right: 10s
+  report:
+    location: reports/${startTime}_${runHash}
+    format: csv
+  measurements:
+  - successful_training_rounds:
+      type: gauge
+      layer: service
+      step: 5
+      unit: rounds
+      query: dfl_successful_training_rounds{job="control-api"}
+  - aborted_round_attempts:
+      type: gauge
+      layer: service
+      step: 5
+      unit: rounds
+      query: dfl_aborted_round_attempts{job="control-api"}
+  - transaction_gas:
+      type: gauge
+      layer: service
+      step: 5
+      unit: gas
+      query: dfl_transaction_gas_used_total{job="control-api"}

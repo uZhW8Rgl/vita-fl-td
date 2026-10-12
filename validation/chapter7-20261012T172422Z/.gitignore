@@ -1,0 +1,5 @@
+# Raw local evaluation output may contain diagnostic details.
+*.private.log
+**/supervisor-logs/
+**/logs/
+**/observability.zip

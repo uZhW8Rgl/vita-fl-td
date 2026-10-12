@@ -1,0 +1,183 @@
+{
+  "schema_version": 1,
+  "run_id": "3ef2c863aa6f4bb5bc348d9ed0927234",
+  "scenario": "security",
+  "condition_id": "43a10ab857aac78b4dc9619f6e0c3cdb24e07fc1df6fc6c8da4c4480fbf6df25",
+  "condition": {
+    "scenario": "security",
+    "control_url": "https://a2ef1b195f05d021a243d691f543118fbdf8422b-8091.dstack-pha-prod9.phala.network",
+    "rpc_url": "https://a2ef1b195f05d021a243d691f543118fbdf8422b-8545.dstack-pha-prod9.phala.network",
+    "gm_storage_address": "0x9fE46736679d2D9a65F0992F2272dE9f3c7fa6e0",
+    "admin_token_env": "CONTROL_ADMIN_TOKEN",
+    "training": {
+      "worker_count": 6,
+      "client_limit": 5,
+      "rounds": 5,
+      "epoch": 1,
+      "model_submission_deadline_ms": 45000
+    },
+    "scenario_timeout_seconds": 3600,
+    "poll_seconds": 2,
+    "reset": false,
+    "allowed_clients": 2,
+    "zero_observation_seconds": 10,
+    "verify_inference": true,
+    "train_before_inference": true,
+    "verify_worker_participation": true,
+    "faults": {},
+    "upload_gate": {},
+    "inference": {
+      "mode": "cloud-agent",
+      "command": [
+        "/home/ramon/master/Master-Thesis/vita-fl-td/.venv/bin/python",
+        "-m",
+        "vita_fl_td.cloud_agent_bridge",
+        "--agent-url",
+        "https://a2ef1b195f05d021a243d691f543118fbdf8422b-8088.dstack-pha-prod9.phala.network",
+        "--scitt-url",
+        "https://a2ef1b195f05d021a243d691f543118fbdf8422b-8000s.dstack-pha-prod9.phala.network",
+        "--scitt-development",
+        "--audit-policy",
+        "/home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-20261012T172422Z/audit-policy.json",
+        "--vita-repo",
+        "/home/ramon/master/Master-Thesis/vita-fl"
+      ],
+      "expected_image_digest": "sha256:d03771e3073ae6b4a0cda884fb047412a0f77cc2822a0bd53ede9bc3ba46f237",
+      "require_dcap": true,
+      "timeout_seconds": 600,
+      "transparency_audit": true
+    },
+    "context": {
+      "environment": "phala",
+      "hardware_appraisal": "synthetic-provider-fixtures",
+      "vita-fl_commit": "e61fc5868d993575e11ff6a2abf11c6b3e90a19a",
+      "vita-fl_tracked_diff_sha256": "8f12047af3fe892f101af512fd5bcfe1dd46e7766f32052a345428aacf977e95",
+      "vita-fl-td_commit": "4c401eb3a4d14c63f8679fc0764864bf540ad77a",
+      "vita-fl-td_tracked_diff_sha256": "e0f7d4bd94715ea7f798f625d67dc18bf6d83af97ccd3e2a7348504187f1f4fd",
+      "SMEW_commit": "ccf44ceb797fbc49c21b1ead15254f8ecf19c758",
+      "SMEW_tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sustainability-measurement-agent_commit": "2fbc202e9a1caca3f8c6221b1f48fd9fd6fae716",
+      "sustainability-measurement-agent_tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "deployment_images": {
+        "agent_image": "ghcr.io/uzhw8rgl/master-thesis-agent@sha256:7c432d61d304156f4289974b5e50cde2e1035f4d0340b271bd15b15cf3618c08",
+        "control_api_image": "ghcr.io/uzhw8rgl/master-thesis-control-api@sha256:21210dfecf419c3f19d1a2ae1324a57ffc95f05416dd69a66b45bb397b0806c2",
+        "smart_contracts_image": "ghcr.io/uzhw8rgl/master-thesis-smart-contracts@sha256:e3ef27899b3d572c42eefc36964e06bcea1ce0bcd29c452cc48c54b8371a4795",
+        "transparency_log_image": "ghcr.io/uzhw8rgl/master-thesis-transparency-log@sha256:966e2084177b8d3c753d6598f3085c530dd0b94b7a8f8ddd55fd22a1bfa2e9f1",
+        "ui_image": "ghcr.io/uzhw8rgl/master-thesis-ui@sha256:2ccac61c97282638baed71f71a9539cc531770c4c15ef091e9dba6487b0c9091",
+        "worker_image": "ghcr.io/uzhw8rgl/master-thesis-dfl-worker@sha256:d03771e3073ae6b4a0cda884fb047412a0f77cc2822a0bd53ede9bc3ba46f237",
+        "zk_inference_image": "ghcr.io/uzhw8rgl/master-thesis-zk-inference@sha256:3a6d350f36846ef1f0b8153354f4c73a555aeb01d456c669012ffd926cdb74a8"
+      },
+      "deployment_image_revisions": {
+        "agent_image": "e61fc5868d993575e11ff6a2abf11c6b3e90a19a",
+        "smart_contracts_image": "16442f00f6d734eb1dbd9cc1fd853fe64e9cab47",
+        "worker_image": "e61fc5868d993575e11ff6a2abf11c6b3e90a19a"
+      },
+      "provenance": {
+        "workflow_run": 38275026889,
+        "deploy_job": 114899402633,
+        "source": "successful-deployment-terraform-outputs"
+      },
+      "evaluation_boundary": "six-worker-five-learned-rounds-external-security-and-receipt-audit",
+      "audit_log_keyset_sha256": "eb056355b77f8351fc5294f8ffa3ba2aa8b174fd12a50311f0a0497589e8819c",
+      "agent_execution": "cloud-agent",
+      "sut_commit": "e61fc5868d993575e11ff6a2abf11c6b3e90a19a",
+      "trust_bootstrap": "authenticated-deployment-ui",
+      "evaluation_gates_enabled": false
+    },
+    "security": {
+      "command": [
+        "/home/ramon/master/Master-Thesis/vita-fl-td/.venv/bin/python",
+        "-m",
+        "vita_fl_td.security_bridge",
+        "--agent-url",
+        "https://a2ef1b195f05d021a243d691f543118fbdf8422b-8088.dstack-pha-prod9.phala.network",
+        "--scitt-url",
+        "https://a2ef1b195f05d021a243d691f543118fbdf8422b-8000s.dstack-pha-prod9.phala.network",
+        "--scitt-development",
+        "--audit-policy",
+        "/home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-20261012T172422Z/audit-policy.json",
+        "--vita-repo",
+        "/home/ramon/master/Master-Thesis/vita-fl"
+      ],
+      "timeout_seconds": 600
+    }
+  },
+  "status": "ERROR",
+  "checks": [
+    {
+      "name": "saved_worker_count",
+      "actual": 6,
+      "expected": 6,
+      "passed": true
+    },
+    {
+      "name": "saved_client_limit",
+      "actual": 5,
+      "expected": 5,
+      "passed": true
+    },
+    {
+      "name": "saved_rounds",
+      "actual": 5,
+      "expected": 5,
+      "passed": true
+    },
+    {
+      "name": "saved_epoch",
+      "actual": 1,
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "name": "saved_model_submission_deadline_ms",
+      "actual": 45000,
+      "expected": 45000,
+      "passed": true
+    }
+  ],
+  "started_at": "2026-10-12T17:35:38.131231+00:00",
+  "timings_seconds": {},
+  "errors": [
+    "Cancelled: received SIGTERM"
+  ],
+  "measurement_errors": [],
+  "boundary": "deployed-system",
+  "context": {
+    "environment": "phala",
+    "hardware_appraisal": "synthetic-provider-fixtures",
+    "vita-fl_commit": "e61fc5868d993575e11ff6a2abf11c6b3e90a19a",
+    "vita-fl_tracked_diff_sha256": "8f12047af3fe892f101af512fd5bcfe1dd46e7766f32052a345428aacf977e95",
+    "vita-fl-td_commit": "4c401eb3a4d14c63f8679fc0764864bf540ad77a",
+    "vita-fl-td_tracked_diff_sha256": "e0f7d4bd94715ea7f798f625d67dc18bf6d83af97ccd3e2a7348504187f1f4fd",
+    "SMEW_commit": "ccf44ceb797fbc49c21b1ead15254f8ecf19c758",
+    "SMEW_tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "sustainability-measurement-agent_commit": "2fbc202e9a1caca3f8c6221b1f48fd9fd6fae716",
+    "sustainability-measurement-agent_tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "deployment_images": {
+      "agent_image": "ghcr.io/uzhw8rgl/master-thesis-agent@sha256:7c432d61d304156f4289974b5e50cde2e1035f4d0340b271bd15b15cf3618c08",
+      "control_api_image": "ghcr.io/uzhw8rgl/master-thesis-control-api@sha256:21210dfecf419c3f19d1a2ae1324a57ffc95f05416dd69a66b45bb397b0806c2",
+      "smart_contracts_image": "ghcr.io/uzhw8rgl/master-thesis-smart-contracts@sha256:e3ef27899b3d572c42eefc36964e06bcea1ce0bcd29c452cc48c54b8371a4795",
+      "transparency_log_image": "ghcr.io/uzhw8rgl/master-thesis-transparency-log@sha256:966e2084177b8d3c753d6598f3085c530dd0b94b7a8f8ddd55fd22a1bfa2e9f1",
+      "ui_image": "ghcr.io/uzhw8rgl/master-thesis-ui@sha256:2ccac61c97282638baed71f71a9539cc531770c4c15ef091e9dba6487b0c9091",
+      "worker_image": "ghcr.io/uzhw8rgl/master-thesis-dfl-worker@sha256:d03771e3073ae6b4a0cda884fb047412a0f77cc2822a0bd53ede9bc3ba46f237",
+      "zk_inference_image": "ghcr.io/uzhw8rgl/master-thesis-zk-inference@sha256:3a6d350f36846ef1f0b8153354f4c73a555aeb01d456c669012ffd926cdb74a8"
+    },
+    "deployment_image_revisions": {
+      "agent_image": "e61fc5868d993575e11ff6a2abf11c6b3e90a19a",
+      "smart_contracts_image": "16442f00f6d734eb1dbd9cc1fd853fe64e9cab47",
+      "worker_image": "e61fc5868d993575e11ff6a2abf11c6b3e90a19a"
+    },
+    "provenance": {
+      "workflow_run": 38275026889,
+      "deploy_job": 114899402633,
+      "source": "successful-deployment-terraform-outputs"
+    },
+    "evaluation_boundary": "six-worker-five-learned-rounds-external-security-and-receipt-audit",
+    "audit_log_keyset_sha256": "eb056355b77f8351fc5294f8ffa3ba2aa8b174fd12a50311f0a0497589e8819c",
+    "agent_execution": "cloud-agent",
+    "sut_commit": "e61fc5868d993575e11ff6a2abf11c6b3e90a19a",
+    "trust_bootstrap": "authenticated-deployment-ui",
+    "evaluation_gates_enabled": false
+  },
+  "elapsed_seconds": 2177.083235502243
+}

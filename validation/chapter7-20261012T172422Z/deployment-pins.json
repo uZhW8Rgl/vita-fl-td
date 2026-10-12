@@ -1,0 +1,23 @@
+{
+  "deployment_images": {
+    "agent_image": "ghcr.io/uzhw8rgl/master-thesis-agent@sha256:7c432d61d304156f4289974b5e50cde2e1035f4d0340b271bd15b15cf3618c08",
+    "control_api_image": "ghcr.io/uzhw8rgl/master-thesis-control-api@sha256:21210dfecf419c3f19d1a2ae1324a57ffc95f05416dd69a66b45bb397b0806c2",
+    "smart_contracts_image": "ghcr.io/uzhw8rgl/master-thesis-smart-contracts@sha256:e3ef27899b3d572c42eefc36964e06bcea1ce0bcd29c452cc48c54b8371a4795",
+    "transparency_log_image": "ghcr.io/uzhw8rgl/master-thesis-transparency-log@sha256:966e2084177b8d3c753d6598f3085c530dd0b94b7a8f8ddd55fd22a1bfa2e9f1",
+    "ui_image": "ghcr.io/uzhw8rgl/master-thesis-ui@sha256:2ccac61c97282638baed71f71a9539cc531770c4c15ef091e9dba6487b0c9091",
+    "worker_image": "ghcr.io/uzhw8rgl/master-thesis-dfl-worker@sha256:d03771e3073ae6b4a0cda884fb047412a0f77cc2822a0bd53ede9bc3ba46f237",
+    "zk_inference_image": "ghcr.io/uzhw8rgl/master-thesis-zk-inference@sha256:3a6d350f36846ef1f0b8153354f4c73a555aeb01d456c669012ffd926cdb74a8"
+  },
+  "deployment_image_revisions": {
+    "agent_image": "e61fc5868d993575e11ff6a2abf11c6b3e90a19a",
+    "smart_contracts_image": "16442f00f6d734eb1dbd9cc1fd853fe64e9cab47",
+    "worker_image": "e61fc5868d993575e11ff6a2abf11c6b3e90a19a",
+    "control_api_image": "62d850cc67ddbbb8e095904ae894bf9d5bdebff6",
+    "ui_image": "62d850cc67ddbbb8e095904ae894bf9d5bdebff6"
+  },
+  "provenance": {
+    "workflow_run": 38275026889,
+    "deploy_job": 114899402633,
+    "source": "successful-deployment-terraform-outputs"
+  }
+}

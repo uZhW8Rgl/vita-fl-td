@@ -1,0 +1,10 @@
+{
+  "ok": true,
+  "verification": "subsequent authenticated status and Phala inventory",
+  "initial_reset_http": "client timed out after 240 seconds; server completed reset afterward",
+  "phase": "setup",
+  "worker_count": 0,
+  "completed_round_count": 0,
+  "contract_failed": false,
+  "purpose": "remove six evaluation-created workers and restore fresh test runtime"
+}
