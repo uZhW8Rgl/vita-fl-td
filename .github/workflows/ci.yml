@@ -5,16 +5,33 @@ permissions:
 jobs:
   tests:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: vita-fl-td
     steps:
       - uses: actions/checkout@v4
+        with:
+          path: vita-fl-td
+      # The independent auditor tests reuse the recorded receiver/AIR fixtures.
+      # Keep the checkout layout identical to the documented local workspace.
+      - name: Check out pinned VITA verifier and test fixtures
+        uses: actions/checkout@v4
+        with:
+          repository: uZhW8Rgl/vita-fl
+          ref: 16442f00f6d734eb1dbd9cc1fd853fe64e9cab47
+          path: vita-fl
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -m pip install -e '.[test]'
+      - name: Install driver, auditor and fixture dependencies
+        run: |
+          python -m pip install -e '.[test,audit]'
+          python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.8.0
+          python -m pip install -r ../vita-fl/agent/requirements.txt
       - run: ruff check src tests
       - run: python -m pytest -q --junitxml=test-results.xml
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: driver-tests
-          path: test-results.xml
+          path: vita-fl-td/test-results.xml
