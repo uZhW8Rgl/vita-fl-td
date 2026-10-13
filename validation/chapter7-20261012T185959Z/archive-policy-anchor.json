@@ -1,0 +1,10 @@
+{
+  "receiver": {
+    "block": "0x69",
+    "block_hash": "0x633600e35b9ef7aac583914fa3bcaf3b56515c27c7e37dd25fa5c1d1cd93519e",
+    "receiver_account": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+    "receiver_origin": "https://c7ddc26564cc4d501f1f6b9c679ecf58fdd04417-8443s.dstack-pha-prod9.phala.network",
+    "receiver_public_key": "d08c1fb6e7d94b0507590af8934db2f825ad45aebca44d162c13d20c67453aef"
+  },
+  "scope": "Policy independently rebuilt from configured runtime RPC, committed receiver and pinned image; verified against archive context. No archive-provided trust key was selected."
+}

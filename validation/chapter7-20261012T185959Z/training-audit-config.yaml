@@ -1,0 +1,13 @@
+schema_version: 1
+scenario: training-audit
+policy_file: /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-20261012T185959Z/training-history-audit/training-policy.json
+history_file: /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-20261012T185959Z/training-history-audit/training-history.json
+artifact_directory: /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-20261012T185959Z/training-history-audit/artifacts
+context:
+  environment: independent-export-audit
+  history_trust: locally selected pinned deployment RPC and complete exported history
+    digest
+  history_sha256: a80fca07efd7fce6431af5a81138c93c2e3318e19249111331d57728e44d12e8
+  anchor_hash: '0x633600e35b9ef7aac583914fa3bcaf3b56515c27c7e37dd25fa5c1d1cd93519e'
+  source_run: 31f58e8544564e1a8636c320d26fcb51
+  tensor_arithmetic_verified: false

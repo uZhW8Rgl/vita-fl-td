@@ -497,6 +497,20 @@ class Runner:
         self.results.check("failed_round_aborted", state["target_aborted"])
         self.verify_attempts(state, expected_aborts=[1])
         self.record_recovery_quorum(state, account)
+        if settings.get("verify_former_authority", False):
+            from .recovery_authority import audit_former_aggregator
+
+            authority = audit_former_aggregator(
+                self.chain,
+                self.chain_identity,
+                failed=account,
+                replacement=self.results.data["recovery_quorum"]["new_aggregator"],
+                block=hex(self.results.data["recovery_quorum"]["block_number"]),
+            )
+            self.results.data["former_aggregator_authority"] = authority
+            self.results.observe("former_aggregator_authority", authority)
+            for check in authority["checks"]:
+                self.results.check("former_aggregator_" + check["name"], check["passed"], True)
         if self.upload_gate is not None:
             self.save_upload_gate()
             self.upload_gate.release()

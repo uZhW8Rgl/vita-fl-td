@@ -1,0 +1,149 @@
+# Requires newly built, digest-pinned ephemeral-key probe images; no cloud result yet.
+schema_version: 1
+scenario: ephemeral-key-lifecycle
+probe_command:
+- python
+- -m
+- vita_fl_td.hardware_probe
+timeout_seconds: 7200
+case_timeout_seconds: 900
+cleanup_command:
+- /ABSOLUTE/vita-fl-td/.venv/bin/python
+- -m
+- vita_fl_td.phala_lifecycle
+- restore
+cases:
+  baseline:
+    vita_repo: /ABSOLUTE/vita-fl
+    policy_file: /ABSOLUTE/PINNED/hardware-policy.json
+    variant_image_digest: sha256:0000000000000000000000000000000000000000000000000000000000000000
+    probe_url: https://YOUR-DEDICATED-TEST-CVM/v1/evaluation/key
+    rpc_url: https://YOUR-DEDICATED-TEST-RPC
+    gm_storage: '0x0000000000000000000000000000000000000000'
+    registry: '0x0000000000000000000000000000000000000000'
+    work_directory: /ABSOLUTE/PRIVATE/probe-work
+    probe_token_env: VITA_EVALUATION_PROBE_TOKEN
+    expected_app_id: REPLACE_WITH_INDEPENDENTLY_PINNED_APP_ID
+    lifecycle_file: /ABSOLUTE/PINNED/lifecycle.json
+    lifecycle_timeout_seconds: 600
+  process_restart:
+    vita_repo: /ABSOLUTE/vita-fl
+    policy_file: /ABSOLUTE/PINNED/hardware-policy.json
+    variant_image_digest: sha256:0000000000000000000000000000000000000000000000000000000000000000
+    probe_url: https://YOUR-DEDICATED-TEST-CVM/v1/evaluation/key
+    rpc_url: https://YOUR-DEDICATED-TEST-RPC
+    gm_storage: '0x0000000000000000000000000000000000000000'
+    registry: '0x0000000000000000000000000000000000000000'
+    work_directory: /ABSOLUTE/PRIVATE/probe-work
+    prepare_command:
+    - /ABSOLUTE/vita-fl-td/.venv/bin/python
+    - -m
+    - vita_fl_td.phala_lifecycle
+    - prepare
+    restore_command:
+    - /ABSOLUTE/vita-fl-td/.venv/bin/python
+    - -m
+    - vita_fl_td.phala_lifecycle
+    - restore
+    probe_token_env: VITA_EVALUATION_PROBE_TOKEN
+    expected_app_id: REPLACE_WITH_INDEPENDENTLY_PINNED_APP_ID
+    lifecycle_file: /ABSOLUTE/PINNED/lifecycle.json
+    lifecycle_timeout_seconds: 600
+  cvm_restart:
+    vita_repo: /ABSOLUTE/vita-fl
+    policy_file: /ABSOLUTE/PINNED/hardware-policy.json
+    variant_image_digest: sha256:0000000000000000000000000000000000000000000000000000000000000000
+    probe_url: https://YOUR-DEDICATED-TEST-CVM/v1/evaluation/key
+    rpc_url: https://YOUR-DEDICATED-TEST-RPC
+    gm_storage: '0x0000000000000000000000000000000000000000'
+    registry: '0x0000000000000000000000000000000000000000'
+    work_directory: /ABSOLUTE/PRIVATE/probe-work
+    prepare_command:
+    - /ABSOLUTE/vita-fl-td/.venv/bin/python
+    - -m
+    - vita_fl_td.phala_lifecycle
+    - prepare
+    restore_command:
+    - /ABSOLUTE/vita-fl-td/.venv/bin/python
+    - -m
+    - vita_fl_td.phala_lifecycle
+    - restore
+    probe_token_env: VITA_EVALUATION_PROBE_TOKEN
+    expected_app_id: REPLACE_WITH_INDEPENDENTLY_PINNED_APP_ID
+    lifecycle_file: /ABSOLUTE/PINNED/lifecycle.json
+    lifecycle_timeout_seconds: 600
+  approved_image:
+    vita_repo: /ABSOLUTE/vita-fl
+    policy_file: /ABSOLUTE/PINNED/hardware-policy.json
+    variant_image_digest: sha256:0000000000000000000000000000000000000000000000000000000000000000
+    probe_url: https://YOUR-DEDICATED-TEST-CVM/v1/evaluation/key
+    rpc_url: https://YOUR-DEDICATED-TEST-RPC
+    gm_storage: '0x0000000000000000000000000000000000000000'
+    registry: '0x0000000000000000000000000000000000000000'
+    work_directory: /ABSOLUTE/PRIVATE/probe-work
+    prepare_command:
+    - /ABSOLUTE/vita-fl-td/.venv/bin/python
+    - -m
+    - vita_fl_td.phala_lifecycle
+    - prepare
+    restore_command:
+    - /ABSOLUTE/vita-fl-td/.venv/bin/python
+    - -m
+    - vita_fl_td.phala_lifecycle
+    - restore
+    probe_token_env: VITA_EVALUATION_PROBE_TOKEN
+    expected_app_id: REPLACE_WITH_INDEPENDENTLY_PINNED_APP_ID
+    lifecycle_file: /ABSOLUTE/PINNED/lifecycle.json
+    lifecycle_timeout_seconds: 600
+  unapproved_image:
+    vita_repo: /ABSOLUTE/vita-fl
+    policy_file: /ABSOLUTE/PINNED/hardware-policy.json
+    variant_image_digest: sha256:0000000000000000000000000000000000000000000000000000000000000000
+    probe_url: https://YOUR-DEDICATED-TEST-CVM/v1/evaluation/key
+    rpc_url: https://YOUR-DEDICATED-TEST-RPC
+    gm_storage: '0x0000000000000000000000000000000000000000'
+    registry: '0x0000000000000000000000000000000000000000'
+    work_directory: /ABSOLUTE/PRIVATE/probe-work
+    prepare_command:
+    - /ABSOLUTE/vita-fl-td/.venv/bin/python
+    - -m
+    - vita_fl_td.phala_lifecycle
+    - prepare
+    restore_command:
+    - /ABSOLUTE/vita-fl-td/.venv/bin/python
+    - -m
+    - vita_fl_td.phala_lifecycle
+    - restore
+    probe_token_env: VITA_EVALUATION_PROBE_TOKEN
+    expected_app_id: REPLACE_WITH_INDEPENDENTLY_PINNED_APP_ID
+    lifecycle_file: /ABSOLUTE/PINNED/lifecycle.json
+    lifecycle_timeout_seconds: 600
+  new_application:
+    vita_repo: /ABSOLUTE/vita-fl
+    policy_file: /ABSOLUTE/PINNED/hardware-policy.json
+    variant_image_digest: sha256:0000000000000000000000000000000000000000000000000000000000000000
+    probe_url: https://YOUR-DEDICATED-TEST-CVM/v1/evaluation/key
+    rpc_url: https://YOUR-DEDICATED-TEST-RPC
+    gm_storage: '0x0000000000000000000000000000000000000000'
+    registry: '0x0000000000000000000000000000000000000000'
+    work_directory: /ABSOLUTE/PRIVATE/probe-work
+    prepare_command:
+    - /ABSOLUTE/vita-fl-td/.venv/bin/python
+    - -m
+    - vita_fl_td.phala_lifecycle
+    - prepare
+    restore_command:
+    - /ABSOLUTE/vita-fl-td/.venv/bin/python
+    - -m
+    - vita_fl_td.phala_lifecycle
+    - restore
+    probe_token_env: VITA_EVALUATION_PROBE_TOKEN
+    expected_app_id: REPLACE_WITH_INDEPENDENTLY_PINNED_APP_ID
+    lifecycle_file: /ABSOLUTE/PINNED/lifecycle.json
+    lifecycle_timeout_seconds: 600
+context:
+  environment: dedicated-phala-test
+  sut_commit: REPLACE_WITH_TESTED_COMMIT
+  image_digest: REPLACE_WITH_DEPLOYED_DIGEST
+continue_on_failure: true
+require_restart_markers: true

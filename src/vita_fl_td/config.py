@@ -225,6 +225,11 @@ class Config:
     def _validate_adapters(self, *, live: bool) -> None:
         settings = self.faults
         if settings:
+            if (
+                "verify_former_authority" in settings
+                and type(settings["verify_former_authority"]) is not bool
+            ):
+                raise ValueError("faults.verify_former_authority must be boolean")
             kind = settings.get("kind")
             if not isinstance(kind, str) or kind not in {"phala", "docker", "command"}:
                 raise ValueError("faults.kind must be phala, docker or command")

@@ -1,0 +1,37 @@
+diff --git a/src/vita_fl_td/archive_replay.py b/src/vita_fl_td/archive_replay.py
+index 6d50fa1..c5bd1f4 100644
+--- a/src/vita_fl_td/archive_replay.py
++++ b/src/vita_fl_td/archive_replay.py
+@@ -176,7 +176,9 @@ def replay(path, policy_file, *, vita_repo, owner=False, trust_log_time=False):
+             "receiver_origin": local["receiver_origin"],
+             "token_issuer_public_key": policy["token_issuer_public_key"],
+             "owner_subject": policy["owner_subject"],
+-            "log_url": policy.get("scitt_service_url", policy["scitt_url"]),
++            # Sello tokens and receipt headers bind the public log endpoint.
++            # The log service's internal identity may use a different URL.
++            "log_url": policy["scitt_url"],
+             "session_id": session_id,
+             "tls_spki_sha256": session["tls_spki_sha256"],
+             "session_issued_at": session["issued_at"],
+diff --git a/tests/test_archive_replay.py b/tests/test_archive_replay.py
+index 30f5bf4..2eb153e 100644
+--- a/tests/test_archive_replay.py
++++ b/tests/test_archive_replay.py
+@@ -238,6 +238,17 @@ def test_export_corruption_and_changed_local_pins_fail_closed(exported, monkeypa
+         replay.replay(archive, policy_path, vita_repo=VITA_REPO, owner=True, trust_log_time=True)
+ 
+ 
++def test_replay_uses_public_log_url_when_service_identity_differs(exported):
++    archive, policy_path, _, _, _ = exported
++    policy = json.loads(policy_path.read_text())
++    policy["scitt_service_url"] = "https://internal-log.example"
++    policy_path.write_text(json.dumps(policy))
++    for owner in (False, True):
++        result = replay.replay(archive, policy_path, vita_repo=VITA_REPO, owner=owner, trust_log_time=True)
++        assert result["ok"]
++        assert result["owner_checked"] is owner
++
++
+ def test_duplicate_zip_names_are_rejected(tmp_path):
+     path = tmp_path / "duplicates.zip"
+     with pytest.warns(UserWarning), zipfile.ZipFile(path, "w") as z:

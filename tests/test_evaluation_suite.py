@@ -174,6 +174,7 @@ def test_complete_key_matrix_passes_with_proper_baseline_relationships(tmp_path)
             facts = keyfacts("2" * 64, app="app-two")
         elif name == "missing_sealed_state":
             facts = keyfacts("3" * 64, outcome="KEY_CREATED")
+            facts["state_present_before"] = False
         v = observation(name, CATALOG[cfg.scenario][name], facts, payload["challenge"])
         path.write_text(json.dumps(v))
         return v
@@ -214,3 +215,140 @@ def test_kms_outage_and_substituted_sealed_state_cannot_establish_secret_denial(
                 "a" * 64,
                 baseline=keyfacts(),
             )
+
+
+@pytest.mark.parametrize("case", ["process_restart", "cvm_restart"])
+def test_restart_requires_fresh_attested_process_and_correct_boot_relationship(tmp_path, case):
+    baseline = {**keyfacts(), "process_instance_id": "before", "system_boot_id": "boot-before"}
+    unchanged = {**baseline}
+    result = Results(tmp_path / "unchanged", config())
+    with pytest.raises(CheckFailed):
+        check_observation(
+            result,
+            "key-continuity",
+            case,
+            "SAME_KEY",
+            observation(case, "SAME_KEY", unchanged),
+            "a" * 64,
+            baseline=baseline,
+            require_restart_markers=True,
+        )
+    facts = {
+        **baseline,
+        "process_instance_id": "after",
+        "system_boot_id": "boot-after" if case == "cvm_restart" else "boot-before",
+    }
+    result = Results(tmp_path / "fresh", config())
+    check_observation(
+        result,
+        "key-continuity",
+        case,
+        "SAME_KEY",
+        observation(case, "SAME_KEY", facts),
+        "a" * 64,
+        baseline=baseline,
+        require_restart_markers=True,
+    )
+
+
+def test_failed_secret_denial_is_retained_and_later_cases_still_run(tmp_path):
+    cfg = config()
+    cfg.continue_on_failure = True
+    cfg.cleanup_command = [sys.executable]
+    cases, restored = [], []
+
+    def execute(argv, payload, path, timeout):
+        name = payload["case"]
+        if argv == cfg.cleanup_command:
+            restored.append(name)
+            return {"schema_version": 1, "restored": True, "case": name, "challenge": payload["challenge"]}
+        cases.append(name)
+        facts = keyfacts()
+        code = CATALOG[cfg.scenario][name]
+        if name == "unapproved_image":
+            facts = keyfacts(registry=False)
+            code = "SAME_KEY"
+        elif name == "new_application":
+            facts = keyfacts("2" * 64, app="app-two")
+        elif name == "missing_sealed_state":
+            facts = keyfacts("3" * 64, outcome="KEY_CREATED")
+            facts["state_present_before"] = False
+        value = observation(name, code, facts, payload["challenge"])
+        path.write_text(json.dumps(value))
+        return value
+
+    report = run_suite(cfg, tmp_path, execute=execute)
+    assert report["status"] == "FAIL"
+    assert cases == restored == list(CATALOG[cfg.scenario])
+    lines = [json.loads(line) for line in (tmp_path / "observations.jsonl").read_text().splitlines()]
+    assert any(
+        line["kind"] == "unapproved_image:authenticated_observation"
+        and line["value"]["facts"]["registry_policy_accepted"] is False
+        and line["value"]["code"] == "SAME_KEY"
+        for line in lines
+    )
+
+
+def test_ephemeral_restart_cannot_pass_with_the_old_key_or_kms_material(tmp_path):
+    cfg = config("ephemeral-key-lifecycle")
+    baseline = keyfacts(outcome="KEY_HELD_IN_MEMORY")
+    baseline.update(
+        key_lifecycle="ephemeral-workload-v1",
+        state_present_before=False,
+        state_sha256=None,
+        kms_material_obtained=False,
+    )
+    r = Results(tmp_path, cfg)
+    with pytest.raises(CheckFailed):
+        check_observation(
+            r,
+            cfg.scenario,
+            "process_restart",
+            "DIFFERENT_KEY",
+            observation("process_restart", "DIFFERENT_KEY", baseline),
+            "a" * 64,
+            baseline=baseline,
+        )
+    fresh = {**baseline, "rsa_public_key_sha256": "2" * 64, "kms_material_obtained": True}
+    with pytest.raises(CheckFailed):
+        check_observation(
+            r,
+            cfg.scenario,
+            "process_restart",
+            "DIFFERENT_KEY",
+            observation("process_restart", "DIFFERENT_KEY", fresh),
+            "a" * 64,
+            baseline=baseline,
+        )
+
+
+def test_unapproved_ephemeral_image_needs_a_new_key_and_registry_rejection(tmp_path):
+    cfg = config("ephemeral-key-lifecycle")
+    baseline = keyfacts(outcome="KEY_HELD_IN_MEMORY")
+    baseline.update(
+        key_lifecycle="ephemeral-workload-v1",
+        state_present_before=False,
+        state_sha256=None,
+        kms_material_obtained=False,
+    )
+    fresh = {**baseline, "rsa_public_key_sha256": "2" * 64, "registry_policy_accepted": False}
+    r = Results(tmp_path, cfg)
+    check_observation(
+        r,
+        cfg.scenario,
+        "unapproved_image",
+        "DIFFERENT_KEY",
+        observation("unapproved_image", "DIFFERENT_KEY", fresh),
+        "a" * 64,
+        baseline=baseline,
+    )
+    with pytest.raises(CheckFailed):
+        check_observation(
+            r,
+            cfg.scenario,
+            "unapproved_image",
+            "DIFFERENT_KEY",
+            observation("unapproved_image", "DIFFERENT_KEY", {**fresh, "registry_policy_accepted": True}),
+            "a" * 64,
+            baseline=baseline,
+        )

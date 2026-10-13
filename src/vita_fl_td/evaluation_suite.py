@@ -34,6 +34,14 @@ CATALOG = {
         "new_application": "DIFFERENT_KEY",
         "missing_sealed_state": "DIFFERENT_KEY",
     },
+    "ephemeral-key-lifecycle": {
+        "baseline": "KEY_AVAILABLE",
+        "process_restart": "DIFFERENT_KEY",
+        "cvm_restart": "DIFFERENT_KEY",
+        "approved_image": "DIFFERENT_KEY",
+        "unapproved_image": "DIFFERENT_KEY",
+        "new_application": "DIFFERENT_KEY",
+    },
     "workload-substitution": {
         "approved_workload": "POLICY_ACCEPTED",
         "different_image": "POLICY_REJECTED",
@@ -109,10 +117,14 @@ class SuiteConfig:
     cleanup_command: list[str] | None = None
     execution_mode: str = "deployed-probe"
     expected_outcomes: dict = field(default_factory=dict)
+    require_restart_markers: bool = False
+    continue_on_failure: bool = False
 
     def validate(self, *, live=False):
         if self.scenario not in CATALOG:
             raise ValueError("unknown evaluation suite")
+        if type(self.require_restart_markers) is not bool or type(self.continue_on_failure) is not bool:
+            raise ValueError("explicit boolean restart/continuation configuration required")
         _argv(self.probe_command, "probe_command")
         _json_context(self.context, "context")
         _json_context(self.cases, "cases")
@@ -154,7 +166,9 @@ def load(path):
     return cfg
 
 
-def check_observation(result, scenario, name, expected, observation, challenge, *, baseline=None):
+def check_observation(
+    result, scenario, name, expected, observation, challenge, *, baseline=None, require_restart_markers=False
+):
     if not isinstance(observation, dict) or set(observation) - {
         "schema_version",
         "execution_mode",
@@ -205,6 +219,9 @@ def check_observation(result, scenario, name, expected, observation, challenge, 
         "state_sha256",
         "state_present_before",
         "kms_material_obtained",
+        "key_lifecycle",
+        "process_instance_id",
+        "system_boot_id",
     }
     if set(facts) - allowed:
         raise ValueError("unsafe or unsupported public probe facts")
@@ -243,18 +260,42 @@ def check_observation(result, scenario, name, expected, observation, challenge, 
             raise ValueError("probe facts must be bounded scalar observations")
         if isinstance(value, str) and len(value) > 256:
             raise ValueError("probe fact too large")
+    result.observe(name + ":authenticated_observation", observation)
     result.check(name + ":expected_decision", observation.get("code"), expected)
-    if scenario in {"key-continuity", "workload-substitution"}:
+    if scenario in {"key-continuity", "ephemeral-key-lifecycle", "workload-substitution"}:
         result.check(name + ":authenticated_quote", facts.get("quote_authenticated"), True)
         result.check(name + ":measured_image", facts.get("image_identified"), True)
-        if scenario == "key-continuity" and name in {
+        if scenario in {"key-continuity", "ephemeral-key-lifecycle"} and name in {
             "baseline",
             "process_restart",
             "cvm_restart",
             "approved_image",
         }:
             result.check(name + ":approved_registry_policy", facts.get("registry_policy_accepted"), True)
+        if scenario == "ephemeral-key-lifecycle":
+            result.check(name + ":ephemeral_profile", facts.get("key_lifecycle"), "ephemeral-workload-v1")
+            result.check(name + ":no_persistent_state", facts.get("state_present_before"), False)
+            result.check(name + ":no_sealed_document", facts.get("state_sha256"), None)
+            result.check(name + ":no_kms_derivation", facts.get("kms_material_obtained"), False)
+            result.check(name + ":in_memory_key", facts.get("key_outcome"), "KEY_HELD_IN_MEMORY")
+            if name == "unapproved_image":
+                result.check(name + ":registry_rejected", facts.get("registry_policy_accepted"), False)
+        if require_restart_markers and name in {"process_restart", "cvm_restart"}:
+            for marker in ("process_instance_id", "system_boot_id"):
+                if not baseline or not baseline.get(marker) or not facts.get(marker):
+                    raise ValueError("attested restart markers required")
+            result.check(
+                name + ":new_process", facts["process_instance_id"] != baseline["process_instance_id"], True
+            )
+            result.check(
+                name + ":boot_relationship",
+                facts["system_boot_id"] == baseline["system_boot_id"],
+                name == "process_restart",
+            )
         fingerprint = facts.get("rsa_public_key_sha256")
+        if name == "missing_sealed_state" and scenario == "key-continuity":
+            result.check(name + ":state_really_absent", facts.get("state_present_before"), False)
+            result.check(name + ":replacement_created", facts.get("key_outcome"), "KEY_CREATED")
         if expected in {"KEY_AVAILABLE", "SAME_KEY", "DIFFERENT_KEY"}:
             if not isinstance(fingerprint, str) or not re.fullmatch(r"[a-f0-9]{64}", fingerprint):
                 raise ValueError("public key fingerprint required")
@@ -343,6 +384,7 @@ def run_suite(config, output, *, execute=run_json_command):
     result = Results(Path(output), config)
     result.data["boundary"] = "externally-observed-deployment-probes"
     deadline, baseline = time.monotonic() + config.timeout_seconds, None
+    failed_cases = []
     try:
         for name, expected in CATALOG[config.scenario].items():
             expected = config.expected_outcomes.get(name, expected)
@@ -367,11 +409,23 @@ def run_suite(config, output, *, execute=run_json_command):
                 observation = execute(config.probe_command, payload, private, timeout)
                 os.chmod(private, 0o600)
                 facts = check_observation(
-                    result, config.scenario, name, expected, observation, challenge, baseline=baseline
+                    result,
+                    config.scenario,
+                    name,
+                    expected,
+                    observation,
+                    challenge,
+                    baseline=baseline,
+                    require_restart_markers=config.require_restart_markers,
                 )
                 result.observe(name, observation)
                 if name == "baseline":
                     baseline = facts
+            except CheckFailed:
+                if not config.continue_on_failure or name == "baseline":
+                    raise
+                failed_cases.append(name)
+                result.data["errors"].append("case oracle failed: " + name)
             finally:
                 if config.cleanup_command is not None:
                     cleanup = execute(
@@ -387,7 +441,7 @@ def run_suite(config, output, *, execute=run_json_command):
                         "challenge": challenge,
                     }:
                         raise RuntimeError("case restoration could not be confirmed")
-        result.data["status"] = "PASS"
+        result.data["status"] = "FAIL" if failed_cases else "PASS"
     except CheckFailed:
         result.data["status"] = "FAIL"
         result.data["errors"].append("expected deployment oracle did not hold")

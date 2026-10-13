@@ -1,0 +1,4 @@
+*.private.log
+**/supervisor-logs/
+**/logs/
+**/observability.zip

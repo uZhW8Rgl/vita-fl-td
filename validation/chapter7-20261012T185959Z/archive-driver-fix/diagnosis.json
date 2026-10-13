@@ -1,0 +1,9 @@
+{
+  "failed_supervised_attempts": 3,
+  "stage": "public-signature",
+  "code": "VERIFICATION_REJECTED",
+  "cause": "archive replay used internal SCITT service URL for public Sello log binding",
+  "production_workflow": "PASS; unaffected",
+  "regression": "new distinct-internal/public-URL regression fails before correction and passes afterward",
+  "fix": "select locally pinned public scitt_url for Sello verification; log trust keys and signature checks unchanged"
+}

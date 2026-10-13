@@ -1,0 +1,2 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="vita-fl" tests="1" failures="0" errors="1" skipped="0" time="4.5966997891664505"><testcase classname="vita_fl_td" name="key-continuity" time="4.5966997891664505"><error message="probe execution, evidence or restoration unavailable">[]</error></testcase></testsuite>

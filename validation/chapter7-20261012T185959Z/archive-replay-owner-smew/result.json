@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "run_id": "cda064896628446aa55b7d7f4c7ff0b0",
+  "scenario": "archive-replay",
+  "condition_id": "4b9551f94863ee5d57c918d78cfd497187f826ac86159c09f88aabb253ccc191",
+  "condition": {
+    "scenario": "archive-replay",
+    "policy_file": "/home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-20261012T185959Z/archive-policy.json",
+    "history_file": null,
+    "artifact_directory": null,
+    "archive_file": "/home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-20261012T185959Z/live-security-smew/results/384f412cea424e56b6f26535af896211/transparency-evidence.zip",
+    "vita_repo": "/home/ramon/master/Master-Thesis/vita-fl",
+    "owner": true,
+    "trust_log_time": true,
+    "context": {
+      "environment": "independent-archive-audit",
+      "original_transport_observed": false,
+      "historical_time_assumption": "trust timestamp in cryptographically authenticated receipt from pre-run pinned log",
+      "owner_scope": "owner-and-public",
+      "source_run": "384f412cea424e56b6f26535af896211",
+      "driver_commit": "530ee5b89727667b273e6f7d4aec67481014ef23",
+      "driver_diff_sha256": "8e136496bee44330706b4781a8ab252be48090ffb16c85df92f303dbc0092848",
+      "fix": "Sello public log endpoint selection"
+    }
+  },
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "public_archive_verified",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "declared_owner_scope",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    }
+  ],
+  "started_at": "2026-10-12T19:19:07.532309+00:00",
+  "timings_seconds": {},
+  "errors": [],
+  "measurement_errors": [],
+  "boundary": "deployed-system",
+  "context": {
+    "environment": "independent-archive-audit",
+    "original_transport_observed": false,
+    "historical_time_assumption": "trust timestamp in cryptographically authenticated receipt from pre-run pinned log",
+    "owner_scope": "owner-and-public",
+    "source_run": "384f412cea424e56b6f26535af896211",
+    "driver_commit": "530ee5b89727667b273e6f7d4aec67481014ef23",
+    "driver_diff_sha256": "8e136496bee44330706b4781a8ab252be48090ffb16c85df92f303dbc0092848",
+    "fix": "Sello public log endpoint selection"
+  },
+  "elapsed_seconds": 2.956114172935486,
+  "verification_scope": "owner-and-public"
+}

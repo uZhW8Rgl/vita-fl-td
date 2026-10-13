@@ -1,0 +1,42 @@
+{
+  "operation": "start existing deployments, no image update",
+  "workloads": [
+    {
+      "id": "cvm_GjXNqpKR",
+      "name": "master-thesis-ollama",
+      "app_id": "73ca4219a6ff28b054169d722e769aebd8699b45",
+      "status": "running",
+      "in_progress": false,
+      "vm_status": "running",
+      "checked_at": "2026-10-13T07:19:29.324610+00:00"
+    },
+    {
+      "id": "cvm_XepN3Nwl",
+      "name": "master-thesis-contract-runtime-phala",
+      "app_id": "d7762a5ca520f88d1c402a4d4bb817bd202f6ffc",
+      "status": "running",
+      "in_progress": false,
+      "vm_status": "running",
+      "checked_at": "2026-10-13T07:20:02.059317+00:00"
+    },
+    {
+      "error": "Phala GET /cvms/cvm_vKkY6Xj6/state: HTTP 429"
+    },
+    {
+      "error": "Phala GET /cvms/cvm_BKyYLJKl/state: HTTP 429"
+    },
+    {
+      "error": "Phala GET /cvms/cvm_mjbNW7jM/state: HTTP 429"
+    },
+    {
+      "error": "Phala GET /cvms/cvm_OwAy7AwB: HTTP 429"
+    },
+    {
+      "error": "Phala GET /cvms/cvm_AjWNWzwb: HTTP 429"
+    },
+    {
+      "error": "Phala GET /cvms/cvm_EKvYxEeb: HTTP 429"
+    }
+  ],
+  "complete": false
+}

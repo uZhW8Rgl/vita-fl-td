@@ -1,0 +1,6 @@
+{
+  "registry": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+  "rpc_url": "http://127.0.0.1:19545",
+  "chain_id": 31337,
+  "owner": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266"
+}

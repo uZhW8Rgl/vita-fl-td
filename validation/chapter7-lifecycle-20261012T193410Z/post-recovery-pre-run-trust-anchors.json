@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "service_url": "https://transparency-log:8000",
+  "scitt_keys_cbor_base64": "gaUBAgJYQDUwNTcwYmJmMzhiMGMwYmIzMjMwODg0NTU3MmZkOTg2Nzk3N2M4ZmQwYjhiMGUwMTM0N2ZiNWUxYjA3NTBhNGQgAiFYML+tJKbz/ObINhbT+1yMFwNkMq7xdDNbRlg7oiCpbP9xbGjehggY8Y7OBOARVxnBJyJYMMwNbJ3t+mhMyj4EbauOrfgqw6vFEJyoXnZr2riEWAXCk9GRn46Xh6AYqgMlnYhsiQ==",
+  "scitt_keys_sha256": "5f53445316cf726f3871e59a3ce252347b733b0c64e81232abe8715771c2ae93",
+  "trust_bootstrap": "authenticated-deployment-ui"
+}

@@ -1,0 +1,29 @@
+{
+  "repetitions": [
+    {
+      "run_id": "aea2f7199a4d4e4d8bddb2ad3fe144e4",
+      "status": "PASS",
+      "elapsed_seconds": 55.27649907767773,
+      "source": "components-smew/results/2baeff9cccff7ddbf8a617c8e59d661a/result.json"
+    },
+    {
+      "run_id": "2060c3b030e144f198cc42ac0cd0edce",
+      "status": "PASS",
+      "elapsed_seconds": 54.88513591885567,
+      "source": "components-smew/results/a8a078de5bf57d1a85ac5f5d8a6cbb26/result.json"
+    },
+    {
+      "run_id": "cfe54ff3425f4e64886ec65df429a6cb",
+      "status": "PASS",
+      "elapsed_seconds": 54.728283777832985,
+      "source": "components-smew/results/425c16a3e689b79278d2035fccc96f3c/result.json"
+    }
+  ],
+  "mean_driver_seconds": 54.963306258122124,
+  "python_cases": 126,
+  "python_subtests": 20,
+  "node_cases": 5,
+  "foundry_cases": 149,
+  "junit_cases_per_repetition": 300,
+  "scope": "local production components with synthetic hardware appraisal fixtures"
+}

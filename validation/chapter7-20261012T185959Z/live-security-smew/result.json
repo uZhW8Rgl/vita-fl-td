@@ -1,0 +1,2389 @@
+{
+  "schema_version": 1,
+  "run_id": "31f58e8544564e1a8636c320d26fcb51",
+  "scenario": "security",
+  "condition_id": "ae5dff0b19f1baea7b462042ed1c78fc51d34d609452e3c0350cd84dabc89f68",
+  "condition": {
+    "scenario": "security",
+    "control_url": "https://d7762a5ca520f88d1c402a4d4bb817bd202f6ffc-8091.dstack-pha-prod9.phala.network",
+    "rpc_url": "https://d7762a5ca520f88d1c402a4d4bb817bd202f6ffc-8545.dstack-pha-prod9.phala.network",
+    "gm_storage_address": "0x9fE46736679d2D9a65F0992F2272dE9f3c7fa6e0",
+    "admin_token_env": "CONTROL_ADMIN_TOKEN",
+    "training": {
+      "worker_count": 6,
+      "client_limit": 5,
+      "rounds": 5,
+      "epoch": 1,
+      "model_submission_deadline_ms": 45000
+    },
+    "scenario_timeout_seconds": 3600,
+    "poll_seconds": 2,
+    "reset": false,
+    "allowed_clients": 2,
+    "zero_observation_seconds": 10,
+    "verify_inference": true,
+    "train_before_inference": true,
+    "verify_worker_participation": true,
+    "faults": {},
+    "upload_gate": {},
+    "inference": {
+      "mode": "cloud-agent",
+      "command": [
+        "/home/ramon/master/Master-Thesis/vita-fl-td/.venv/bin/python",
+        "-m",
+        "vita_fl_td.cloud_agent_bridge",
+        "--agent-url",
+        "https://d7762a5ca520f88d1c402a4d4bb817bd202f6ffc-8088.dstack-pha-prod9.phala.network",
+        "--scitt-url",
+        "https://d7762a5ca520f88d1c402a4d4bb817bd202f6ffc-8000s.dstack-pha-prod9.phala.network",
+        "--scitt-development",
+        "--audit-policy",
+        "/home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-20261012T185959Z/audit-policy.json",
+        "--vita-repo",
+        "/home/ramon/master/Master-Thesis/vita-fl"
+      ],
+      "expected_image_digest": "sha256:7428cf6a93b617f08bd5738b149911d7a55cf1b7c7824ecc94c0a59696e50384",
+      "require_dcap": true,
+      "timeout_seconds": 600,
+      "transparency_audit": true
+    },
+    "context": {
+      "environment": "phala",
+      "hardware_appraisal": "real-cloud-quotes-with-provider-appraisal",
+      "deployment_images": {
+        "agent_image": "ghcr.io/uzhw8rgl/master-thesis-agent@sha256:7c432d61d304156f4289974b5e50cde2e1035f4d0340b271bd15b15cf3618c08",
+        "control_api_image": "ghcr.io/uzhw8rgl/master-thesis-control-api@sha256:21210dfecf419c3f19d1a2ae1324a57ffc95f05416dd69a66b45bb397b0806c2",
+        "smart_contracts_image": "ghcr.io/uzhw8rgl/master-thesis-smart-contracts@sha256:704869ef259dd4d95101c3ef8c655f1996e0c807b65a779bd13d81cf7e5cf53d",
+        "ui_image": "ghcr.io/uzhw8rgl/master-thesis-ui@sha256:2ccac61c97282638baed71f71a9539cc531770c4c15ef091e9dba6487b0c9091",
+        "worker_image": "ghcr.io/uzhw8rgl/master-thesis-dfl-worker@sha256:7428cf6a93b617f08bd5738b149911d7a55cf1b7c7824ecc94c0a59696e50384",
+        "transparency_log_image": "ghcr.io/uzhw8rgl/master-thesis-transparency-log@sha256:966e2084177b8d3c753d6598f3085c530dd0b94b7a8f8ddd55fd22a1bfa2e9f1",
+        "zk_inference_image": "ghcr.io/uzhw8rgl/master-thesis-zk-inference@sha256:3a6d350f36846ef1f0b8153354f4c73a555aeb01d456c669012ffd926cdb74a8"
+      },
+      "provenance": {
+        "workflow_run": 38290387480,
+        "deploy_job": 114949933044,
+        "revision": "0678b8549107bc5309a8cffb643fcf3a8213c165",
+        "source": "successful-deployment-terraform-outputs"
+      },
+      "evaluation_boundary": "six-worker-five-learned-rounds-external-security-and-receipt-audit",
+      "audit_log_keyset_sha256": "4dd0a93a2961c0a397d21c0db3df62dbbdf4683aae3987d6e26a193bcbf92af7",
+      "trust_bootstrap": "authenticated-deployment-ui",
+      "evaluation_gates_enabled": false,
+      "vita-fl_commit": "0678b8549107bc5309a8cffb643fcf3a8213c165",
+      "vita-fl_tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "vita-fl-td_commit": "530ee5b89727667b273e6f7d4aec67481014ef23",
+      "vita-fl-td_tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "SMEW_commit": "ccf44ceb797fbc49c21b1ead15254f8ecf19c758",
+      "SMEW_tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sustainability-measurement-agent_commit": "2fbc202e9a1caca3f8c6221b1f48fd9fd6fae716",
+      "sustainability-measurement-agent_tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sut_commit": "0678b8549107bc5309a8cffb643fcf3a8213c165",
+      "deployment_image_revisions": {
+        "worker_image": "0678b8549107bc5309a8cffb643fcf3a8213c165",
+        "smart_contracts_image": "0678b8549107bc5309a8cffb643fcf3a8213c165",
+        "agent_image": "e61fc5868d993575e11ff6a2abf11c6b3e90a19a"
+      }
+    },
+    "security": {
+      "command": [
+        "/home/ramon/master/Master-Thesis/vita-fl-td/.venv/bin/python",
+        "-m",
+        "vita_fl_td.security_bridge",
+        "--agent-url",
+        "https://d7762a5ca520f88d1c402a4d4bb817bd202f6ffc-8088.dstack-pha-prod9.phala.network",
+        "--scitt-url",
+        "https://d7762a5ca520f88d1c402a4d4bb817bd202f6ffc-8000s.dstack-pha-prod9.phala.network",
+        "--scitt-development",
+        "--audit-policy",
+        "/home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-20261012T185959Z/audit-policy.json",
+        "--vita-repo",
+        "/home/ramon/master/Master-Thesis/vita-fl"
+      ],
+      "timeout_seconds": 600
+    }
+  },
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "saved_worker_count",
+      "actual": 6,
+      "expected": 6,
+      "passed": true
+    },
+    {
+      "name": "saved_client_limit",
+      "actual": 5,
+      "expected": 5,
+      "passed": true
+    },
+    {
+      "name": "saved_rounds",
+      "actual": 5,
+      "expected": 5,
+      "passed": true
+    },
+    {
+      "name": "saved_epoch",
+      "actual": 1,
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "name": "saved_model_submission_deadline_ms",
+      "actual": 45000,
+      "expected": 45000,
+      "passed": true
+    },
+    {
+      "name": "bootstrap_completed",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "bootstrap_not_counted_as_training",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "initial_roster_present",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "initial_roster_committed",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "initial_roster_frozen",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "initial_roster_members_present",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "initial_roster_addresses_valid",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "initial_roster_size",
+      "actual": 6,
+      "expected": 6,
+      "passed": true
+    },
+    {
+      "name": "initial_roster_unique",
+      "actual": 6,
+      "expected": 6,
+      "passed": true
+    },
+    {
+      "name": "initial_worker_count",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "initial_registered_worker_count",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "initial_roster_digest",
+      "actual": "0x59570da00a642ba8e540bed095080590320a2ea67c1b9989433e66c6191af19c",
+      "expected": "0x59570da00a642ba8e540bed095080590320a2ea67c1b9989433e66c6191af19c",
+      "passed": true
+    },
+    {
+      "name": "initial_roster_registry",
+      "actual": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+      "expected": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+      "passed": true
+    },
+    {
+      "name": "exact_successful_round_count",
+      "actual": 6,
+      "expected": 6,
+      "passed": true
+    },
+    {
+      "name": "attempt_0_one_terminal_state",
+      "actual": 1,
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "name": "attempt_1_one_terminal_state",
+      "actual": 1,
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "name": "attempt_2_one_terminal_state",
+      "actual": 1,
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "name": "attempt_3_one_terminal_state",
+      "actual": 1,
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "name": "attempt_4_one_terminal_state",
+      "actual": 1,
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "name": "attempt_5_one_terminal_state",
+      "actual": 1,
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "name": "successful_counter_matches_attempts",
+      "actual": 6,
+      "expected": 6,
+      "passed": true
+    },
+    {
+      "name": "bootstrap_is_a_completed_attempt",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "only_expected_aborted_attempts",
+      "actual": [],
+      "expected": [],
+      "passed": true
+    },
+    {
+      "name": "round_1_closed",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "round_1_published",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "round_1_completed",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "round_1_not_aborted",
+      "actual": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "name": "round_1_nonempty",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "round_1_actual_count",
+      "actual": 5,
+      "expected": 5,
+      "passed": true
+    },
+    {
+      "name": "round_1_input_root",
+      "actual": "0x94172ff9a84f3f30072dc98d29ffa84fcb7c75a63b384e0be0687d17a7bd572a",
+      "expected": "0x94172ff9a84f3f30072dc98d29ffa84fcb7c75a63b384e0be0687d17a7bd572a",
+      "passed": true
+    },
+    {
+      "name": "round_1_policy_hash",
+      "actual": "0x28a1386a7600a90bad3a4a62b05d26da6a8b2f8ff5da25d6ffd284532a45113c",
+      "expected": "0x28a1386a7600a90bad3a4a62b05d26da6a8b2f8ff5da25d6ffd284532a45113c",
+      "passed": true
+    },
+    {
+      "name": "round_1_signed",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "round_2_closed",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "round_2_published",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "round_2_completed",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "round_2_not_aborted",
+      "actual": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "name": "round_2_nonempty",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "round_2_actual_count",
+      "actual": 5,
+      "expected": 5,
+      "passed": true
+    },
+    {
+      "name": "round_2_input_root",
+      "actual": "0x7fcab0a66a0725d11ed576e437b8feb629c638bb8b1149187a6c594170b555ff",
+      "expected": "0x7fcab0a66a0725d11ed576e437b8feb629c638bb8b1149187a6c594170b555ff",
+      "passed": true
+    },
+    {
+      "name": "round_2_policy_hash",
+      "actual": "0x0cf176183c383db8b2722058c56f6c3bb8c89d88143151128921be95b0a8605f",
+      "expected": "0x0cf176183c383db8b2722058c56f6c3bb8c89d88143151128921be95b0a8605f",
+      "passed": true
+    },
+    {
+      "name": "round_2_signed",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "round_3_closed",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "round_3_published",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "round_3_completed",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "round_3_not_aborted",
+      "actual": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "name": "round_3_nonempty",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "round_3_actual_count",
+      "actual": 5,
+      "expected": 5,
+      "passed": true
+    },
+    {
+      "name": "round_3_input_root",
+      "actual": "0x8cced00d970ce90adaf0f53b08c5c6c97287e75d156d89cb9247440d3c78e385",
+      "expected": "0x8cced00d970ce90adaf0f53b08c5c6c97287e75d156d89cb9247440d3c78e385",
+      "passed": true
+    },
+    {
+      "name": "round_3_policy_hash",
+      "actual": "0x87b36ed0f09c19e4c549d8d47a83d27cde84375de6cd6db526eac8543f81e1b4",
+      "expected": "0x87b36ed0f09c19e4c549d8d47a83d27cde84375de6cd6db526eac8543f81e1b4",
+      "passed": true
+    },
+    {
+      "name": "round_3_signed",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "round_4_closed",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "round_4_published",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "round_4_completed",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "round_4_not_aborted",
+      "actual": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "name": "round_4_nonempty",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "round_4_actual_count",
+      "actual": 5,
+      "expected": 5,
+      "passed": true
+    },
+    {
+      "name": "round_4_input_root",
+      "actual": "0xf3dd3141edb8f347b258ff7c4afd65e3bad102254693f9b3c53c98e5c2437a23",
+      "expected": "0xf3dd3141edb8f347b258ff7c4afd65e3bad102254693f9b3c53c98e5c2437a23",
+      "passed": true
+    },
+    {
+      "name": "round_4_policy_hash",
+      "actual": "0xea2027d7f9e7c74fd465b2374f719e1ae2adcb76e7e1db76e60a2d58d2b2ec70",
+      "expected": "0xea2027d7f9e7c74fd465b2374f719e1ae2adcb76e7e1db76e60a2d58d2b2ec70",
+      "passed": true
+    },
+    {
+      "name": "round_4_signed",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "round_5_closed",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "round_5_published",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "round_5_completed",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "round_5_not_aborted",
+      "actual": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "name": "round_5_nonempty",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "round_5_actual_count",
+      "actual": 5,
+      "expected": 5,
+      "passed": true
+    },
+    {
+      "name": "round_5_input_root",
+      "actual": "0xe1926742386bef4c4e7d14af2736a0ba6eeb52db461f9c7d695ea2bc94f5f03d",
+      "expected": "0xe1926742386bef4c4e7d14af2736a0ba6eeb52db461f9c7d695ea2bc94f5f03d",
+      "passed": true
+    },
+    {
+      "name": "round_5_policy_hash",
+      "actual": "0x7fbafab7a6d014e200d02d63897e616fc0da40faa0b72381f4c1312813b5b51f",
+      "expected": "0x7fbafab7a6d014e200d02d63897e616fc0da40faa0b72381f4c1312813b5b51f",
+      "passed": true
+    },
+    {
+      "name": "round_5_signed",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "all_workers_actually_worked",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "final_roster_present",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "final_roster_committed",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "final_roster_frozen",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "final_roster_members_present",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "final_roster_addresses_valid",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "final_roster_size",
+      "actual": 6,
+      "expected": 6,
+      "passed": true
+    },
+    {
+      "name": "final_roster_unique",
+      "actual": 6,
+      "expected": 6,
+      "passed": true
+    },
+    {
+      "name": "final_worker_count",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "final_registered_worker_count",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "final_roster_digest",
+      "actual": "0x59570da00a642ba8e540bed095080590320a2ea67c1b9989433e66c6191af19c",
+      "expected": "0x59570da00a642ba8e540bed095080590320a2ea67c1b9989433e66c6191af19c",
+      "passed": true
+    },
+    {
+      "name": "final_roster_registry",
+      "actual": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+      "expected": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+      "passed": true
+    },
+    {
+      "name": "final_roster_unchanged",
+      "actual": {
+        "address": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+        "committed": true,
+        "frozen": true,
+        "digest": "0x59570da00a642ba8e540bed095080590320a2ea67c1b9989433e66c6191af19c",
+        "worker_count": 6,
+        "registered_worker_count": 6,
+        "roster": [
+          "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+          "0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+          "0x3c44cdddb6a900fa2b585dd299e03d12fa4293bc",
+          "0x90f79bf6eb2c4f870365e785982e1f101e93b906",
+          "0x15d34aaf54267db7d7c367839aaf71a00a2c6a65",
+          "0x9965507d1a55bcc2695c58ba16fb37d819b0a4dc"
+        ]
+      },
+      "expected": {
+        "address": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+        "committed": true,
+        "frozen": true,
+        "digest": "0x59570da00a642ba8e540bed095080590320a2ea67c1b9989433e66c6191af19c",
+        "worker_count": 6,
+        "registered_worker_count": 6,
+        "roster": [
+          "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+          "0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+          "0x3c44cdddb6a900fa2b585dd299e03d12fa4293bc",
+          "0x90f79bf6eb2c4f870365e785982e1f101e93b906",
+          "0x15d34aaf54267db7d7c367839aaf71a00a2c6a65",
+          "0x9965507d1a55bcc2695c58ba16fb37d819b0a4dc"
+        ]
+      },
+      "passed": true
+    },
+    {
+      "name": "security_checks_are_list",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "complete_security_probe_matrix",
+      "actual": [
+        "ui_missing_credentials",
+        "ui_wrong_credentials",
+        "control_missing_credentials",
+        "control_wrong_credentials",
+        "control_configuration_unchanged",
+        "coordination_stale_round",
+        "coordination_wrong_aggregator",
+        "coordination_unregistered_action_key",
+        "coordination_policy_owner",
+        "agent_positive_control",
+        "inference_fetch_missing_authorization",
+        "inference_fetch_spoofed_authorization",
+        "inference_job_missing_authorization",
+        "inference_job_spoofed_authorization",
+        "inference_run_missing_authorization",
+        "inference_run_spoofed_authorization"
+      ],
+      "expected": [
+        "ui_missing_credentials",
+        "ui_wrong_credentials",
+        "control_missing_credentials",
+        "control_wrong_credentials",
+        "control_configuration_unchanged",
+        "coordination_stale_round",
+        "coordination_wrong_aggregator",
+        "coordination_unregistered_action_key",
+        "coordination_policy_owner",
+        "agent_positive_control",
+        "inference_fetch_missing_authorization",
+        "inference_fetch_spoofed_authorization",
+        "inference_job_missing_authorization",
+        "inference_job_spoofed_authorization",
+        "inference_run_missing_authorization",
+        "inference_run_spoofed_authorization"
+      ],
+      "passed": true
+    },
+    {
+      "name": "security_execution_mode",
+      "actual": "cloud-agent-security",
+      "expected": "cloud-agent-security",
+      "passed": true
+    },
+    {
+      "name": "security_completed",
+      "actual": "security-probes-completed",
+      "expected": "security-probes-completed",
+      "passed": true
+    },
+    {
+      "name": "security_ui_missing_credentials",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "security_ui_wrong_credentials",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "security_control_missing_credentials",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "security_control_wrong_credentials",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "security_control_configuration_unchanged",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "security_coordination_stale_round",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "security_coordination_wrong_aggregator",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "security_coordination_unregistered_action_key",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "security_coordination_policy_owner",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "security_agent_positive_control",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "security_inference_fetch_missing_authorization",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "security_inference_fetch_spoofed_authorization",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "security_inference_job_missing_authorization",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "security_inference_job_spoofed_authorization",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "security_inference_run_missing_authorization",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "security_inference_run_spoofed_authorization",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "security_verified",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "security_status",
+      "actual": "PASS",
+      "expected": "PASS",
+      "passed": true
+    },
+    {
+      "name": "security_positive_inference",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "security_positive_inference_logged",
+      "actual": "verified-and-transparency-logged",
+      "expected": "verified-and-transparency-logged",
+      "passed": true
+    },
+    {
+      "name": "security_final_model_version",
+      "actual": "round-6",
+      "expected": "round-6",
+      "passed": true
+    },
+    {
+      "name": "security_final_model_cid",
+      "actual": "bafybeibhzlwyctjqngvclbm7w53yhk3jfjqc53f7xuhxfrlanzshh24dae",
+      "expected": "bafybeibhzlwyctjqngvclbm7w53yhk3jfjqc53f7xuhxfrlanzshh24dae",
+      "passed": true
+    },
+    {
+      "name": "security_final_model_round",
+      "actual": 6,
+      "expected": 6,
+      "passed": true
+    },
+    {
+      "name": "security_final_model_chain",
+      "actual": 31337,
+      "expected": 31337,
+      "passed": true
+    },
+    {
+      "name": "security_final_model_contract",
+      "actual": "0x9fe46736679d2d9a65f0992f2272de9f3c7fa6e0",
+      "expected": "0x9fe46736679d2d9a65f0992f2272de9f3c7fa6e0",
+      "passed": true
+    },
+    {
+      "name": "security_real_quote_verified",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "independent_transparency_audit_present",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "independent_transparency_audit_pass",
+      "actual": "PASS",
+      "expected": "PASS",
+      "passed": true
+    },
+    {
+      "name": "independent_transparency_audit_verified",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "independent_transparency_checks_present",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "independent_transparency_checks_unique",
+      "actual": 17,
+      "expected": 17,
+      "passed": true
+    },
+    {
+      "name": "independent_transparency_count_scitt:",
+      "actual": 10,
+      "expected": 10,
+      "passed": true
+    },
+    {
+      "name": "independent_transparency_count_air-tdx",
+      "actual": 1,
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "name": "independent_transparency_count_session:",
+      "actual": 3,
+      "expected": 3,
+      "passed": true
+    },
+    {
+      "name": "independent_transparency_count_sello:",
+      "actual": 3,
+      "expected": 3,
+      "passed": true
+    },
+    {
+      "name": "independent_scitt:tee-inference-receipt:2.31",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "independent_air-tdx",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "independent_scitt:attestation-session:2.15",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "independent_session:fetch_latest_verified_tee_model_bundle",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "independent_scitt:agent-tool-receipt:2.13",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "independent_scitt:sello-verification-context:2.17",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "independent_sello:fetch_latest_verified_tee_model_bundle",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "independent_scitt:attestation-session:2.21",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "independent_session:generate_random_tee_chestmnist_image",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "independent_scitt:agent-tool-receipt:2.19",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "independent_scitt:sello-verification-context:2.23",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "independent_sello:generate_random_tee_chestmnist_image",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "independent_scitt:attestation-session:2.27",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "independent_session:run_and_verify_tee_inference",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "independent_scitt:agent-tool-receipt:2.25",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "independent_scitt:sello-verification-context:2.29",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "independent_sello:run_and_verify_tee_inference",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    }
+  ],
+  "started_at": "2026-10-12T19:01:23.354300+00:00",
+  "timings_seconds": {},
+  "errors": [],
+  "measurement_errors": [],
+  "boundary": "deployed-system",
+  "context": {
+    "environment": "phala",
+    "hardware_appraisal": "real-cloud-quotes-with-provider-appraisal",
+    "deployment_images": {
+      "agent_image": "ghcr.io/uzhw8rgl/master-thesis-agent@sha256:7c432d61d304156f4289974b5e50cde2e1035f4d0340b271bd15b15cf3618c08",
+      "control_api_image": "ghcr.io/uzhw8rgl/master-thesis-control-api@sha256:21210dfecf419c3f19d1a2ae1324a57ffc95f05416dd69a66b45bb397b0806c2",
+      "smart_contracts_image": "ghcr.io/uzhw8rgl/master-thesis-smart-contracts@sha256:704869ef259dd4d95101c3ef8c655f1996e0c807b65a779bd13d81cf7e5cf53d",
+      "ui_image": "ghcr.io/uzhw8rgl/master-thesis-ui@sha256:2ccac61c97282638baed71f71a9539cc531770c4c15ef091e9dba6487b0c9091",
+      "worker_image": "ghcr.io/uzhw8rgl/master-thesis-dfl-worker@sha256:7428cf6a93b617f08bd5738b149911d7a55cf1b7c7824ecc94c0a59696e50384",
+      "transparency_log_image": "ghcr.io/uzhw8rgl/master-thesis-transparency-log@sha256:966e2084177b8d3c753d6598f3085c530dd0b94b7a8f8ddd55fd22a1bfa2e9f1",
+      "zk_inference_image": "ghcr.io/uzhw8rgl/master-thesis-zk-inference@sha256:3a6d350f36846ef1f0b8153354f4c73a555aeb01d456c669012ffd926cdb74a8"
+    },
+    "provenance": {
+      "workflow_run": 38290387480,
+      "deploy_job": 114949933044,
+      "revision": "0678b8549107bc5309a8cffb643fcf3a8213c165",
+      "source": "successful-deployment-terraform-outputs"
+    },
+    "evaluation_boundary": "six-worker-five-learned-rounds-external-security-and-receipt-audit",
+    "audit_log_keyset_sha256": "4dd0a93a2961c0a397d21c0db3df62dbbdf4683aae3987d6e26a193bcbf92af7",
+    "trust_bootstrap": "authenticated-deployment-ui",
+    "evaluation_gates_enabled": false,
+    "vita-fl_commit": "0678b8549107bc5309a8cffb643fcf3a8213c165",
+    "vita-fl_tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "vita-fl-td_commit": "530ee5b89727667b273e6f7d4aec67481014ef23",
+    "vita-fl-td_tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "SMEW_commit": "ccf44ceb797fbc49c21b1ead15254f8ecf19c758",
+    "SMEW_tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "sustainability-measurement-agent_commit": "2fbc202e9a1caca3f8c6221b1f48fd9fd6fae716",
+    "sustainability-measurement-agent_tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "sut_commit": "0678b8549107bc5309a8cffb643fcf3a8213c165",
+    "deployment_image_revisions": {
+      "worker_image": "0678b8549107bc5309a8cffb643fcf3a8213c165",
+      "smart_contracts_image": "0678b8549107bc5309a8cffb643fcf3a8213c165",
+      "agent_image": "e61fc5868d993575e11ff6a2abf11c6b3e90a19a"
+    }
+  },
+  "elapsed_seconds": 575.2060460597277,
+  "attempts": {
+    "block": "0x69",
+    "completed": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "aborted": []
+  },
+  "participation": {
+    "block": "0x69",
+    "workers": [
+      {
+        "account": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+        "contributed_rounds": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "aggregated_rounds": []
+      },
+      {
+        "account": "0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+        "contributed_rounds": [
+          3
+        ],
+        "aggregated_rounds": [
+          1,
+          2,
+          4,
+          5
+        ]
+      },
+      {
+        "account": "0x3c44cdddb6a900fa2b585dd299e03d12fa4293bc",
+        "contributed_rounds": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "aggregated_rounds": []
+      },
+      {
+        "account": "0x90f79bf6eb2c4f870365e785982e1f101e93b906",
+        "contributed_rounds": [
+          1,
+          2,
+          4,
+          5
+        ],
+        "aggregated_rounds": [
+          3
+        ]
+      },
+      {
+        "account": "0x15d34aaf54267db7d7c367839aaf71a00a2c6a65",
+        "contributed_rounds": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "aggregated_rounds": []
+      },
+      {
+        "account": "0x9965507d1a55bcc2695c58ba16fb37d819b0a4dc",
+        "contributed_rounds": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "aggregated_rounds": []
+      }
+    ],
+    "rounds": [
+      {
+        "round": 1,
+        "aggregator": "0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+        "contributors": [
+          "0x90f79bf6eb2c4f870365e785982e1f101e93b906",
+          "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+          "0x9965507d1a55bcc2695c58ba16fb37d819b0a4dc",
+          "0x3c44cdddb6a900fa2b585dd299e03d12fa4293bc",
+          "0x15d34aaf54267db7d7c367839aaf71a00a2c6a65"
+        ],
+        "input_count": 5,
+        "transaction_hashes": [
+          "0x150ce3534cc017c808918f4f2284c1c49a3ce10d03207f69d97ce31d96bfa396",
+          "0x5513657e3e161d2a775332e408be7e90446f0492b5d0415aa8a60bc402162f34",
+          "0x9a83b6552f0c8659720d5aa27884fb43a5ea2f465683cf304aedc9f66357c8c2",
+          "0xfe1578525608e584bd299424f82fe65402e598cef0ed1b93dc61a1032ec0ad2c",
+          "0x37ff8860f97a2e1d621f1b75f869624f4c9133e93214c85be7b647defe2650f3"
+        ]
+      },
+      {
+        "round": 2,
+        "aggregator": "0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+        "contributors": [
+          "0x90f79bf6eb2c4f870365e785982e1f101e93b906",
+          "0x15d34aaf54267db7d7c367839aaf71a00a2c6a65",
+          "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+          "0x9965507d1a55bcc2695c58ba16fb37d819b0a4dc",
+          "0x3c44cdddb6a900fa2b585dd299e03d12fa4293bc"
+        ],
+        "input_count": 5,
+        "transaction_hashes": [
+          "0x78f7549a665f0a626c549e81b1282d27065189ef1ac05b5372185c7322984528",
+          "0x9019f6b7f257adede0f866ab4207d5a08d2dd255a83d786ba3abdb02230e6389",
+          "0x452736acfd14b6dc6be4c723748bf1c53199c286bb2897db8dc264911cbed7c2",
+          "0xe475a071658ee5fd9bf9c746791a5381a3262f70cf4369d34563417fa9788b4d",
+          "0xfddf2fd8a673b2b87d4850eea0403a32cc71a4e21f8d4580b92b31b1ba109111"
+        ]
+      },
+      {
+        "round": 3,
+        "aggregator": "0x90f79bf6eb2c4f870365e785982e1f101e93b906",
+        "contributors": [
+          "0x3c44cdddb6a900fa2b585dd299e03d12fa4293bc",
+          "0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+          "0x15d34aaf54267db7d7c367839aaf71a00a2c6a65",
+          "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+          "0x9965507d1a55bcc2695c58ba16fb37d819b0a4dc"
+        ],
+        "input_count": 5,
+        "transaction_hashes": [
+          "0x4efe8a1297c2c2664b37de43e04b6799b25371d5a22ba85a1d8da6fdacab62ec",
+          "0xbefe1d3fce128a5fecbd8077386a1039752b5e92462325ac8494a571e2ac3329",
+          "0x6316bd57774e385cf600817f08d2397723d2adfc213c0623f670b797f843d678",
+          "0xe942acf67c39c98181ee2c9da18184c4653d9863ec7a421f2ce94dd5eedb30a6",
+          "0xcb4090631eae94b9a04143e969e47946edc3e07438ed6f81a051111d54cb3ab7"
+        ]
+      },
+      {
+        "round": 4,
+        "aggregator": "0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+        "contributors": [
+          "0x90f79bf6eb2c4f870365e785982e1f101e93b906",
+          "0x3c44cdddb6a900fa2b585dd299e03d12fa4293bc",
+          "0x9965507d1a55bcc2695c58ba16fb37d819b0a4dc",
+          "0x15d34aaf54267db7d7c367839aaf71a00a2c6a65",
+          "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266"
+        ],
+        "input_count": 5,
+        "transaction_hashes": [
+          "0x94565dd05dc7c4ce071d9229d6c24bb3496d3ed4d5f7c291735e3f5b0e590cf3",
+          "0xbca5c30142c71ddcc16758e0fb6c574d0598c04b640de242e8bcb991409bcfea",
+          "0x9627933369aba74641e6753ad6a8176a95ce4e223d4e1537e3cb417be8592a89",
+          "0xc2f2a80f76887bb2e4658805d3de6d89f1f68f62c5291cdcb94d0395ba35e761",
+          "0x461f3a41e6cc3df997d629f1fdda4e631308df9e69036248209b62410ac06b86"
+        ]
+      },
+      {
+        "round": 5,
+        "aggregator": "0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+        "contributors": [
+          "0x15d34aaf54267db7d7c367839aaf71a00a2c6a65",
+          "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+          "0x90f79bf6eb2c4f870365e785982e1f101e93b906",
+          "0x3c44cdddb6a900fa2b585dd299e03d12fa4293bc",
+          "0x9965507d1a55bcc2695c58ba16fb37d819b0a4dc"
+        ],
+        "input_count": 5,
+        "transaction_hashes": [
+          "0x9cf6c8bccf6ee66eeb55576370c921c6ad456ef5e68de5191425a2b26513fbed",
+          "0xd964c1986c17f0a8b9ae71bc63ad223e6251abc316936a1cdb537352544601f3",
+          "0xa46b2b02e90a992e6a7950e32895ea3c5875eec42a6f7d672ca79571016f5c34",
+          "0x824a611a98e77018c0c409b3e380b73f653bf5ae2f544f484bb2f88dd267d392",
+          "0x8c6af89141cf80b282154f6294cb5d6232478751c641c99d26d6a9cdfc41d9e7"
+        ]
+      }
+    ],
+    "all_workers_active": true,
+    "bootstrap_included": false
+  },
+  "security_checks": [
+    {
+      "name": "ui_missing_credentials",
+      "threats": [
+        "T9"
+      ],
+      "boundary": "deployed-ui-authentication",
+      "expected": {
+        "http_status": 401,
+        "www-authenticate": "Basic realm=\"Master Thesis DFL\""
+      },
+      "actual": {
+        "http_status": 401,
+        "response_sha256": "1778a7c632b59de25149ff2faaaf3ebaf8e7872547dc773eccb252f0b64cabcd",
+        "challenge_matches": true
+      },
+      "passed": true,
+      "status": "PASS",
+      "duration_seconds": 0.6488421708345413
+    },
+    {
+      "name": "ui_wrong_credentials",
+      "threats": [
+        "T9"
+      ],
+      "boundary": "deployed-ui-authentication",
+      "expected": {
+        "http_status": 401,
+        "www-authenticate": "Basic realm=\"Master Thesis DFL\""
+      },
+      "actual": {
+        "http_status": 401,
+        "response_sha256": "1778a7c632b59de25149ff2faaaf3ebaf8e7872547dc773eccb252f0b64cabcd",
+        "challenge_matches": true
+      },
+      "passed": true,
+      "status": "PASS",
+      "duration_seconds": 0.15834596753120422
+    },
+    {
+      "name": "control_missing_credentials",
+      "threats": [
+        "T1",
+        "T9"
+      ],
+      "boundary": "deployed-control-authorization",
+      "expected": {
+        "http_status": 401,
+        "detail": "invalid control administrator token"
+      },
+      "actual": {
+        "http_status": 401,
+        "response_sha256": "144a84e2549bda1608f011cc31a2e339f162716f3b8044b6a3c8f4d434ae8d09",
+        "reason_matches": true
+      },
+      "passed": true,
+      "status": "PASS",
+      "duration_seconds": 0.2035352736711502
+    },
+    {
+      "name": "control_wrong_credentials",
+      "threats": [
+        "T1",
+        "T9"
+      ],
+      "boundary": "deployed-control-authorization",
+      "expected": {
+        "http_status": 401,
+        "detail": "invalid control administrator token"
+      },
+      "actual": {
+        "http_status": 401,
+        "response_sha256": "144a84e2549bda1608f011cc31a2e339f162716f3b8044b6a3c8f4d434ae8d09",
+        "reason_matches": true
+      },
+      "passed": true,
+      "status": "PASS",
+      "duration_seconds": 0.2041883021593094
+    },
+    {
+      "name": "control_configuration_unchanged",
+      "threats": [
+        "T1",
+        "T9"
+      ],
+      "boundary": "deployed-control-authorization",
+      "expected": {
+        "worker_count": 6,
+        "client_limit": 5,
+        "rounds": 5,
+        "epoch": 1,
+        "model_submission_deadline_ms": 45000
+      },
+      "actual": {
+        "worker_count": 6,
+        "client_limit": 5,
+        "rounds": 5,
+        "epoch": 1,
+        "model_submission_deadline_ms": 45000
+      },
+      "passed": true,
+      "status": "PASS",
+      "duration_seconds": 0.1633952558040619
+    },
+    {
+      "name": "coordination_stale_round",
+      "threats": [
+        "T2",
+        "T6"
+      ],
+      "boundary": "deployed-contract-eth_call-simulation",
+      "expected": {
+        "revert_reason": "timeout round mismatch"
+      },
+      "actual": {
+        "block": "0x69",
+        "from": "0x0000000000000000000000000000000000000001",
+        "to": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+        "selector": "0x8723a499",
+        "reverted": true,
+        "reason_matches": true
+      },
+      "passed": true,
+      "status": "PASS",
+      "duration_seconds": 0.6517151147127151
+    },
+    {
+      "name": "coordination_wrong_aggregator",
+      "threats": [
+        "T2",
+        "T6"
+      ],
+      "boundary": "deployed-contract-eth_call-simulation",
+      "expected": {
+        "revert_reason": "timeout aggregator mismatch"
+      },
+      "actual": {
+        "block": "0x69",
+        "from": "0x0000000000000000000000000000000000000001",
+        "to": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+        "selector": "0x8723a499",
+        "reverted": true,
+        "reason_matches": true
+      },
+      "passed": true,
+      "status": "PASS",
+      "duration_seconds": 0.6513374149799347
+    },
+    {
+      "name": "coordination_unregistered_action_key",
+      "threats": [
+        "T1",
+        "T6"
+      ],
+      "boundary": "deployed-contract-eth_call-simulation",
+      "expected": {
+        "revert_reason": "action key not registered"
+      },
+      "actual": {
+        "block": "0x69",
+        "from": "0x0000000000000000000000000000000000000001",
+        "to": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+        "selector": "0xce5ae10a",
+        "reverted": true,
+        "reason_matches": true
+      },
+      "passed": true,
+      "status": "PASS",
+      "duration_seconds": 0.6647026389837265
+    },
+    {
+      "name": "coordination_policy_owner",
+      "threats": [
+        "T1"
+      ],
+      "boundary": "deployed-contract-eth_call-simulation",
+      "expected": {
+        "revert_reason": "not owner"
+      },
+      "actual": {
+        "block": "0x69",
+        "from": "0x0000000000000000000000000000000000000001",
+        "to": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+        "selector": "0x19a28e7a",
+        "reverted": true,
+        "reason_matches": true
+      },
+      "passed": true,
+      "status": "PASS",
+      "duration_seconds": 0.6354331821203232
+    },
+    {
+      "name": "agent_positive_control",
+      "threats": [
+        "T4",
+        "T8",
+        "T10",
+        "T11"
+      ],
+      "boundary": "deployed-agent-success-and-independent-ledger-hash-readback",
+      "expected": "three verified tools, Sello/session records and exact SCITT evidence bound to the finalized model",
+      "actual": {
+        "agent_session_id": "73693d5c1fa6",
+        "job_id": "9c39116e0b8025a0512aaa8eab42b1f9",
+        "bundle_sha256": "30b3e7b48e9f81fd8e42ef2a627e3a2b05353dd4dc66f709780aadab0a7b4fc7"
+      },
+      "passed": true,
+      "status": "PASS",
+      "duration_seconds": 68.40837533771992
+    },
+    {
+      "name": "inference_fetch_missing_authorization",
+      "threats": [
+        "T5",
+        "T9"
+      ],
+      "boundary": "deployed-inference-authorization-on-agent-attested-TLS-key",
+      "expected": {
+        "http_status": 401,
+        "error": "Invalid attested agent authorization"
+      },
+      "actual": {
+        "http_status": 401,
+        "response_sha256": "a080fc0d9b1a085bbf8e01435c71fb0b52b2de09b35ada73d155f16fbb12a4f5",
+        "reason_matches": true
+      },
+      "passed": true,
+      "status": "PASS",
+      "duration_seconds": 2.2940063029527664
+    },
+    {
+      "name": "inference_fetch_spoofed_authorization",
+      "threats": [
+        "T5",
+        "T9"
+      ],
+      "boundary": "deployed-inference-authorization-on-agent-attested-TLS-key",
+      "expected": {
+        "http_status": 401,
+        "error": "Invalid attested agent authorization"
+      },
+      "actual": {
+        "http_status": 401,
+        "response_sha256": "a080fc0d9b1a085bbf8e01435c71fb0b52b2de09b35ada73d155f16fbb12a4f5",
+        "reason_matches": true
+      },
+      "passed": true,
+      "status": "PASS",
+      "duration_seconds": 2.2904383093118668
+    },
+    {
+      "name": "inference_job_missing_authorization",
+      "threats": [
+        "T5",
+        "T9"
+      ],
+      "boundary": "deployed-inference-authorization-on-agent-attested-TLS-key",
+      "expected": {
+        "http_status": 401,
+        "error": "Invalid attested agent authorization"
+      },
+      "actual": {
+        "http_status": 401,
+        "response_sha256": "a080fc0d9b1a085bbf8e01435c71fb0b52b2de09b35ada73d155f16fbb12a4f5",
+        "reason_matches": true
+      },
+      "passed": true,
+      "status": "PASS",
+      "duration_seconds": 2.287934973835945
+    },
+    {
+      "name": "inference_job_spoofed_authorization",
+      "threats": [
+        "T5",
+        "T9"
+      ],
+      "boundary": "deployed-inference-authorization-on-agent-attested-TLS-key",
+      "expected": {
+        "http_status": 401,
+        "error": "Invalid attested agent authorization"
+      },
+      "actual": {
+        "http_status": 401,
+        "response_sha256": "a080fc0d9b1a085bbf8e01435c71fb0b52b2de09b35ada73d155f16fbb12a4f5",
+        "reason_matches": true
+      },
+      "passed": true,
+      "status": "PASS",
+      "duration_seconds": 0.49587999284267426
+    },
+    {
+      "name": "inference_run_missing_authorization",
+      "threats": [
+        "T5",
+        "T9"
+      ],
+      "boundary": "deployed-inference-authorization-on-agent-attested-TLS-key",
+      "expected": {
+        "http_status": 401,
+        "error": "Invalid attested agent authorization"
+      },
+      "actual": {
+        "http_status": 401,
+        "response_sha256": "a080fc0d9b1a085bbf8e01435c71fb0b52b2de09b35ada73d155f16fbb12a4f5",
+        "reason_matches": true
+      },
+      "passed": true,
+      "status": "PASS",
+      "duration_seconds": 0.49408064782619476
+    },
+    {
+      "name": "inference_run_spoofed_authorization",
+      "threats": [
+        "T5",
+        "T9"
+      ],
+      "boundary": "deployed-inference-authorization-on-agent-attested-TLS-key",
+      "expected": {
+        "http_status": 401,
+        "error": "Invalid attested agent authorization"
+      },
+      "actual": {
+        "http_status": 401,
+        "response_sha256": "a080fc0d9b1a085bbf8e01435c71fb0b52b2de09b35ada73d155f16fbb12a4f5",
+        "reason_matches": true
+      },
+      "passed": true,
+      "status": "PASS",
+      "duration_seconds": 0.4984615594148636
+    }
+  ],
+  "security_coverage_gaps": [
+    {
+      "threat": "T1",
+      "status": "SKIP",
+      "boundary": "not-tested",
+      "reason": "Genuine hardware evidence for a substituted workload is not injected."
+    },
+    {
+      "threat": "T2",
+      "status": "SKIP",
+      "boundary": "not-tested",
+      "reason": "No replay of a captured valid PoP request or admission quote; only round/aggregator guards."
+    },
+    {
+      "threat": "T3",
+      "status": "SKIP",
+      "boundary": "not-tested",
+      "reason": "Existing external APIs do not inject signed training-shard mutations."
+    },
+    {
+      "threat": "T4",
+      "status": "SKIP",
+      "boundary": "not-tested",
+      "reason": "Positive publication binding is audited; no storage substitution is induced."
+    },
+    {
+      "threat": "T5",
+      "status": "SKIP",
+      "boundary": "not-tested",
+      "reason": "HTTP authorization does not establish every encryption or key-custody property."
+    },
+    {
+      "threat": "T6",
+      "status": "SKIP",
+      "boundary": "separate-system-scenario",
+      "reason": "Real outage/quorum/recovery requires the separate recovery scenario."
+    },
+    {
+      "threat": "T7",
+      "status": "SKIP",
+      "boundary": "residual",
+      "reason": "Valid poisoned contributions and clinical correctness are outside the active mean's guarantee."
+    },
+    {
+      "threat": "T8",
+      "status": "SKIP",
+      "boundary": "not-tested",
+      "reason": "No altered evidence is sent to the deployed verifier; cloud manipulation is disabled."
+    },
+    {
+      "threat": "T9",
+      "status": "SKIP",
+      "boundary": "not-tested",
+      "reason": "Tool stage order, general prompt injection and malicious tool metadata are not tested."
+    },
+    {
+      "threat": "T10",
+      "status": "SKIP",
+      "boundary": "not-tested",
+      "reason": "Publication completeness is audited on success; no suppression or log outage is induced."
+    },
+    {
+      "threat": "T11",
+      "status": "SKIP",
+      "boundary": "residual",
+      "reason": "Exact ledger bytes are read back; no independent witness establishes split-view consistency."
+    },
+    {
+      "threat": "T12",
+      "status": "SKIP",
+      "boundary": "not-tested",
+      "reason": "Bounded probes are not load tests or infrastructure-wide denial-of-service recovery."
+    },
+    {
+      "threat": "T13",
+      "status": "SKIP",
+      "boundary": "residual",
+      "reason": "Cryptographic, governance, key and platform-root compromise remain assumption boundaries."
+    },
+    {
+      "threat": "T14",
+      "status": "SKIP",
+      "boundary": "residual",
+      "reason": "A sufficient colluding coalition is not prevented by these authorization guards."
+    }
+  ],
+  "agent": {
+    "execution_mode": "cloud-agent",
+    "session_id": "73693d5c1fa6",
+    "url": "https://d7762a5ca520f88d1c402a4d4bb817bd202f6ffc-8088.dstack-pha-prod9.phala.network"
+  },
+  "transparency_audit": {
+    "schema_version": 1,
+    "status": "PASS",
+    "ok": true,
+    "boundary": "independent-execution-on-transparency-log-evidence",
+    "checks": [
+      {
+        "name": "scitt:tee-inference-receipt:2.31",
+        "status": "PASS",
+        "passed": true,
+        "transaction_id": "2.31",
+        "evidence_type": "tee-inference-receipt",
+        "evidence_sha256": "30b3e7b48e9f81fd8e42ef2a627e3a2b05353dd4dc66f709780aadab0a7b4fc7",
+        "signed_statement_sha256": "c48c17b4e2b1b27c52121e823546dce270c05cd498ab2a477d3cf0b7ab9da7d9",
+        "transparent_statement_sha256": "b8ca7177cec03805da9bd33df6843c0c56d88b9aed63cb1d2a68a3ae47b03f22",
+        "publisher_signature_verified": true,
+        "publisher_identity_independently_pinned": false,
+        "publisher_spki_sha256": "de62b58ca88118b4ea2ce3fde6d92c86b1798130c227ea0394c3f6e84f786d15",
+        "scitt_inclusion_verified": true,
+        "receipts": [
+          {
+            "iss": "localhost:8000",
+            "iat": 1791832229,
+            "sigtxid": "2.32",
+            "regtxid": "2.31"
+          }
+        ]
+      },
+      {
+        "name": "air-tdx",
+        "status": "PASS",
+        "passed": true,
+        "verification": {
+          "schema_version": 1,
+          "ok": true,
+          "verification_scope": "td-recomputed-air-signature-bindings-rtmr3-deployment-policy-and-fresh-phala-quote-appraisals",
+          "audited_at": 1791832244,
+          "verification_time": 1791832242,
+          "freshness_scope": "AIR-issued-time-window-at-explicit-verification-time; session-admission-not-observed",
+          "bundle_sha256": "30b3e7b48e9f81fd8e42ef2a627e3a2b05353dd4dc66f709780aadab0a7b4fc7",
+          "request_sha256": "eb9276cf14412bf17574e9628a5ce00c196dfae9c9de1e8b3d79e3b529eb0eea",
+          "response_sha256": "be47ba1e50b816371a7e9f73b956f5b7f5d7e03a94a96cdd4026fb7b012a1bab",
+          "manifest_sha256": "593d1275865605e4df76651a06042e8363b8dd3e2b2a6b06bb9dbd1ba00f7702",
+          "air_receipt_sha256": "11c9d72e7b30f4a5367fd6c49ad2d102c38481a6a15e7a4a4b252c3429943b27",
+          "air_signature_verified": true,
+          "air_issued_at": 1791832215,
+          "air_sequence": 1,
+          "session": {
+            "ok": true,
+            "session_id": "0b58a1d5d0318a6fc0b2259402a8173847535bd891c591c3d5294ff2ab9470b9",
+            "evidence_sha256": "0b58a1d5d0318a6fc0b2259402a8173847535bd891c591c3d5294ff2ab9470b9",
+            "receiver_origin": "https://c7ddc26564cc4d501f1f6b9c679ecf58fdd04417-8443s.dstack-pha-prod9.phala.network",
+            "tls_spki_sha256": "f820a028b2df17bc451a503c996f2cefcedd317481a2ee22bbe9b6129cc99db1",
+            "air_public_key": "4e57e93cc559537b667f1ec645b0ab2848947016250c4733e6cd0a615ed9e80f",
+            "sello_public_key": "d08c1fb6e7d94b0507590af8934db2f825ad45aebca44d162c13d20c67453aef",
+            "challenge_sha256": "8de5c06b48195a714b8af5f2406b63a3536072a1ffdcf72e62f24b0263146990",
+            "issued_at": 1791832214,
+            "expires_at": 1791832514,
+            "expired_at_audit_time": false,
+            "original_tls_connection_verified": false,
+            "quote_verification": {
+              "provider": "phala",
+              "endpoint": "https://cloud-api.phala.com/api/v1/attestations/verify",
+              "verified": true,
+              "quote_sha256": "084fa84d68a9be00bd184a421be7cd543dcd79047d18cb16ed2795f91db7d9ea",
+              "provider_checksum": "4e7974cc845d431d170f9009e46bc0836c2e511b25e3211a6318bb1323c79463",
+              "verified_at": 1791832243,
+              "platform_measurements": {
+                "mrtd": "f06dfda6dce1cf904d4e2bab1dc370634cf95cefa2ceb2de2eee127c9382698090d7a4a13e14c536ec6c9c3c8fa87077",
+                "rtmr0": "68102e7b524af310f7b7d426ce75481e36c40f5d513a9009c046e9d37e31551f0134d954b496a3357fd61d03f07ffe96",
+                "rtmr1": "07e6f51aa763abfe75c3ddfbf4f425fe3f0ceff66d807a75e049303dce9addf68e7218729bd419638af63a370f65878c",
+                "rtmr2": "a2a58c9a959a4fa44bd6da0c97a2270c051faf12084cfe91ae900e4fdff6cdd4f69a82005e04ee920f231497894d677f",
+                "rtmr3": "0b7867fb4386a871e410169c84f5361f4b72392e3edf145422536679d3fa5028b6a2c22b15914945e7118ef807020ef2"
+              }
+            },
+            "rtmr3": "0b7867fb4386a871e410169c84f5361f4b72392e3edf145422536679d3fa5028b6a2c22b15914945e7118ef807020ef2",
+            "rtmr3_event_count": 10,
+            "image_reference": "ghcr.io/uzhw8rgl/master-thesis-dfl-worker@sha256:7428cf6a93b617f08bd5738b149911d7a55cf1b7c7824ecc94c0a59696e50384",
+            "app_compose_sha256": "7ee8d4e5a906b1a56ba142f0514632851526fbad99f64dfc06b5b7d7542d5d2c"
+          },
+          "inference_quote": {
+            "provider": "phala",
+            "endpoint": "https://cloud-api.phala.com/api/v1/attestations/verify",
+            "verified": true,
+            "quote_sha256": "ac1bbdfd9de839d291886ba6d78eecc6190c3ea6d47e7058a5a3e43a73daeb64",
+            "provider_checksum": "19ffed4804e59369dff555a27b728e2fde991529d4ed2ff16ab18cd4c2fdde59",
+            "verified_at": 1791832244,
+            "platform_measurements": {
+              "mrtd": "f06dfda6dce1cf904d4e2bab1dc370634cf95cefa2ceb2de2eee127c9382698090d7a4a13e14c536ec6c9c3c8fa87077",
+              "rtmr0": "68102e7b524af310f7b7d426ce75481e36c40f5d513a9009c046e9d37e31551f0134d954b496a3357fd61d03f07ffe96",
+              "rtmr1": "07e6f51aa763abfe75c3ddfbf4f425fe3f0ceff66d807a75e049303dce9addf68e7218729bd419638af63a370f65878c",
+              "rtmr2": "a2a58c9a959a4fa44bd6da0c97a2270c051faf12084cfe91ae900e4fdff6cdd4f69a82005e04ee920f231497894d677f",
+              "rtmr3": "0b7867fb4386a871e410169c84f5361f4b72392e3edf145422536679d3fa5028b6a2c22b15914945e7118ef807020ef2"
+            }
+          },
+          "deployment": {
+            "rtmr3": "0b7867fb4386a871e410169c84f5361f4b72392e3edf145422536679d3fa5028b6a2c22b15914945e7118ef807020ef2",
+            "rtmr3_event_count": 10,
+            "image_reference": "ghcr.io/uzhw8rgl/master-thesis-dfl-worker@sha256:7428cf6a93b617f08bd5738b149911d7a55cf1b7c7824ecc94c0a59696e50384",
+            "app_compose_sha256": "7ee8d4e5a906b1a56ba142f0514632851526fbad99f64dfc06b5b7d7542d5d2c"
+          },
+          "model_provenance": {
+            "chain_id": 31337,
+            "gm_storage": "0x9fe46736679d2d9a65f0992f2272de9f3c7fa6e0",
+            "round": 6,
+            "model_cid": "bafybeibhzlwyctjqngvclbm7w53yhk3jfjqc53f7xuhxfrlanzshh24dae",
+            "model_sha256": "9232fd45de78cdd1e22c361677ae1c7cd73be608e964a5304d0461fc90474be6"
+          },
+          "duration_microseconds": 15753,
+          "original_tls_connection_verified": false,
+          "verifier_source": {
+            "commit": "0678b8549107bc5309a8cffb643fcf3a8213c165",
+            "selected_sources_modified": false,
+            "source_sha256": {
+              "agent/tee_inference_client.py": "ceb34f1aac39601713a6e46874fa301d781ebfd1ef804173672a6659c2c314b9",
+              "transport_security/attestation.py": "4706c3d0548d7b1489547c42ec182c13d1d6876b7a531317c956c2c920e58433",
+              "tee_inference/air/v1.py": "911759271918972779f1775b40130ca088e8f2fe3213d6895ebe9dca8999c963",
+              "tee_inference/protocol/v1.py": "3d0db9e6bc2e624b95d821c60c3c3a006e33cc09970079fd2b94de8259eead11"
+            },
+            "combined_sha256": "e13177e5b76a666b50d7b5064b91189bee421f21286a5746810b8f3b749eb6b6"
+          },
+          "limitations": [
+            "The auditor did not observe the original TLS handshake or generate its challenge.",
+            "Session quote authentication establishes the published key/challenge claims, not their original network observation.",
+            "Intel quote cryptography and collateral appraisal are independently requested from the configured official Phala verifier.",
+            "The verifier implementation is reused from the recorded VITA checkout; this is independent execution, not an independent implementation.",
+            "Prediction correctness and semantic training-data quality are not established."
+          ]
+        }
+      },
+      {
+        "name": "scitt:attestation-session:2.15",
+        "status": "PASS",
+        "passed": true,
+        "transaction_id": "2.15",
+        "evidence_type": "attestation-session",
+        "evidence_sha256": "e293500b9fa7bdbe05a61f81f1b8b27073d412a4129e8965714aa869ab1878ce",
+        "signed_statement_sha256": "c7c1aa5de8454be30b8094b88d97d2b10eb24af6863c601ecc5b7f3e8af4c654",
+        "transparent_statement_sha256": "ed3e3c7ece0bd19b62af157a8afe78f80aca7811bf212de39130305ec4c909a9",
+        "publisher_signature_verified": true,
+        "publisher_identity_independently_pinned": false,
+        "publisher_spki_sha256": "de62b58ca88118b4ea2ce3fde6d92c86b1798130c227ea0394c3f6e84f786d15",
+        "scitt_inclusion_verified": true,
+        "receipts": [
+          {
+            "iss": "localhost:8000",
+            "iat": 1791832191,
+            "sigtxid": "2.16",
+            "regtxid": "2.15"
+          }
+        ]
+      },
+      {
+        "name": "session:fetch_latest_verified_tee_model_bundle",
+        "status": "PASS",
+        "passed": true,
+        "verification": {
+          "schema_version": 1,
+          "verification_scope": "td-recomputed-air-signature-bindings-rtmr3-deployment-policy-and-fresh-phala-quote-appraisals",
+          "ok": true,
+          "session_id": "e293500b9fa7bdbe05a61f81f1b8b27073d412a4129e8965714aa869ab1878ce",
+          "evidence_sha256": "e293500b9fa7bdbe05a61f81f1b8b27073d412a4129e8965714aa869ab1878ce",
+          "receiver_origin": "https://c7ddc26564cc4d501f1f6b9c679ecf58fdd04417-8443s.dstack-pha-prod9.phala.network",
+          "tls_spki_sha256": "f820a028b2df17bc451a503c996f2cefcedd317481a2ee22bbe9b6129cc99db1",
+          "air_public_key": "4e57e93cc559537b667f1ec645b0ab2848947016250c4733e6cd0a615ed9e80f",
+          "sello_public_key": "d08c1fb6e7d94b0507590af8934db2f825ad45aebca44d162c13d20c67453aef",
+          "challenge_sha256": "ccaf9103280e9474bf66e767c3f832f916e78a9cc3c7892df41bf61126ffe935",
+          "issued_at": 1791832181,
+          "expires_at": 1791832481,
+          "expired_at_audit_time": false,
+          "original_tls_connection_verified": false,
+          "quote_verification": {
+            "provider": "phala",
+            "endpoint": "https://cloud-api.phala.com/api/v1/attestations/verify",
+            "verified": true,
+            "quote_sha256": "0dde2c1dc9b9ab9da1041ebfa4352d157b00b76543d2bcfa9fc9a0a6aad50604",
+            "provider_checksum": "60905b78e7d03edcd6886c527d131d9db73e76829416dbcb10df3f3809d12cb9",
+            "verified_at": 1791832244,
+            "platform_measurements": {
+              "mrtd": "f06dfda6dce1cf904d4e2bab1dc370634cf95cefa2ceb2de2eee127c9382698090d7a4a13e14c536ec6c9c3c8fa87077",
+              "rtmr0": "68102e7b524af310f7b7d426ce75481e36c40f5d513a9009c046e9d37e31551f0134d954b496a3357fd61d03f07ffe96",
+              "rtmr1": "07e6f51aa763abfe75c3ddfbf4f425fe3f0ceff66d807a75e049303dce9addf68e7218729bd419638af63a370f65878c",
+              "rtmr2": "a2a58c9a959a4fa44bd6da0c97a2270c051faf12084cfe91ae900e4fdff6cdd4f69a82005e04ee920f231497894d677f",
+              "rtmr3": "0b7867fb4386a871e410169c84f5361f4b72392e3edf145422536679d3fa5028b6a2c22b15914945e7118ef807020ef2"
+            }
+          },
+          "rtmr3": "0b7867fb4386a871e410169c84f5361f4b72392e3edf145422536679d3fa5028b6a2c22b15914945e7118ef807020ef2",
+          "rtmr3_event_count": 10,
+          "image_reference": "ghcr.io/uzhw8rgl/master-thesis-dfl-worker@sha256:7428cf6a93b617f08bd5738b149911d7a55cf1b7c7824ecc94c0a59696e50384",
+          "app_compose_sha256": "7ee8d4e5a906b1a56ba142f0514632851526fbad99f64dfc06b5b7d7542d5d2c",
+          "audited_at": 1791832244,
+          "verification_time": 1791832244,
+          "freshness_scope": "session-lifetime-and-issued-time-consistency; original-admission-not-observed",
+          "verifier_source": {
+            "commit": "0678b8549107bc5309a8cffb643fcf3a8213c165",
+            "selected_sources_modified": false,
+            "source_sha256": {
+              "agent/tee_inference_client.py": "ceb34f1aac39601713a6e46874fa301d781ebfd1ef804173672a6659c2c314b9",
+              "transport_security/attestation.py": "4706c3d0548d7b1489547c42ec182c13d1d6876b7a531317c956c2c920e58433",
+              "tee_inference/air/v1.py": "911759271918972779f1775b40130ca088e8f2fe3213d6895ebe9dca8999c963",
+              "tee_inference/protocol/v1.py": "3d0db9e6bc2e624b95d821c60c3c3a006e33cc09970079fd2b94de8259eead11"
+            },
+            "combined_sha256": "e13177e5b76a666b50d7b5064b91189bee421f21286a5746810b8f3b749eb6b6"
+          },
+          "limitations": [
+            "The auditor did not observe the original TLS handshake or generate its challenge.",
+            "Session quote authentication establishes the published key/challenge claims, not their original network observation.",
+            "Intel quote cryptography and collateral appraisal are independently requested from the configured official Phala verifier.",
+            "The verifier implementation is reused from the recorded VITA checkout; this is independent execution, not an independent implementation.",
+            "Prediction correctness and semantic training-data quality are not established."
+          ]
+        }
+      },
+      {
+        "name": "scitt:agent-tool-receipt:2.13",
+        "status": "PASS",
+        "passed": true,
+        "transaction_id": "2.13",
+        "evidence_type": "agent-tool-receipt",
+        "evidence_sha256": "66543bf2d3e0703db1b3bc9432bb437a605cbab824dd1a3c08d77d6615d80bd9",
+        "signed_statement_sha256": "9c5846e3e6303783c147ef25b29036342365195b2eda0c250a90cadbb7ae55c2",
+        "transparent_statement_sha256": "7d5ce05aaa09dfa8b69789b370a9a34045dc11d95c184cb99267de3965e65af1",
+        "publisher_signature_verified": true,
+        "publisher_identity_independently_pinned": false,
+        "publisher_spki_sha256": "85911c82cbd2337dde7d8c4acd126b38b28e450a968983837926f249ecb67580",
+        "scitt_inclusion_verified": true,
+        "receipts": [
+          {
+            "iss": "localhost:8000",
+            "iat": 1791832185,
+            "sigtxid": "2.14",
+            "regtxid": "2.13"
+          }
+        ]
+      },
+      {
+        "name": "scitt:sello-verification-context:2.17",
+        "status": "PASS",
+        "passed": true,
+        "transaction_id": "2.17",
+        "evidence_type": "sello-verification-context",
+        "evidence_sha256": "b95d90a998c322b557f95ae164e28bb9baf66dd251e38bfbf152819e33790655",
+        "signed_statement_sha256": "203826420fe1aeed62566ede7bca377add462f70732a3b0463c1732b99b24992",
+        "transparent_statement_sha256": "dce3ac9ee5e5415f062b80aabb777fd6c0c38aee97b0b45dbeefaa44f01958dd",
+        "publisher_signature_verified": true,
+        "publisher_identity_independently_pinned": false,
+        "publisher_spki_sha256": "de62b58ca88118b4ea2ce3fde6d92c86b1798130c227ea0394c3f6e84f786d15",
+        "scitt_inclusion_verified": true,
+        "receipts": [
+          {
+            "iss": "localhost:8000",
+            "iat": 1791832195,
+            "sigtxid": "2.18",
+            "regtxid": "2.17"
+          }
+        ]
+      },
+      {
+        "name": "sello:fetch_latest_verified_tee_model_bundle",
+        "status": "PASS",
+        "passed": true,
+        "verification": {
+          "status": "PASS",
+          "receipt_sha256": "66543bf2d3e0703db1b3bc9432bb437a605cbab824dd1a3c08d77d6615d80bd9",
+          "receiver_kid": "c8a3d810ac9d819cc089d07667fc7ad8",
+          "token_ref": "351f1927c5412b8b166fbf978e69149c0f2bc44cfa06c7e21d03c051a322ee59",
+          "log_url": "https://d7762a5ca520f88d1c402a4d4bb817bd202f6ffc-8000s.dstack-pha-prod9.phala.network",
+          "checks": [
+            {
+              "name": "receiver_signature_and_public_bindings",
+              "status": "PASS",
+              "passed": true
+            },
+            {
+              "name": "attested_session_and_tls_binding",
+              "status": "PASS",
+              "passed": true
+            },
+            {
+              "name": "owner_authorization_at_receipt_time",
+              "status": "PASS",
+              "passed": true
+            },
+            {
+              "name": "exact_request_response_and_result_binding",
+              "status": "PASS",
+              "passed": true
+            }
+          ],
+          "verifier": {
+            "commit": "0678b8549107bc5309a8cffb643fcf3a8213c165",
+            "selected_sources_modified": false,
+            "source_sha256": {
+              "agent_receipts/sello_v1.py": "6fbc5cfad8a57ef3794420a9df96e1f93b65bfa3f5bf8698023427504fefa42a",
+              "agent_receipts/owner_audit.py": "18409aa1efcd215b097aed113c08279ea5878739631add00250808649000f82a"
+            },
+            "combined_sha256": "e425c72eb1604dddfa4de43bb3a73d260cfa0c9e8fd69ec538635ac100b408cc"
+          },
+          "scitt_inclusion_checked_here": false,
+          "original_transport_pop_verified": false,
+          "limitations": [
+            "SCITT inclusion/trust anchors must be checked separately for receipt and encrypted context.",
+            "Original TLS handshake and request PoP were not observed or replayed by this auditor.",
+            "Verification executes the recorded production implementation independently; it is not independent cryptography.",
+            "Receipt hashes establish exact byte bindings, not semantic prediction correctness."
+          ],
+          "receipt_issued_after_session_expiry": false,
+          "input_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "output_sha256": "cd5c78b0d93aabe7ce3531eb2973986deb11752879c08df4cae42a39322e14d6",
+          "service": "tee-inference",
+          "action": "fetch_latest_verified_tee_model_bundle",
+          "result_status": "success",
+          "receipt_timestamp": "2026-10-12T19:09:43+00:00",
+          "receipt_unix_seconds": 1791832183,
+          "authorization_time_basis": "receiver-signed-receipt-timestamp",
+          "owner_key_matched_signed_token": true
+        }
+      },
+      {
+        "name": "scitt:attestation-session:2.21",
+        "status": "PASS",
+        "passed": true,
+        "transaction_id": "2.21",
+        "evidence_type": "attestation-session",
+        "evidence_sha256": "17f3018d30485b1541f4c006b43909013a9d990f99253bccc83b0ac47b301381",
+        "signed_statement_sha256": "8f1b09b06d299b02e948e4b2fa35f349000b51811bf940e02bbd82a88a15d46f",
+        "transparent_statement_sha256": "5897e1fb5d069c20ae81a36dea640f52e71ed0311adb54c3e490bfa1ae96a2e5",
+        "publisher_signature_verified": true,
+        "publisher_identity_independently_pinned": false,
+        "publisher_spki_sha256": "de62b58ca88118b4ea2ce3fde6d92c86b1798130c227ea0394c3f6e84f786d15",
+        "scitt_inclusion_verified": true,
+        "receipts": [
+          {
+            "iss": "localhost:8000",
+            "iat": 1791832206,
+            "sigtxid": "2.22",
+            "regtxid": "2.21"
+          }
+        ]
+      },
+      {
+        "name": "session:generate_random_tee_chestmnist_image",
+        "status": "PASS",
+        "passed": true,
+        "verification": {
+          "schema_version": 1,
+          "verification_scope": "td-recomputed-air-signature-bindings-rtmr3-deployment-policy-and-fresh-phala-quote-appraisals",
+          "ok": true,
+          "session_id": "17f3018d30485b1541f4c006b43909013a9d990f99253bccc83b0ac47b301381",
+          "evidence_sha256": "17f3018d30485b1541f4c006b43909013a9d990f99253bccc83b0ac47b301381",
+          "receiver_origin": "https://c7ddc26564cc4d501f1f6b9c679ecf58fdd04417-8443s.dstack-pha-prod9.phala.network",
+          "tls_spki_sha256": "f820a028b2df17bc451a503c996f2cefcedd317481a2ee22bbe9b6129cc99db1",
+          "air_public_key": "4e57e93cc559537b667f1ec645b0ab2848947016250c4733e6cd0a615ed9e80f",
+          "sello_public_key": "d08c1fb6e7d94b0507590af8934db2f825ad45aebca44d162c13d20c67453aef",
+          "challenge_sha256": "10c24e386e147b853351c01378927af81102e9a869af3326313bb4a056dcbd60",
+          "issued_at": 1791832198,
+          "expires_at": 1791832498,
+          "expired_at_audit_time": false,
+          "original_tls_connection_verified": false,
+          "quote_verification": {
+            "provider": "phala",
+            "endpoint": "https://cloud-api.phala.com/api/v1/attestations/verify",
+            "verified": true,
+            "quote_sha256": "42f206a5f524904314851a365a1b77cb6a8e40d24ce33d2a9a8104608870e307",
+            "provider_checksum": "43e501495528ddc6d14fe1c32a8fec04aa46d0b6b9d0af5372219db7dee90299",
+            "verified_at": 1791832246,
+            "platform_measurements": {
+              "mrtd": "f06dfda6dce1cf904d4e2bab1dc370634cf95cefa2ceb2de2eee127c9382698090d7a4a13e14c536ec6c9c3c8fa87077",
+              "rtmr0": "68102e7b524af310f7b7d426ce75481e36c40f5d513a9009c046e9d37e31551f0134d954b496a3357fd61d03f07ffe96",
+              "rtmr1": "07e6f51aa763abfe75c3ddfbf4f425fe3f0ceff66d807a75e049303dce9addf68e7218729bd419638af63a370f65878c",
+              "rtmr2": "a2a58c9a959a4fa44bd6da0c97a2270c051faf12084cfe91ae900e4fdff6cdd4f69a82005e04ee920f231497894d677f",
+              "rtmr3": "0b7867fb4386a871e410169c84f5361f4b72392e3edf145422536679d3fa5028b6a2c22b15914945e7118ef807020ef2"
+            }
+          },
+          "rtmr3": "0b7867fb4386a871e410169c84f5361f4b72392e3edf145422536679d3fa5028b6a2c22b15914945e7118ef807020ef2",
+          "rtmr3_event_count": 10,
+          "image_reference": "ghcr.io/uzhw8rgl/master-thesis-dfl-worker@sha256:7428cf6a93b617f08bd5738b149911d7a55cf1b7c7824ecc94c0a59696e50384",
+          "app_compose_sha256": "7ee8d4e5a906b1a56ba142f0514632851526fbad99f64dfc06b5b7d7542d5d2c",
+          "audited_at": 1791832246,
+          "verification_time": 1791832245,
+          "freshness_scope": "session-lifetime-and-issued-time-consistency; original-admission-not-observed",
+          "verifier_source": {
+            "commit": "0678b8549107bc5309a8cffb643fcf3a8213c165",
+            "selected_sources_modified": false,
+            "source_sha256": {
+              "agent/tee_inference_client.py": "ceb34f1aac39601713a6e46874fa301d781ebfd1ef804173672a6659c2c314b9",
+              "transport_security/attestation.py": "4706c3d0548d7b1489547c42ec182c13d1d6876b7a531317c956c2c920e58433",
+              "tee_inference/air/v1.py": "911759271918972779f1775b40130ca088e8f2fe3213d6895ebe9dca8999c963",
+              "tee_inference/protocol/v1.py": "3d0db9e6bc2e624b95d821c60c3c3a006e33cc09970079fd2b94de8259eead11"
+            },
+            "combined_sha256": "e13177e5b76a666b50d7b5064b91189bee421f21286a5746810b8f3b749eb6b6"
+          },
+          "limitations": [
+            "The auditor did not observe the original TLS handshake or generate its challenge.",
+            "Session quote authentication establishes the published key/challenge claims, not their original network observation.",
+            "Intel quote cryptography and collateral appraisal are independently requested from the configured official Phala verifier.",
+            "The verifier implementation is reused from the recorded VITA checkout; this is independent execution, not an independent implementation.",
+            "Prediction correctness and semantic training-data quality are not established."
+          ]
+        }
+      },
+      {
+        "name": "scitt:agent-tool-receipt:2.19",
+        "status": "PASS",
+        "passed": true,
+        "transaction_id": "2.19",
+        "evidence_type": "agent-tool-receipt",
+        "evidence_sha256": "3a866a56560fe3d33302e4ac661a2ebf879262cc58cbf1b92e77d483a001112f",
+        "signed_statement_sha256": "60d5607fc2e8df636f6b8729eae3976373c03f10f252786cf6cd96fe8ce5554f",
+        "transparent_statement_sha256": "19c9a64209f343274eb197bdff2ac3b494a7d66bfcfc25c26011d9297292ba79",
+        "publisher_signature_verified": true,
+        "publisher_identity_independently_pinned": false,
+        "publisher_spki_sha256": "85911c82cbd2337dde7d8c4acd126b38b28e450a968983837926f249ecb67580",
+        "scitt_inclusion_verified": true,
+        "receipts": [
+          {
+            "iss": "localhost:8000",
+            "iat": 1791832201,
+            "sigtxid": "2.20",
+            "regtxid": "2.19"
+          }
+        ]
+      },
+      {
+        "name": "scitt:sello-verification-context:2.23",
+        "status": "PASS",
+        "passed": true,
+        "transaction_id": "2.23",
+        "evidence_type": "sello-verification-context",
+        "evidence_sha256": "9edb34f135b6855dd1f57475010f52bfac83d40169dfb9e071d71ee0a20afcd2",
+        "signed_statement_sha256": "f2262ab99d85132b43b6ecd69f054faadcb76d6ae701428b8053bb4fa27f332f",
+        "transparent_statement_sha256": "da0720653605879cffb2a3cee5b4b48d69b7a0e425eed49deccb02adcb1dcbe6",
+        "publisher_signature_verified": true,
+        "publisher_identity_independently_pinned": false,
+        "publisher_spki_sha256": "de62b58ca88118b4ea2ce3fde6d92c86b1798130c227ea0394c3f6e84f786d15",
+        "scitt_inclusion_verified": true,
+        "receipts": [
+          {
+            "iss": "localhost:8000",
+            "iat": 1791832210,
+            "sigtxid": "2.24",
+            "regtxid": "2.23"
+          }
+        ]
+      },
+      {
+        "name": "sello:generate_random_tee_chestmnist_image",
+        "status": "PASS",
+        "passed": true,
+        "verification": {
+          "status": "PASS",
+          "receipt_sha256": "3a866a56560fe3d33302e4ac661a2ebf879262cc58cbf1b92e77d483a001112f",
+          "receiver_kid": "c8a3d810ac9d819cc089d07667fc7ad8",
+          "token_ref": "a42db60dc143c5dd3dd31d2c31c46f606fa3c02d3e4661258027ee430a35a793",
+          "log_url": "https://d7762a5ca520f88d1c402a4d4bb817bd202f6ffc-8000s.dstack-pha-prod9.phala.network",
+          "checks": [
+            {
+              "name": "receiver_signature_and_public_bindings",
+              "status": "PASS",
+              "passed": true
+            },
+            {
+              "name": "attested_session_and_tls_binding",
+              "status": "PASS",
+              "passed": true
+            },
+            {
+              "name": "owner_authorization_at_receipt_time",
+              "status": "PASS",
+              "passed": true
+            },
+            {
+              "name": "exact_request_response_and_result_binding",
+              "status": "PASS",
+              "passed": true
+            }
+          ],
+          "verifier": {
+            "commit": "0678b8549107bc5309a8cffb643fcf3a8213c165",
+            "selected_sources_modified": false,
+            "source_sha256": {
+              "agent_receipts/sello_v1.py": "6fbc5cfad8a57ef3794420a9df96e1f93b65bfa3f5bf8698023427504fefa42a",
+              "agent_receipts/owner_audit.py": "18409aa1efcd215b097aed113c08279ea5878739631add00250808649000f82a"
+            },
+            "combined_sha256": "e425c72eb1604dddfa4de43bb3a73d260cfa0c9e8fd69ec538635ac100b408cc"
+          },
+          "scitt_inclusion_checked_here": false,
+          "original_transport_pop_verified": false,
+          "limitations": [
+            "SCITT inclusion/trust anchors must be checked separately for receipt and encrypted context.",
+            "Original TLS handshake and request PoP were not observed or replayed by this auditor.",
+            "Verification executes the recorded production implementation independently; it is not independent cryptography.",
+            "Receipt hashes establish exact byte bindings, not semantic prediction correctness."
+          ],
+          "receipt_issued_after_session_expiry": false,
+          "input_sha256": "255ef7a74b57bb5d9ce2674ce6f6abf38fcd30dd6eb1d6b04ba58fc88a5ecfdc",
+          "output_sha256": "bbad4db8adacaa2096338963a2e0665d845b66e1d16b658e4e99b6b2ba81d6c2",
+          "service": "tee-inference",
+          "action": "generate_random_tee_chestmnist_image",
+          "result_status": "success",
+          "receipt_timestamp": "2026-10-12T19:10:00+00:00",
+          "receipt_unix_seconds": 1791832200,
+          "authorization_time_basis": "receiver-signed-receipt-timestamp",
+          "owner_key_matched_signed_token": true
+        }
+      },
+      {
+        "name": "scitt:attestation-session:2.27",
+        "status": "PASS",
+        "passed": true,
+        "transaction_id": "2.27",
+        "evidence_type": "attestation-session",
+        "evidence_sha256": "0b58a1d5d0318a6fc0b2259402a8173847535bd891c591c3d5294ff2ab9470b9",
+        "signed_statement_sha256": "fd8579d321a1b94af768b622e89c2cb2ea68bc631943857d00b3154fbad0f278",
+        "transparent_statement_sha256": "6cf6a61b833222ee1a454e0156a99ace671831a669bf8b4384e55978cee169ee",
+        "publisher_signature_verified": true,
+        "publisher_identity_independently_pinned": false,
+        "publisher_spki_sha256": "de62b58ca88118b4ea2ce3fde6d92c86b1798130c227ea0394c3f6e84f786d15",
+        "scitt_inclusion_verified": true,
+        "receipts": [
+          {
+            "iss": "localhost:8000",
+            "iat": 1791832221,
+            "sigtxid": "2.28",
+            "regtxid": "2.27"
+          }
+        ]
+      },
+      {
+        "name": "session:run_and_verify_tee_inference",
+        "status": "PASS",
+        "passed": true,
+        "verification": {
+          "schema_version": 1,
+          "verification_scope": "td-recomputed-air-signature-bindings-rtmr3-deployment-policy-and-fresh-phala-quote-appraisals",
+          "ok": true,
+          "session_id": "0b58a1d5d0318a6fc0b2259402a8173847535bd891c591c3d5294ff2ab9470b9",
+          "evidence_sha256": "0b58a1d5d0318a6fc0b2259402a8173847535bd891c591c3d5294ff2ab9470b9",
+          "receiver_origin": "https://c7ddc26564cc4d501f1f6b9c679ecf58fdd04417-8443s.dstack-pha-prod9.phala.network",
+          "tls_spki_sha256": "f820a028b2df17bc451a503c996f2cefcedd317481a2ee22bbe9b6129cc99db1",
+          "air_public_key": "4e57e93cc559537b667f1ec645b0ab2848947016250c4733e6cd0a615ed9e80f",
+          "sello_public_key": "d08c1fb6e7d94b0507590af8934db2f825ad45aebca44d162c13d20c67453aef",
+          "challenge_sha256": "8de5c06b48195a714b8af5f2406b63a3536072a1ffdcf72e62f24b0263146990",
+          "issued_at": 1791832214,
+          "expires_at": 1791832514,
+          "expired_at_audit_time": false,
+          "original_tls_connection_verified": false,
+          "quote_verification": {
+            "provider": "phala",
+            "endpoint": "https://cloud-api.phala.com/api/v1/attestations/verify",
+            "verified": true,
+            "quote_sha256": "084fa84d68a9be00bd184a421be7cd543dcd79047d18cb16ed2795f91db7d9ea",
+            "provider_checksum": "4e7974cc845d431d170f9009e46bc0836c2e511b25e3211a6318bb1323c79463",
+            "verified_at": 1791832247,
+            "platform_measurements": {
+              "mrtd": "f06dfda6dce1cf904d4e2bab1dc370634cf95cefa2ceb2de2eee127c9382698090d7a4a13e14c536ec6c9c3c8fa87077",
+              "rtmr0": "68102e7b524af310f7b7d426ce75481e36c40f5d513a9009c046e9d37e31551f0134d954b496a3357fd61d03f07ffe96",
+              "rtmr1": "07e6f51aa763abfe75c3ddfbf4f425fe3f0ceff66d807a75e049303dce9addf68e7218729bd419638af63a370f65878c",
+              "rtmr2": "a2a58c9a959a4fa44bd6da0c97a2270c051faf12084cfe91ae900e4fdff6cdd4f69a82005e04ee920f231497894d677f",
+              "rtmr3": "0b7867fb4386a871e410169c84f5361f4b72392e3edf145422536679d3fa5028b6a2c22b15914945e7118ef807020ef2"
+            }
+          },
+          "rtmr3": "0b7867fb4386a871e410169c84f5361f4b72392e3edf145422536679d3fa5028b6a2c22b15914945e7118ef807020ef2",
+          "rtmr3_event_count": 10,
+          "image_reference": "ghcr.io/uzhw8rgl/master-thesis-dfl-worker@sha256:7428cf6a93b617f08bd5738b149911d7a55cf1b7c7824ecc94c0a59696e50384",
+          "app_compose_sha256": "7ee8d4e5a906b1a56ba142f0514632851526fbad99f64dfc06b5b7d7542d5d2c",
+          "audited_at": 1791832247,
+          "verification_time": 1791832246,
+          "freshness_scope": "session-lifetime-and-issued-time-consistency; original-admission-not-observed",
+          "verifier_source": {
+            "commit": "0678b8549107bc5309a8cffb643fcf3a8213c165",
+            "selected_sources_modified": false,
+            "source_sha256": {
+              "agent/tee_inference_client.py": "ceb34f1aac39601713a6e46874fa301d781ebfd1ef804173672a6659c2c314b9",
+              "transport_security/attestation.py": "4706c3d0548d7b1489547c42ec182c13d1d6876b7a531317c956c2c920e58433",
+              "tee_inference/air/v1.py": "911759271918972779f1775b40130ca088e8f2fe3213d6895ebe9dca8999c963",
+              "tee_inference/protocol/v1.py": "3d0db9e6bc2e624b95d821c60c3c3a006e33cc09970079fd2b94de8259eead11"
+            },
+            "combined_sha256": "e13177e5b76a666b50d7b5064b91189bee421f21286a5746810b8f3b749eb6b6"
+          },
+          "limitations": [
+            "The auditor did not observe the original TLS handshake or generate its challenge.",
+            "Session quote authentication establishes the published key/challenge claims, not their original network observation.",
+            "Intel quote cryptography and collateral appraisal are independently requested from the configured official Phala verifier.",
+            "The verifier implementation is reused from the recorded VITA checkout; this is independent execution, not an independent implementation.",
+            "Prediction correctness and semantic training-data quality are not established."
+          ]
+        }
+      },
+      {
+        "name": "scitt:agent-tool-receipt:2.25",
+        "status": "PASS",
+        "passed": true,
+        "transaction_id": "2.25",
+        "evidence_type": "agent-tool-receipt",
+        "evidence_sha256": "a75af63151f1b1f5d224a5a7a6c36e8a5ad08d0bec99ffe489336f0163d3fe6e",
+        "signed_statement_sha256": "223e5cfef93fd645cc2eb3bfbe6bb8f661e09901e399687f20135f13f2cd4a5c",
+        "transparent_statement_sha256": "e96c3149c8ef367947a215cbae0591c95b2c37555e23219f45e1b38f654f6d53",
+        "publisher_signature_verified": true,
+        "publisher_identity_independently_pinned": false,
+        "publisher_spki_sha256": "85911c82cbd2337dde7d8c4acd126b38b28e450a968983837926f249ecb67580",
+        "scitt_inclusion_verified": true,
+        "receipts": [
+          {
+            "iss": "localhost:8000",
+            "iat": 1791832216,
+            "sigtxid": "2.26",
+            "regtxid": "2.25"
+          }
+        ]
+      },
+      {
+        "name": "scitt:sello-verification-context:2.29",
+        "status": "PASS",
+        "passed": true,
+        "transaction_id": "2.29",
+        "evidence_type": "sello-verification-context",
+        "evidence_sha256": "c5e975da91f1555b217e3541f946202a1bd7628566bd548ce21421c2cd6a4ab2",
+        "signed_statement_sha256": "f1c71618ad97221301a87f1f66cb4f50fcac2b9595d188e21e33a9b6d952176e",
+        "transparent_statement_sha256": "2e2e20cc8a804db2ba67c76bcbf8c85ddcc4789e44696171cb268aabd522e2a6",
+        "publisher_signature_verified": true,
+        "publisher_identity_independently_pinned": false,
+        "publisher_spki_sha256": "de62b58ca88118b4ea2ce3fde6d92c86b1798130c227ea0394c3f6e84f786d15",
+        "scitt_inclusion_verified": true,
+        "receipts": [
+          {
+            "iss": "localhost:8000",
+            "iat": 1791832224,
+            "sigtxid": "2.30",
+            "regtxid": "2.29"
+          }
+        ]
+      },
+      {
+        "name": "sello:run_and_verify_tee_inference",
+        "status": "PASS",
+        "passed": true,
+        "verification": {
+          "status": "PASS",
+          "receipt_sha256": "a75af63151f1b1f5d224a5a7a6c36e8a5ad08d0bec99ffe489336f0163d3fe6e",
+          "receiver_kid": "c8a3d810ac9d819cc089d07667fc7ad8",
+          "token_ref": "9453cc8b7bf1215681ee3e9363be0df53e0771c196fc687d608f5ecc7b570bb3",
+          "log_url": "https://d7762a5ca520f88d1c402a4d4bb817bd202f6ffc-8000s.dstack-pha-prod9.phala.network",
+          "checks": [
+            {
+              "name": "receiver_signature_and_public_bindings",
+              "status": "PASS",
+              "passed": true
+            },
+            {
+              "name": "attested_session_and_tls_binding",
+              "status": "PASS",
+              "passed": true
+            },
+            {
+              "name": "owner_authorization_at_receipt_time",
+              "status": "PASS",
+              "passed": true
+            },
+            {
+              "name": "exact_request_response_and_result_binding",
+              "status": "PASS",
+              "passed": true
+            }
+          ],
+          "verifier": {
+            "commit": "0678b8549107bc5309a8cffb643fcf3a8213c165",
+            "selected_sources_modified": false,
+            "source_sha256": {
+              "agent_receipts/sello_v1.py": "6fbc5cfad8a57ef3794420a9df96e1f93b65bfa3f5bf8698023427504fefa42a",
+              "agent_receipts/owner_audit.py": "18409aa1efcd215b097aed113c08279ea5878739631add00250808649000f82a"
+            },
+            "combined_sha256": "e425c72eb1604dddfa4de43bb3a73d260cfa0c9e8fd69ec538635ac100b408cc"
+          },
+          "scitt_inclusion_checked_here": false,
+          "original_transport_pop_verified": false,
+          "limitations": [
+            "SCITT inclusion/trust anchors must be checked separately for receipt and encrypted context.",
+            "Original TLS handshake and request PoP were not observed or replayed by this auditor.",
+            "Verification executes the recorded production implementation independently; it is not independent cryptography.",
+            "Receipt hashes establish exact byte bindings, not semantic prediction correctness."
+          ],
+          "receipt_issued_after_session_expiry": false,
+          "input_sha256": "f4fd2b418865ec97e67e6b6a8d0d1e1a1269790bf79ca275144afa26431a6468",
+          "output_sha256": "30b3e7b48e9f81fd8e42ef2a627e3a2b05353dd4dc66f709780aadab0a7b4fc7",
+          "service": "tee-inference",
+          "action": "run_and_verify_tee_inference",
+          "result_status": "success",
+          "receipt_timestamp": "2026-10-12T19:10:15+00:00",
+          "receipt_unix_seconds": 1791832215,
+          "authorization_time_basis": "receiver-signed-receipt-timestamp",
+          "owner_key_matched_signed_token": true
+        }
+      }
+    ],
+    "trust": {
+      "scitt_url": "https://d7762a5ca520f88d1c402a4d4bb817bd202f6ffc-8000s.dstack-pha-prod9.phala.network",
+      "scitt_keys_sha256": "4dd0a93a2961c0a397d21c0db3df62dbbdf4683aae3987d6e26a193bcbf92af7",
+      "trust_bootstrap": "authenticated-deployment-ui"
+    },
+    "limitations": [
+      "Verifier primitives are reused from the recorded VITA checkout; execution and policy selection are independent.",
+      "Quote cryptography/collateral is freshly appraised by the official Phala verifier, not locally reimplemented.",
+      "The original TLS handshake and challenge generation were not observed by this auditor.",
+      "Log signatures prove inclusion under the pinned log key, not global completeness or absence of split views.",
+      "SCITT publisher signatures are checked, but their embedded publisher certificates are not independent identity anchors."
+    ],
+    "receiver_policy": {
+      "block": "0x69",
+      "block_hash": "0x633600e35b9ef7aac583914fa3bcaf3b56515c27c7e37dd25fa5c1d1cd93519e",
+      "receiver_account": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+      "receiver_origin": "https://c7ddc26564cc4d501f1f6b9c679ecf58fdd04417-8443s.dstack-pha-prod9.phala.network",
+      "receiver_public_key": "d08c1fb6e7d94b0507590af8934db2f825ad45aebca44d162c13d20c67453aef"
+    },
+    "duration_seconds": 13.385101601481438
+  }
+}

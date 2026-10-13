@@ -176,7 +176,9 @@ def replay(path, policy_file, *, vita_repo, owner=False, trust_log_time=False):
             "receiver_origin": local["receiver_origin"],
             "token_issuer_public_key": policy["token_issuer_public_key"],
             "owner_subject": policy["owner_subject"],
-            "log_url": policy.get("scitt_service_url", policy["scitt_url"]),
+            # Sello tokens and receipt headers bind the public log endpoint.
+            # The log service's internal identity may use a different URL.
+            "log_url": policy["scitt_url"],
             "session_id": session_id,
             "tls_spki_sha256": session["tls_spki_sha256"],
             "session_issued_at": session["issued_at"],

@@ -1,0 +1,1689 @@
+{
+  "schema_version": 1,
+  "run_id": "a3766b9edfeb4797bca5b439914dafe6",
+  "scenario": "recovery",
+  "condition_id": "7d677ba3c7857470434432e1f2d41617339aa95d414839fcb16b9959627b4f24",
+  "condition": {
+    "scenario": "recovery",
+    "control_url": "https://d7762a5ca520f88d1c402a4d4bb817bd202f6ffc-8091.dstack-pha-prod9.phala.network",
+    "rpc_url": "https://d7762a5ca520f88d1c402a4d4bb817bd202f6ffc-8545.dstack-pha-prod9.phala.network",
+    "gm_storage_address": "0x9fE46736679d2D9a65F0992F2272dE9f3c7fa6e0",
+    "admin_token_env": "CONTROL_ADMIN_TOKEN",
+    "training": {
+      "worker_count": 6,
+      "client_limit": 5,
+      "rounds": 5,
+      "epoch": 1,
+      "model_submission_deadline_ms": 90000
+    },
+    "scenario_timeout_seconds": 3600,
+    "poll_seconds": 2,
+    "reset": false,
+    "allowed_clients": 2,
+    "zero_observation_seconds": 10,
+    "verify_inference": true,
+    "train_before_inference": true,
+    "verify_worker_participation": true,
+    "faults": {
+      "kind": "phala",
+      "api_key_env": "PHALA_CLOUD_API_KEY",
+      "transition_timeout": 300,
+      "timeout": 40,
+      "poll_interval": 2,
+      "verify_former_authority": true
+    },
+    "upload_gate": {
+      "kind": "control",
+      "timeout": 60
+    },
+    "inference": {
+      "mode": "cloud-agent",
+      "command": [
+        "/home/ramon/master/Master-Thesis/vita-fl-td/.venv/bin/python",
+        "-m",
+        "vita_fl_td.cloud_agent_bridge",
+        "--agent-url",
+        "https://d7762a5ca520f88d1c402a4d4bb817bd202f6ffc-8088.dstack-pha-prod9.phala.network",
+        "--scitt-url",
+        "https://d7762a5ca520f88d1c402a4d4bb817bd202f6ffc-8000s.dstack-pha-prod9.phala.network",
+        "--scitt-development",
+        "--audit-policy",
+        "/home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-20261012T185959Z/audit-policy.json",
+        "--vita-repo",
+        "/home/ramon/master/Master-Thesis/vita-fl"
+      ],
+      "expected_image_digest": "sha256:7428cf6a93b617f08bd5738b149911d7a55cf1b7c7824ecc94c0a59696e50384",
+      "require_dcap": true,
+      "timeout_seconds": 600,
+      "transparency_audit": true
+    },
+    "context": {
+      "environment": "phala",
+      "hardware_appraisal": "real-cloud-quotes-with-provider-appraisal",
+      "deployment_images": {
+        "agent_image": "ghcr.io/uzhw8rgl/master-thesis-agent@sha256:7c432d61d304156f4289974b5e50cde2e1035f4d0340b271bd15b15cf3618c08",
+        "control_api_image": "ghcr.io/uzhw8rgl/master-thesis-control-api@sha256:21210dfecf419c3f19d1a2ae1324a57ffc95f05416dd69a66b45bb397b0806c2",
+        "smart_contracts_image": "ghcr.io/uzhw8rgl/master-thesis-smart-contracts@sha256:704869ef259dd4d95101c3ef8c655f1996e0c807b65a779bd13d81cf7e5cf53d",
+        "ui_image": "ghcr.io/uzhw8rgl/master-thesis-ui@sha256:2ccac61c97282638baed71f71a9539cc531770c4c15ef091e9dba6487b0c9091",
+        "worker_image": "ghcr.io/uzhw8rgl/master-thesis-dfl-worker@sha256:7428cf6a93b617f08bd5738b149911d7a55cf1b7c7824ecc94c0a59696e50384",
+        "transparency_log_image": "ghcr.io/uzhw8rgl/master-thesis-transparency-log@sha256:966e2084177b8d3c753d6598f3085c530dd0b94b7a8f8ddd55fd22a1bfa2e9f1",
+        "zk_inference_image": "ghcr.io/uzhw8rgl/master-thesis-zk-inference@sha256:3a6d350f36846ef1f0b8153354f4c73a555aeb01d456c669012ffd926cdb74a8"
+      },
+      "provenance": {
+        "workflow_run": 38290387480,
+        "deploy_job": 114949933044,
+        "revision": "0678b8549107bc5309a8cffb643fcf3a8213c165",
+        "source": "successful-deployment-terraform-outputs"
+      },
+      "evaluation_boundary": "real-six-worker-controlled-aggregator-CVM-stop-with-prearmed-zero-upload-gate-quorum-reselection-and-verified-inference",
+      "audit_log_keyset_sha256": "4dd0a93a2961c0a397d21c0db3df62dbbdf4683aae3987d6e26a193bcbf92af7",
+      "trust_bootstrap": "authenticated-deployment-ui",
+      "evaluation_gates_enabled": true,
+      "vita-fl_commit": "0678b8549107bc5309a8cffb643fcf3a8213c165",
+      "vita-fl_tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "vita-fl-td_commit": "530ee5b89727667b273e6f7d4aec67481014ef23",
+      "vita-fl-td_tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "SMEW_commit": "ccf44ceb797fbc49c21b1ead15254f8ecf19c758",
+      "SMEW_tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sustainability-measurement-agent_commit": "2fbc202e9a1caca3f8c6221b1f48fd9fd6fae716",
+      "sustainability-measurement-agent_tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sut_commit": "0678b8549107bc5309a8cffb643fcf3a8213c165",
+      "deployment_image_revisions": {
+        "worker_image": "0678b8549107bc5309a8cffb643fcf3a8213c165",
+        "smart_contracts_image": "0678b8549107bc5309a8cffb643fcf3a8213c165",
+        "agent_image": "e61fc5868d993575e11ff6a2abf11c6b3e90a19a"
+      },
+      "runtime_configuration_change": "only measured evaluation gate and matching regular-worker policy references; same published images",
+      "driver_source_sha256": {
+        "src/vita_fl_td/evaluation_suite.py": "12c4b5da4503f0eafb90b11b40f4b2f0a475abed73f11ba8bb235045cd35cff9",
+        "src/vita_fl_td/quorum.py": "485e4d766e487b46340f4476fcfe4cd9d88ad35668b96e6795a434705f03f170",
+        "src/vita_fl_td/process.py": "7e52655ba5e76587fb4e6270098e3466ed1fc0c6441c438ed27298ebd2d5b40a",
+        "src/vita_fl_td/transparency_sello_audit.py": "30d0f8829644448a234bb85fcaa93adee2d4d9358c3320632ab94a9fa8c096b3",
+        "src/vita_fl_td/results.py": "870ceaafb71c46f9784ae58dc809fa05acb8cd8b87b9fae358121e85d7e92d12",
+        "src/vita_fl_td/training_export.py": "900d48bc02ac78caba74d744c5f9514472fa38a63ba9ac12bd538a142274cc93",
+        "src/vita_fl_td/component_suite.py": "b09cbf3000754c8bb809c10bad301a0560c14e5a3d83ad6b1cbd6addb1878f45",
+        "src/vita_fl_td/cloud_agent_bridge.py": "58f76674662cbf09de8ec1d8b2d3d09133926eb06cbb266b5b96e27c41f5211d",
+        "src/vita_fl_td/config.py": "d1b07910c1f94b87b7853b06c91666e098d46dc52847e5d973d5166da6440071",
+        "src/vita_fl_td/faults.py": "5cdb8eb9127d4797838028c854c710355f5f23e987bb0f4f61bd944dc0ce6681",
+        "src/vita_fl_td/clients.py": "090f3a92b133b782c89298931bdc7ad5a4057466c1ab84fef29c60150808f8b5",
+        "src/vita_fl_td/hardware_probe.py": "7d03abe7f4fb308b8a0f026bd548b48720afcde3816b4d960d151d857a59de0d",
+        "src/vita_fl_td/evaluation_render.py": "4c05fc11d6a281a42814e8170e4a891a78cde0e89e2d29ea1cfa6e2d979d2f7b",
+        "src/vita_fl_td/archive_replay.py": "dfeace59df0159baee3bac822d65cd4812b2d558af8dded38821aceb28ca6620",
+        "src/vita_fl_td/participation.py": "cec5bdaf12c8033876691ebd2d9205c5d79cb0a0e95cf97139b7373ba32850e1",
+        "src/vita_fl_td/runner.py": "78be3d4d39813b39dd26e0e3dc43fb807e72c3ef2ad01cffe00216f21cbf9f2a",
+        "src/vita_fl_td/training_audit.py": "fca4b08cf53a88dd0b52f7650e92bd068212ddec43554602d9986fbcb5b91e96",
+        "src/vita_fl_td/fault_probe.py": "46b5bb9eae4d83a6bdf38d17c5a0abaea25c1f443aaf16affa77344cb3a20fb5",
+        "src/vita_fl_td/__main__.py": "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d",
+        "src/vita_fl_td/transparency_audit.py": "571369c5bfad3b9e840fc340b8493a6f723a8695a56cabda729b4f969e3fa1f8",
+        "src/vita_fl_td/audit_cli.py": "7c0a1df036fb79cbdeb71c6ecc3b2dee8b522f63a16df8f0d40350c5d32d3674",
+        "src/vita_fl_td/transparency_air_audit.py": "4b9c668877c92f5903550df178ae3c3c15c3e2d114164e1926878f2aac77a20c",
+        "src/vita_fl_td/__init__.py": "eaee894bf5a37e88cf9f909b094ee74f3d129af47772c6ccc575cdae52333c0f",
+        "src/vita_fl_td/security_bridge.py": "4e42aa2ae5d5c664fa701100947a4222b3e37889c6b93cfdd79ea4904757a2c4",
+        "src/vita_fl_td/remote_probe.py": "25428b715f4415ca7bac9b050ddda8fd1066c09eee1c5fdb0316c26713370d77",
+        "src/vita_fl_td/recovery_authority.py": "c662839db227cd87cc2e1429c5fb1c0db2295d49e572907b6ed53548dd21669a",
+        "src/vita_fl_td/phala_lifecycle.py": "06e8628ec1ba0d9233606a65643ef26fa8853118f9e0fefe01782d253c140a86",
+        "src/vita_fl_td/agent_bridge.py": "90f7b0516cf677f8daa236a4f365a59e31218875c6bfa28936884bd254c8ae28",
+        "src/vita_fl_td/cli.py": "779c3321b2fcc74c5e69cb9bf143961f68770e49342210ed2ea5adae7a7f2865"
+      },
+      "former_aggregator_check": "read-only historical eth_call at genuine reselection block; no signed or mined late transaction"
+    },
+    "security": {}
+  },
+  "status": "ERROR",
+  "checks": [
+    {
+      "name": "saved_worker_count",
+      "actual": 6,
+      "expected": 6,
+      "passed": true
+    },
+    {
+      "name": "saved_client_limit",
+      "actual": 5,
+      "expected": 5,
+      "passed": true
+    },
+    {
+      "name": "saved_rounds",
+      "actual": 5,
+      "expected": 5,
+      "passed": true
+    },
+    {
+      "name": "saved_epoch",
+      "actual": 1,
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "name": "saved_model_submission_deadline_ms",
+      "actual": 90000,
+      "expected": 90000,
+      "passed": true
+    },
+    {
+      "name": "bootstrap_completed",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "bootstrap_not_counted_as_training",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "initial_roster_present",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "initial_roster_committed",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "initial_roster_frozen",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "initial_roster_members_present",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "initial_roster_addresses_valid",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "initial_roster_size",
+      "actual": 6,
+      "expected": 6,
+      "passed": true
+    },
+    {
+      "name": "initial_roster_unique",
+      "actual": 6,
+      "expected": 6,
+      "passed": true
+    },
+    {
+      "name": "initial_worker_count",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "initial_registered_worker_count",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "initial_roster_digest",
+      "actual": "0x59570da00a642ba8e540bed095080590320a2ea67c1b9989433e66c6191af19c",
+      "expected": "0x59570da00a642ba8e540bed095080590320a2ea67c1b9989433e66c6191af19c",
+      "passed": true
+    },
+    {
+      "name": "initial_roster_registry",
+      "actual": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+      "expected": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+      "passed": true
+    },
+    {
+      "name": "recovery_initial_roster_present",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "recovery_initial_roster_committed",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "recovery_initial_roster_frozen",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "recovery_initial_roster_members_present",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "recovery_initial_roster_addresses_valid",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "recovery_initial_roster_size",
+      "actual": 6,
+      "expected": 6,
+      "passed": true
+    },
+    {
+      "name": "recovery_initial_roster_unique",
+      "actual": 6,
+      "expected": 6,
+      "passed": true
+    },
+    {
+      "name": "recovery_initial_worker_count",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "recovery_initial_registered_worker_count",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "recovery_initial_roster_digest",
+      "actual": "0x59570da00a642ba8e540bed095080590320a2ea67c1b9989433e66c6191af19c",
+      "expected": "0x59570da00a642ba8e540bed095080590320a2ea67c1b9989433e66c6191af19c",
+      "passed": true
+    },
+    {
+      "name": "recovery_initial_roster_registry",
+      "actual": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+      "expected": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+      "passed": true
+    },
+    {
+      "name": "selected_aggregator_in_run_roster",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "phala_selected_worker_slot",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "phala_selected_worker_name",
+      "actual": "worker0",
+      "expected": "worker0",
+      "passed": true
+    },
+    {
+      "name": "phala_selected_cvm_unique",
+      "actual": 1,
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "name": "fault_target_allowlisted",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "fault_before_round_completion",
+      "actual": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "name": "fault_targets_current_aggregator",
+      "actual": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+      "expected": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+      "passed": true
+    },
+    {
+      "name": "fault_targets_selected_round",
+      "actual": 1,
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "name": "fault_before_round_abort",
+      "actual": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "name": "failed_round_never_completed",
+      "actual": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "name": "last_model_preserved_before_reselection",
+      "actual": "bafybeichssyymhfetxyku7vzmv4lsxifzx5wrdcf2fhxbl4yl53gvfkmi4",
+      "expected": "bafybeichssyymhfetxyku7vzmv4lsxifzx5wrdcf2fhxbl4yl53gvfkmi4",
+      "passed": true
+    },
+    {
+      "name": "failed_round_never_completed",
+      "actual": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "name": "last_model_preserved_before_reselection",
+      "actual": "bafybeichssyymhfetxyku7vzmv4lsxifzx5wrdcf2fhxbl4yl53gvfkmi4",
+      "expected": "bafybeichssyymhfetxyku7vzmv4lsxifzx5wrdcf2fhxbl4yl53gvfkmi4",
+      "passed": true
+    },
+    {
+      "name": "failed_round_never_completed",
+      "actual": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "name": "last_model_preserved_before_reselection",
+      "actual": "bafybeichssyymhfetxyku7vzmv4lsxifzx5wrdcf2fhxbl4yl53gvfkmi4",
+      "expected": "bafybeichssyymhfetxyku7vzmv4lsxifzx5wrdcf2fhxbl4yl53gvfkmi4",
+      "passed": true
+    },
+    {
+      "name": "failed_round_never_completed",
+      "actual": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "name": "last_model_preserved_before_reselection",
+      "actual": "bafybeichssyymhfetxyku7vzmv4lsxifzx5wrdcf2fhxbl4yl53gvfkmi4",
+      "expected": "bafybeichssyymhfetxyku7vzmv4lsxifzx5wrdcf2fhxbl4yl53gvfkmi4",
+      "passed": true
+    },
+    {
+      "name": "failed_round_never_completed",
+      "actual": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "name": "last_model_preserved_before_reselection",
+      "actual": "bafybeichssyymhfetxyku7vzmv4lsxifzx5wrdcf2fhxbl4yl53gvfkmi4",
+      "expected": "bafybeichssyymhfetxyku7vzmv4lsxifzx5wrdcf2fhxbl4yl53gvfkmi4",
+      "passed": true
+    },
+    {
+      "name": "failed_round_never_completed",
+      "actual": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "name": "last_model_preserved_before_reselection",
+      "actual": "bafybeichssyymhfetxyku7vzmv4lsxifzx5wrdcf2fhxbl4yl53gvfkmi4",
+      "expected": "bafybeichssyymhfetxyku7vzmv4lsxifzx5wrdcf2fhxbl4yl53gvfkmi4",
+      "passed": true
+    },
+    {
+      "name": "failed_round_never_completed",
+      "actual": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "name": "last_model_preserved_before_reselection",
+      "actual": "bafybeichssyymhfetxyku7vzmv4lsxifzx5wrdcf2fhxbl4yl53gvfkmi4",
+      "expected": "bafybeichssyymhfetxyku7vzmv4lsxifzx5wrdcf2fhxbl4yl53gvfkmi4",
+      "passed": true
+    },
+    {
+      "name": "failed_round_never_completed",
+      "actual": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "name": "last_model_preserved_before_reselection",
+      "actual": "bafybeichssyymhfetxyku7vzmv4lsxifzx5wrdcf2fhxbl4yl53gvfkmi4",
+      "expected": "bafybeichssyymhfetxyku7vzmv4lsxifzx5wrdcf2fhxbl4yl53gvfkmi4",
+      "passed": true
+    },
+    {
+      "name": "failed_round_never_completed",
+      "actual": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "name": "last_model_preserved_before_reselection",
+      "actual": "bafybeichssyymhfetxyku7vzmv4lsxifzx5wrdcf2fhxbl4yl53gvfkmi4",
+      "expected": "bafybeichssyymhfetxyku7vzmv4lsxifzx5wrdcf2fhxbl4yl53gvfkmi4",
+      "passed": true
+    },
+    {
+      "name": "failed_round_never_completed",
+      "actual": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "name": "last_model_preserved_before_reselection",
+      "actual": "bafybeichssyymhfetxyku7vzmv4lsxifzx5wrdcf2fhxbl4yl53gvfkmi4",
+      "expected": "bafybeichssyymhfetxyku7vzmv4lsxifzx5wrdcf2fhxbl4yl53gvfkmi4",
+      "passed": true
+    },
+    {
+      "name": "failed_round_never_completed",
+      "actual": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "name": "last_model_preserved_before_reselection",
+      "actual": "bafybeichssyymhfetxyku7vzmv4lsxifzx5wrdcf2fhxbl4yl53gvfkmi4",
+      "expected": "bafybeichssyymhfetxyku7vzmv4lsxifzx5wrdcf2fhxbl4yl53gvfkmi4",
+      "passed": true
+    },
+    {
+      "name": "failed_round_never_completed",
+      "actual": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "name": "last_model_preserved_before_reselection",
+      "actual": "bafybeichssyymhfetxyku7vzmv4lsxifzx5wrdcf2fhxbl4yl53gvfkmi4",
+      "expected": "bafybeichssyymhfetxyku7vzmv4lsxifzx5wrdcf2fhxbl4yl53gvfkmi4",
+      "passed": true
+    },
+    {
+      "name": "failed_round_never_completed",
+      "actual": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "name": "last_model_preserved_before_reselection",
+      "actual": "bafybeichssyymhfetxyku7vzmv4lsxifzx5wrdcf2fhxbl4yl53gvfkmi4",
+      "expected": "bafybeichssyymhfetxyku7vzmv4lsxifzx5wrdcf2fhxbl4yl53gvfkmi4",
+      "passed": true
+    },
+    {
+      "name": "failed_round_never_completed",
+      "actual": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "name": "last_model_preserved_before_reselection",
+      "actual": "bafybeichssyymhfetxyku7vzmv4lsxifzx5wrdcf2fhxbl4yl53gvfkmi4",
+      "expected": "bafybeichssyymhfetxyku7vzmv4lsxifzx5wrdcf2fhxbl4yl53gvfkmi4",
+      "passed": true
+    },
+    {
+      "name": "failed_round_never_completed",
+      "actual": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "name": "last_model_preserved_before_reselection",
+      "actual": "bafybeichssyymhfetxyku7vzmv4lsxifzx5wrdcf2fhxbl4yl53gvfkmi4",
+      "expected": "bafybeichssyymhfetxyku7vzmv4lsxifzx5wrdcf2fhxbl4yl53gvfkmi4",
+      "passed": true
+    },
+    {
+      "name": "failed_round_never_completed",
+      "actual": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "name": "last_model_preserved_before_reselection",
+      "actual": "bafybeichssyymhfetxyku7vzmv4lsxifzx5wrdcf2fhxbl4yl53gvfkmi4",
+      "expected": "bafybeichssyymhfetxyku7vzmv4lsxifzx5wrdcf2fhxbl4yl53gvfkmi4",
+      "passed": true
+    },
+    {
+      "name": "failed_round_never_completed",
+      "actual": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "name": "last_model_preserved_before_reselection",
+      "actual": "bafybeichssyymhfetxyku7vzmv4lsxifzx5wrdcf2fhxbl4yl53gvfkmi4",
+      "expected": "bafybeichssyymhfetxyku7vzmv4lsxifzx5wrdcf2fhxbl4yl53gvfkmi4",
+      "passed": true
+    },
+    {
+      "name": "failed_round_never_completed",
+      "actual": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "name": "last_model_preserved_before_reselection",
+      "actual": "bafybeichssyymhfetxyku7vzmv4lsxifzx5wrdcf2fhxbl4yl53gvfkmi4",
+      "expected": "bafybeichssyymhfetxyku7vzmv4lsxifzx5wrdcf2fhxbl4yl53gvfkmi4",
+      "passed": true
+    },
+    {
+      "name": "failed_round_never_completed",
+      "actual": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "name": "failed_round_aborted",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "attempt_0_one_terminal_state",
+      "actual": 1,
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "name": "attempt_1_one_terminal_state",
+      "actual": 1,
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "name": "aborted_round_1_unpublished",
+      "actual": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "name": "successful_counter_matches_attempts",
+      "actual": 1,
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "name": "bootstrap_is_a_completed_attempt",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "only_expected_aborted_attempts",
+      "actual": [
+        1
+      ],
+      "expected": [
+        1
+      ],
+      "passed": true
+    },
+    {
+      "name": "recovery_quorum_event_proven",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "former_aggregator_late_close",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "former_aggregator_late_finalization",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "new_aggregator_published",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "attempt_0_one_terminal_state",
+      "actual": 1,
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "name": "attempt_1_one_terminal_state",
+      "actual": 1,
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "name": "aborted_round_1_unpublished",
+      "actual": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "name": "attempt_2_one_terminal_state",
+      "actual": 1,
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "name": "successful_counter_matches_attempts",
+      "actual": 2,
+      "expected": 2,
+      "passed": true
+    },
+    {
+      "name": "bootstrap_is_a_completed_attempt",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "only_expected_aborted_attempts",
+      "actual": [
+        1
+      ],
+      "expected": [
+        1
+      ],
+      "passed": true
+    },
+    {
+      "name": "recovery_final_roster_present",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "recovery_final_roster_committed",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "recovery_final_roster_frozen",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "recovery_final_roster_members_present",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "recovery_final_roster_addresses_valid",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "recovery_final_roster_size",
+      "actual": 6,
+      "expected": 6,
+      "passed": true
+    },
+    {
+      "name": "recovery_final_roster_unique",
+      "actual": 6,
+      "expected": 6,
+      "passed": true
+    },
+    {
+      "name": "recovery_final_worker_count",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "recovery_final_registered_worker_count",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "recovery_final_roster_digest",
+      "actual": "0x59570da00a642ba8e540bed095080590320a2ea67c1b9989433e66c6191af19c",
+      "expected": "0x59570da00a642ba8e540bed095080590320a2ea67c1b9989433e66c6191af19c",
+      "passed": true
+    },
+    {
+      "name": "recovery_final_roster_registry",
+      "actual": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+      "expected": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+      "passed": true
+    },
+    {
+      "name": "recovery_final_roster_unchanged",
+      "actual": {
+        "address": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+        "committed": true,
+        "frozen": true,
+        "digest": "0x59570da00a642ba8e540bed095080590320a2ea67c1b9989433e66c6191af19c",
+        "worker_count": 6,
+        "registered_worker_count": 6,
+        "roster": [
+          "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+          "0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+          "0x3c44cdddb6a900fa2b585dd299e03d12fa4293bc",
+          "0x90f79bf6eb2c4f870365e785982e1f101e93b906",
+          "0x15d34aaf54267db7d7c367839aaf71a00a2c6a65",
+          "0x9965507d1a55bcc2695c58ba16fb37d819b0a4dc"
+        ]
+      },
+      "expected": {
+        "address": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+        "committed": true,
+        "frozen": true,
+        "digest": "0x59570da00a642ba8e540bed095080590320a2ea67c1b9989433e66c6191af19c",
+        "worker_count": 6,
+        "registered_worker_count": 6,
+        "roster": [
+          "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+          "0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+          "0x3c44cdddb6a900fa2b585dd299e03d12fa4293bc",
+          "0x90f79bf6eb2c4f870365e785982e1f101e93b906",
+          "0x15d34aaf54267db7d7c367839aaf71a00a2c6a65",
+          "0x9965507d1a55bcc2695c58ba16fb37d819b0a4dc"
+        ]
+      },
+      "passed": true
+    },
+    {
+      "name": "exact_successful_round_count",
+      "actual": 6,
+      "expected": 6,
+      "passed": true
+    },
+    {
+      "name": "attempt_0_one_terminal_state",
+      "actual": 1,
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "name": "attempt_1_one_terminal_state",
+      "actual": 1,
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "name": "aborted_round_1_unpublished",
+      "actual": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "name": "attempt_2_one_terminal_state",
+      "actual": 1,
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "name": "attempt_3_one_terminal_state",
+      "actual": 1,
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "name": "attempt_4_one_terminal_state",
+      "actual": 1,
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "name": "attempt_5_one_terminal_state",
+      "actual": 1,
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "name": "attempt_6_one_terminal_state",
+      "actual": 1,
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "name": "successful_counter_matches_attempts",
+      "actual": 6,
+      "expected": 6,
+      "passed": true
+    },
+    {
+      "name": "bootstrap_is_a_completed_attempt",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "only_expected_aborted_attempts",
+      "actual": [
+        1
+      ],
+      "expected": [
+        1
+      ],
+      "passed": true
+    },
+    {
+      "name": "round_2_closed",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "round_2_published",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "round_2_completed",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "round_2_not_aborted",
+      "actual": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "name": "round_2_nonempty",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "round_2_actual_count",
+      "actual": 4,
+      "expected": 4,
+      "passed": true
+    },
+    {
+      "name": "round_2_input_root",
+      "actual": "0x83931f986c92aaed3ecf27d3f0080638c7ee3aee4bda4cfba41eeb8dfdd60834",
+      "expected": "0x83931f986c92aaed3ecf27d3f0080638c7ee3aee4bda4cfba41eeb8dfdd60834",
+      "passed": true
+    },
+    {
+      "name": "round_2_policy_hash",
+      "actual": "0xfd0e884f22aeb57736f913041e6071b851bf4811203551f46e8c1ef6f08b6a4f",
+      "expected": "0xfd0e884f22aeb57736f913041e6071b851bf4811203551f46e8c1ef6f08b6a4f",
+      "passed": true
+    },
+    {
+      "name": "round_2_signed",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "round_3_closed",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "round_3_published",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "round_3_completed",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "round_3_not_aborted",
+      "actual": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "name": "round_3_nonempty",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "round_3_actual_count",
+      "actual": 5,
+      "expected": 5,
+      "passed": true
+    },
+    {
+      "name": "round_3_input_root",
+      "actual": "0x535fedfdfc1069828bcc8f80875c6d45d64cc7c51874c873b4e7a1e5b5670ae1",
+      "expected": "0x535fedfdfc1069828bcc8f80875c6d45d64cc7c51874c873b4e7a1e5b5670ae1",
+      "passed": true
+    },
+    {
+      "name": "round_3_policy_hash",
+      "actual": "0x99c83845ccdbb87d0e4ac4e2498efe4b9cf994b4cf933dc1da3720b5434bd635",
+      "expected": "0x99c83845ccdbb87d0e4ac4e2498efe4b9cf994b4cf933dc1da3720b5434bd635",
+      "passed": true
+    },
+    {
+      "name": "round_3_signed",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "round_4_closed",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "round_4_published",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "round_4_completed",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "round_4_not_aborted",
+      "actual": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "name": "round_4_nonempty",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "round_4_actual_count",
+      "actual": 5,
+      "expected": 5,
+      "passed": true
+    },
+    {
+      "name": "round_4_input_root",
+      "actual": "0x3232ac37a8c419eb4a2b293f35fd576ff55a3d3eb7d0897cbf94849f7354984e",
+      "expected": "0x3232ac37a8c419eb4a2b293f35fd576ff55a3d3eb7d0897cbf94849f7354984e",
+      "passed": true
+    },
+    {
+      "name": "round_4_policy_hash",
+      "actual": "0x018dbbf5ac26efc042e784309894f5f328902c6f5cfb954e9a3aa5b8b6a65168",
+      "expected": "0x018dbbf5ac26efc042e784309894f5f328902c6f5cfb954e9a3aa5b8b6a65168",
+      "passed": true
+    },
+    {
+      "name": "round_4_signed",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "round_5_closed",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "round_5_published",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "round_5_completed",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "round_5_not_aborted",
+      "actual": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "name": "round_5_nonempty",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "round_5_actual_count",
+      "actual": 5,
+      "expected": 5,
+      "passed": true
+    },
+    {
+      "name": "round_5_input_root",
+      "actual": "0x4b6ff51f0a7ce15346c6b8895aa2b74bf61c117deb5b71d7c9b4b2a4e85767c4",
+      "expected": "0x4b6ff51f0a7ce15346c6b8895aa2b74bf61c117deb5b71d7c9b4b2a4e85767c4",
+      "passed": true
+    },
+    {
+      "name": "round_5_policy_hash",
+      "actual": "0x4e5f290b9d392b52b0928beb5a13db00de05f1effb99beac954739552ec9a845",
+      "expected": "0x4e5f290b9d392b52b0928beb5a13db00de05f1effb99beac954739552ec9a845",
+      "passed": true
+    },
+    {
+      "name": "round_5_signed",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "round_6_closed",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "round_6_published",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "round_6_completed",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "round_6_not_aborted",
+      "actual": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "name": "round_6_nonempty",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "round_6_actual_count",
+      "actual": 5,
+      "expected": 5,
+      "passed": true
+    },
+    {
+      "name": "round_6_input_root",
+      "actual": "0x59ea23cdcc2f79d31abc5c34c0da321a42fd7127726025228305e3d323283ebe",
+      "expected": "0x59ea23cdcc2f79d31abc5c34c0da321a42fd7127726025228305e3d323283ebe",
+      "passed": true
+    },
+    {
+      "name": "round_6_policy_hash",
+      "actual": "0x162e58ac4c4a04ad480d58c561eeec98b7bc7a4cd4e39e6904d1cebdb3914fc4",
+      "expected": "0x162e58ac4c4a04ad480d58c561eeec98b7bc7a4cd4e39e6904d1cebdb3914fc4",
+      "passed": true
+    },
+    {
+      "name": "round_6_signed",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "all_workers_actually_worked",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "final_roster_present",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "final_roster_committed",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "final_roster_frozen",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "final_roster_members_present",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "final_roster_addresses_valid",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "final_roster_size",
+      "actual": 6,
+      "expected": 6,
+      "passed": true
+    },
+    {
+      "name": "final_roster_unique",
+      "actual": 6,
+      "expected": 6,
+      "passed": true
+    },
+    {
+      "name": "final_worker_count",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "final_registered_worker_count",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "final_roster_digest",
+      "actual": "0x59570da00a642ba8e540bed095080590320a2ea67c1b9989433e66c6191af19c",
+      "expected": "0x59570da00a642ba8e540bed095080590320a2ea67c1b9989433e66c6191af19c",
+      "passed": true
+    },
+    {
+      "name": "final_roster_registry",
+      "actual": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+      "expected": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+      "passed": true
+    },
+    {
+      "name": "final_roster_unchanged",
+      "actual": {
+        "address": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+        "committed": true,
+        "frozen": true,
+        "digest": "0x59570da00a642ba8e540bed095080590320a2ea67c1b9989433e66c6191af19c",
+        "worker_count": 6,
+        "registered_worker_count": 6,
+        "roster": [
+          "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+          "0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+          "0x3c44cdddb6a900fa2b585dd299e03d12fa4293bc",
+          "0x90f79bf6eb2c4f870365e785982e1f101e93b906",
+          "0x15d34aaf54267db7d7c367839aaf71a00a2c6a65",
+          "0x9965507d1a55bcc2695c58ba16fb37d819b0a4dc"
+        ]
+      },
+      "expected": {
+        "address": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+        "committed": true,
+        "frozen": true,
+        "digest": "0x59570da00a642ba8e540bed095080590320a2ea67c1b9989433e66c6191af19c",
+        "worker_count": 6,
+        "registered_worker_count": 6,
+        "roster": [
+          "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+          "0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+          "0x3c44cdddb6a900fa2b585dd299e03d12fa4293bc",
+          "0x90f79bf6eb2c4f870365e785982e1f101e93b906",
+          "0x15d34aaf54267db7d7c367839aaf71a00a2c6a65",
+          "0x9965507d1a55bcc2695c58ba16fb37d819b0a4dc"
+        ]
+      },
+      "passed": true
+    }
+  ],
+  "started_at": "2026-10-12T21:21:27.958532+00:00",
+  "timings_seconds": {
+    "aggregator_reselection": 165.58278679847717,
+    "recovery_publication": 271.7467625439167
+  },
+  "errors": [
+    "RuntimeError: inference command exited 1; inspect the protected diagnostic log"
+  ],
+  "measurement_errors": [],
+  "boundary": "deployed-system",
+  "context": {
+    "environment": "phala",
+    "hardware_appraisal": "real-cloud-quotes-with-provider-appraisal",
+    "deployment_images": {
+      "agent_image": "ghcr.io/uzhw8rgl/master-thesis-agent@sha256:7c432d61d304156f4289974b5e50cde2e1035f4d0340b271bd15b15cf3618c08",
+      "control_api_image": "ghcr.io/uzhw8rgl/master-thesis-control-api@sha256:21210dfecf419c3f19d1a2ae1324a57ffc95f05416dd69a66b45bb397b0806c2",
+      "smart_contracts_image": "ghcr.io/uzhw8rgl/master-thesis-smart-contracts@sha256:704869ef259dd4d95101c3ef8c655f1996e0c807b65a779bd13d81cf7e5cf53d",
+      "ui_image": "ghcr.io/uzhw8rgl/master-thesis-ui@sha256:2ccac61c97282638baed71f71a9539cc531770c4c15ef091e9dba6487b0c9091",
+      "worker_image": "ghcr.io/uzhw8rgl/master-thesis-dfl-worker@sha256:7428cf6a93b617f08bd5738b149911d7a55cf1b7c7824ecc94c0a59696e50384",
+      "transparency_log_image": "ghcr.io/uzhw8rgl/master-thesis-transparency-log@sha256:966e2084177b8d3c753d6598f3085c530dd0b94b7a8f8ddd55fd22a1bfa2e9f1",
+      "zk_inference_image": "ghcr.io/uzhw8rgl/master-thesis-zk-inference@sha256:3a6d350f36846ef1f0b8153354f4c73a555aeb01d456c669012ffd926cdb74a8"
+    },
+    "provenance": {
+      "workflow_run": 38290387480,
+      "deploy_job": 114949933044,
+      "revision": "0678b8549107bc5309a8cffb643fcf3a8213c165",
+      "source": "successful-deployment-terraform-outputs"
+    },
+    "evaluation_boundary": "real-six-worker-controlled-aggregator-CVM-stop-with-prearmed-zero-upload-gate-quorum-reselection-and-verified-inference",
+    "audit_log_keyset_sha256": "4dd0a93a2961c0a397d21c0db3df62dbbdf4683aae3987d6e26a193bcbf92af7",
+    "trust_bootstrap": "authenticated-deployment-ui",
+    "evaluation_gates_enabled": true,
+    "vita-fl_commit": "0678b8549107bc5309a8cffb643fcf3a8213c165",
+    "vita-fl_tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "vita-fl-td_commit": "530ee5b89727667b273e6f7d4aec67481014ef23",
+    "vita-fl-td_tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "SMEW_commit": "ccf44ceb797fbc49c21b1ead15254f8ecf19c758",
+    "SMEW_tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "sustainability-measurement-agent_commit": "2fbc202e9a1caca3f8c6221b1f48fd9fd6fae716",
+    "sustainability-measurement-agent_tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "sut_commit": "0678b8549107bc5309a8cffb643fcf3a8213c165",
+    "deployment_image_revisions": {
+      "worker_image": "0678b8549107bc5309a8cffb643fcf3a8213c165",
+      "smart_contracts_image": "0678b8549107bc5309a8cffb643fcf3a8213c165",
+      "agent_image": "e61fc5868d993575e11ff6a2abf11c6b3e90a19a"
+    },
+    "runtime_configuration_change": "only measured evaluation gate and matching regular-worker policy references; same published images",
+    "driver_source_sha256": {
+      "src/vita_fl_td/evaluation_suite.py": "12c4b5da4503f0eafb90b11b40f4b2f0a475abed73f11ba8bb235045cd35cff9",
+      "src/vita_fl_td/quorum.py": "485e4d766e487b46340f4476fcfe4cd9d88ad35668b96e6795a434705f03f170",
+      "src/vita_fl_td/process.py": "7e52655ba5e76587fb4e6270098e3466ed1fc0c6441c438ed27298ebd2d5b40a",
+      "src/vita_fl_td/transparency_sello_audit.py": "30d0f8829644448a234bb85fcaa93adee2d4d9358c3320632ab94a9fa8c096b3",
+      "src/vita_fl_td/results.py": "870ceaafb71c46f9784ae58dc809fa05acb8cd8b87b9fae358121e85d7e92d12",
+      "src/vita_fl_td/training_export.py": "900d48bc02ac78caba74d744c5f9514472fa38a63ba9ac12bd538a142274cc93",
+      "src/vita_fl_td/component_suite.py": "b09cbf3000754c8bb809c10bad301a0560c14e5a3d83ad6b1cbd6addb1878f45",
+      "src/vita_fl_td/cloud_agent_bridge.py": "58f76674662cbf09de8ec1d8b2d3d09133926eb06cbb266b5b96e27c41f5211d",
+      "src/vita_fl_td/config.py": "d1b07910c1f94b87b7853b06c91666e098d46dc52847e5d973d5166da6440071",
+      "src/vita_fl_td/faults.py": "5cdb8eb9127d4797838028c854c710355f5f23e987bb0f4f61bd944dc0ce6681",
+      "src/vita_fl_td/clients.py": "090f3a92b133b782c89298931bdc7ad5a4057466c1ab84fef29c60150808f8b5",
+      "src/vita_fl_td/hardware_probe.py": "7d03abe7f4fb308b8a0f026bd548b48720afcde3816b4d960d151d857a59de0d",
+      "src/vita_fl_td/evaluation_render.py": "4c05fc11d6a281a42814e8170e4a891a78cde0e89e2d29ea1cfa6e2d979d2f7b",
+      "src/vita_fl_td/archive_replay.py": "dfeace59df0159baee3bac822d65cd4812b2d558af8dded38821aceb28ca6620",
+      "src/vita_fl_td/participation.py": "cec5bdaf12c8033876691ebd2d9205c5d79cb0a0e95cf97139b7373ba32850e1",
+      "src/vita_fl_td/runner.py": "78be3d4d39813b39dd26e0e3dc43fb807e72c3ef2ad01cffe00216f21cbf9f2a",
+      "src/vita_fl_td/training_audit.py": "fca4b08cf53a88dd0b52f7650e92bd068212ddec43554602d9986fbcb5b91e96",
+      "src/vita_fl_td/fault_probe.py": "46b5bb9eae4d83a6bdf38d17c5a0abaea25c1f443aaf16affa77344cb3a20fb5",
+      "src/vita_fl_td/__main__.py": "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d",
+      "src/vita_fl_td/transparency_audit.py": "571369c5bfad3b9e840fc340b8493a6f723a8695a56cabda729b4f969e3fa1f8",
+      "src/vita_fl_td/audit_cli.py": "7c0a1df036fb79cbdeb71c6ecc3b2dee8b522f63a16df8f0d40350c5d32d3674",
+      "src/vita_fl_td/transparency_air_audit.py": "4b9c668877c92f5903550df178ae3c3c15c3e2d114164e1926878f2aac77a20c",
+      "src/vita_fl_td/__init__.py": "eaee894bf5a37e88cf9f909b094ee74f3d129af47772c6ccc575cdae52333c0f",
+      "src/vita_fl_td/security_bridge.py": "4e42aa2ae5d5c664fa701100947a4222b3e37889c6b93cfdd79ea4904757a2c4",
+      "src/vita_fl_td/remote_probe.py": "25428b715f4415ca7bac9b050ddda8fd1066c09eee1c5fdb0316c26713370d77",
+      "src/vita_fl_td/recovery_authority.py": "c662839db227cd87cc2e1429c5fb1c0db2295d49e572907b6ed53548dd21669a",
+      "src/vita_fl_td/phala_lifecycle.py": "06e8628ec1ba0d9233606a65643ef26fa8853118f9e0fefe01782d253c140a86",
+      "src/vita_fl_td/agent_bridge.py": "90f7b0516cf677f8daa236a4f365a59e31218875c6bfa28936884bd254c8ae28",
+      "src/vita_fl_td/cli.py": "779c3321b2fcc74c5e69cb9bf143961f68770e49342210ed2ea5adae7a7f2865"
+    },
+    "former_aggregator_check": "read-only historical eth_call at genuine reselection block; no signed or mined late transaction"
+  },
+  "elapsed_seconds": 878.341352507472,
+  "attempts": {
+    "block": "0x70",
+    "completed": [
+      0,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "aborted": [
+      1
+    ]
+  },
+  "recovery_quorum": {
+    "round": 1,
+    "failed_aggregator": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+    "new_aggregator": "0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+    "report_count": 3,
+    "required_reports": 3,
+    "eligible_reporters": 5,
+    "threshold_percent": 50,
+    "votes": [
+      {
+        "reporter": "0x90f79bf6eb2c4f870365e785982e1f101e93b906",
+        "report_count": 1,
+        "required_reports": 3,
+        "block_number": 49,
+        "transaction_hash": "0xcce161a421d02ad75674c2cd814f7f96625a15ce12b5e1e293bbe30a27427483",
+        "transaction_index": 0,
+        "log_index": 0,
+        "block_timestamp_unix_seconds": 1791840545,
+        "quorum_reached": false
+      },
+      {
+        "reporter": "0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+        "report_count": 2,
+        "required_reports": 3,
+        "block_number": 50,
+        "transaction_hash": "0xe6a771ef9a288f7d2b1974b2eee62b908e32d8ab1f5a46890ee4d35ad05faad4",
+        "transaction_index": 0,
+        "log_index": 0,
+        "block_timestamp_unix_seconds": 1791840547,
+        "quorum_reached": false
+      },
+      {
+        "reporter": "0x3c44cdddb6a900fa2b585dd299e03d12fa4293bc",
+        "report_count": 3,
+        "required_reports": 3,
+        "block_number": 54,
+        "transaction_hash": "0x3979e2790096a5c8c3f248e48239561efd56fad0f1677da2606b5103f15bba75",
+        "transaction_index": 0,
+        "log_index": 0,
+        "block_timestamp_unix_seconds": 1791840587,
+        "quorum_reached": true
+      }
+    ],
+    "below_quorum_preserved": true,
+    "below_quorum_state_samples": [
+      {
+        "block_number": 49,
+        "aggregator": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+        "aborted": false,
+        "completed": false
+      },
+      {
+        "block_number": 50,
+        "aggregator": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+        "aborted": false,
+        "completed": false
+      }
+    ],
+    "below_quorum_evidence_basis": "ordered-contract-events-and-available-historical-block-states",
+    "block_number": 54,
+    "transaction_hash": "0x3979e2790096a5c8c3f248e48239561efd56fad0f1677da2606b5103f15bba75",
+    "block_timestamp_unix_seconds": 1791840587,
+    "abort_transaction_hash": "0x3979e2790096a5c8c3f248e48239561efd56fad0f1677da2606b5103f15bba75",
+    "reselection_transaction_hash": "0x3979e2790096a5c8c3f248e48239561efd56fad0f1677da2606b5103f15bba75",
+    "timing_basis": "chain-block-timestamp"
+  },
+  "former_aggregator_authority": {
+    "status": "PASS",
+    "scope": "historical-read-only-eth_call; no signed or mined late transaction",
+    "block": "0x36",
+    "failed_aggregator": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+    "replacement": "0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+    "former_action_key": "0x604ac18520e5babb72b019dbc81ee92f3e8c5df2",
+    "checks": [
+      {
+        "name": "late_close",
+        "passed": true,
+        "rejection_reason": "Caller is not the current aggregator"
+      },
+      {
+        "name": "late_finalization",
+        "passed": true,
+        "rejection_reason": "Caller is not the current aggregator"
+      }
+    ]
+  },
+  "upload_gate": {
+    "active": true,
+    "allowed_clients": 0,
+    "armed": true,
+    "blocked_counts": {
+      "0x15d34aaf54267db7d7c367839aaf71a00a2c6a65": 1,
+      "0x3c44cdddb6a900fa2b585dd299e03d12fa4293bc": 1,
+      "0x70997970c51812dc3a010c7d01b50e0d17dc79c8": 1,
+      "0x90f79bf6eb2c4f870365e785982e1f101e93b906": 1,
+      "0x9965507d1a55bcc2695c58ba16fb37d819b0a4dc": 1
+    },
+    "blocked_total": 5,
+    "observed_aggregator": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+    "released": false,
+    "roster": [
+      "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+      "0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+      "0x3c44cdddb6a900fa2b585dd299e03d12fa4293bc",
+      "0x90f79bf6eb2c4f870365e785982e1f101e93b906",
+      "0x15d34aaf54267db7d7c367839aaf71a00a2c6a65",
+      "0x9965507d1a55bcc2695c58ba16fb37d819b0a4dc"
+    ],
+    "round": 1,
+    "run_id": "a3766b9edfeb4797bca5b439914dafe6",
+    "version": 1,
+    "worker_count": 6,
+    "blocked_participants": [
+      "0x15d34aaf54267db7d7c367839aaf71a00a2c6a65",
+      "0x3c44cdddb6a900fa2b585dd299e03d12fa4293bc",
+      "0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+      "0x90f79bf6eb2c4f870365e785982e1f101e93b906",
+      "0x9965507d1a55bcc2695c58ba16fb37d819b0a4dc"
+    ],
+    "selected_aggregator": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+    "allowed_participants": [],
+    "selection_ready": true,
+    "cooperative_fault_injection": true
+  },
+  "restoration": {
+    "provider_running_confirmed": true,
+    "application_readiness": "not independently checked",
+    "system_inference_readiness": "pending"
+  },
+  "participation": {
+    "block": "0x70",
+    "workers": [
+      {
+        "account": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+        "contributed_rounds": [
+          3,
+          4,
+          5,
+          6
+        ],
+        "aggregated_rounds": []
+      },
+      {
+        "account": "0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+        "contributed_rounds": [
+          4,
+          5,
+          6
+        ],
+        "aggregated_rounds": [
+          2,
+          3
+        ]
+      },
+      {
+        "account": "0x3c44cdddb6a900fa2b585dd299e03d12fa4293bc",
+        "contributed_rounds": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "aggregated_rounds": []
+      },
+      {
+        "account": "0x90f79bf6eb2c4f870365e785982e1f101e93b906",
+        "contributed_rounds": [
+          2,
+          3,
+          5,
+          6
+        ],
+        "aggregated_rounds": [
+          4
+        ]
+      },
+      {
+        "account": "0x15d34aaf54267db7d7c367839aaf71a00a2c6a65",
+        "contributed_rounds": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "aggregated_rounds": [
+          6
+        ]
+      },
+      {
+        "account": "0x9965507d1a55bcc2695c58ba16fb37d819b0a4dc",
+        "contributed_rounds": [
+          2,
+          3,
+          4,
+          6
+        ],
+        "aggregated_rounds": [
+          5
+        ]
+      }
+    ],
+    "rounds": [
+      {
+        "round": 2,
+        "aggregator": "0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+        "contributors": [
+          "0x90f79bf6eb2c4f870365e785982e1f101e93b906",
+          "0x3c44cdddb6a900fa2b585dd299e03d12fa4293bc",
+          "0x9965507d1a55bcc2695c58ba16fb37d819b0a4dc",
+          "0x15d34aaf54267db7d7c367839aaf71a00a2c6a65"
+        ],
+        "input_count": 4,
+        "transaction_hashes": [
+          "0x274caa9d4991b7cf9e84a8e30e176151c266635aa2ab66fdc636f2b3d60ecfba",
+          "0x5227362f1318ee181ab9d83c51d6ceccf7619d2603c85d6958e2ef910268cdd7",
+          "0x3238fa2331ef74cd1c68daedebfe371703f9aa389cc3328d6025e454012d2e8a",
+          "0x3904c4356f938e565e689b0bd8c26cd5f6cbf94b07c215d7d396673330d8c371"
+        ]
+      },
+      {
+        "round": 3,
+        "aggregator": "0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+        "contributors": [
+          "0x90f79bf6eb2c4f870365e785982e1f101e93b906",
+          "0x9965507d1a55bcc2695c58ba16fb37d819b0a4dc",
+          "0x15d34aaf54267db7d7c367839aaf71a00a2c6a65",
+          "0x3c44cdddb6a900fa2b585dd299e03d12fa4293bc",
+          "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266"
+        ],
+        "input_count": 5,
+        "transaction_hashes": [
+          "0x37152598151caa027d4d021e025c5115e0717c1f3559ec5ea127e9f20891e4e2",
+          "0xa853070d8419cbc5444fe1a70ffa6e323e205a172c152a646925b502c2e32541",
+          "0xf7f49028ac4aec8f44528d8bd28e75f988a5edaa678fc3c3ff2765356587b84b",
+          "0x1188e1dee44d880795499666ba8784ef6bcf8fbd78624a6a48f8c8d87afa0dd6",
+          "0x412898df95f594525c1271d48ea52a61bc00a7f2312e9cc2a0b2542c7a0dbf0f"
+        ]
+      },
+      {
+        "round": 4,
+        "aggregator": "0x90f79bf6eb2c4f870365e785982e1f101e93b906",
+        "contributors": [
+          "0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+          "0x9965507d1a55bcc2695c58ba16fb37d819b0a4dc",
+          "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+          "0x15d34aaf54267db7d7c367839aaf71a00a2c6a65",
+          "0x3c44cdddb6a900fa2b585dd299e03d12fa4293bc"
+        ],
+        "input_count": 5,
+        "transaction_hashes": [
+          "0x87702da8655748e84de169b2f3ed9448023af1647ffa7c2d11f4be8e4686e22e",
+          "0xd3cdfb8cc3c0ca82f29085b2cb2f403cc0d736ec1af1462d85e95bf873a8c3f6",
+          "0xb95920433734cde0ecd4d38c4a696f2cf12f6c3ea56aa23bc8b5d2536a9a607e",
+          "0x56e984058ad1731d5e63ec3075f5c30c1bdf6531fdba47db0c1a046132df24db",
+          "0x88ba8b6427298a6976c3744b143bc71c5e3527da1086edc42664213f2f796016"
+        ]
+      },
+      {
+        "round": 5,
+        "aggregator": "0x9965507d1a55bcc2695c58ba16fb37d819b0a4dc",
+        "contributors": [
+          "0x90f79bf6eb2c4f870365e785982e1f101e93b906",
+          "0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+          "0x3c44cdddb6a900fa2b585dd299e03d12fa4293bc",
+          "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+          "0x15d34aaf54267db7d7c367839aaf71a00a2c6a65"
+        ],
+        "input_count": 5,
+        "transaction_hashes": [
+          "0x62751dfa9198e672b41f98a2ce49294619876e102b508a5f11e47ba538c03864",
+          "0x089b4c94905116ed7faf8691b23b8c1446bb1c89b45be6938a8e1255c52d9ee1",
+          "0xc664a6ed8c42ad6032b8250bd15e90589359d558e17b96f6051ec28ce6afe5f5",
+          "0xaa4d8d7f70d2ca1087c6c034f67bc9d02f400cf21c45e9448c2ea80cfc478f2c",
+          "0x96c273da336042c5bc56ea3cd48d02c0713fad25d45832eeee36d6d8028081e2"
+        ]
+      },
+      {
+        "round": 6,
+        "aggregator": "0x15d34aaf54267db7d7c367839aaf71a00a2c6a65",
+        "contributors": [
+          "0x9965507d1a55bcc2695c58ba16fb37d819b0a4dc",
+          "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+          "0x90f79bf6eb2c4f870365e785982e1f101e93b906",
+          "0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+          "0x3c44cdddb6a900fa2b585dd299e03d12fa4293bc"
+        ],
+        "input_count": 5,
+        "transaction_hashes": [
+          "0x0ca80fe8b3efacbc8a0982cc5bdb161f667fc2c48612b5c2176b6d2b64c7c142",
+          "0x25f751e92a7a67da896474a492e14576d537df25bef11922501e52397104ddd8",
+          "0x9f069b921b147c892bd1c146d1d5408745b2e0dd6d381a07ef9e7c621d4f5d3a",
+          "0xf12f4a1d692ba9260af75c517007761cb051eedc38b4d653bb48523811e0d3f0",
+          "0x8e4366b9447935dce2b118ffc2825260508287196aab112d31e163d642d99823"
+        ]
+      }
+    ],
+    "all_workers_active": true,
+    "bootstrap_included": false
+  },
+  "transparency_audit": {
+    "schema_version": 1,
+    "status": "ERROR",
+    "ok": false,
+    "boundary": "independent-execution-on-transparency-log-evidence",
+    "checks": [
+      {
+        "name": "scitt:tee-inference-receipt",
+        "status": "ERROR",
+        "passed": false
+      }
+    ],
+    "trust": {
+      "scitt_url": "https://d7762a5ca520f88d1c402a4d4bb817bd202f6ffc-8000s.dstack-pha-prod9.phala.network",
+      "scitt_keys_sha256": "4dd0a93a2961c0a397d21c0db3df62dbbdf4683aae3987d6e26a193bcbf92af7",
+      "trust_bootstrap": "authenticated-deployment-ui"
+    },
+    "limitations": [
+      "Verifier primitives are reused from the recorded VITA checkout; execution and policy selection are independent.",
+      "Quote cryptography/collateral is freshly appraised by the official Phala verifier, not locally reimplemented.",
+      "The original TLS handshake and challenge generation were not observed by this auditor.",
+      "Log signatures prove inclusion under the pinned log key, not global completeness or absence of split views.",
+      "SCITT publisher signatures are checked, but their embedded publisher certificates are not independent identity anchors."
+    ],
+    "receiver_policy": {
+      "block": "0x70",
+      "block_hash": "0x1594b103dc0578188bdc369e96826c8a0b08c7e293205c8bd33a6188b05da9b1",
+      "receiver_account": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+      "receiver_origin": "https://d46b2c47150258a9d5e3e94c2f5c79123e5f11d6-8443s.dstack-pha-prod9.phala.network",
+      "receiver_public_key": "daafe396f5b3979058d864eebf9d2782a172ea2dcd4f67d0fd9a2b5510daf86a"
+    },
+    "error": {
+      "stage": "scitt:tee-inference-receipt",
+      "type": "KeyError"
+    },
+    "duration_seconds": 7.805543452501297
+  }
+}

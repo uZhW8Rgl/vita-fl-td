@@ -238,6 +238,17 @@ def test_export_corruption_and_changed_local_pins_fail_closed(exported, monkeypa
         replay.replay(archive, policy_path, vita_repo=VITA_REPO, owner=True, trust_log_time=True)
 
 
+def test_replay_uses_public_log_url_when_service_identity_differs(exported):
+    archive, policy_path, _, _, _ = exported
+    policy = json.loads(policy_path.read_text())
+    policy["scitt_service_url"] = "https://internal-log.example"
+    policy_path.write_text(json.dumps(policy))
+    for owner in (False, True):
+        result = replay.replay(archive, policy_path, vita_repo=VITA_REPO, owner=owner, trust_log_time=True)
+        assert result["ok"]
+        assert result["owner_checked"] is owner
+
+
 def test_duplicate_zip_names_are_rejected(tmp_path):
     path = tmp_path / "duplicates.zip"
     with pytest.warns(UserWarning), zipfile.ZipFile(path, "w") as z:

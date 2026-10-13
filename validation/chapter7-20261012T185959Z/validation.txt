@@ -1,0 +1,40 @@
+Chapter 7 evaluation – 12 October 2026 (Europe/Berlin)
+
+Real Phala workflow: PASS, one supervised SMEW/SMA attempt.
+Six registered workers; five learned rounds plus a separate bootstrap publication.
+Every learned round accepted five contributions; all six workers actually contributed or aggregated.
+No aborted rounds; roster remained unchanged; final accepted model used by the agent.
+142 driver assertions, 16 external security probes and 17 independent transparency checks passed.
+The verified workflow binds the final model, inference request/response, genuine Intel TDX evidence, RTMR3 workload identity, published statements and receipts.
+This is not proof of clinical correctness, resistance to poisoned contributions, or all confidentiality threats.
+The current worker and contracts both use commit 0678b8549107bc5309a8cffb643fcf3a8213c165; other image revisions differ and all deployed digests are recorded in deployment-pins.json.
+The v0.0.21 platform pre-launch admission fix is exercised successfully in this real deployment.
+
+Local component suite through SMEW/SMA: 3/3 PASS on the committed corrected source.
+Each repetition: 126 Python cases, 20 Python subtests, 5 Node cases, 149 Foundry cases (300 JUnit cases).
+Boundary: production components with synthetic provider/hardware-appraisal fixtures, not genuine hardware-negative scenarios.
+
+Independent public training-history audit: 3/3 PASS.
+All accepted contribution signatures, ordered roots, publication signatures, model-parent links and exact encrypted artifacts checked.
+Six publications include the initial bootstrap and five learned rounds.
+The full exported history digest and configured RPC/block anchor are locally selected; these do not independently authenticate arbitrary off-chain RPC answers.
+The audit does not recompute tensor arithmetic or plaintext model hashes.
+
+Independent archive replay: 3/3 PASS in public scope, 3/3 PASS in owner scope, after a driver correction.
+The original 3/3 failed replay attempts are retained under archive-replay-smew.
+Their cause was selection of the internal log-service identity instead of the public endpoint bound in Sello receipts.
+A regression reproduced the failure; 57 affected tests then passed with the correction, together with Ruff checks.
+The correction is local to vita-fl-td; no Phala image change is required. It remains uncommitted.
+Public replay verifies published signatures, inclusion proofs, workload/model evidence and public receipt bindings. Owner-only authorization and exact I/O are separately checked using authorized encrypted audit contexts.
+Historical replay explicitly trusts timestamps from cryptographically verified inclusion receipts issued by the pre-run pinned log; it does not infer a trusted clock from unverified AIR fields.
+Fresh online hardware appraisal is still performed. Replay does not observe the original TLS connection or request PoP.
+
+SMEW and SMA ran through their local campaign/subprocess interfaces on the measurement host; the system under test ran in Phala. No Kubernetes execution is claimed.
+SMA retained actual Prometheus series for successful rounds, aborted attempts and transaction gas. Resource/energy measurements were not configured.
+The exported transaction fees are from the development ledger. Configured fiat conversions are illustrative, not measured cloud costs or current market prices.
+
+Coverage gaps remain explicitly NOT_RUN in coverage-gaps.json: genuine key continuity across restarts/images, genuine workload substitution variants, deployed replay/evidence mutation, dependency outages, live score/provenance/job-context variants, gated collection and a controlled current-deployment recovery outage.
+No missing prerequisite or local synthetic test is counted as a passed cloud test.
+
+Artifacts: campaign-summary.json, component-summary.json, live-summary.json, source configs, deployment-pins.json, pre-run trust anchors, machine-readable results/JUnit, SMA CSVs, training-history-audit/ and published evidence archives.
+The successful trained deployment and its six workers are retained for subsequent use and tests; the runtime was not reset after success.

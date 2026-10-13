@@ -1,0 +1,221 @@
+campaign: vita-fl-key-continuity
+base_config: /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-lifecycle-20261012T193410Z/key-continuity-campaign/sma.yaml
+repetitions: 1
+seed: 20261012
+context:
+  environment: real-phala-dedicated-key-probe
+  hardware_appraisal: genuine-Intel-TDX-quotes
+  registry_scope: unmodified production DeviceRegistry on isolated local Anvil; no
+    full enrollment claimed
+  probe_image_pins:
+    approved-a: ttl.sh/vita-fl-key-probe-a8c1baacd3d549dcbfe1992a1a13e9ee@sha256:feb0df3e27dadfe73d7961421c3205f73bd86a7d81ad956c58831171e2589808
+    approved-b: ttl.sh/vita-fl-key-probe-fa50a1d378904d4d814ce9f01aa16838@sha256:1ec61f16b3861006861e315776473357cedd18ff28395b9176e74e0f0c0093f9
+    unapproved: ttl.sh/vita-fl-key-probe-a0a9cac6f947471b89542fd057999af9@sha256:c86316a39cc2688e63003d2dbcdbda727f280255d5c06d35c5df0fce16dc4642
+  source_diff_sha256: 005bd075abb900a3dab8a879af0882edbdcefb8af3d8a1fd85c9826f44564802
+  evaluation_kind: suite
+  condition:
+    scenario: key-continuity
+    probe_command:
+    - /home/ramon/master/Master-Thesis/vita-fl-td/.venv/bin/python
+    - -m
+    - vita_fl_td.hardware_probe
+    context:
+      environment: real-phala-dedicated-key-probe
+      hardware_appraisal: genuine-Intel-TDX-quotes
+      registry_scope: unmodified production DeviceRegistry on isolated local Anvil;
+        no full enrollment claimed
+      probe_image_pins:
+        approved-a: ttl.sh/vita-fl-key-probe-a8c1baacd3d549dcbfe1992a1a13e9ee@sha256:feb0df3e27dadfe73d7961421c3205f73bd86a7d81ad956c58831171e2589808
+        approved-b: ttl.sh/vita-fl-key-probe-fa50a1d378904d4d814ce9f01aa16838@sha256:1ec61f16b3861006861e315776473357cedd18ff28395b9176e74e0f0c0093f9
+        unapproved: ttl.sh/vita-fl-key-probe-a0a9cac6f947471b89542fd057999af9@sha256:c86316a39cc2688e63003d2dbcdbda727f280255d5c06d35c5df0fce16dc4642
+      source_diff_sha256: 005bd075abb900a3dab8a879af0882edbdcefb8af3d8a1fd85c9826f44564802
+    cases:
+      baseline:
+        vita_repo: /home/ramon/master/Master-Thesis/vita-fl
+        policy_file: /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-lifecycle-20261012T193410Z/hardware-policy.json
+        probe_token_env: VITA_EVALUATION_PROBE_TOKEN
+        probe_url: https://a183bd9ea1782643424b5e086e3c3a1a36584a13-8001.dstack-pha-prod5.phala.network/v1/evaluation/key
+        expected_app_id: a183bd9ea1782643424b5e086e3c3a1a36584a13
+        rpc_url: http://127.0.0.1:19545
+        gm_storage: '0x5fbdb2315678afecb367f032d93f642f64180aa3'
+        registry: '0x5fbdb2315678afecb367f032d93f642f64180aa3'
+        registry_owner: '0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266'
+        policy_registry_only: true
+        expected_chain_id: 31337
+        lifecycle_file: /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-lifecycle-20261012T193410Z/baseline-lifecycle.json
+        work_directory: /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-lifecycle-20261012T193410Z/adapter-private
+        lifecycle_timeout_seconds: 600
+        variant_image_digest: ttl.sh/vita-fl-key-probe-a8c1baacd3d549dcbfe1992a1a13e9ee@sha256:feb0df3e27dadfe73d7961421c3205f73bd86a7d81ad956c58831171e2589808
+      process_restart:
+        vita_repo: /home/ramon/master/Master-Thesis/vita-fl
+        policy_file: /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-lifecycle-20261012T193410Z/hardware-policy.json
+        probe_token_env: VITA_EVALUATION_PROBE_TOKEN
+        probe_url: https://a183bd9ea1782643424b5e086e3c3a1a36584a13-8001.dstack-pha-prod5.phala.network/v1/evaluation/key
+        expected_app_id: a183bd9ea1782643424b5e086e3c3a1a36584a13
+        rpc_url: http://127.0.0.1:19545
+        gm_storage: '0x5fbdb2315678afecb367f032d93f642f64180aa3'
+        registry: '0x5fbdb2315678afecb367f032d93f642f64180aa3'
+        registry_owner: '0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266'
+        policy_registry_only: true
+        expected_chain_id: 31337
+        lifecycle_file: /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-lifecycle-20261012T193410Z/baseline-lifecycle.json
+        work_directory: /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-lifecycle-20261012T193410Z/adapter-private
+        lifecycle_timeout_seconds: 600
+        variant_image_digest: ttl.sh/vita-fl-key-probe-a8c1baacd3d549dcbfe1992a1a13e9ee@sha256:feb0df3e27dadfe73d7961421c3205f73bd86a7d81ad956c58831171e2589808
+        prepare_command:
+        - /home/ramon/master/Master-Thesis/vita-fl-td/.venv/bin/python
+        - -m
+        - vita_fl_td.phala_lifecycle
+        - prepare
+        restore_command:
+        - /home/ramon/master/Master-Thesis/vita-fl-td/.venv/bin/python
+        - -m
+        - vita_fl_td.phala_lifecycle
+        - restore
+      cvm_restart:
+        vita_repo: /home/ramon/master/Master-Thesis/vita-fl
+        policy_file: /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-lifecycle-20261012T193410Z/hardware-policy.json
+        probe_token_env: VITA_EVALUATION_PROBE_TOKEN
+        probe_url: https://a183bd9ea1782643424b5e086e3c3a1a36584a13-8001.dstack-pha-prod5.phala.network/v1/evaluation/key
+        expected_app_id: a183bd9ea1782643424b5e086e3c3a1a36584a13
+        rpc_url: http://127.0.0.1:19545
+        gm_storage: '0x5fbdb2315678afecb367f032d93f642f64180aa3'
+        registry: '0x5fbdb2315678afecb367f032d93f642f64180aa3'
+        registry_owner: '0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266'
+        policy_registry_only: true
+        expected_chain_id: 31337
+        lifecycle_file: /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-lifecycle-20261012T193410Z/baseline-lifecycle.json
+        work_directory: /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-lifecycle-20261012T193410Z/adapter-private
+        lifecycle_timeout_seconds: 600
+        variant_image_digest: ttl.sh/vita-fl-key-probe-a8c1baacd3d549dcbfe1992a1a13e9ee@sha256:feb0df3e27dadfe73d7961421c3205f73bd86a7d81ad956c58831171e2589808
+        prepare_command:
+        - /home/ramon/master/Master-Thesis/vita-fl-td/.venv/bin/python
+        - -m
+        - vita_fl_td.phala_lifecycle
+        - prepare
+        restore_command:
+        - /home/ramon/master/Master-Thesis/vita-fl-td/.venv/bin/python
+        - -m
+        - vita_fl_td.phala_lifecycle
+        - restore
+      approved_image:
+        vita_repo: /home/ramon/master/Master-Thesis/vita-fl
+        policy_file: /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-lifecycle-20261012T193410Z/hardware-policy.json
+        probe_token_env: VITA_EVALUATION_PROBE_TOKEN
+        probe_url: https://a183bd9ea1782643424b5e086e3c3a1a36584a13-8001.dstack-pha-prod5.phala.network/v1/evaluation/key
+        expected_app_id: a183bd9ea1782643424b5e086e3c3a1a36584a13
+        rpc_url: http://127.0.0.1:19545
+        gm_storage: '0x5fbdb2315678afecb367f032d93f642f64180aa3'
+        registry: '0x5fbdb2315678afecb367f032d93f642f64180aa3'
+        registry_owner: '0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266'
+        policy_registry_only: true
+        expected_chain_id: 31337
+        lifecycle_file: /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-lifecycle-20261012T193410Z/baseline-lifecycle.json
+        work_directory: /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-lifecycle-20261012T193410Z/adapter-private
+        lifecycle_timeout_seconds: 600
+        variant_image_digest: ttl.sh/vita-fl-key-probe-fa50a1d378904d4d814ce9f01aa16838@sha256:1ec61f16b3861006861e315776473357cedd18ff28395b9176e74e0f0c0093f9
+        prepare_command:
+        - /home/ramon/master/Master-Thesis/vita-fl-td/.venv/bin/python
+        - -m
+        - vita_fl_td.phala_lifecycle
+        - prepare
+        restore_command:
+        - /home/ramon/master/Master-Thesis/vita-fl-td/.venv/bin/python
+        - -m
+        - vita_fl_td.phala_lifecycle
+        - restore
+      unapproved_image:
+        vita_repo: /home/ramon/master/Master-Thesis/vita-fl
+        policy_file: /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-lifecycle-20261012T193410Z/hardware-policy.json
+        probe_token_env: VITA_EVALUATION_PROBE_TOKEN
+        probe_url: https://a183bd9ea1782643424b5e086e3c3a1a36584a13-8001.dstack-pha-prod5.phala.network/v1/evaluation/key
+        expected_app_id: a183bd9ea1782643424b5e086e3c3a1a36584a13
+        rpc_url: http://127.0.0.1:19545
+        gm_storage: '0x5fbdb2315678afecb367f032d93f642f64180aa3'
+        registry: '0x5fbdb2315678afecb367f032d93f642f64180aa3'
+        registry_owner: '0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266'
+        policy_registry_only: true
+        expected_chain_id: 31337
+        lifecycle_file: /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-lifecycle-20261012T193410Z/baseline-lifecycle.json
+        work_directory: /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-lifecycle-20261012T193410Z/adapter-private
+        lifecycle_timeout_seconds: 600
+        variant_image_digest: ttl.sh/vita-fl-key-probe-a0a9cac6f947471b89542fd057999af9@sha256:c86316a39cc2688e63003d2dbcdbda727f280255d5c06d35c5df0fce16dc4642
+        prepare_command:
+        - /home/ramon/master/Master-Thesis/vita-fl-td/.venv/bin/python
+        - -m
+        - vita_fl_td.phala_lifecycle
+        - prepare
+        restore_command:
+        - /home/ramon/master/Master-Thesis/vita-fl-td/.venv/bin/python
+        - -m
+        - vita_fl_td.phala_lifecycle
+        - restore
+      new_application:
+        vita_repo: /home/ramon/master/Master-Thesis/vita-fl
+        policy_file: /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-lifecycle-20261012T193410Z/hardware-policy.json
+        probe_token_env: VITA_EVALUATION_PROBE_TOKEN
+        probe_url: https://e4c35aa879159c2ffab0194c8a8d619b324c2d15-8001.dstack-pha-prod5.phala.network/v1/evaluation/key
+        expected_app_id: e4c35aa879159c2ffab0194c8a8d619b324c2d15
+        rpc_url: http://127.0.0.1:19545
+        gm_storage: '0x5fbdb2315678afecb367f032d93f642f64180aa3'
+        registry: '0x5fbdb2315678afecb367f032d93f642f64180aa3'
+        registry_owner: '0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266'
+        policy_registry_only: true
+        expected_chain_id: 31337
+        lifecycle_file: /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-lifecycle-20261012T193410Z/baseline-lifecycle.json
+        work_directory: /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-lifecycle-20261012T193410Z/adapter-private
+        lifecycle_timeout_seconds: 600
+        variant_image_digest: ttl.sh/vita-fl-key-probe-a8c1baacd3d549dcbfe1992a1a13e9ee@sha256:feb0df3e27dadfe73d7961421c3205f73bd86a7d81ad956c58831171e2589808
+        prepare_command:
+        - /home/ramon/master/Master-Thesis/vita-fl-td/.venv/bin/python
+        - -m
+        - vita_fl_td.phala_lifecycle
+        - prepare
+        restore_command:
+        - /home/ramon/master/Master-Thesis/vita-fl-td/.venv/bin/python
+        - -m
+        - vita_fl_td.phala_lifecycle
+        - restore
+      missing_sealed_state:
+        vita_repo: /home/ramon/master/Master-Thesis/vita-fl
+        policy_file: /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-lifecycle-20261012T193410Z/hardware-policy.json
+        probe_token_env: VITA_EVALUATION_PROBE_TOKEN
+        probe_url: https://a183bd9ea1782643424b5e086e3c3a1a36584a13-8001.dstack-pha-prod5.phala.network/v1/evaluation/key
+        expected_app_id: a183bd9ea1782643424b5e086e3c3a1a36584a13
+        rpc_url: http://127.0.0.1:19545
+        gm_storage: '0x5fbdb2315678afecb367f032d93f642f64180aa3'
+        registry: '0x5fbdb2315678afecb367f032d93f642f64180aa3'
+        registry_owner: '0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266'
+        policy_registry_only: true
+        expected_chain_id: 31337
+        lifecycle_file: /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-lifecycle-20261012T193410Z/baseline-lifecycle.json
+        work_directory: /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-lifecycle-20261012T193410Z/adapter-private
+        lifecycle_timeout_seconds: 600
+        variant_image_digest: ttl.sh/vita-fl-key-probe-a8c1baacd3d549dcbfe1992a1a13e9ee@sha256:feb0df3e27dadfe73d7961421c3205f73bd86a7d81ad956c58831171e2589808
+        prepare_command:
+        - /home/ramon/master/Master-Thesis/vita-fl-td/.venv/bin/python
+        - -m
+        - vita_fl_td.phala_lifecycle
+        - prepare
+        restore_command:
+        - /home/ramon/master/Master-Thesis/vita-fl-td/.venv/bin/python
+        - -m
+        - vita_fl_td.phala_lifecycle
+        - restore
+    timeout_seconds: 7200
+    case_timeout_seconds: 1800
+    cleanup_command:
+    - /home/ramon/master/Master-Thesis/vita-fl-td/.venv/bin/python
+    - -m
+    - vita_fl_td.phala_lifecycle
+    - restore
+    execution_mode: deployed-probe
+    expected_outcomes:
+      process_restart: SAME_KEY
+      cvm_restart: SAME_KEY
+      approved_image: SAME_KEY
+    require_restart_markers: true
+    continue_on_failure: true
+axes: {}
+exclusive:
+- vita-fl-test-deployment

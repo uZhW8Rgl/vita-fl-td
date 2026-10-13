@@ -1,0 +1,37 @@
+campaign: vita-fl-archive-replay
+base_config: /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-20261012T185959Z/archive-replay-owner-campaign/sma.yaml
+repetitions: 3
+seed: 20261012
+context:
+  environment: independent-archive-audit
+  original_transport_observed: false
+  historical_time_assumption: trust timestamp in cryptographically authenticated receipt
+    from pre-run pinned log
+  owner_scope: owner-and-public
+  source_run: 384f412cea424e56b6f26535af896211
+  driver_commit: 530ee5b89727667b273e6f7d4aec67481014ef23
+  driver_diff_sha256: 8e136496bee44330706b4781a8ab252be48090ffb16c85df92f303dbc0092848
+  fix: Sello public log endpoint selection
+  evaluation_kind: audit
+  condition:
+    scenario: archive-replay
+    policy_file: /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-20261012T185959Z/archive-policy.json
+    history_file: null
+    artifact_directory: null
+    archive_file: /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-20261012T185959Z/live-security-smew/results/384f412cea424e56b6f26535af896211/transparency-evidence.zip
+    vita_repo: /home/ramon/master/Master-Thesis/vita-fl
+    owner: true
+    trust_log_time: true
+    context:
+      environment: independent-archive-audit
+      original_transport_observed: false
+      historical_time_assumption: trust timestamp in cryptographically authenticated
+        receipt from pre-run pinned log
+      owner_scope: owner-and-public
+      source_run: 384f412cea424e56b6f26535af896211
+      driver_commit: 530ee5b89727667b273e6f7d4aec67481014ef23
+      driver_diff_sha256: 8e136496bee44330706b4781a8ab252be48090ffb16c85df92f303dbc0092848
+      fix: Sello public log endpoint selection
+axes: {}
+exclusive:
+- vita-fl-test-deployment

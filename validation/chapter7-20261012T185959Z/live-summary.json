@@ -1,0 +1,28 @@
+{
+  "driver_run_id": "31f58e8544564e1a8636c320d26fcb51",
+  "status": "PASS",
+  "driver_elapsed_seconds": 575.2060460597277,
+  "driver_assertions": 142,
+  "learned_rounds": 5,
+  "bootstrap_publication_counted_separately": true,
+  "accepted_contributions_per_round": [
+    5,
+    5,
+    5,
+    5,
+    5
+  ],
+  "all_workers_active": true,
+  "aborted_rounds": [],
+  "security_probe_count": 16,
+  "security_pass_count": 16,
+  "independent_transparency_checks": 17,
+  "cloud_workflow_seconds": 55.012662187218666,
+  "source": "live-security-smew/results/384f412cea424e56b6f26535af896211/result.json",
+  "bootstrap_observed_after_seconds": 319.668855920434,
+  "five_training_rounds_observed_after_seconds": 455.2042748630047,
+  "observed_interval_bootstrap_to_completed_training_seconds": 135.5354189425707,
+  "observed_times_boundary": "driver poll observations; includes observer/network delays, not isolated training execution",
+  "local_component_junit_cases_per_repetition": 300,
+  "remaining_cases_file": "coverage-gaps.json"
+}

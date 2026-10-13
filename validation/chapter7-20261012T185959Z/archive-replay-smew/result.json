@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "run_id": "491376248b214ca5836d7c3c8865a2da",
+  "scenario": "archive-replay",
+  "condition_id": "772defeda1fd1cfcf9f3a78f478f33348fe96d7d827c613d0ad521ca3ed8e193",
+  "condition": {
+    "scenario": "archive-replay",
+    "policy_file": "/home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-20261012T185959Z/archive-policy.json",
+    "history_file": null,
+    "artifact_directory": null,
+    "archive_file": "/home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-20261012T185959Z/live-security-smew/results/384f412cea424e56b6f26535af896211/transparency-evidence.zip",
+    "vita_repo": "/home/ramon/master/Master-Thesis/vita-fl",
+    "owner": false,
+    "trust_log_time": true,
+    "context": {
+      "environment": "independent-archive-audit",
+      "original_transport_observed": false,
+      "historical_time_assumption": "trust timestamp in cryptographically authenticated receipt from pre-run pinned log",
+      "owner_scope": "public-only",
+      "source_run": "384f412cea424e56b6f26535af896211"
+    }
+  },
+  "status": "ERROR",
+  "checks": [],
+  "started_at": "2026-10-12T19:14:35.454067+00:00",
+  "timings_seconds": {},
+  "errors": [
+    "audit failed: SelloAuditError"
+  ],
+  "measurement_errors": [],
+  "boundary": "deployed-system",
+  "context": {
+    "environment": "independent-archive-audit",
+    "original_transport_observed": false,
+    "historical_time_assumption": "trust timestamp in cryptographically authenticated receipt from pre-run pinned log",
+    "owner_scope": "public-only",
+    "source_run": "384f412cea424e56b6f26535af896211"
+  },
+  "elapsed_seconds": 2.9438018947839737
+}

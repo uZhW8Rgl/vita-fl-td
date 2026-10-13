@@ -1,0 +1,78 @@
+{
+  "operation": "stop, not delete",
+  "workloads": [
+    {
+      "id": "cvm_mjbNW7jM",
+      "name": "master-thesis-dfl-worker-4",
+      "app_id": "8417567d7859571766e4d4ecd40996acb5355b61",
+      "status": "stopped",
+      "in_progress": false,
+      "vm_status": "stopped",
+      "checked_at": "2026-10-12T22:02:18.604251+00:00"
+    },
+    {
+      "id": "cvm_EKvYxEeb",
+      "name": "master-thesis-dfl-worker-2",
+      "app_id": "4e30bfa541b7162871a44efc00268c270968f5ab",
+      "status": "stopped",
+      "in_progress": false,
+      "vm_status": "stopped",
+      "checked_at": "2026-10-12T22:02:18.688580+00:00"
+    },
+    {
+      "id": "cvm_vKkY6Xj6",
+      "name": "master-thesis-dfl-worker-1",
+      "app_id": "4915cbf6d625c208d0a812eb3e16f118cd5804cf",
+      "status": "stopped",
+      "in_progress": false,
+      "vm_status": "stopped",
+      "checked_at": "2026-10-12T22:02:18.706920+00:00"
+    },
+    {
+      "id": "cvm_BKyYLJKl",
+      "name": "master-thesis-dfl-worker-5",
+      "app_id": "5fd7a662f69ffdf97a63ccb483526eb10f09429c",
+      "status": "stopped",
+      "in_progress": false,
+      "vm_status": "stopped",
+      "checked_at": "2026-10-12T22:02:18.858963+00:00"
+    },
+    {
+      "id": "cvm_OwAy7AwB",
+      "name": "master-thesis-dfl-worker-3",
+      "app_id": "ce1cec11000d863fba164c11261ac63f12b2d78f",
+      "status": "stopped",
+      "in_progress": false,
+      "vm_status": "stopped",
+      "checked_at": "2026-10-12T22:02:29.301882+00:00"
+    },
+    {
+      "id": "cvm_AjWNWzwb",
+      "name": "master-thesis-dfl-worker-0",
+      "app_id": "d46b2c47150258a9d5e3e94c2f5c79123e5f11d6",
+      "status": "stopped",
+      "in_progress": false,
+      "vm_status": "stopped",
+      "checked_at": "2026-10-12T22:02:29.400715+00:00"
+    },
+    {
+      "id": "cvm_XepN3Nwl",
+      "name": "master-thesis-contract-runtime-phala",
+      "app_id": "d7762a5ca520f88d1c402a4d4bb817bd202f6ffc",
+      "status": "stopped",
+      "in_progress": false,
+      "vm_status": "stopped",
+      "checked_at": "2026-10-12T22:02:29.427123+00:00"
+    },
+    {
+      "id": "cvm_GjXNqpKR",
+      "name": "master-thesis-ollama",
+      "app_id": "73ca4219a6ff28b054169d722e769aebd8699b45",
+      "status": "stopped",
+      "in_progress": false,
+      "vm_status": "stopped",
+      "checked_at": "2026-10-12T22:02:29.560167+00:00"
+    }
+  ],
+  "complete": true
+}

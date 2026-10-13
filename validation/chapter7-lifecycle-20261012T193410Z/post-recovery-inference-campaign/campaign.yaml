@@ -1,0 +1,76 @@
+campaign: vita-fl-post-recovery-inference
+base_config: /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-lifecycle-20261012T193410Z/post-recovery-inference-campaign/sma.yaml
+repetitions: 1
+seed: 20261012
+context:
+  environment: phala
+  hardware_appraisal: real-cloud-quotes-with-provider-appraisal
+  deployment_images:
+    agent_image: ghcr.io/uzhw8rgl/master-thesis-agent@sha256:7c432d61d304156f4289974b5e50cde2e1035f4d0340b271bd15b15cf3618c08
+    control_api_image: ghcr.io/uzhw8rgl/master-thesis-control-api@sha256:21210dfecf419c3f19d1a2ae1324a57ffc95f05416dd69a66b45bb397b0806c2
+    smart_contracts_image: ghcr.io/uzhw8rgl/master-thesis-smart-contracts@sha256:704869ef259dd4d95101c3ef8c655f1996e0c807b65a779bd13d81cf7e5cf53d
+    ui_image: ghcr.io/uzhw8rgl/master-thesis-ui@sha256:2ccac61c97282638baed71f71a9539cc531770c4c15ef091e9dba6487b0c9091
+    worker_image: ghcr.io/uzhw8rgl/master-thesis-dfl-worker@sha256:7428cf6a93b617f08bd5738b149911d7a55cf1b7c7824ecc94c0a59696e50384
+    transparency_log_image: ghcr.io/uzhw8rgl/master-thesis-transparency-log@sha256:966e2084177b8d3c753d6598f3085c530dd0b94b7a8f8ddd55fd22a1bfa2e9f1
+    zk_inference_image: ghcr.io/uzhw8rgl/master-thesis-zk-inference@sha256:3a6d350f36846ef1f0b8153354f4c73a555aeb01d456c669012ffd926cdb74a8
+  provenance:
+    workflow_run: 38290387480
+    deploy_job: 114949933044
+    revision: 0678b8549107bc5309a8cffb643fcf3a8213c165
+    source: successful-deployment-terraform-outputs
+  evaluation_boundary: post-recovery-verified-inference-and-independent-transparency-audit
+  audit_log_keyset_sha256: 5f53445316cf726f3871e59a3ce252347b733b0c64e81232abe8715771c2ae93
+  trust_bootstrap: authenticated-deployment-ui
+  evaluation_gates_enabled: true
+  vita-fl_commit: 0678b8549107bc5309a8cffb643fcf3a8213c165
+  vita-fl_tracked_diff_sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+  vita-fl-td_commit: 530ee5b89727667b273e6f7d4aec67481014ef23
+  vita-fl-td_tracked_diff_sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+  SMEW_commit: ccf44ceb797fbc49c21b1ead15254f8ecf19c758
+  SMEW_tracked_diff_sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+  sustainability-measurement-agent_commit: 2fbc202e9a1caca3f8c6221b1f48fd9fd6fae716
+  sustainability-measurement-agent_tracked_diff_sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+  sut_commit: 0678b8549107bc5309a8cffb643fcf3a8213c165
+  deployment_image_revisions:
+    worker_image: 0678b8549107bc5309a8cffb643fcf3a8213c165
+    smart_contracts_image: 0678b8549107bc5309a8cffb643fcf3a8213c165
+    agent_image: e61fc5868d993575e11ff6a2abf11c6b3e90a19a
+  runtime_configuration_change: only measured evaluation gate and matching regular-worker
+    policy references; same published images
+  driver_source_sha256:
+    src/vita_fl_td/evaluation_suite.py: 12c4b5da4503f0eafb90b11b40f4b2f0a475abed73f11ba8bb235045cd35cff9
+    src/vita_fl_td/quorum.py: 485e4d766e487b46340f4476fcfe4cd9d88ad35668b96e6795a434705f03f170
+    src/vita_fl_td/process.py: 7e52655ba5e76587fb4e6270098e3466ed1fc0c6441c438ed27298ebd2d5b40a
+    src/vita_fl_td/transparency_sello_audit.py: 30d0f8829644448a234bb85fcaa93adee2d4d9358c3320632ab94a9fa8c096b3
+    src/vita_fl_td/results.py: 870ceaafb71c46f9784ae58dc809fa05acb8cd8b87b9fae358121e85d7e92d12
+    src/vita_fl_td/training_export.py: 900d48bc02ac78caba74d744c5f9514472fa38a63ba9ac12bd538a142274cc93
+    src/vita_fl_td/component_suite.py: b09cbf3000754c8bb809c10bad301a0560c14e5a3d83ad6b1cbd6addb1878f45
+    src/vita_fl_td/cloud_agent_bridge.py: 58f76674662cbf09de8ec1d8b2d3d09133926eb06cbb266b5b96e27c41f5211d
+    src/vita_fl_td/config.py: d1b07910c1f94b87b7853b06c91666e098d46dc52847e5d973d5166da6440071
+    src/vita_fl_td/faults.py: 5cdb8eb9127d4797838028c854c710355f5f23e987bb0f4f61bd944dc0ce6681
+    src/vita_fl_td/clients.py: 090f3a92b133b782c89298931bdc7ad5a4057466c1ab84fef29c60150808f8b5
+    src/vita_fl_td/hardware_probe.py: 7d03abe7f4fb308b8a0f026bd548b48720afcde3816b4d960d151d857a59de0d
+    src/vita_fl_td/evaluation_render.py: 4c05fc11d6a281a42814e8170e4a891a78cde0e89e2d29ea1cfa6e2d979d2f7b
+    src/vita_fl_td/archive_replay.py: dfeace59df0159baee3bac822d65cd4812b2d558af8dded38821aceb28ca6620
+    src/vita_fl_td/participation.py: cec5bdaf12c8033876691ebd2d9205c5d79cb0a0e95cf97139b7373ba32850e1
+    src/vita_fl_td/runner.py: 78be3d4d39813b39dd26e0e3dc43fb807e72c3ef2ad01cffe00216f21cbf9f2a
+    src/vita_fl_td/training_audit.py: fca4b08cf53a88dd0b52f7650e92bd068212ddec43554602d9986fbcb5b91e96
+    src/vita_fl_td/fault_probe.py: 46b5bb9eae4d83a6bdf38d17c5a0abaea25c1f443aaf16affa77344cb3a20fb5
+    src/vita_fl_td/__main__.py: 935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d
+    src/vita_fl_td/transparency_audit.py: 571369c5bfad3b9e840fc340b8493a6f723a8695a56cabda729b4f969e3fa1f8
+    src/vita_fl_td/audit_cli.py: 7c0a1df036fb79cbdeb71c6ecc3b2dee8b522f63a16df8f0d40350c5d32d3674
+    src/vita_fl_td/transparency_air_audit.py: 4b9c668877c92f5903550df178ae3c3c15c3e2d114164e1926878f2aac77a20c
+    src/vita_fl_td/__init__.py: eaee894bf5a37e88cf9f909b094ee74f3d129af47772c6ccc575cdae52333c0f
+    src/vita_fl_td/security_bridge.py: 4e42aa2ae5d5c664fa701100947a4222b3e37889c6b93cfdd79ea4904757a2c4
+    src/vita_fl_td/remote_probe.py: 25428b715f4415ca7bac9b050ddda8fd1066c09eee1c5fdb0316c26713370d77
+    src/vita_fl_td/recovery_authority.py: c662839db227cd87cc2e1429c5fb1c0db2295d49e572907b6ed53548dd21669a
+    src/vita_fl_td/phala_lifecycle.py: 06e8628ec1ba0d9233606a65643ef26fa8853118f9e0fefe01782d253c140a86
+    src/vita_fl_td/agent_bridge.py: 90f7b0516cf677f8daa236a4f365a59e31218875c6bfa28936884bd254c8ae28
+    src/vita_fl_td/cli.py: 779c3321b2fcc74c5e69cb9bf143961f68770e49342210ed2ea5adae7a7f2865
+  former_aggregator_check: read-only historical eth_call at genuine reselection block;
+    no signed or mined late transaction
+  pre_run_policy_pinned_at: '2026-10-12T21:38:01.870605+00:00'
+  recovery_source_result: /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-lifecycle-20261012T193410Z/controlled-recovery-smew/result.json
+axes: {}
+exclusive:
+- vita-fl-test-deployment

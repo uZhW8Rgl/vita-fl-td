@@ -1,0 +1,18 @@
+{
+  "images": {
+    "approved-a": "ttl.sh/vita-fl-key-probe-a8c1baacd3d549dcbfe1992a1a13e9ee@sha256:feb0df3e27dadfe73d7961421c3205f73bd86a7d81ad956c58831171e2589808",
+    "approved-b": "ttl.sh/vita-fl-key-probe-fa50a1d378904d4d814ce9f01aa16838@sha256:1ec61f16b3861006861e315776473357cedd18ff28395b9176e74e0f0c0093f9",
+    "unapproved": "ttl.sh/vita-fl-key-probe-a0a9cac6f947471b89542fd057999af9@sha256:c86316a39cc2688e63003d2dbcdbda727f280255d5c06d35c5df0fce16dc4642"
+  },
+  "approved_roles": {
+    "approved-a": "0x73c225fbafcd3e79c707779bdc5eb8bd5dc11e579ac4997c4427c10dd94def77",
+    "approved-b": "0x301593d3dd37505f7dbd91665b610340b6b089e2794ea77738bfdac054ae9c90"
+  },
+  "registry": {
+    "registry": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+    "rpc_url": "http://127.0.0.1:19545",
+    "chain_id": 31337,
+    "owner": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266"
+  },
+  "boundary": "production DeviceRegistry policy calls on isolated local Anvil against genuine Phala quotes; no full enrollment claimed"
+}

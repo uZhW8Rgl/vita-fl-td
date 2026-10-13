@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "run_id": "f3b586b1118c479e83b9eb2414b293c5",
+  "scenario": "training-audit",
+  "condition_id": "7ed416f36260d9f4fff621fed1396d349b0490a7039a2bb1d036eb9e6425953b",
+  "condition": {
+    "scenario": "training-audit",
+    "policy_file": "/home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-20261012T185959Z/training-history-audit/training-policy.json",
+    "history_file": "/home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-20261012T185959Z/training-history-audit/training-history.json",
+    "artifact_directory": "/home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-20261012T185959Z/training-history-audit/artifacts",
+    "archive_file": null,
+    "vita_repo": null,
+    "owner": false,
+    "trust_log_time": false,
+    "context": {
+      "environment": "independent-export-audit",
+      "history_trust": "locally selected pinned deployment RPC and complete exported history digest",
+      "history_sha256": "a80fca07efd7fce6431af5a81138c93c2e3318e19249111331d57728e44d12e8",
+      "anchor_hash": "0x633600e35b9ef7aac583914fa3bcaf3b56515c27c7e37dd25fa5c1d1cd93519e",
+      "source_run": "31f58e8544564e1a8636c320d26fcb51",
+      "tensor_arithmetic_verified": false
+    }
+  },
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "training_history_authenticated",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    }
+  ],
+  "started_at": "2026-10-12T19:15:23.589430+00:00",
+  "timings_seconds": {},
+  "errors": [],
+  "measurement_errors": [],
+  "boundary": "deployed-system",
+  "context": {
+    "environment": "independent-export-audit",
+    "history_trust": "locally selected pinned deployment RPC and complete exported history digest",
+    "history_sha256": "a80fca07efd7fce6431af5a81138c93c2e3318e19249111331d57728e44d12e8",
+    "anchor_hash": "0x633600e35b9ef7aac583914fa3bcaf3b56515c27c7e37dd25fa5c1d1cd93519e",
+    "source_run": "31f58e8544564e1a8636c320d26fcb51",
+    "tensor_arithmetic_verified": false
+  },
+  "elapsed_seconds": 0.33133748173713684
+}

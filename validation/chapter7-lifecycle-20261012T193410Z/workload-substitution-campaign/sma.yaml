@@ -1,0 +1,31 @@
+sma:
+  version: 0.2.0
+  services:
+    prometheus:
+      address: https://d7762a5ca520f88d1c402a4d4bb817bd202f6ffc-8088.dstack-pha-prod9.phala.network/grafana/api/datasources/proxy/uid/Prometheus
+  modules:
+    subprocess:
+      module: SubprocessRunner
+      config:
+        workdir: .
+        treatment_command: /tmp/vita-fl-ci-quality312/bin/python -m vita_fl_td.evaluation_suite
+          --config /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-lifecycle-20261012T193410Z/workload-substitution-config.yaml
+          --publish-artifacts .
+        treatment_parameters: {}
+        output_files:
+        - result.json
+        - junit.xml
+        - run-artifacts.zip
+        result_status_file: result.json
+        termination_grace_seconds: 300
+  observation:
+    mode: module
+    module_trigger: subprocess
+    max_duration: 7500s
+    window:
+      left: 10s
+      right: 10s
+  report:
+    location: reports/${startTime}_${runHash}
+    format: csv
+  measurements: []

@@ -1,4 +1,4 @@
-# Template only: replace all pins, endpoints and deployment-specific adapters.
+# Template: replace pins/endpoints and supply the owned chapter7 lifecycle state.
 schema_version: 1
 scenario: workload-substitution
 probe_command:
@@ -8,7 +8,10 @@ probe_command:
 timeout_seconds: 7200
 case_timeout_seconds: 900
 cleanup_command:
-- /ABSOLUTE/evaluation-adapters/restore
+- /ABSOLUTE/vita-fl-td/.venv/bin/python
+- -m
+- vita_fl_td.phala_lifecycle
+- restore
 cases:
   approved_workload:
     vita_repo: /ABSOLUTE/vita-fl
@@ -19,6 +22,10 @@ cases:
     gm_storage: '0x0000000000000000000000000000000000000000'
     registry: '0x0000000000000000000000000000000000000000'
     work_directory: /ABSOLUTE/PRIVATE/probe-work
+    probe_token_env: VITA_EVALUATION_PROBE_TOKEN
+    expected_app_id: REPLACE_WITH_INDEPENDENTLY_PINNED_APP_ID
+    lifecycle_file: /ABSOLUTE/PINNED/lifecycle.json
+    lifecycle_timeout_seconds: 600
   different_image:
     vita_repo: /ABSOLUTE/vita-fl
     policy_file: /ABSOLUTE/PINNED/hardware-policy.json
@@ -29,9 +36,19 @@ cases:
     registry: '0x0000000000000000000000000000000000000000'
     work_directory: /ABSOLUTE/PRIVATE/probe-work
     prepare_command:
-    - /ABSOLUTE/evaluation-adapters/prepare
+    - /ABSOLUTE/vita-fl-td/.venv/bin/python
+    - -m
+    - vita_fl_td.phala_lifecycle
+    - prepare
     restore_command:
-    - /ABSOLUTE/evaluation-adapters/restore
+    - /ABSOLUTE/vita-fl-td/.venv/bin/python
+    - -m
+    - vita_fl_td.phala_lifecycle
+    - restore
+    probe_token_env: VITA_EVALUATION_PROBE_TOKEN
+    expected_app_id: REPLACE_WITH_INDEPENDENTLY_PINNED_APP_ID
+    lifecycle_file: /ABSOLUTE/PINNED/lifecycle.json
+    lifecycle_timeout_seconds: 600
   different_startup:
     vita_repo: /ABSOLUTE/vita-fl
     policy_file: /ABSOLUTE/PINNED/hardware-policy.json
@@ -42,9 +59,19 @@ cases:
     registry: '0x0000000000000000000000000000000000000000'
     work_directory: /ABSOLUTE/PRIVATE/probe-work
     prepare_command:
-    - /ABSOLUTE/evaluation-adapters/prepare
+    - /ABSOLUTE/vita-fl-td/.venv/bin/python
+    - -m
+    - vita_fl_td.phala_lifecycle
+    - prepare
     restore_command:
-    - /ABSOLUTE/evaluation-adapters/restore
+    - /ABSOLUTE/vita-fl-td/.venv/bin/python
+    - -m
+    - vita_fl_td.phala_lifecycle
+    - restore
+    probe_token_env: VITA_EVALUATION_PROBE_TOKEN
+    expected_app_id: REPLACE_WITH_INDEPENDENTLY_PINNED_APP_ID
+    lifecycle_file: /ABSOLUTE/PINNED/lifecycle.json
+    lifecycle_timeout_seconds: 600
   wrong_role:
     vita_repo: /ABSOLUTE/vita-fl
     policy_file: /ABSOLUTE/PINNED/hardware-policy.json
@@ -55,9 +82,19 @@ cases:
     registry: '0x0000000000000000000000000000000000000000'
     work_directory: /ABSOLUTE/PRIVATE/probe-work
     prepare_command:
-    - /ABSOLUTE/evaluation-adapters/prepare
+    - /ABSOLUTE/vita-fl-td/.venv/bin/python
+    - -m
+    - vita_fl_td.phala_lifecycle
+    - prepare
     restore_command:
-    - /ABSOLUTE/evaluation-adapters/restore
+    - /ABSOLUTE/vita-fl-td/.venv/bin/python
+    - -m
+    - vita_fl_td.phala_lifecycle
+    - restore
+    probe_token_env: VITA_EVALUATION_PROBE_TOKEN
+    expected_app_id: REPLACE_WITH_INDEPENDENTLY_PINNED_APP_ID
+    lifecycle_file: /ABSOLUTE/PINNED/lifecycle.json
+    lifecycle_timeout_seconds: 600
   wrong_domain:
     vita_repo: /ABSOLUTE/vita-fl
     policy_file: /ABSOLUTE/PINNED/hardware-policy.json
@@ -68,10 +105,21 @@ cases:
     registry: '0x0000000000000000000000000000000000000000'
     work_directory: /ABSOLUTE/PRIVATE/probe-work
     prepare_command:
-    - /ABSOLUTE/evaluation-adapters/prepare
+    - /ABSOLUTE/vita-fl-td/.venv/bin/python
+    - -m
+    - vita_fl_td.phala_lifecycle
+    - prepare
     restore_command:
-    - /ABSOLUTE/evaluation-adapters/restore
+    - /ABSOLUTE/vita-fl-td/.venv/bin/python
+    - -m
+    - vita_fl_td.phala_lifecycle
+    - restore
+    probe_token_env: VITA_EVALUATION_PROBE_TOKEN
+    expected_app_id: REPLACE_WITH_INDEPENDENTLY_PINNED_APP_ID
+    lifecycle_file: /ABSOLUTE/PINNED/lifecycle.json
+    lifecycle_timeout_seconds: 600
 context:
   environment: dedicated-phala-test
   sut_commit: REPLACE_WITH_TESTED_COMMIT
   image_digest: REPLACE_WITH_DEPLOYED_DIGEST
+continue_on_failure: true

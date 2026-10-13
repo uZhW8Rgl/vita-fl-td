@@ -1,0 +1,20 @@
+schema_version: 1
+scenario: component-security
+vita_repo: /home/ramon/master/Master-Thesis/vita-fl
+td_repo: /home/ramon/master/Master-Thesis/vita-fl-td
+python: /tmp/vita-fl-ci-quality312/bin/python
+node: /tmp/node-v24.18.0-linux-x64/bin/node
+forge: /home/ramon/.local/bin/forge
+solc: /tmp/vita-fl-foundry-home/.svm/0.8.34/solc-0.8.34
+timeout_seconds: 1200
+context:
+  environment: local-component
+  hardware_appraisal: synthetic-provider-fixtures
+  vita-fl_commit: 0678b8549107bc5309a8cffb643fcf3a8213c165
+  vita-fl_tracked_diff_sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+  vita-fl-td_commit: 530ee5b89727667b273e6f7d4aec67481014ef23
+  vita-fl-td_tracked_diff_sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+  SMEW_commit: ccf44ceb797fbc49c21b1ead15254f8ecf19c758
+  SMEW_tracked_diff_sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+  sustainability-measurement-agent_commit: 2fbc202e9a1caca3f8c6221b1f48fd9fd6fae716
+  sustainability-measurement-agent_tracked_diff_sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855

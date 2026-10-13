@@ -1,0 +1,55 @@
+{
+  "observed_implementation": "persistent dstack-sealed RSA / deterministic dstack-derived participant keys; before ephemeral-key changes",
+  "cases": {
+    "key-continuity-confirmed-smew": {
+      "status": "FAIL",
+      "passed_assertions": 38,
+      "result": "key-continuity-confirmed-smew/result.json"
+    },
+    "workload-substitution-confirmed-smew": {
+      "status": "PASS",
+      "passed_assertions": 20,
+      "result": "workload-substitution-confirmed-smew/result.json"
+    },
+    "controlled-recovery-smew": {
+      "status": "ERROR",
+      "passed_assertions": 175,
+      "result": "controlled-recovery-smew/result.json"
+    },
+    "post-recovery-inference-smew": {
+      "status": "PASS",
+      "passed_assertions": 36,
+      "result": "post-recovery-inference-smew/result.json"
+    }
+  },
+  "limitations": [
+    "RSA recovery was demonstrated in a dedicated probe using the published production key loader, not by stealing a production model key or completing a new DFL enrollment.",
+    "Workload-substitution policy checks use the production DeviceRegistry parser on isolated Anvil with genuine independently appraised TDX evidence; not full on-chain DCAP enrollment.",
+    "Only RSA recovery was empirically measured. Action, Sello and AIR re-derivation risks were identified from source.",
+    "Recovery was gated before any contribution was accepted by the failed aggregation attempt. Partial-input recovery remains untested.",
+    "Former-aggregator rejection uses historical eth_call, not a mined late transaction.",
+    "Public-key fingerprints and quote-bound claims are retained; private keys and sealed ciphertext were not exported.",
+    "Ephemeral-key changes are subsequent code changes; old cloud results do not validate the new implementation."
+  ],
+  "interpretation": {
+    "key_continuity": "Process restart, CVM restart and approved image replacement retained the RSA key. Unapproved image replacement also decrypted the original RSA state, contrary to the expected denial: FAIL. Distinct application and missing sealed state produced different keys.",
+    "substitution": "Five approved/rejected workload-policy cases passed. Admission refusal did not itself prevent access to app-bound dstack GetKey material.",
+    "recovery": "Quorum-based timeout recovery completed five learned rounds and restored the stopped participant. Original campaign ERROR is retained because its independent transparency audit used a stale log-key reference after a root reboot.",
+    "followup": "A separate new inference, with trust anchors obtained before that run, passed independent verification. It does not retroactively change the original recovery ERROR."
+  },
+  "selected_change": {
+    "policy": "Each participant workload start creates new RSA, action, Sello and AIR keys; no private-key persistence or dstack GetKey derivation for these keys. New keys require fresh attested admission.",
+    "restart": "No automatic participant restart. Frozen training rosters cannot rotate keys in place; a restarted participant needs a new admission/run.",
+    "outside_scope": [
+      "logical participant bootstrap wallets",
+      "shared infrastructure/log/token-owner keys"
+    ],
+    "remaining_cloud_verification": [
+      "Fresh keys after process/container/CVM restart and image replacement",
+      "Rejection of old admission, replayed enrollment and wrong image with fresh keys",
+      "No persistent RSA, signing seeds, plaintext model or decrypted symmetric keys after workload destruction",
+      "Cross-process agreement on registered Sello key and attested AIR key",
+      "Training completion keeps inference available without container restart"
+    ]
+  }
+}

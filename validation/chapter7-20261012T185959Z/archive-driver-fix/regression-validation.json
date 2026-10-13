@@ -1,0 +1,10 @@
+{
+  "tests_passed": 57,
+  "tests_failed": 0,
+  "ruff_lint": "PASS",
+  "ruff_format": "PASS",
+  "regression_reproduced_before_fix": true,
+  "patched_file": "src/vita_fl_td/archive_replay.py",
+  "deployment_change_required": false,
+  "local_fix_committed": false
+}

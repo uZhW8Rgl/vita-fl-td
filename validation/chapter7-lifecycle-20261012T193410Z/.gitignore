@@ -1,0 +1,7 @@
+*.private.*
+**/supervisor-logs/
+**/logs/
+*.tfstate*
+.terraform/
+
+**/subprocess_logs/

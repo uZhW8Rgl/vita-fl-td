@@ -1,0 +1,41 @@
+{
+  "scope": "local implementation verification; no new cloud evaluation",
+  "cloud_deployment": "Existing published pre-change images; locally changed sources have not been deployed.",
+  "node": {
+    "total": 112,
+    "passed": 111,
+    "skipped": 1,
+    "failed": 0
+  },
+  "python": {
+    "ephemeral-worker-regression.junit.xml": {
+      "tests": 637,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 8
+    },
+    "ephemeral-driver-regression.junit.xml": {
+      "tests": 672,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 2
+    }
+  },
+  "notes": [
+    "Cross-language test uses actual RNG and tmpfs, with the no-swap kernel precondition simulated because the development host has active disk swap.",
+    "No participant key continuity is promised. Existing frozen registries refuse replacement key sets; new admission/run is required.",
+    "Participant RSA/action/Sello/AIR keys are ephemeral. Logical wallets and shared infrastructure keys retain separate lifecycles.",
+    "Stopping an old application does not remove its old volumes or protect its prior secrets retroactively."
+  ],
+  "source_sha256": {
+    "dfl/node_server/src/participant_key.ts": "6c3f130d1718d8fd4d1f765ebbdc57280e8f99affd0e3cdd4a36aecf6c0d8c8b",
+    "dfl/node_server/src/action_key.ts": "8f864f9416cd3f5a8d6415db7c7e62b0397c923d2ce6f2e3238bf385f8c2d297",
+    "dfl/node_server/src/sello_key.ts": "c058f77de64ef93917d02c89428484839acea277add31253ebb6e3c1b3f983db",
+    "dfl/node_server/src/runtime_keys.ts": "c2085a1ecb3030a4224df7d72de8e59a855e7089544daee52bf7fba1cbe9251d",
+    "dfl/node_server/src/evaluation_key_probe.ts": "9298f766811ed6d00a3d7b371088b4920d5d325914170b1207fe2dd160b1f871",
+    "agent_receipts/runtime_keys.py": "03d215672d1e72e3df3a0262bffebe7e5a416d8e83a7a0d1c018442277bb8d17",
+    "agent_receipts/dstack_key.py": "978210aacabc83bd4048b5fab0c92e23e3f2666d5a7e47d733d3e058722e2ebf",
+    "tee_inference/service/attestation.py": "3c44f518b1cb26895f13ad53e55929bcc8657b069999b2e63f663df7d86bc4f3",
+    "dfl/start_node_neural_network.sh": "e8aec0a9d7beadb3cc6b0f37a50781808b098897f0266a4ba49671573833793e"
+  }
+}

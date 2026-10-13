@@ -295,6 +295,7 @@ class PhalaFaultController(FaultController):
         transition_timeout: float = 180,
         poll_interval: float = 1,
         request: Callable[[str, str], Mapping[str, Any]] | None = None,
+        wait_for_control_plane: bool | None = None,
     ) -> None:
         super().__init__(target_allowlist)
         parsed = urllib.parse.urlsplit(api_prefix)
@@ -316,6 +317,9 @@ class PhalaFaultController(FaultController):
         self.transition_timeout = _positive(transition_timeout, "transition_timeout")
         self.poll_interval = _positive(poll_interval, "poll_interval")
         self._request = request or self._http_request
+        self._wait_for_control_plane = (
+            request is None if wait_for_control_plane is None else wait_for_control_plane
+        )
 
     @property
     def identity(self) -> str:
@@ -358,7 +362,15 @@ class PhalaFaultController(FaultController):
         deadline = time.monotonic() + self.transition_timeout
         while True:
             if self.inspect(target) == expected:
-                return
+                metadata = (
+                    self._request("GET", f"/cvms/{urllib.parse.quote(target, safe='')}")
+                    if self._wait_for_control_plane
+                    else None
+                )
+                if metadata is None or (
+                    metadata.get("in_progress") is False and metadata.get("status") == expected.value
+                ):
+                    return
             remaining = deadline - time.monotonic()
             if remaining <= 0:
                 raise FaultError(f"Phala did not reach {expected.value} before the transition timeout")
@@ -367,18 +379,24 @@ class PhalaFaultController(FaultController):
     def pause(self, target: str) -> None:
         state = self.inspect(target)
         if state == FaultState.STOPPED:
+            if self._wait_for_control_plane:
+                self._wait(target, FaultState.STOPPED)
             return
         if state == FaultState.STOPPING:
             self._wait(target, FaultState.STOPPED)
             return
         if state != FaultState.RUNNING:
             raise FaultError(f"Cannot stop CVM in state {state.value}")
+        if self._wait_for_control_plane:
+            self._wait(target, FaultState.RUNNING)
         self._request("POST", f"/cvms/{urllib.parse.quote(target, safe='')}/stop")
         self._wait(target, FaultState.STOPPED)
 
     def resume(self, target: str) -> None:
         state = self.inspect(target)
         if state == FaultState.RUNNING:
+            if self._wait_for_control_plane:
+                self._wait(target, FaultState.RUNNING)
             return
         if state == FaultState.STARTING:
             self._wait(target, FaultState.RUNNING)
@@ -387,6 +405,8 @@ class PhalaFaultController(FaultController):
             self._wait(target, FaultState.STOPPED)
         elif state != FaultState.STOPPED:
             raise FaultError(f"Cannot start CVM in state {state.value}")
+        if self._wait_for_control_plane:
+            self._wait(target, FaultState.STOPPED)
         self._request("POST", f"/cvms/{urllib.parse.quote(target, safe='')}/start")
         self._wait(target, FaultState.RUNNING)
 

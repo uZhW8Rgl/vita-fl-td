@@ -1,0 +1,38 @@
+[
+  {
+    "name": "master-thesis-dfl-worker-4",
+    "id": "cvm_gKoYz7jP",
+    "app_id": "c3da1a6df8301a157d0077cf9cda84b8f4655c16",
+    "status": "running"
+  },
+  {
+    "name": "master-thesis-dfl-worker-2",
+    "id": "cvm_veOPE0Kg",
+    "app_id": "eca667d61e4f618f1323fcbe7fe6c40226179e8e",
+    "status": "running"
+  },
+  {
+    "name": "master-thesis-dfl-worker-0",
+    "id": "cvm_aj34Vzeb",
+    "app_id": "c7ddc26564cc4d501f1f6b9c679ecf58fdd04417",
+    "status": "running"
+  },
+  {
+    "name": "master-thesis-dfl-worker-1",
+    "id": "cvm_meYNqbK7",
+    "app_id": "751ae53fcd54df4b377d6068ed7cb00f300b9dd3",
+    "status": "running"
+  },
+  {
+    "name": "master-thesis-dfl-worker-5",
+    "id": "cvm_3e2z5oeX",
+    "app_id": "2d4cf1b590347695c5bfe41b65a1694132974303",
+    "status": "running"
+  },
+  {
+    "name": "master-thesis-dfl-worker-3",
+    "id": "cvm_dwM7EWeG",
+    "app_id": "74ebf071d60754dbb09297bcff986dd359e0fc6a",
+    "status": "running"
+  }
+]

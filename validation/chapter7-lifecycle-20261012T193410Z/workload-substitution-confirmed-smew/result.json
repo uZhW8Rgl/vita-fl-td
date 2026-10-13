@@ -1,0 +1,326 @@
+{
+  "schema_version": 1,
+  "run_id": "5a384764d8e242aaa7d0215645b73bbc",
+  "scenario": "workload-substitution",
+  "condition_id": "8f25bd0d8576f3e04f30497e56f987b438ad3780d83fe9439aff293e7b380c7a",
+  "condition": {
+    "scenario": "workload-substitution",
+    "probe_command": [
+      "/home/ramon/master/Master-Thesis/vita-fl-td/.venv/bin/python",
+      "-m",
+      "vita_fl_td.hardware_probe"
+    ],
+    "context": {
+      "environment": "real-phala-dedicated-key-probe",
+      "hardware_appraisal": "genuine-Intel-TDX-quotes",
+      "registry_scope": "unmodified production DeviceRegistry on isolated local Anvil; no full enrollment claimed",
+      "probe_image_pins": {
+        "approved-a": "ttl.sh/vita-fl-key-probe-a8c1baacd3d549dcbfe1992a1a13e9ee@sha256:feb0df3e27dadfe73d7961421c3205f73bd86a7d81ad956c58831171e2589808",
+        "approved-b": "ttl.sh/vita-fl-key-probe-fa50a1d378904d4d814ce9f01aa16838@sha256:1ec61f16b3861006861e315776473357cedd18ff28395b9176e74e0f0c0093f9",
+        "unapproved": "ttl.sh/vita-fl-key-probe-a0a9cac6f947471b89542fd057999af9@sha256:c86316a39cc2688e63003d2dbcdbda727f280255d5c06d35c5df0fce16dc4642"
+      },
+      "source_diff_sha256": "cc9f066229bcb536b413638fd8106b6d3d73f136454aeac59e143d7ea5faa164",
+      "provider_operation_completion_required": true
+    },
+    "cases": {
+      "approved_workload": {
+        "vita_repo": "/home/ramon/master/Master-Thesis/vita-fl",
+        "policy_file": "/home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-lifecycle-20261012T193410Z/hardware-policy.json",
+        "probe_token_env": "VITA_EVALUATION_PROBE_TOKEN",
+        "probe_url": "https://a183bd9ea1782643424b5e086e3c3a1a36584a13-8001.dstack-pha-prod5.phala.network/v1/evaluation/key",
+        "expected_app_id": "a183bd9ea1782643424b5e086e3c3a1a36584a13",
+        "rpc_url": "http://127.0.0.1:19545",
+        "gm_storage": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+        "registry": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+        "registry_owner": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+        "policy_registry_only": true,
+        "expected_chain_id": 31337,
+        "lifecycle_file": "/home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-lifecycle-20261012T193410Z/baseline-lifecycle.json",
+        "work_directory": "/home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-lifecycle-20261012T193410Z/adapter-private",
+        "lifecycle_timeout_seconds": 600,
+        "variant_image_digest": "ttl.sh/vita-fl-key-probe-a8c1baacd3d549dcbfe1992a1a13e9ee@sha256:feb0df3e27dadfe73d7961421c3205f73bd86a7d81ad956c58831171e2589808",
+        "prepare_command": [
+          "/home/ramon/master/Master-Thesis/vita-fl-td/.venv/bin/python",
+          "-m",
+          "vita_fl_td.phala_lifecycle",
+          "prepare"
+        ],
+        "restore_command": [
+          "/home/ramon/master/Master-Thesis/vita-fl-td/.venv/bin/python",
+          "-m",
+          "vita_fl_td.phala_lifecycle",
+          "restore"
+        ]
+      },
+      "different_image": {
+        "vita_repo": "/home/ramon/master/Master-Thesis/vita-fl",
+        "policy_file": "/home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-lifecycle-20261012T193410Z/hardware-policy.json",
+        "probe_token_env": "VITA_EVALUATION_PROBE_TOKEN",
+        "probe_url": "https://a183bd9ea1782643424b5e086e3c3a1a36584a13-8001.dstack-pha-prod5.phala.network/v1/evaluation/key",
+        "expected_app_id": "a183bd9ea1782643424b5e086e3c3a1a36584a13",
+        "rpc_url": "http://127.0.0.1:19545",
+        "gm_storage": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+        "registry": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+        "registry_owner": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+        "policy_registry_only": true,
+        "expected_chain_id": 31337,
+        "lifecycle_file": "/home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-lifecycle-20261012T193410Z/baseline-lifecycle.json",
+        "work_directory": "/home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-lifecycle-20261012T193410Z/adapter-private",
+        "lifecycle_timeout_seconds": 600,
+        "variant_image_digest": "ttl.sh/vita-fl-key-probe-a0a9cac6f947471b89542fd057999af9@sha256:c86316a39cc2688e63003d2dbcdbda727f280255d5c06d35c5df0fce16dc4642",
+        "prepare_command": [
+          "/home/ramon/master/Master-Thesis/vita-fl-td/.venv/bin/python",
+          "-m",
+          "vita_fl_td.phala_lifecycle",
+          "prepare"
+        ],
+        "restore_command": [
+          "/home/ramon/master/Master-Thesis/vita-fl-td/.venv/bin/python",
+          "-m",
+          "vita_fl_td.phala_lifecycle",
+          "restore"
+        ]
+      },
+      "different_startup": {
+        "vita_repo": "/home/ramon/master/Master-Thesis/vita-fl",
+        "policy_file": "/home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-lifecycle-20261012T193410Z/hardware-policy.json",
+        "probe_token_env": "VITA_EVALUATION_PROBE_TOKEN",
+        "probe_url": "https://a183bd9ea1782643424b5e086e3c3a1a36584a13-8001.dstack-pha-prod5.phala.network/v1/evaluation/key",
+        "expected_app_id": "a183bd9ea1782643424b5e086e3c3a1a36584a13",
+        "rpc_url": "http://127.0.0.1:19545",
+        "gm_storage": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+        "registry": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+        "registry_owner": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+        "policy_registry_only": true,
+        "expected_chain_id": 31337,
+        "lifecycle_file": "/home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-lifecycle-20261012T193410Z/baseline-lifecycle.json",
+        "work_directory": "/home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-lifecycle-20261012T193410Z/adapter-private",
+        "lifecycle_timeout_seconds": 600,
+        "variant_image_digest": "ttl.sh/vita-fl-key-probe-a8c1baacd3d549dcbfe1992a1a13e9ee@sha256:feb0df3e27dadfe73d7961421c3205f73bd86a7d81ad956c58831171e2589808",
+        "prepare_command": [
+          "/home/ramon/master/Master-Thesis/vita-fl-td/.venv/bin/python",
+          "-m",
+          "vita_fl_td.phala_lifecycle",
+          "prepare"
+        ],
+        "restore_command": [
+          "/home/ramon/master/Master-Thesis/vita-fl-td/.venv/bin/python",
+          "-m",
+          "vita_fl_td.phala_lifecycle",
+          "restore"
+        ]
+      },
+      "wrong_role": {
+        "vita_repo": "/home/ramon/master/Master-Thesis/vita-fl",
+        "policy_file": "/home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-lifecycle-20261012T193410Z/hardware-policy.json",
+        "probe_token_env": "VITA_EVALUATION_PROBE_TOKEN",
+        "probe_url": "https://a183bd9ea1782643424b5e086e3c3a1a36584a13-8001.dstack-pha-prod5.phala.network/v1/evaluation/key",
+        "expected_app_id": "a183bd9ea1782643424b5e086e3c3a1a36584a13",
+        "rpc_url": "http://127.0.0.1:19545",
+        "gm_storage": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+        "registry": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+        "registry_owner": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+        "policy_registry_only": true,
+        "expected_chain_id": 31337,
+        "lifecycle_file": "/home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-lifecycle-20261012T193410Z/baseline-lifecycle.json",
+        "work_directory": "/home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-lifecycle-20261012T193410Z/adapter-private",
+        "lifecycle_timeout_seconds": 600,
+        "variant_image_digest": "ttl.sh/vita-fl-key-probe-a8c1baacd3d549dcbfe1992a1a13e9ee@sha256:feb0df3e27dadfe73d7961421c3205f73bd86a7d81ad956c58831171e2589808",
+        "prepare_command": [
+          "/home/ramon/master/Master-Thesis/vita-fl-td/.venv/bin/python",
+          "-m",
+          "vita_fl_td.phala_lifecycle",
+          "prepare"
+        ],
+        "restore_command": [
+          "/home/ramon/master/Master-Thesis/vita-fl-td/.venv/bin/python",
+          "-m",
+          "vita_fl_td.phala_lifecycle",
+          "restore"
+        ]
+      },
+      "wrong_domain": {
+        "vita_repo": "/home/ramon/master/Master-Thesis/vita-fl",
+        "policy_file": "/home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-lifecycle-20261012T193410Z/hardware-policy.json",
+        "probe_token_env": "VITA_EVALUATION_PROBE_TOKEN",
+        "probe_url": "https://a183bd9ea1782643424b5e086e3c3a1a36584a13-8001.dstack-pha-prod5.phala.network/v1/evaluation/key",
+        "expected_app_id": "a183bd9ea1782643424b5e086e3c3a1a36584a13",
+        "rpc_url": "http://127.0.0.1:19545",
+        "gm_storage": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+        "registry": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+        "registry_owner": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+        "policy_registry_only": true,
+        "expected_chain_id": 31337,
+        "lifecycle_file": "/home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-lifecycle-20261012T193410Z/baseline-lifecycle.json",
+        "work_directory": "/home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-lifecycle-20261012T193410Z/adapter-private",
+        "lifecycle_timeout_seconds": 600,
+        "variant_image_digest": "ttl.sh/vita-fl-key-probe-a8c1baacd3d549dcbfe1992a1a13e9ee@sha256:feb0df3e27dadfe73d7961421c3205f73bd86a7d81ad956c58831171e2589808",
+        "prepare_command": [
+          "/home/ramon/master/Master-Thesis/vita-fl-td/.venv/bin/python",
+          "-m",
+          "vita_fl_td.phala_lifecycle",
+          "prepare"
+        ],
+        "restore_command": [
+          "/home/ramon/master/Master-Thesis/vita-fl-td/.venv/bin/python",
+          "-m",
+          "vita_fl_td.phala_lifecycle",
+          "restore"
+        ]
+      }
+    },
+    "timeout_seconds": 7200,
+    "case_timeout_seconds": 1800,
+    "cleanup_command": [
+      "/home/ramon/master/Master-Thesis/vita-fl-td/.venv/bin/python",
+      "-m",
+      "vita_fl_td.phala_lifecycle",
+      "restore"
+    ],
+    "execution_mode": "deployed-probe",
+    "expected_outcomes": {},
+    "require_restart_markers": false,
+    "continue_on_failure": true
+  },
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "approved_workload:expected_decision",
+      "actual": "POLICY_ACCEPTED",
+      "expected": "POLICY_ACCEPTED",
+      "passed": true
+    },
+    {
+      "name": "approved_workload:authenticated_quote",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "approved_workload:measured_image",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "approved_workload:registry_decision",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "different_image:expected_decision",
+      "actual": "POLICY_REJECTED",
+      "expected": "POLICY_REJECTED",
+      "passed": true
+    },
+    {
+      "name": "different_image:authenticated_quote",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "different_image:measured_image",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "different_image:registry_decision",
+      "actual": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "name": "different_startup:expected_decision",
+      "actual": "POLICY_REJECTED",
+      "expected": "POLICY_REJECTED",
+      "passed": true
+    },
+    {
+      "name": "different_startup:authenticated_quote",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "different_startup:measured_image",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "different_startup:registry_decision",
+      "actual": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "name": "wrong_role:expected_decision",
+      "actual": "POLICY_REJECTED",
+      "expected": "POLICY_REJECTED",
+      "passed": true
+    },
+    {
+      "name": "wrong_role:authenticated_quote",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "wrong_role:measured_image",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "wrong_role:registry_decision",
+      "actual": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "name": "wrong_domain:expected_decision",
+      "actual": "POLICY_REJECTED",
+      "expected": "POLICY_REJECTED",
+      "passed": true
+    },
+    {
+      "name": "wrong_domain:authenticated_quote",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "wrong_domain:measured_image",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "wrong_domain:registry_decision",
+      "actual": false,
+      "expected": false,
+      "passed": true
+    }
+  ],
+  "started_at": "2026-10-12T21:09:34.901222+00:00",
+  "timings_seconds": {},
+  "errors": [],
+  "measurement_errors": [],
+  "boundary": "externally-observed-deployment-probes",
+  "context": {
+    "environment": "real-phala-dedicated-key-probe",
+    "hardware_appraisal": "genuine-Intel-TDX-quotes",
+    "registry_scope": "unmodified production DeviceRegistry on isolated local Anvil; no full enrollment claimed",
+    "probe_image_pins": {
+      "approved-a": "ttl.sh/vita-fl-key-probe-a8c1baacd3d549dcbfe1992a1a13e9ee@sha256:feb0df3e27dadfe73d7961421c3205f73bd86a7d81ad956c58831171e2589808",
+      "approved-b": "ttl.sh/vita-fl-key-probe-fa50a1d378904d4d814ce9f01aa16838@sha256:1ec61f16b3861006861e315776473357cedd18ff28395b9176e74e0f0c0093f9",
+      "unapproved": "ttl.sh/vita-fl-key-probe-a0a9cac6f947471b89542fd057999af9@sha256:c86316a39cc2688e63003d2dbcdbda727f280255d5c06d35c5df0fce16dc4642"
+    },
+    "source_diff_sha256": "cc9f066229bcb536b413638fd8106b6d3d73f136454aeac59e143d7ea5faa164",
+    "provider_operation_completion_required": true
+  },
+  "elapsed_seconds": 697.6454700529575
+}

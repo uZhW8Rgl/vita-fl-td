@@ -1,0 +1,250 @@
+{
+  "config": {
+    "rounds": 5,
+    "epoch": 1,
+    "worker_count": 6,
+    "client_limit": 5,
+    "model_submission_deadline_ms": 45000,
+    "max_worker_count": 6,
+    "available_workers": [
+      "worker0",
+      "worker1",
+      "worker2",
+      "worker3",
+      "worker4",
+      "worker5"
+    ],
+    "requested_training_rounds": 5,
+    "bootstrap_completion_count": 1,
+    "worker_target_completed_round_count": 6
+  },
+  "runtime": {
+    "contract_initialized": true,
+    "contract_running": false,
+    "contract_admission_ready": true,
+    "training_started": true,
+    "training_phase": "completed",
+    "bootstrap_in_progress": false,
+    "bootstrap_completed": true,
+    "training_completed": true,
+    "agent_running": true,
+    "base_runtime_ready": true,
+    "chain_contracts_ready": true,
+    "contract_completed_successfully": true,
+    "contract_failed": false,
+    "current_round": 6,
+    "completed_round_count": 6,
+    "run_roster": {
+      "address": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+      "committed": true,
+      "frozen": true,
+      "digest": "0x59570da00a642ba8e540bed095080590320a2ea67c1b9989433e66c6191af19c",
+      "worker_count": 6,
+      "registered_worker_count": 6,
+      "roster": [
+        "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+        "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+        "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+        "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+        "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+        "0x9965507D1a55bcC2695C58ba16FB37d819B0A4dc"
+      ]
+    },
+    "current_aggregator_address": "0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+    "current_aggregator_vm": "VM-1",
+    "running_workers": [
+      "worker0",
+      "worker1",
+      "worker2",
+      "worker3",
+      "worker4",
+      "worker5"
+    ],
+    "services": {
+      "anvil": {
+        "service": "anvil",
+        "status": "running",
+        "running": true
+      },
+      "ipfs": {
+        "service": "ipfs",
+        "status": "running",
+        "running": true
+      },
+      "smart-contracts": {
+        "service": "smart-contracts",
+        "exists": true,
+        "status": "exited",
+        "running": false,
+        "exit_code": 0,
+        "health": null,
+        "container_id": "dc260bb92932",
+        "container_name": "dstack-smart-contracts-1"
+      },
+      "agent": {
+        "service": "agent",
+        "status": "external",
+        "running": true
+      },
+      "zk-inference": {
+        "service": "zk-inference",
+        "status": "external",
+        "running": true
+      },
+      "workers": [
+        {
+          "slot": 0,
+          "worker": "worker0",
+          "account_address": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+          "app_id": "app_c7ddc26564cc4d501f1f6b9c679ecf58fdd04417",
+          "cvm_ids": [
+            "b05e7fe2-2f15-42bd-8832-2ed743fd282e"
+          ],
+          "endpoint": "https://c7ddc26564cc4d501f1f6b9c679ecf58fdd04417-8001.dstack-pha-prod9.phala.network",
+          "primary_cvm_id": "b05e7fe2-2f15-42bd-8832-2ed743fd282e",
+          "status": "running"
+        },
+        {
+          "slot": 1,
+          "worker": "worker1",
+          "account_address": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+          "app_id": "app_751ae53fcd54df4b377d6068ed7cb00f300b9dd3",
+          "cvm_ids": [
+            "7a5450e9-8a24-4630-bd57-df82b4d57e85"
+          ],
+          "endpoint": "https://751ae53fcd54df4b377d6068ed7cb00f300b9dd3-8001.dstack-pha-prod9.phala.network",
+          "primary_cvm_id": "7a5450e9-8a24-4630-bd57-df82b4d57e85",
+          "status": "running"
+        },
+        {
+          "slot": 2,
+          "worker": "worker2",
+          "account_address": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+          "app_id": "app_eca667d61e4f618f1323fcbe7fe6c40226179e8e",
+          "cvm_ids": [
+            "232b2ff5-c046-49d9-b387-e0be33d81636"
+          ],
+          "endpoint": "https://eca667d61e4f618f1323fcbe7fe6c40226179e8e-8001.dstack-pha-prod9.phala.network",
+          "primary_cvm_id": "232b2ff5-c046-49d9-b387-e0be33d81636",
+          "status": "running"
+        },
+        {
+          "slot": 3,
+          "worker": "worker3",
+          "account_address": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+          "app_id": "app_74ebf071d60754dbb09297bcff986dd359e0fc6a",
+          "cvm_ids": [
+            "b2db5c33-2542-447b-9455-b7782d7f6379"
+          ],
+          "endpoint": "https://74ebf071d60754dbb09297bcff986dd359e0fc6a-8001.dstack-pha-prod9.phala.network",
+          "primary_cvm_id": "b2db5c33-2542-447b-9455-b7782d7f6379",
+          "status": "running"
+        },
+        {
+          "slot": 4,
+          "worker": "worker4",
+          "account_address": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+          "app_id": "app_c3da1a6df8301a157d0077cf9cda84b8f4655c16",
+          "cvm_ids": [
+            "16c51e56-0a20-4cb8-9ee2-5488b9fc0f43"
+          ],
+          "endpoint": "https://c3da1a6df8301a157d0077cf9cda84b8f4655c16-8001.dstack-pha-prod9.phala.network",
+          "primary_cvm_id": "16c51e56-0a20-4cb8-9ee2-5488b9fc0f43",
+          "status": "running"
+        },
+        {
+          "slot": 5,
+          "worker": "worker5",
+          "account_address": "0x9965507D1a55bcC2695C58ba16FB37d819B0A4dc",
+          "app_id": "app_2d4cf1b590347695c5bfe41b65a1694132974303",
+          "cvm_ids": [
+            "4b612c60-015d-44cd-968e-f50c05230d2c"
+          ],
+          "endpoint": "https://2d4cf1b590347695c5bfe41b65a1694132974303-8001.dstack-pha-prod9.phala.network",
+          "primary_cvm_id": "4b612c60-015d-44cd-968e-f50c05230d2c",
+          "status": "running"
+        }
+      ]
+    },
+    "phala_workers": {
+      "mode": "phala",
+      "desired_worker_count": 6,
+      "deployed_worker_count": 6,
+      "maximum_worker_count": 6,
+      "workers": [
+        {
+          "slot": 0,
+          "worker": "worker0",
+          "account_address": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+          "app_id": "app_c7ddc26564cc4d501f1f6b9c679ecf58fdd04417",
+          "cvm_ids": [
+            "b05e7fe2-2f15-42bd-8832-2ed743fd282e"
+          ],
+          "endpoint": "https://c7ddc26564cc4d501f1f6b9c679ecf58fdd04417-8001.dstack-pha-prod9.phala.network",
+          "primary_cvm_id": "b05e7fe2-2f15-42bd-8832-2ed743fd282e",
+          "status": "running"
+        },
+        {
+          "slot": 1,
+          "worker": "worker1",
+          "account_address": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+          "app_id": "app_751ae53fcd54df4b377d6068ed7cb00f300b9dd3",
+          "cvm_ids": [
+            "7a5450e9-8a24-4630-bd57-df82b4d57e85"
+          ],
+          "endpoint": "https://751ae53fcd54df4b377d6068ed7cb00f300b9dd3-8001.dstack-pha-prod9.phala.network",
+          "primary_cvm_id": "7a5450e9-8a24-4630-bd57-df82b4d57e85",
+          "status": "running"
+        },
+        {
+          "slot": 2,
+          "worker": "worker2",
+          "account_address": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+          "app_id": "app_eca667d61e4f618f1323fcbe7fe6c40226179e8e",
+          "cvm_ids": [
+            "232b2ff5-c046-49d9-b387-e0be33d81636"
+          ],
+          "endpoint": "https://eca667d61e4f618f1323fcbe7fe6c40226179e8e-8001.dstack-pha-prod9.phala.network",
+          "primary_cvm_id": "232b2ff5-c046-49d9-b387-e0be33d81636",
+          "status": "running"
+        },
+        {
+          "slot": 3,
+          "worker": "worker3",
+          "account_address": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+          "app_id": "app_74ebf071d60754dbb09297bcff986dd359e0fc6a",
+          "cvm_ids": [
+            "b2db5c33-2542-447b-9455-b7782d7f6379"
+          ],
+          "endpoint": "https://74ebf071d60754dbb09297bcff986dd359e0fc6a-8001.dstack-pha-prod9.phala.network",
+          "primary_cvm_id": "b2db5c33-2542-447b-9455-b7782d7f6379",
+          "status": "running"
+        },
+        {
+          "slot": 4,
+          "worker": "worker4",
+          "account_address": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+          "app_id": "app_c3da1a6df8301a157d0077cf9cda84b8f4655c16",
+          "cvm_ids": [
+            "16c51e56-0a20-4cb8-9ee2-5488b9fc0f43"
+          ],
+          "endpoint": "https://c3da1a6df8301a157d0077cf9cda84b8f4655c16-8001.dstack-pha-prod9.phala.network",
+          "primary_cvm_id": "16c51e56-0a20-4cb8-9ee2-5488b9fc0f43",
+          "status": "running"
+        },
+        {
+          "slot": 5,
+          "worker": "worker5",
+          "account_address": "0x9965507D1a55bcC2695C58ba16FB37d819B0A4dc",
+          "app_id": "app_2d4cf1b590347695c5bfe41b65a1694132974303",
+          "cvm_ids": [
+            "4b612c60-015d-44cd-968e-f50c05230d2c"
+          ],
+          "endpoint": "https://2d4cf1b590347695c5bfe41b65a1694132974303-8001.dstack-pha-prod9.phala.network",
+          "primary_cvm_id": "4b612c60-015d-44cd-968e-f50c05230d2c",
+          "status": "running"
+        }
+      ]
+    }
+  }
+}

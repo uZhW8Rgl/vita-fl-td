@@ -2,8 +2,9 @@
 
 Die Tests ergänzen die bestehenden normalen Trainings-, Recovery-, Early-,
 Partial-, Zero- und Security-Szenarien. Implementierung und lokale Regression
-sind von einer tatsächlichen Phala-Messung getrennt. Neue Cloud-Ergebnisse
-werden durch diese Änderung nicht behauptet.
+sind von einer tatsächlichen Phala-Messung getrennt. Die tatsächlich ausgeführten Cloud-Versuche liegen mit ihren Bedingungen und
+Einzelbelegen unter `validation/`; implementierte Adapter allein gelten nicht
+als Cloud-Ergebnis.
 
 ## Ausführen über SMEW und SMA
 
@@ -49,58 +50,72 @@ Phala-Ressourcen- oder Energiemessungen.
 
 ## Schlüsselkontinuität und echte Workload-Varianten
 
-`dfl/node_server/src/evaluation_key_probe.ts` verwendet denselben
-`loadParticipantKey`-Pfad wie der Worker. Eine dedizierte Testanwendung startet
-`node /dfl/node_server/dist/evaluation_key_probe.js`; sie benötigt
-`DOCKER=phala`, `EVALUATION_GATES_ENABLED=true`, `ACCOUNT_ADDRESS` sowie den
-persistenten `PARTICIPANT_KEY_STATE_PATH`. Der Testprozess hat keinen SSH-Zugang.
-Sein HTTP-Endpunkt ist `POST /v1/evaluation/key` auf Port 8090; im dedizierten
-Deployment HTTPS-Weiterleitung, Ports und Healthcheck passend konfigurieren.
-Der reguläre Worker startet diesen Diagnoseprozess nicht automatisch.
+Die dedizierten Images unter `../vita-fl/evaluation/phala-key-probe/` verwenden
+unverändert den produktiven `loadParticipantKey`-Pfad und
+`evaluation_key_probe.ts` des gepinnten Worker-Basisimages. Der zusätzliche,
+authentifizierte Beobachtungsserver läuft auf Port 8001. Er ergänzt die
+attestierten Claims um eine bei jedem Prozessstart neue `process_instance_id`
+und die Kernel-`system_boot_id`. Ein Prozessneustart muss die erste Kennung
+ändern und die zweite erhalten; ein bestätigter CVM-Stop/Start muss beide
+ändern. Der Schlüsselvergleich erfolgt anhand des öffentlichen RSA-Fingerprints.
 
-Die Antwort enthält nur öffentliche Fingerprints, den Hash des Sealed State,
-App-ID, gemessene Konfiguration, Event-Log und Quote. `REPORTDATA` bindet die
-exakten JSON-Claims und eine neue Host-Challenge:
-`SHA512("VITA-FL:key-evaluation:v1\\0" || claims_json)`.
-Der private RSA-Key und das dstack-Schlüsselmaterial werden nicht exportiert.
-Der Host prüft die tatsächliche Quote mit Phala, RTMR3-Replay und den lokal
-ausgewählten Image-Digest. Eine lokale Policy enthält die zugelassenen
-`allowed_platform_measurements`; der offizielle Appraisal-Endpunkt wird vom
-Verifier festgelegt und nicht aus der Evidenz übernommen.
+Die Claims, die neue Host-Challenge und die gemessene Konfiguration sind über
+`SHA512("VITA-FL:key-evaluation:v1\0" || claims_json)` an die tatsächliche
+TDX-Quote gebunden. Der Host prüft Provider-Appraisal, RTMR3-Replay, unabhängige
+Plattform-Referenzmesswerte, gepinnte App-ID und Image-Digest. Weder RSA-Privatkey
+noch KMS-Material werden ausgegeben. Eine Kopie des verschlüsselten
+Baseline-Zustands bleibt für Wiederherstellung ausschließlich in der Test-TEE.
+Die Diagnosefunktionen werden im regulären Worker nicht gestartet.
 
-`configs/key-continuity.example.yaml` prüft Baseline, Prozess- und CVM-Neustart,
-zugelassene und nicht zugelassene Images, eine andere Anwendung und fehlenden
-Sealed State. `expected_outcomes` legt **vor** dem Lauf die Erwartungen für
-Neustart/Upgrade fest: `SAME_KEY`, `DIFFERENT_KEY` oder `KEY_UNAVAILABLE`.
-Damit wird eine neue Image-Version nicht ohne Begründung als schlüsselgleich
-vorausgesetzt. Aus dem Testlabel allein folgt keine Beziehung: der Treiber
-vergleicht die tatsächlichen Fingerprints mit der Baseline.
+`python -m vita_fl_td.phala_lifecycle prepare` und `restore` bilden die echten
+Lifecycle-Adapter für Prozessneustart, CVM-Stop/Start, Image-/Start-/Rollen-/Domain-
+Änderungen und kontrollierte Entfernung/Wiederherstellung des Sealed State.
+Sie nehmen dieselbe JSON-Eingabe wie `hardware_probe` entgegen. Die
+`lifecycle_file` enthält den vorher festgelegten Namen, die CVM-ID, App-ID,
+HTTPS-Origin und drei gepinnte Image-Referenzen. Der Adapter vergleicht Name
+und App-ID mit Phalas API, bevor er die dedizierte `chapter7-`-Anwendung ändert.
+`PHALA_CLOUD_API_KEY` und der in `probe_token_env` benannte Administrationstoken
+kommen ausschließlich aus der privaten Umgebung. Cloud-Stop/Start und Imagewechsel warten auf
+VM-Zustand **und** abgeschlossene Provider-Operation; `running` allein beweist
+noch keine Anwendungsbereitschaft. Jeder mutierende Fall verlangt bestätigte
+Wiederherstellung; eine zusätzliche Suite-Cleanup schützt Prozessabbrüche.
 
-Eine nicht zugelassene Variante muss mit demselben intakten Sealed State
-geprüft werden. Registry-Ablehnung allein belegt keine Geheimnisverweigerung.
-Der Test verlangt zusätzlich die beobachtete Unseal-Ablehnung, keinen
-RSA-Fingerprint und denselben State-Hash. Ein beliebiger GetKey-/Netzwerkfehler
-wird als `KMS_DERIVATION_FAILED` beobachtet und nicht als erfolgreiche
-KMS-Zugriffsverweigerung gewertet. Die verwendete SDK-Fehlerschnittstelle liefert
-dafür keine allgemein belastbare, separate Denial-Kategorie.
+`key-continuity` prüft sieben Fälle: Baseline, Prozessneustart, CVM-Neustart,
+freigegebenes Upgrade, nicht freigegebenes Image, neue Anwendung und fehlenden
+Sealed State. `expected_outcomes` legt vor dem Lauf die Upgrade-/Neustart-
+Erwartungen fest. `require_restart_markers: true` verlangt die tatsächlichen
+Neustartbelege. `continue_on_failure: true` erhält einen fachlichen `FAIL`,
+führt nach bestätigtem Cleanup aber die übrigen Fälle aus. Technische Fehler
+bleiben `ERROR`; sie werden niemals als Sicherheitsablehnung gewertet.
 
-`configs/workload-substitution.example.yaml` verwendet echte attestierte
-Varianten für Image, Startkonfiguration, Rolle und Ledger-Domäne. Der Host
-prüft anschließend die tatsächlichen Image-/Rollen-Allowlist-Funktionen des
-lokal ausgewählten Registry-Vertrags. **Dies ist ein Workload-Policy-Test**;
-der Diagnose-REPORTDATA ist kein gültiger Registrierungspayload. Eine neue
-Registrierungstransaktion und deren vollständige Admission-Prüfung werden damit
-nicht behauptet. Diese Guards werden zusätzlich in Foundry geprüft.
+Eine nicht freigegebene Variante wird mit demselben intakten verschlüsselten
+Zustand geprüft. Registry-Ablehnung allein belegt keine Geheimnisverweigerung:
+Das erwartete `KEY_UNAVAILABLE` verlangt zusätzlich Unseal-Ablehnung und keinen
+RSA-Fingerprint. Kann das reale Image denselben Schlüssel wiederherstellen,
+bleibt dieser Sicherheitstest `FAIL`. Der GetKey-/Netzwerkfehler
+`KMS_DERIVATION_FAILED` zählt ebenfalls nicht als erfolgreiche Zugriffsverweigerung.
+Eine neue Anwendung mit neuem State untersucht die Schlüsselinitialisierung;
+sie beweist keine Ablehnung eines aus einer anderen App kopierten States.
 
-Die Beispiel-Endpunkte, Digests, Registry-Adressen und Provider-Adapter sind
-Platzhalter. Die Testvariante muss bewusst zugelassen und vor einer Messung
-deployt werden. Neustart, Imagewechsel und State-Entfernung erfolgen über
-explizite `prepare_command`-/`restore_command`-Adapter. Sie müssen ihre
-Beendigung mit Case und Challenge bestätigen. Eine zusätzliche
-`cleanup_command` schützt auch den Abbruch des Probe-Prozesses. Diese
-umgebungsspezifischen Adapter sind nicht als universelle Phala-Imageverwaltung
-implementiert; die vorhandenen Lifecycle-Controller können dafür verwendet
-werden. Kein Neustart und kein Deployment wurde hier automatisch ausgeführt.
+`workload-substitution` startet echte, anschließend attestierte Varianten für
+Image, Startkonfiguration, Rolle und Ledger-Domäne. Der Host ruft die
+unveränderten Image-/Rollen-Policy-Funktionen des produktiven DeviceRegistry-
+Bytecodes auf einem explizit isolierten lokalen Anvil auf. Diese Prüfgrenze
+wird mit `policy_registry_only: true` und `context` dokumentiert. Es handelt
+sich um eine Policy-Prüfung echter Cloud-Workloads, keine erneute vollständige
+On-Chain-Quote-Registrierung: Die Diagnose-REPORTDATA ist kein Enrollment-Payload.
+Nur beim freigegebenen Upgrade verändert der Adapter den erwarteten Image-
+Digest der **lokalen Testregistry**; die unzulässige Variante bleibt abgelehnt.
+
+Die Beispielkonfigurationen enthalten weiterhin Platzhalter. Konkrete
+Kampagnen, Referenzmesswerte, Image-Digests und Provider-Identitäten werden vor
+jeder Messung festgelegt und mit den Ergebnissen aufbewahrt. Baseline und
+Cleanup stellen ausdrücklich das vorab freigegebene Image wieder her, auch
+wenn ein früherer Versuch vor seiner regulären Wiederherstellung scheiterte. Der separate
+Workflow `publish-evaluation-probes.yml` erzeugt drei GHCR-Probevarianten,
+ohne das reguläre Deployment zu aktualisieren. Für die Messung vom 12.10.2026
+wurden vorübergehend öffentliche, auf 24 Stunden begrenzte Registry-Pins
+verwendet; sie sind kein dauerhafter Deployment-Ersatz.
 
 ## PoP-Replay, Sitzungen und Evidenzmutationen
 
@@ -225,3 +240,35 @@ konfigurieren. Native Modell-/Lerngüte-Versuche benötigen ihre eigenen Fixture
 und Seeds. Klinische Validierung, Poisoning-Robustheit, Konsistenz gegenüber
 Split Views und kompromittierte Plattform-/Governance-Roots werden nicht als
 durch diese Tests gelöst dargestellt.
+
+## October lifecycle findings and the new key policy
+
+The complete measured pre-change campaign is preserved under
+`validation/chapter7-lifecycle-20261012T193410Z`; see `findings.json` and
+`findings.txt`. Key continuity: FAIL (38/39 assertions), including actual
+unapproved-image recovery of the prior RSA test key. Workload substitution:
+PASS (20/20). Controlled recovery: ERROR despite 175 passing assertions, due
+to the stale SCITT log-key reference. A separate subsequent inference with
+pre-run trust anchors passed 36 assertions and 17 independent audit checks.
+Do not overwrite the original ERROR or describe all experiments as passing.
+
+The new participant implementation creates fresh, volatile RSA/action/Sello/AIR
+keys for each workload lifetime. `ephemeral-key-lifecycle.example.yaml` declares
+a separate six-case oracle: restart and image replacement must produce a
+different RSA identity, and an unapproved image must still be rejected by the
+registry policy. Such an image may generate its own new key; that is not recovery
+of the preceding secret. Quote-bound claim versions 3/4 identify the volatile
+profile; versions 1/2 remain supported for historical reports. The diagnostic
+fixture can deliberately restart its process for measurement; production workers
+disable automatic restart. No new cloud campaign has been executed for this
+revision. A frozen run roster requires a new run to admit a new key set.
+
+For the next campaign, build probe variants from the new worker revision and
+explicitly pin `WORKER_BASE`; the fixture's default published base is the old
+measured implementation and is retained only for reproduction. Create fresh
+apps/disks, use `manifest(..., ephemeral=True)`, and independently pin the new
+image, manifest, role and OS policies. The old persisted state is not a valid
+starting condition for testing the volatile design. Extend the tests with fresh
+full enrollment, rejection of old authority and sessions, and checks for private
+key/plaintext persistence, swap and crash dumps. Fingerprint changes alone do
+not establish absence of every disclosure route.
