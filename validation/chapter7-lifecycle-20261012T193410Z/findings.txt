@@ -33,3 +33,28 @@ Selected change:
     "Training completion keeps inference available without container restart"
   ]
 }
+
+Unimplemented KMS alternative:
+{
+  "status": "documented alternative; not implemented or evaluated",
+  "mechanism": "Bind existing application-key release to approved, freshly attested workload configuration; preserve approved recovery while denying unapproved replacement.",
+  "conditions": [
+    "Workload operator cannot unilaterally approve arbitrary configurations.",
+    "Container/image replacement cannot bypass approval through previously available application material or guest-agent access.",
+    "Previously exported secrets cannot be revoked by blocking future releases.",
+    "Managed-Phala integration and policy enforcement require their own verification."
+  ],
+  "comparison_tests": [
+    "Approved restart with actual RSA unsealing as positive control",
+    "Unapproved image and changed Compose in the same app with preserved encrypted state",
+    "Explicit authenticated KMS denial, distinct from registry refusal and network/KMS outage",
+    "Retained-key and intra-VM container-replacement bypass attempts",
+    "Policy-change authority and replay resistance",
+    "Release latency, dependency availability and recovery controls"
+  ],
+  "sources": [
+    "https://github.com/Dstack-TEE/dstack/blob/next/docs/guest-api-v0.md",
+    "https://github.com/Dstack-TEE/dstack/blob/next/docs/onchain-governance.md",
+    "https://github.com/Dstack-TEE/dstack/blob/next/dstack/kms/auth-eth/contracts/DstackApp.sol"
+  ]
+}
