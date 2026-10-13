@@ -1,0 +1,333 @@
+{
+  "schema_version": 1,
+  "run_id": "096db2aa5c4749e4a8a0ea4a02a6a3b7",
+  "scenario": "cloud-components",
+  "condition_id": "c227899e72d34222cd5ab5715255a84ac8468d4ee5dbe10bbfca99dcf6ee357d",
+  "condition": {
+    "scenario": "cloud-components",
+    "target": {
+      "probe_url": "https://2c5d3919c1c2cea95f979d81f1428b9d2051fd97-8001.dstack-pha-prod5.phala.network/v1/evaluation/security",
+      "expected_app_id": "2c5d3919c1c2cea95f979d81f1428b9d2051fd97",
+      "image_digest": "ghcr.io/uzhw8rgl/master-thesis-dfl-worker@sha256:447236ea201c78febffdd92b1744e6f72caaa6ac549065bc06beee19a56b7291",
+      "policy_file": "/home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-security-20261013/hardware-policy.json",
+      "vita_repo": "/home/ramon/master/Master-Thesis/vita-fl",
+      "token_env": "VITA_EVALUATION_PROBE_TOKEN"
+    },
+    "context": {
+      "probe_provenance": {
+        "source_revision": "0a9fc9852180276cd58f77f43561fe146a5eaa5d",
+        "workflow_run": 38386301326,
+        "jobs": {
+          "approved-a": 115258829533,
+          "approved-b": 115258829163,
+          "unapproved": 115258829562
+        },
+        "base_image": "ghcr.io/uzhw8rgl/master-thesis-dfl-worker@sha256:af7edbbbdd890fce60ac7a2abbf8e205671665903945d4483ccc94ed78f31c5f",
+        "publication": "GitHub Actions to existing public GHCR package; no ttl.sh publication"
+      },
+      "execution_stack": "SMEW -> SMA -> vita-fl-td -> dedicated Phala workload",
+      "driver_diff_sha256": "4f0cb863f5abb02a46da1d98d70fb7eb22403a56f354ac1ce52de275602d5926"
+    },
+    "timeout_seconds": 300
+  },
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "genuine_quote",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "fresh_report_challenge",
+      "actual": "c25570062d019517fa20ebbb928a5ecfb2fb85c73f920ef1090f2f4c0fbe87f2",
+      "expected": "c25570062d019517fa20ebbb928a5ecfb2fb85c73f920ef1090f2f4c0fbe87f2",
+      "passed": true
+    },
+    {
+      "name": "exact_component_case_set",
+      "actual": [
+        "changed_body",
+        "changed_method",
+        "changed_session",
+        "changed_token",
+        "changed_url",
+        "concurrent_same_proof",
+        "expired_pop",
+        "expired_session",
+        "expired_token",
+        "production_model_receive",
+        "restart_old_session",
+        "same_proof_twice",
+        "valid_pop",
+        "valid_real_quote_session",
+        "valid_token"
+      ],
+      "expected": [
+        "changed_body",
+        "changed_method",
+        "changed_session",
+        "changed_token",
+        "changed_url",
+        "concurrent_same_proof",
+        "expired_pop",
+        "expired_session",
+        "expired_token",
+        "production_model_receive",
+        "restart_old_session",
+        "same_proof_twice",
+        "valid_pop",
+        "valid_real_quote_session",
+        "valid_token"
+      ],
+      "passed": true
+    },
+    {
+      "name": "component:valid_pop",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "oracle:valid_pop",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "component:same_proof_twice",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "oracle:same_proof_twice",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "component:concurrent_same_proof",
+      "actual": 1,
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "name": "oracle:concurrent_same_proof",
+      "actual": 1,
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "name": "component:changed_body",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "oracle:changed_body",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "component:changed_method",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "oracle:changed_method",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "component:changed_url",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "oracle:changed_url",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "component:changed_token",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "oracle:changed_token",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "component:changed_session",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "oracle:changed_session",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "component:expired_pop",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "oracle:expired_pop",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "component:valid_token",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "oracle:valid_token",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "component:expired_token",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "oracle:expired_token",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "component:valid_real_quote_session",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "oracle:valid_real_quote_session",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "component:restart_old_session",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "oracle:restart_old_session",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "component:expired_session",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "oracle:expired_session",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "component:production_model_receive",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "oracle:production_model_receive",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "python_keys_match",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "key_possession_verified",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "private_files_on_tmpfs",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "private_file_modes",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "no_swap",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "core_dump_disabled",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    }
+  ],
+  "started_at": "2026-10-13T11:23:49.213687+00:00",
+  "timings_seconds": {},
+  "errors": [],
+  "measurement_errors": [],
+  "boundary": "deployed-system",
+  "context": {
+    "probe_provenance": {
+      "source_revision": "0a9fc9852180276cd58f77f43561fe146a5eaa5d",
+      "workflow_run": 38386301326,
+      "jobs": {
+        "approved-a": 115258829533,
+        "approved-b": 115258829163,
+        "unapproved": 115258829562
+      },
+      "base_image": "ghcr.io/uzhw8rgl/master-thesis-dfl-worker@sha256:af7edbbbdd890fce60ac7a2abbf8e205671665903945d4483ccc94ed78f31c5f",
+      "publication": "GitHub Actions to existing public GHCR package; no ttl.sh publication"
+    },
+    "execution_stack": "SMEW -> SMA -> vita-fl-td -> dedicated Phala workload",
+    "driver_diff_sha256": "4f0cb863f5abb02a46da1d98d70fb7eb22403a56f354ac1ce52de275602d5926"
+  },
+  "elapsed_seconds": 7.17697586119175,
+  "storage_observations": {
+    "production_receiver_writes_plaintext": true,
+    "plaintext_on_fixture_persistent_volume": true,
+    "model_bytes": 213584
+  },
+  "limitations": [
+    "production cryptographic/session/model-IO components in dedicated Phala workload; not a full receiver HTTP/TLS integration or production-disk forensic test",
+    "Expiry checks use explicit controlled clock values; sessions use the actual dstack quote issuer.",
+    "PoP component calls are not captured/replayed HTTP traffic from the production receiver."
+  ]
+}

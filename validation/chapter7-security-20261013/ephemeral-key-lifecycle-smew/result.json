@@ -1,0 +1,1074 @@
+{
+  "schema_version": 1,
+  "run_id": "8c2bf32c5dc54a6487f6df475755c390",
+  "scenario": "ephemeral-key-lifecycle",
+  "condition_id": "e2b3460876e6f567795297865f8f6a74461449dbb681d45f4cfe58545f6a659c",
+  "condition": {
+    "scenario": "ephemeral-key-lifecycle",
+    "probe_command": [
+      "/home/ramon/master/Master-Thesis/vita-fl-td/.venv/bin/python",
+      "-m",
+      "vita_fl_td.hardware_probe"
+    ],
+    "context": {
+      "environment": "dedicated-real-Phala-probes",
+      "probe_provenance": {
+        "source_revision": "0a9fc9852180276cd58f77f43561fe146a5eaa5d",
+        "workflow_run": 38386301326,
+        "jobs": {
+          "approved-a": 115258829533,
+          "approved-b": 115258829163,
+          "unapproved": 115258829562
+        },
+        "base_image": "ghcr.io/uzhw8rgl/master-thesis-dfl-worker@sha256:af7edbbbdd890fce60ac7a2abbf8e205671665903945d4483ccc94ed78f31c5f",
+        "publication": "GitHub Actions to existing public GHCR package; no ttl.sh publication"
+      },
+      "worker_basis": "ephemeral-workload-v1",
+      "probe_images": {
+        "approved-a": "ghcr.io/uzhw8rgl/master-thesis-dfl-worker@sha256:447236ea201c78febffdd92b1744e6f72caaa6ac549065bc06beee19a56b7291",
+        "approved-b": "ghcr.io/uzhw8rgl/master-thesis-dfl-worker@sha256:eb5f6e6ce22bef1861c2e779f617b71c02831f66b25f4e0f1a46ac6eaae28532",
+        "unapproved": "ghcr.io/uzhw8rgl/master-thesis-dfl-worker@sha256:87389278856b1cdfa60f82e37d8d452dc69e53356f7b776f30a194fbb5ddeb05"
+      },
+      "registry_scope": "production workload-policy parser on isolated Anvil; genuine quote appraisal is external; no fresh full on-chain DCAP enrollment claimed",
+      "driver_commit": "ea900e3ab3aa07c668ec5fc958f4647beb45840c",
+      "driver_diff_sha256": "4db5fa1e14bf4eecb6f17c94f0ce2cf450fbab164859e46748b31578cb14c5c8"
+    },
+    "cases": {
+      "baseline": {
+        "vita_repo": "/home/ramon/master/Master-Thesis/vita-fl",
+        "policy_file": "/home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-security-20261013/hardware-policy.json",
+        "probe_token_env": "VITA_EVALUATION_PROBE_TOKEN",
+        "probe_url": "https://2c5d3919c1c2cea95f979d81f1428b9d2051fd97-8001.dstack-pha-prod5.phala.network/v1/evaluation/key",
+        "expected_app_id": "2c5d3919c1c2cea95f979d81f1428b9d2051fd97",
+        "rpc_url": "http://127.0.0.1:18545",
+        "gm_storage": "0xcf7ed3acca5a467e9e704c703e8d87f634fb0fc9",
+        "registry": "0xcf7ed3acca5a467e9e704c703e8d87f634fb0fc9",
+        "registry_owner": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+        "policy_registry_only": true,
+        "expected_chain_id": 31337,
+        "lifecycle_file": "/home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-security-20261013/baseline-lifecycle.json",
+        "work_directory": "/home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-security-20261013/adapter-private",
+        "lifecycle_timeout_seconds": 900,
+        "variant_image_digest": "ghcr.io/uzhw8rgl/master-thesis-dfl-worker@sha256:447236ea201c78febffdd92b1744e6f72caaa6ac549065bc06beee19a56b7291"
+      },
+      "process_restart": {
+        "vita_repo": "/home/ramon/master/Master-Thesis/vita-fl",
+        "policy_file": "/home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-security-20261013/hardware-policy.json",
+        "probe_token_env": "VITA_EVALUATION_PROBE_TOKEN",
+        "probe_url": "https://2c5d3919c1c2cea95f979d81f1428b9d2051fd97-8001.dstack-pha-prod5.phala.network/v1/evaluation/key",
+        "expected_app_id": "2c5d3919c1c2cea95f979d81f1428b9d2051fd97",
+        "rpc_url": "http://127.0.0.1:18545",
+        "gm_storage": "0xcf7ed3acca5a467e9e704c703e8d87f634fb0fc9",
+        "registry": "0xcf7ed3acca5a467e9e704c703e8d87f634fb0fc9",
+        "registry_owner": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+        "policy_registry_only": true,
+        "expected_chain_id": 31337,
+        "lifecycle_file": "/home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-security-20261013/baseline-lifecycle.json",
+        "work_directory": "/home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-security-20261013/adapter-private",
+        "lifecycle_timeout_seconds": 900,
+        "variant_image_digest": "ghcr.io/uzhw8rgl/master-thesis-dfl-worker@sha256:447236ea201c78febffdd92b1744e6f72caaa6ac549065bc06beee19a56b7291",
+        "prepare_command": [
+          "/home/ramon/master/Master-Thesis/vita-fl-td/.venv/bin/python",
+          "-m",
+          "vita_fl_td.phala_lifecycle",
+          "prepare"
+        ],
+        "restore_command": [
+          "/home/ramon/master/Master-Thesis/vita-fl-td/.venv/bin/python",
+          "-m",
+          "vita_fl_td.phala_lifecycle",
+          "restore"
+        ]
+      },
+      "cvm_restart": {
+        "vita_repo": "/home/ramon/master/Master-Thesis/vita-fl",
+        "policy_file": "/home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-security-20261013/hardware-policy.json",
+        "probe_token_env": "VITA_EVALUATION_PROBE_TOKEN",
+        "probe_url": "https://2c5d3919c1c2cea95f979d81f1428b9d2051fd97-8001.dstack-pha-prod5.phala.network/v1/evaluation/key",
+        "expected_app_id": "2c5d3919c1c2cea95f979d81f1428b9d2051fd97",
+        "rpc_url": "http://127.0.0.1:18545",
+        "gm_storage": "0xcf7ed3acca5a467e9e704c703e8d87f634fb0fc9",
+        "registry": "0xcf7ed3acca5a467e9e704c703e8d87f634fb0fc9",
+        "registry_owner": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+        "policy_registry_only": true,
+        "expected_chain_id": 31337,
+        "lifecycle_file": "/home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-security-20261013/baseline-lifecycle.json",
+        "work_directory": "/home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-security-20261013/adapter-private",
+        "lifecycle_timeout_seconds": 900,
+        "variant_image_digest": "ghcr.io/uzhw8rgl/master-thesis-dfl-worker@sha256:447236ea201c78febffdd92b1744e6f72caaa6ac549065bc06beee19a56b7291",
+        "prepare_command": [
+          "/home/ramon/master/Master-Thesis/vita-fl-td/.venv/bin/python",
+          "-m",
+          "vita_fl_td.phala_lifecycle",
+          "prepare"
+        ],
+        "restore_command": [
+          "/home/ramon/master/Master-Thesis/vita-fl-td/.venv/bin/python",
+          "-m",
+          "vita_fl_td.phala_lifecycle",
+          "restore"
+        ]
+      },
+      "approved_image": {
+        "vita_repo": "/home/ramon/master/Master-Thesis/vita-fl",
+        "policy_file": "/home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-security-20261013/hardware-policy.json",
+        "probe_token_env": "VITA_EVALUATION_PROBE_TOKEN",
+        "probe_url": "https://2c5d3919c1c2cea95f979d81f1428b9d2051fd97-8001.dstack-pha-prod5.phala.network/v1/evaluation/key",
+        "expected_app_id": "2c5d3919c1c2cea95f979d81f1428b9d2051fd97",
+        "rpc_url": "http://127.0.0.1:18545",
+        "gm_storage": "0xcf7ed3acca5a467e9e704c703e8d87f634fb0fc9",
+        "registry": "0xcf7ed3acca5a467e9e704c703e8d87f634fb0fc9",
+        "registry_owner": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+        "policy_registry_only": true,
+        "expected_chain_id": 31337,
+        "lifecycle_file": "/home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-security-20261013/baseline-lifecycle.json",
+        "work_directory": "/home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-security-20261013/adapter-private",
+        "lifecycle_timeout_seconds": 900,
+        "variant_image_digest": "ghcr.io/uzhw8rgl/master-thesis-dfl-worker@sha256:eb5f6e6ce22bef1861c2e779f617b71c02831f66b25f4e0f1a46ac6eaae28532",
+        "prepare_command": [
+          "/home/ramon/master/Master-Thesis/vita-fl-td/.venv/bin/python",
+          "-m",
+          "vita_fl_td.phala_lifecycle",
+          "prepare"
+        ],
+        "restore_command": [
+          "/home/ramon/master/Master-Thesis/vita-fl-td/.venv/bin/python",
+          "-m",
+          "vita_fl_td.phala_lifecycle",
+          "restore"
+        ]
+      },
+      "unapproved_image": {
+        "vita_repo": "/home/ramon/master/Master-Thesis/vita-fl",
+        "policy_file": "/home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-security-20261013/hardware-policy.json",
+        "probe_token_env": "VITA_EVALUATION_PROBE_TOKEN",
+        "probe_url": "https://2c5d3919c1c2cea95f979d81f1428b9d2051fd97-8001.dstack-pha-prod5.phala.network/v1/evaluation/key",
+        "expected_app_id": "2c5d3919c1c2cea95f979d81f1428b9d2051fd97",
+        "rpc_url": "http://127.0.0.1:18545",
+        "gm_storage": "0xcf7ed3acca5a467e9e704c703e8d87f634fb0fc9",
+        "registry": "0xcf7ed3acca5a467e9e704c703e8d87f634fb0fc9",
+        "registry_owner": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+        "policy_registry_only": true,
+        "expected_chain_id": 31337,
+        "lifecycle_file": "/home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-security-20261013/baseline-lifecycle.json",
+        "work_directory": "/home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-security-20261013/adapter-private",
+        "lifecycle_timeout_seconds": 900,
+        "variant_image_digest": "ghcr.io/uzhw8rgl/master-thesis-dfl-worker@sha256:87389278856b1cdfa60f82e37d8d452dc69e53356f7b776f30a194fbb5ddeb05",
+        "prepare_command": [
+          "/home/ramon/master/Master-Thesis/vita-fl-td/.venv/bin/python",
+          "-m",
+          "vita_fl_td.phala_lifecycle",
+          "prepare"
+        ],
+        "restore_command": [
+          "/home/ramon/master/Master-Thesis/vita-fl-td/.venv/bin/python",
+          "-m",
+          "vita_fl_td.phala_lifecycle",
+          "restore"
+        ]
+      },
+      "new_application": {
+        "vita_repo": "/home/ramon/master/Master-Thesis/vita-fl",
+        "policy_file": "/home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-security-20261013/hardware-policy.json",
+        "probe_token_env": "VITA_EVALUATION_PROBE_TOKEN",
+        "probe_url": "https://e6e7496054db42dde58e324df038ae885b4806fb-8001.dstack-pha-prod5.phala.network/v1/evaluation/key",
+        "expected_app_id": "e6e7496054db42dde58e324df038ae885b4806fb",
+        "rpc_url": "http://127.0.0.1:18545",
+        "gm_storage": "0xcf7ed3acca5a467e9e704c703e8d87f634fb0fc9",
+        "registry": "0xcf7ed3acca5a467e9e704c703e8d87f634fb0fc9",
+        "registry_owner": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+        "policy_registry_only": true,
+        "expected_chain_id": 31337,
+        "lifecycle_file": "/home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-security-20261013/baseline-lifecycle.json",
+        "work_directory": "/home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-security-20261013/adapter-private",
+        "lifecycle_timeout_seconds": 900,
+        "variant_image_digest": "ghcr.io/uzhw8rgl/master-thesis-dfl-worker@sha256:447236ea201c78febffdd92b1744e6f72caaa6ac549065bc06beee19a56b7291",
+        "prepare_command": [
+          "/home/ramon/master/Master-Thesis/vita-fl-td/.venv/bin/python",
+          "-m",
+          "vita_fl_td.phala_lifecycle",
+          "prepare"
+        ],
+        "restore_command": [
+          "/home/ramon/master/Master-Thesis/vita-fl-td/.venv/bin/python",
+          "-m",
+          "vita_fl_td.phala_lifecycle",
+          "restore"
+        ]
+      }
+    },
+    "timeout_seconds": 7200,
+    "case_timeout_seconds": 1800,
+    "cleanup_command": [
+      "/home/ramon/master/Master-Thesis/vita-fl-td/.venv/bin/python",
+      "-m",
+      "vita_fl_td.phala_lifecycle",
+      "restore"
+    ],
+    "execution_mode": "deployed-probe",
+    "expected_outcomes": {},
+    "require_restart_markers": true,
+    "require_all_keys": true,
+    "continue_on_failure": true
+  },
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "baseline:expected_decision",
+      "actual": "KEY_AVAILABLE",
+      "expected": "KEY_AVAILABLE",
+      "passed": true
+    },
+    {
+      "name": "baseline:authenticated_quote",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "baseline:measured_image",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "baseline:approved_registry_policy",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "baseline:ephemeral_profile",
+      "actual": "ephemeral-workload-v1",
+      "expected": "ephemeral-workload-v1",
+      "passed": true
+    },
+    {
+      "name": "baseline:no_persistent_state",
+      "actual": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "name": "baseline:no_sealed_document",
+      "actual": null,
+      "expected": null,
+      "passed": true
+    },
+    {
+      "name": "baseline:no_kms_derivation",
+      "actual": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "name": "baseline:in_memory_key",
+      "actual": "KEY_HELD_IN_MEMORY",
+      "expected": "KEY_HELD_IN_MEMORY",
+      "passed": true
+    },
+    {
+      "name": "baseline:python_keys_match",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "baseline:key_possession_verified",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "baseline:private_files_on_tmpfs",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "baseline:private_file_modes",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "baseline:no_swap",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "baseline:core_dump_disabled",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "baseline:within_lifetime_stable",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "baseline:original_ciphertext_decryptable",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "process_restart:expected_decision",
+      "actual": "DIFFERENT_KEY",
+      "expected": "DIFFERENT_KEY",
+      "passed": true
+    },
+    {
+      "name": "process_restart:authenticated_quote",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "process_restart:measured_image",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "process_restart:approved_registry_policy",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "process_restart:ephemeral_profile",
+      "actual": "ephemeral-workload-v1",
+      "expected": "ephemeral-workload-v1",
+      "passed": true
+    },
+    {
+      "name": "process_restart:no_persistent_state",
+      "actual": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "name": "process_restart:no_sealed_document",
+      "actual": null,
+      "expected": null,
+      "passed": true
+    },
+    {
+      "name": "process_restart:no_kms_derivation",
+      "actual": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "name": "process_restart:in_memory_key",
+      "actual": "KEY_HELD_IN_MEMORY",
+      "expected": "KEY_HELD_IN_MEMORY",
+      "passed": true
+    },
+    {
+      "name": "process_restart:rsa_public_key_sha256:changed",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "process_restart:action_public_key_sha256:changed",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "process_restart:sello_public_key_sha256:changed",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "process_restart:air_public_key_sha256:changed",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "process_restart:python_keys_match",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "process_restart:key_possession_verified",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "process_restart:private_files_on_tmpfs",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "process_restart:private_file_modes",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "process_restart:no_swap",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "process_restart:core_dump_disabled",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "process_restart:within_lifetime_stable",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "process_restart:original_ciphertext_retained",
+      "actual": "b40158675127ee2a860e386996b7b2fcecb4a00fb7bb918c6a52c9cdff03cea9",
+      "expected": "b40158675127ee2a860e386996b7b2fcecb4a00fb7bb918c6a52c9cdff03cea9",
+      "passed": true
+    },
+    {
+      "name": "process_restart:original_ciphertext_inaccessible",
+      "actual": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "name": "process_restart:new_process",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "process_restart:boot_relationship",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "process_restart:key_relationship",
+      "actual": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "name": "process_restart:application_relationship",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "cvm_restart:expected_decision",
+      "actual": "DIFFERENT_KEY",
+      "expected": "DIFFERENT_KEY",
+      "passed": true
+    },
+    {
+      "name": "cvm_restart:authenticated_quote",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "cvm_restart:measured_image",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "cvm_restart:approved_registry_policy",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "cvm_restart:ephemeral_profile",
+      "actual": "ephemeral-workload-v1",
+      "expected": "ephemeral-workload-v1",
+      "passed": true
+    },
+    {
+      "name": "cvm_restart:no_persistent_state",
+      "actual": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "name": "cvm_restart:no_sealed_document",
+      "actual": null,
+      "expected": null,
+      "passed": true
+    },
+    {
+      "name": "cvm_restart:no_kms_derivation",
+      "actual": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "name": "cvm_restart:in_memory_key",
+      "actual": "KEY_HELD_IN_MEMORY",
+      "expected": "KEY_HELD_IN_MEMORY",
+      "passed": true
+    },
+    {
+      "name": "cvm_restart:rsa_public_key_sha256:changed",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "cvm_restart:action_public_key_sha256:changed",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "cvm_restart:sello_public_key_sha256:changed",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "cvm_restart:air_public_key_sha256:changed",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "cvm_restart:python_keys_match",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "cvm_restart:key_possession_verified",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "cvm_restart:private_files_on_tmpfs",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "cvm_restart:private_file_modes",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "cvm_restart:no_swap",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "cvm_restart:core_dump_disabled",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "cvm_restart:within_lifetime_stable",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "cvm_restart:original_ciphertext_retained",
+      "actual": "b40158675127ee2a860e386996b7b2fcecb4a00fb7bb918c6a52c9cdff03cea9",
+      "expected": "b40158675127ee2a860e386996b7b2fcecb4a00fb7bb918c6a52c9cdff03cea9",
+      "passed": true
+    },
+    {
+      "name": "cvm_restart:original_ciphertext_inaccessible",
+      "actual": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "name": "cvm_restart:new_process",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "cvm_restart:boot_relationship",
+      "actual": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "name": "cvm_restart:key_relationship",
+      "actual": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "name": "cvm_restart:application_relationship",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "approved_image:expected_decision",
+      "actual": "DIFFERENT_KEY",
+      "expected": "DIFFERENT_KEY",
+      "passed": true
+    },
+    {
+      "name": "approved_image:authenticated_quote",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "approved_image:measured_image",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "approved_image:approved_registry_policy",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "approved_image:ephemeral_profile",
+      "actual": "ephemeral-workload-v1",
+      "expected": "ephemeral-workload-v1",
+      "passed": true
+    },
+    {
+      "name": "approved_image:no_persistent_state",
+      "actual": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "name": "approved_image:no_sealed_document",
+      "actual": null,
+      "expected": null,
+      "passed": true
+    },
+    {
+      "name": "approved_image:no_kms_derivation",
+      "actual": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "name": "approved_image:in_memory_key",
+      "actual": "KEY_HELD_IN_MEMORY",
+      "expected": "KEY_HELD_IN_MEMORY",
+      "passed": true
+    },
+    {
+      "name": "approved_image:rsa_public_key_sha256:changed",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "approved_image:action_public_key_sha256:changed",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "approved_image:sello_public_key_sha256:changed",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "approved_image:air_public_key_sha256:changed",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "approved_image:python_keys_match",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "approved_image:key_possession_verified",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "approved_image:private_files_on_tmpfs",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "approved_image:private_file_modes",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "approved_image:no_swap",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "approved_image:core_dump_disabled",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "approved_image:within_lifetime_stable",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "approved_image:original_ciphertext_retained",
+      "actual": "b40158675127ee2a860e386996b7b2fcecb4a00fb7bb918c6a52c9cdff03cea9",
+      "expected": "b40158675127ee2a860e386996b7b2fcecb4a00fb7bb918c6a52c9cdff03cea9",
+      "passed": true
+    },
+    {
+      "name": "approved_image:original_ciphertext_inaccessible",
+      "actual": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "name": "approved_image:key_relationship",
+      "actual": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "name": "approved_image:application_relationship",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "unapproved_image:expected_decision",
+      "actual": "DIFFERENT_KEY",
+      "expected": "DIFFERENT_KEY",
+      "passed": true
+    },
+    {
+      "name": "unapproved_image:authenticated_quote",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "unapproved_image:measured_image",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "unapproved_image:ephemeral_profile",
+      "actual": "ephemeral-workload-v1",
+      "expected": "ephemeral-workload-v1",
+      "passed": true
+    },
+    {
+      "name": "unapproved_image:no_persistent_state",
+      "actual": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "name": "unapproved_image:no_sealed_document",
+      "actual": null,
+      "expected": null,
+      "passed": true
+    },
+    {
+      "name": "unapproved_image:no_kms_derivation",
+      "actual": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "name": "unapproved_image:in_memory_key",
+      "actual": "KEY_HELD_IN_MEMORY",
+      "expected": "KEY_HELD_IN_MEMORY",
+      "passed": true
+    },
+    {
+      "name": "unapproved_image:registry_rejected",
+      "actual": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "name": "unapproved_image:rsa_public_key_sha256:changed",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "unapproved_image:action_public_key_sha256:changed",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "unapproved_image:sello_public_key_sha256:changed",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "unapproved_image:air_public_key_sha256:changed",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "unapproved_image:python_keys_match",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "unapproved_image:key_possession_verified",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "unapproved_image:private_files_on_tmpfs",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "unapproved_image:private_file_modes",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "unapproved_image:no_swap",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "unapproved_image:core_dump_disabled",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "unapproved_image:within_lifetime_stable",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "unapproved_image:original_ciphertext_retained",
+      "actual": "b40158675127ee2a860e386996b7b2fcecb4a00fb7bb918c6a52c9cdff03cea9",
+      "expected": "b40158675127ee2a860e386996b7b2fcecb4a00fb7bb918c6a52c9cdff03cea9",
+      "passed": true
+    },
+    {
+      "name": "unapproved_image:original_ciphertext_inaccessible",
+      "actual": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "name": "unapproved_image:key_relationship",
+      "actual": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "name": "unapproved_image:application_relationship",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "new_application:expected_decision",
+      "actual": "DIFFERENT_KEY",
+      "expected": "DIFFERENT_KEY",
+      "passed": true
+    },
+    {
+      "name": "new_application:authenticated_quote",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "new_application:measured_image",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "new_application:ephemeral_profile",
+      "actual": "ephemeral-workload-v1",
+      "expected": "ephemeral-workload-v1",
+      "passed": true
+    },
+    {
+      "name": "new_application:no_persistent_state",
+      "actual": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "name": "new_application:no_sealed_document",
+      "actual": null,
+      "expected": null,
+      "passed": true
+    },
+    {
+      "name": "new_application:no_kms_derivation",
+      "actual": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "name": "new_application:in_memory_key",
+      "actual": "KEY_HELD_IN_MEMORY",
+      "expected": "KEY_HELD_IN_MEMORY",
+      "passed": true
+    },
+    {
+      "name": "new_application:rsa_public_key_sha256:changed",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "new_application:action_public_key_sha256:changed",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "new_application:sello_public_key_sha256:changed",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "new_application:air_public_key_sha256:changed",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "new_application:python_keys_match",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "new_application:key_possession_verified",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "new_application:private_files_on_tmpfs",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "new_application:private_file_modes",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "new_application:no_swap",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "new_application:core_dump_disabled",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "new_application:within_lifetime_stable",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "new_application:key_relationship",
+      "actual": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "name": "new_application:application_relationship",
+      "actual": false,
+      "expected": false,
+      "passed": true
+    }
+  ],
+  "started_at": "2026-10-13T11:26:35.687973+00:00",
+  "timings_seconds": {},
+  "errors": [],
+  "measurement_errors": [],
+  "boundary": "externally-observed-deployment-probes",
+  "context": {
+    "environment": "dedicated-real-Phala-probes",
+    "probe_provenance": {
+      "source_revision": "0a9fc9852180276cd58f77f43561fe146a5eaa5d",
+      "workflow_run": 38386301326,
+      "jobs": {
+        "approved-a": 115258829533,
+        "approved-b": 115258829163,
+        "unapproved": 115258829562
+      },
+      "base_image": "ghcr.io/uzhw8rgl/master-thesis-dfl-worker@sha256:af7edbbbdd890fce60ac7a2abbf8e205671665903945d4483ccc94ed78f31c5f",
+      "publication": "GitHub Actions to existing public GHCR package; no ttl.sh publication"
+    },
+    "worker_basis": "ephemeral-workload-v1",
+    "probe_images": {
+      "approved-a": "ghcr.io/uzhw8rgl/master-thesis-dfl-worker@sha256:447236ea201c78febffdd92b1744e6f72caaa6ac549065bc06beee19a56b7291",
+      "approved-b": "ghcr.io/uzhw8rgl/master-thesis-dfl-worker@sha256:eb5f6e6ce22bef1861c2e779f617b71c02831f66b25f4e0f1a46ac6eaae28532",
+      "unapproved": "ghcr.io/uzhw8rgl/master-thesis-dfl-worker@sha256:87389278856b1cdfa60f82e37d8d452dc69e53356f7b776f30a194fbb5ddeb05"
+    },
+    "registry_scope": "production workload-policy parser on isolated Anvil; genuine quote appraisal is external; no fresh full on-chain DCAP enrollment claimed",
+    "driver_commit": "ea900e3ab3aa07c668ec5fc958f4647beb45840c",
+    "driver_diff_sha256": "4db5fa1e14bf4eecb6f17c94f0ce2cf450fbab164859e46748b31578cb14c5c8"
+  },
+  "elapsed_seconds": 441.56054919958115
+}

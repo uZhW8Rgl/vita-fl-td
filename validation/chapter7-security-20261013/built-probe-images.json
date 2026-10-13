@@ -1,0 +1,14 @@
+{
+  "approved-a": {
+    "tag": "ttl.sh/vita-fl-ephemeral-cdcd2a1af041897ce928b6136f43cfe6:24h",
+    "local_image_id": "sha256:db51b108a3bfb1de98de4a648581ae817633decc55ff8baea988013db7badf4c"
+  },
+  "approved-b": {
+    "tag": "ttl.sh/vita-fl-ephemeral-1660fab7e4c6ebabea60f4bc2cdb9713:24h",
+    "local_image_id": "sha256:2586d517f5d8360c21227a1a7a608e7d4ac22f90740f1f1072442a16e9711912"
+  },
+  "unapproved": {
+    "tag": "ttl.sh/vita-fl-ephemeral-67f263c05169bb41fed5bcca2bad1f6d:24h",
+    "local_image_id": "sha256:e67789f2cfb04b22ceafdfa478192e6f26f56b9327392982198b099f6ad316e2"
+  }
+}

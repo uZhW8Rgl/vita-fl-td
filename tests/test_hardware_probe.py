@@ -11,6 +11,50 @@ from vita_fl_td import hardware_probe
 from vita_fl_td.transparency_air_audit import AirAuditError
 
 
+def four_key_evidence(evidence):
+    value, policy = copy.deepcopy(evidence)
+    value["claims"].update(
+        schema_version=5,
+        key_lifecycle="ephemeral-workload-v1",
+        state_present_before=False,
+        state_sha256=None,
+        kms_material_obtained=False,
+        key_outcome="KEY_HELD_IN_MEMORY",
+        process_instance_id="a" * 32,
+        system_boot_id="11111111-2222-3333-4444-555555555555",
+        action_public_key_sha256="3" * 64,
+        sello_public_key_sha256="4" * 64,
+        air_public_key_sha256="5" * 64,
+        retained_ciphertext_sha256="6" * 64,
+        retained_plaintext_model_sha256=None,
+    )
+    value["claims"].update({key: True for key in hardware_probe.CUSTODY_BOOLEANS})
+    value["claims_json"] = json.dumps(value["claims"], separators=(",", ":"))
+    quote = bytearray.fromhex(value["quote"])
+    quote[568:632] = hashlib.sha512(b"VITA-FL:key-evaluation:v1\0" + value["claims_json"].encode()).digest()
+    value["quote"] = quote.hex()
+    return value, policy
+
+
+def test_four_key_schema_binds_fingerprints_and_rejects_tampering(evidence):
+    value, policy = four_key_evidence(evidence)
+    claims, quote = hardware_probe.appraise(value, "a" * 64, policy, vita_repo=VITA_REPO)
+    assert quote["verified"] and claims["python_keys_match"]
+    value["claims"]["air_public_key_sha256"] = "7" * 64
+    value["claims_json"] = json.dumps(value["claims"], separators=(",", ":"))
+    with pytest.raises(AirAuditError, match="REPORTDATA_MISMATCH"):
+        hardware_probe.appraise(value, "a" * 64, policy, vita_repo=VITA_REPO)
+
+
+def test_unquoted_security_report_cannot_be_substituted(evidence):
+    value, policy = four_key_evidence(evidence)
+    value["security_report"] = {"challenge": "a" * 64, "checks": []}
+    value["claims"]["security_report_sha256"] = "0" * 64
+    value["claims_json"] = json.dumps(value["claims"], separators=(",", ":"))
+    with pytest.raises(AirAuditError, match="SECURITY_REPORT_HASH_MISMATCH"):
+        hardware_probe.appraise(value, "a" * 64, policy, vita_repo=VITA_REPO)
+
+
 @pytest.fixture
 def evidence(fixture):  # noqa: F811
     import yaml

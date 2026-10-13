@@ -1,0 +1,11 @@
+vita-fl-training-mutations: 1 run(s), base /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-integrity-20261013/training-mutations-campaign/sma.yaml
+
+[1/1] seq=0 39af12d2e65b
+  FAIL        0.5s  no report
+    |   File "/home/ramon/master/Master-Thesis/sustainability-measurement-agent/cli/main.py", line 89, in run
+    |     sma.connect()
+    |   File "/home/ramon/master/Master-Thesis/sustainability-measurement-agent/sma/sma.py", line 165, in connect
+    |     raise ValueError(f"Service {k} is not reachable.")
+    | ValueError: Service prometheus is not reachable.
+
+failed=1

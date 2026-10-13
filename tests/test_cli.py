@@ -106,6 +106,8 @@ def test_result_archive_excludes_diagnostic_logs_and_secrets(tmp_path):
     (source / "inference.stderr.log").write_text("SECRET DIAGNOSTICS")
     (source / "cloud-agent.json").write_text('{"agent_session_id": "test-session"}')
     (source / "cloud-agent-steps.jsonl").write_text('{"stage": "model-fetch", "status": "passed"}\n')
+    for stage in ("before", "after"):
+        (source / f"failed-round-inputs-{stage}.json").write_text('{"policy": {"accepted": 2}}')
     result.save()
     publish(source, target)
     with zipfile.ZipFile(target / "run-artifacts.zip") as archive:
@@ -113,6 +115,8 @@ def test_result_archive_excludes_diagnostic_logs_and_secrets(tmp_path):
         assert "inference.stderr.log" not in archive.namelist()
         assert "cloud-agent.json" in archive.namelist()
         assert "cloud-agent-steps.jsonl" in archive.namelist()
+        assert "failed-round-inputs-before.json" in archive.namelist()
+        assert "failed-round-inputs-after.json" in archive.namelist()
 
 
 def test_result_directory_cannot_silently_overwrite_a_previous_attempt(tmp_path):

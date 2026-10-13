@@ -1,0 +1,6 @@
+vita-fl-live-score-history: 1 run(s), base /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-integrity-20261013/live-score-history-campaign/sma.yaml
+
+[1/1] seq=0 5fb5cbaa8c50
+  ok        129.4s  /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-integrity-20261013/live-score-history-smew/reports/2026_10_13_15_51_11_777ba863
+
+succeeded=1

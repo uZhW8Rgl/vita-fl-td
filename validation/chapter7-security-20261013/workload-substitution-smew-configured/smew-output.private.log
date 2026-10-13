@@ -1,0 +1,6 @@
+vita-fl-workload-substitution: 1 run(s), base /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-security-20261013/workload-substitution-campaign/sma.yaml
+
+[1/1] seq=0 71774f67200c
+  ok        712.8s  /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-security-20261013/workload-substitution-smew-configured/reports/2026_10_13_13_37_05_1b32743e
+
+succeeded=1

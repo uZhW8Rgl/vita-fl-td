@@ -1,0 +1,2 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="vita-fl" tests="1" failures="0" errors="1" skipped="0" time="4.906933903694153"><testcase classname="vita_fl_td" name="admission-replay" time="4.906933903694153"><error message="CheckFailed">[{"name": "registry_roster_frozen", "actual": true, "expected": true, "passed": true}, {"name": "six_genuine_registration_events", "actual": 0, "expected": 6, "passed": false}]</error></testcase></testsuite>

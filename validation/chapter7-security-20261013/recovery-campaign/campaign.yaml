@@ -1,0 +1,76 @@
+campaign: vita-fl-recovery
+base_config: /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-security-20261013/recovery-campaign/sma.yaml
+repetitions: 1
+seed: 20261013
+context:
+  environment: phala
+  key_lifecycle: ephemeral-workload-v1
+  evaluation_boundary: six fresh ephemeral workers; fail selected aggregator after
+    two accepted updates; keep failed participant stopped through five learned rounds;
+    inference not measured in this recovery-only condition
+  deployment_images:
+    anvil: ghcr.io/foundry-rs/foundry:nightly-dd0a687aa36ec731b6ea2cda2aa4f32e192814fa
+    rpc-proxy: ghcr.io/uzhw8rgl/master-thesis-smart-contracts@sha256:c1dc6cd7d023d5fc3eb1979039d233bd254a8311fcdd32fdb90dc8f15e8eaf62
+    ipfs: ipfs/kubo:latest
+    smart-contracts: ghcr.io/uzhw8rgl/master-thesis-smart-contracts@sha256:c1dc6cd7d023d5fc3eb1979039d233bd254a8311fcdd32fdb90dc8f15e8eaf62
+    control-api: ghcr.io/uzhw8rgl/master-thesis-control-api@sha256:c5654557b54e4a50bc5b15c424ccc4973ee35e0b8fdb4e4767cb6ca753feba90
+    transparency-log: ghcr.io/uzhw8rgl/master-thesis-transparency-log@sha256:966e2084177b8d3c753d6598f3085c530dd0b94b7a8f8ddd55fd22a1bfa2e9f1
+    agent: ghcr.io/uzhw8rgl/master-thesis-agent@sha256:7c432d61d304156f4289974b5e50cde2e1035f4d0340b271bd15b15cf3618c08
+    observability-init: ghcr.io/uzhw8rgl/master-thesis-control-api@sha256:c5654557b54e4a50bc5b15c424ccc4973ee35e0b8fdb4e4767cb6ca753feba90
+    prometheus: prom/prometheus@sha256:5c435642ca4d8427ca26f4901c11114023004709037880cd7860d5b7176aa731
+    loki: grafana/loki@sha256:191d4fdfb7264f16989f0a57f320872620a5a7c2ceeec6229212c4190ec49b86
+    alloy: grafana/alloy@sha256:51aeb9d829239345070619dad3edd6873186f913c84f45b365b74574fcb38ec0
+    grafana: grafana/grafana@sha256:62d2b9d20a19714ebfe48d1bb405086081bc602aa053e28cf6d73c7537640dfb
+    ui: ghcr.io/uzhw8rgl/master-thesis-ui@sha256:2ccac61c97282638baed71f71a9539cc531770c4c15ef091e9dba6487b0c9091
+    ui-ingress: ghcr.io/dstack-tee/dstack-ingress@sha256:c212abb7bedec4d7b54a82bcf9972e58e39a4757cc811faeb6017eee6c0673b0
+  worker_image: ghcr.io/uzhw8rgl/master-thesis-dfl-worker@sha256:af7edbbbdd890fce60ac7a2abbf8e205671665903945d4483ccc94ed78f31c5f
+  known_image_revisions:
+    worker_image: 99687a4ae55c2390a21f7d9342bf00de8b563c75
+    control_api_image: 99687a4ae55c2390a21f7d9342bf00de8b563c75
+  deployment_configuration_revision: f03c0cf4a949ed93852d7c5ab3c391e1500afd77
+  pre_run_policy_pinned_at: '2026-10-13T11:38:26.527806+00:00'
+  audit_log_keyset_sha256: c859e4d0a4a544b1dd84760bc300133f76e19bc0ced522dd418b4b294e2bdba3
+  trust_bootstrap: authenticated-deployment-ui
+  driver_source_sha256:
+    src/vita_fl_td/evaluation_suite.py: d1264ed621929d0166d9bb253b1e1ce254a3a9b5b9f736c609f88402f0bc935e
+    src/vita_fl_td/quorum.py: 485e4d766e487b46340f4476fcfe4cd9d88ad35668b96e6795a434705f03f170
+    src/vita_fl_td/process.py: 7e52655ba5e76587fb4e6270098e3466ed1fc0c6441c438ed27298ebd2d5b40a
+    src/vita_fl_td/transparency_sello_audit.py: 30d0f8829644448a234bb85fcaa93adee2d4d9358c3320632ab94a9fa8c096b3
+    src/vita_fl_td/cloud_experiments.py: 6a9e1aa5ce7491f10e006ecd89dc16481ed88fba6465ae4290455d4d55ed4389
+    src/vita_fl_td/results.py: 870ceaafb71c46f9784ae58dc809fa05acb8cd8b87b9fae358121e85d7e92d12
+    src/vita_fl_td/training_export.py: 900d48bc02ac78caba74d744c5f9514472fa38a63ba9ac12bd538a142274cc93
+    src/vita_fl_td/component_suite.py: b09cbf3000754c8bb809c10bad301a0560c14e5a3d83ad6b1cbd6addb1878f45
+    src/vita_fl_td/cloud_agent_bridge.py: 58f76674662cbf09de8ec1d8b2d3d09133926eb06cbb266b5b96e27c41f5211d
+    src/vita_fl_td/config.py: 18f94cac338c52e7afb1b0596566b9d7199a43ddcaadb97d05971e857f090002
+    src/vita_fl_td/faults.py: 5cdb8eb9127d4797838028c854c710355f5f23e987bb0f4f61bd944dc0ce6681
+    src/vita_fl_td/clients.py: 090f3a92b133b782c89298931bdc7ad5a4057466c1ab84fef29c60150808f8b5
+    src/vita_fl_td/hardware_probe.py: 6bb32ea114a546374ffa832a36e5239dd8b913eb679f6e2fba7489c5d74d8462
+    src/vita_fl_td/evaluation_render.py: ff6499a9ebea0e25f5860070ff91fc0e8154e883a6cca3aac5563d88f7436b30
+    src/vita_fl_td/archive_replay.py: dfeace59df0159baee3bac822d65cd4812b2d558af8dded38821aceb28ca6620
+    src/vita_fl_td/participation.py: f75f7b1640ac4d8195cb1d824fd07cde6443e7409076ba0ca79a3f047ec74128
+    src/vita_fl_td/runner.py: bd21e4d047f386f526b4e1d43956360b248eaf4220bccff3f71f8c6dbba7e1b9
+    src/vita_fl_td/training_audit.py: fca4b08cf53a88dd0b52f7650e92bd068212ddec43554602d9986fbcb5b91e96
+    src/vita_fl_td/fault_probe.py: 46b5bb9eae4d83a6bdf38d17c5a0abaea25c1f443aaf16affa77344cb3a20fb5
+    src/vita_fl_td/__main__.py: 935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d
+    src/vita_fl_td/transparency_audit.py: 571369c5bfad3b9e840fc340b8493a6f723a8695a56cabda729b4f969e3fa1f8
+    src/vita_fl_td/audit_cli.py: 7c0a1df036fb79cbdeb71c6ecc3b2dee8b522f63a16df8f0d40350c5d32d3674
+    src/vita_fl_td/transparency_air_audit.py: 4b9c668877c92f5903550df178ae3c3c15c3e2d114164e1926878f2aac77a20c
+    src/vita_fl_td/__init__.py: eaee894bf5a37e88cf9f909b094ee74f3d129af47772c6ccc575cdae52333c0f
+    src/vita_fl_td/security_bridge.py: 4e42aa2ae5d5c664fa701100947a4222b3e37889c6b93cfdd79ea4904757a2c4
+    src/vita_fl_td/remote_probe.py: 25428b715f4415ca7bac9b050ddda8fd1066c09eee1c5fdb0316c26713370d77
+    src/vita_fl_td/recovery_authority.py: c662839db227cd87cc2e1429c5fb1c0db2295d49e572907b6ed53548dd21669a
+    src/vita_fl_td/phala_lifecycle.py: 614b0d6adfb11343aff82011415c29593bf4f01ffad6fef52bda5867b2e3e406
+    src/vita_fl_td/agent_bridge.py: 90f7b0516cf677f8daa236a4f365a59e31218875c6bfa28936884bd254c8ae28
+    src/vita_fl_td/cli.py: e31dd4092161ea768da54e100e23f2fb2c1bcc6728660a005544897851237fff
+  vita-fl_commit: 0a9fc9852180276cd58f77f43561fe146a5eaa5d
+  vita-fl_tracked_diff_sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+  vita-fl-td_commit: ea900e3ab3aa07c668ec5fc958f4647beb45840c
+  vita-fl-td_tracked_diff_sha256: 11aa876b89eb7194dce859cf35bb122861e7fe7719cf9b028d73a61c22082c7b
+  SMEW_commit: ccf44ceb797fbc49c21b1ead15254f8ecf19c758
+  SMEW_tracked_diff_sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+  sustainability-measurement-agent_commit: 2fbc202e9a1caca3f8c6221b1f48fd9fd6fae716
+  sustainability-measurement-agent_tracked_diff_sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+  source_snapshot: reproduction/driver-recovery
+axes: {}
+exclusive:
+- vita-fl-test-deployment

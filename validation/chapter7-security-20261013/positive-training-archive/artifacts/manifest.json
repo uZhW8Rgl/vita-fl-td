@@ -1,0 +1,32 @@
+{
+  "0": {
+    "bundle": "round-0-bundle.bin",
+    "signature": "round-0-signature.bin",
+    "key-bundle": "round-0-key-bundle.bin"
+  },
+  "1": {
+    "bundle": "round-1-bundle.bin",
+    "signature": "round-1-signature.bin",
+    "key-bundle": "round-1-key-bundle.bin"
+  },
+  "2": {
+    "bundle": "round-2-bundle.bin",
+    "signature": "round-2-signature.bin",
+    "key-bundle": "round-2-key-bundle.bin"
+  },
+  "3": {
+    "bundle": "round-3-bundle.bin",
+    "signature": "round-3-signature.bin",
+    "key-bundle": "round-3-key-bundle.bin"
+  },
+  "4": {
+    "bundle": "round-4-bundle.bin",
+    "signature": "round-4-signature.bin",
+    "key-bundle": "round-4-key-bundle.bin"
+  },
+  "5": {
+    "bundle": "round-5-bundle.bin",
+    "signature": "round-5-signature.bin",
+    "key-bundle": "round-5-key-bundle.bin"
+  }
+}

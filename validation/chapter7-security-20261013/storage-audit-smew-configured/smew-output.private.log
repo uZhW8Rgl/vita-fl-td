@@ -1,0 +1,11 @@
+vita-fl-storage-audit: 1 run(s), base /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-security-20261013/storage-audit-campaign/sma.yaml
+
+[1/1] seq=0 bd79bc661df4
+  FAIL       23.8s  /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-security-20261013/storage-audit-smew-configured/reports/2026_10_13_13_37_08_fbaf86c8
+    |                              onTeardown                                         
+    |                     ERROR    [2026-10-13 13:37:30,217]               main.py:139
+    |                              kabylake.ise.tu-berlin.de/ERROR/sma.mai            
+    |                              n: SMA run finished with status error;             
+    |                              report and subprocess logs were saved.
+
+failed=1

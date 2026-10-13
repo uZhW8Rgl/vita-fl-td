@@ -118,6 +118,7 @@ class SuiteConfig:
     execution_mode: str = "deployed-probe"
     expected_outcomes: dict = field(default_factory=dict)
     require_restart_markers: bool = False
+    require_all_keys: bool = False
     continue_on_failure: bool = False
 
     def validate(self, *, live=False):
@@ -125,6 +126,10 @@ class SuiteConfig:
             raise ValueError("unknown evaluation suite")
         if type(self.require_restart_markers) is not bool or type(self.continue_on_failure) is not bool:
             raise ValueError("explicit boolean restart/continuation configuration required")
+        if type(self.require_all_keys) is not bool or (
+            self.require_all_keys and self.scenario != "ephemeral-key-lifecycle"
+        ):
+            raise ValueError("all-key coverage requires the ephemeral lifecycle suite")
         _argv(self.probe_command, "probe_command")
         _json_context(self.context, "context")
         _json_context(self.cases, "cases")
@@ -167,7 +172,16 @@ def load(path):
 
 
 def check_observation(
-    result, scenario, name, expected, observation, challenge, *, baseline=None, require_restart_markers=False
+    result,
+    scenario,
+    name,
+    expected,
+    observation,
+    challenge,
+    *,
+    baseline=None,
+    require_restart_markers=False,
+    require_all_keys=False,
 ):
     if not isinstance(observation, dict) or set(observation) - {
         "schema_version",
@@ -222,6 +236,19 @@ def check_observation(
         "key_lifecycle",
         "process_instance_id",
         "system_boot_id",
+        "action_public_key_sha256",
+        "sello_public_key_sha256",
+        "air_public_key_sha256",
+        "python_keys_match",
+        "key_possession_verified",
+        "private_files_on_tmpfs",
+        "private_file_modes",
+        "no_swap",
+        "core_dump_disabled",
+        "retained_ciphertext_sha256",
+        "retained_ciphertext_decryptable",
+        "retained_plaintext_model_sha256",
+        "within_lifetime_stable",
     }
     if set(facts) - allowed:
         raise ValueError("unsafe or unsupported public probe facts")
@@ -241,6 +268,14 @@ def check_observation(
         "tls_peer_verified",
         "state_present_before",
         "kms_material_obtained",
+        "python_keys_match",
+        "key_possession_verified",
+        "private_files_on_tmpfs",
+        "private_file_modes",
+        "no_swap",
+        "core_dump_disabled",
+        "retained_ciphertext_decryptable",
+        "within_lifetime_stable",
     }
     integer_fields = {
         "side_effect_count",
@@ -280,6 +315,41 @@ def check_observation(
             result.check(name + ":in_memory_key", facts.get("key_outcome"), "KEY_HELD_IN_MEMORY")
             if name == "unapproved_image":
                 result.check(name + ":registry_rejected", facts.get("registry_policy_accepted"), False)
+            if require_all_keys:
+                from .hardware_probe import KEY_FINGERPRINTS
+
+                for field in KEY_FINGERPRINTS:
+                    if not re.fullmatch("[0-9a-f]{64}", str(facts.get(field, ""))):
+                        raise ValueError("all four public key fingerprints required")
+                    if baseline:
+                        result.check(name + ":" + field + ":changed", facts[field] != baseline[field], True)
+                for field in (
+                    "python_keys_match",
+                    "key_possession_verified",
+                    "private_files_on_tmpfs",
+                    "private_file_modes",
+                    "no_swap",
+                    "core_dump_disabled",
+                    "within_lifetime_stable",
+                ):
+                    result.check(name + ":" + field, facts.get(field), True)
+                if name == "baseline":
+                    result.check(
+                        name + ":original_ciphertext_decryptable",
+                        facts.get("retained_ciphertext_decryptable"),
+                        True,
+                    )
+                elif name != "new_application":
+                    result.check(
+                        name + ":original_ciphertext_retained",
+                        facts.get("retained_ciphertext_sha256"),
+                        baseline["retained_ciphertext_sha256"],
+                    )
+                    result.check(
+                        name + ":original_ciphertext_inaccessible",
+                        facts.get("retained_ciphertext_decryptable"),
+                        False,
+                    )
         if require_restart_markers and name in {"process_restart", "cvm_restart"}:
             for marker in ("process_instance_id", "system_boot_id"):
                 if not baseline or not baseline.get(marker) or not facts.get(marker):
@@ -417,6 +487,7 @@ def run_suite(config, output, *, execute=run_json_command):
                     challenge,
                     baseline=baseline,
                     require_restart_markers=config.require_restart_markers,
+                    require_all_keys=config.require_all_keys,
                 )
                 result.observe(name, observation)
                 if name == "baseline":

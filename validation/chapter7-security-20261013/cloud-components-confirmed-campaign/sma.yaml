@@ -1,0 +1,31 @@
+sma:
+  version: 0.2.0
+  services:
+    prometheus:
+      address: https://85d2e03f6febe0ac1b62ce93e8a903aabbd8263d-8088.dstack-pha-prod9.phala.network/grafana/api/datasources/proxy/uid/Prometheus
+  modules:
+    subprocess:
+      module: SubprocessRunner
+      config:
+        workdir: .
+        treatment_command: /home/ramon/master/Master-Thesis/vita-fl-td/.venv/bin/python
+          -m vita_fl_td.cloud_experiments --config /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-security-20261013/cloud-components-confirmed-config.yaml
+          --publish-artifacts .
+        treatment_parameters: {}
+        output_files:
+        - result.json
+        - junit.xml
+        - run-artifacts.zip
+        result_status_file: result.json
+        termination_grace_seconds: 300
+  observation:
+    mode: module
+    module_trigger: subprocess
+    max_duration: 600s
+    window:
+      left: 10s
+      right: 10s
+  report:
+    location: reports/${startTime}_${runHash}
+    format: csv
+  measurements: []

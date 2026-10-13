@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "expected_system": {
+    "chain_id": 31337,
+    "gm_storage": "0x9fE46736679d2D9a65F0992F2272dE9f3c7fa6e0",
+    "aggregation_policy": "0x610178da211fef7d417bc0e6fed39f05609ad788",
+    "aggregator_selection": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+    "device_registry": "0x5fbdb2315678afecb367f032d93f642f64180aa3"
+  },
+  "anchor_hash": "0x7c8553764c9bda3aa29076f7ceac77cbffe303c40e887a5b99d35aa9b2367c89",
+  "expected_model": {
+    "model_round": 6,
+    "model": "bafybeiecrp5qcaee46dttesthmhhiyc3pk5sxws7rrghumzupywozj3ahq"
+  },
+  "history_sha256": "2e739df46328282dda7906b47b116975017a7cc8fdd108b7d9ceb4a6e6fbe0f8"
+}

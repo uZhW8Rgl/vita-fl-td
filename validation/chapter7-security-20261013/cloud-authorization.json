@@ -1,0 +1,6 @@
+{
+  "publication": "User explicitly chose GitHub for the additional test images; ttl.sh was not used.",
+  "cloud_changes": "User explicitly approved reset of archived demo chain/IPFS, removal of six completed workers, two owned test CVMs and their lifecycle/image changes/cleanup, followed by six-worker controlled recovery.",
+  "approval_received": true,
+  "scope_file": "cloud-execution-proposal.json"
+}

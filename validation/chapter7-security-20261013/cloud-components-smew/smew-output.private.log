@@ -1,0 +1,6 @@
+vita-fl-cloud-components: 1 run(s), base /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-security-20261013/cloud-components-campaign/sma.yaml
+
+[1/1] seq=0 9d7c6d0d068a
+  ok         29.3s  /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-security-20261013/cloud-components-smew/reports/2026_10_13_13_23_39_17781b53
+
+succeeded=1

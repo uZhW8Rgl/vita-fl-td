@@ -1,0 +1,77 @@
+{
+  "status": "Positive ephemeral-key training/inference/audit trial PASS; remaining lifecycle, replay, storage and recovery experiments still required.",
+  "observed_training_phase": "setup",
+  "observed_worker_count": 0,
+  "deployment_reconciliation": {
+    "worker": {
+      "current": "ghcr.io/uzhw8rgl/master-thesis-dfl-worker@sha256:7428cf6a93b617f08bd5738b149911d7a55cf1b7c7824ecc94c0a59696e50384",
+      "target": "ghcr.io/uzhw8rgl/master-thesis-dfl-worker@sha256:af7edbbbdd890fce60ac7a2abbf8e205671665903945d4483ccc94ed78f31c5f",
+      "source_revision": "99687a4ae55c2390a21f7d9342bf00de8b563c75",
+      "successful_build_job": 115187140272,
+      "failed_deployment_job": 115188064259,
+      "rerun_deployment_job": 115224251540
+    },
+    "control_api": {
+      "current": "ghcr.io/uzhw8rgl/master-thesis-control-api@sha256:21210dfecf419c3f19d1a2ae1324a57ffc95f05416dd69a66b45bb397b0806c2",
+      "target": "ghcr.io/uzhw8rgl/master-thesis-control-api@sha256:c5654557b54e4a50bc5b15c424ccc4973ee35e0b8fdb4e4767cb6ca753feba90",
+      "source_revision": "99687a4ae55c2390a21f7d9342bf00de8b563c75",
+      "successful_build_job": 115187140495,
+      "failed_deployment_job": 115187621944,
+      "rerun_deployment_job": 115224247473
+    },
+    "deployment_configuration_revision": "f03c0cf4a949ed93852d7c5ab3c391e1500afd77",
+    "approval_status": "Explicit user approval received for rerunning both specified deployment jobs. Connector lacks Actions-write permission; local authenticated GitHub API accepted both with HTTP 201.",
+    "material_effect": "Existing launcher resets the runtime/chain/IPFS and reconciles DuckDNS when worker/runtime configuration changes; currently no worker or frozen roster exists.",
+    "gateway_fix": {
+      "revision": "f03c0cf4a949ed93852d7c5ab3c391e1500afd77",
+      "workflow_run": 38378446531,
+      "deployment_job": 115233371174,
+      "local_tests": 217,
+      "previous_control_deploy_status": "FAILURE after target images applied, due to fixed UI gateway mismatching actual new Phala gateway; not a confidentiality/recovery verdict."
+    }
+  },
+  "necessary_next_experiments": [
+    {
+      "id": "NEW-01",
+      "purpose": "Positive control: six fresh workers, five learned rounds, inference and independent evidence audit with the new ephemeral-key implementation. Capture trust anchors before operation and process/boot markers through training and inference."
+    },
+    {
+      "id": "NEW-02",
+      "purpose": "Dedicated genuine-quote lifecycle and image-substitution matrix with fresh app/disks; stable identities within lifetime, changed RSA/action/Sello/AIR keys after runtime destruction. Rebuild probes against the new digest and extend RSA-only observations before claiming all-key coverage."
+    },
+    {
+      "id": "NEW-03",
+      "purpose": "Reject reuse of prior admission/session/PoP/enrollment and unapproved workload; distinguish policy-only diagnosis from full genuine on-chain admission."
+    },
+    {
+      "id": "NEW-04",
+      "purpose": "Inspect key/plaintext locations, swap, core dumps and persistent storage. Removing private-key persistence alone does not demonstrate absence of recoverable plaintext models."
+    },
+    {
+      "id": "NEW-05",
+      "purpose": "Recovery with accepted inputs and the new lifecycle: old identity cannot legitimately return. Check progress of surviving registered participants, accepted-publication preservation, authority and expected rejection after restart; separately record loss of inference if its only authorized workload is destroyed."
+    }
+  ],
+  "additional_coverage": "Historical contribution/publication audit, signed late-aggregator transactions, evidence/replay negative cases and selected repeated latency/resource measurements. Scope claims to completed observations; a KMS alternative need not be implemented for the selected architecture.",
+  "ui_routing": {
+    "choice": "direct-phala-gateway",
+    "duckdns_required": false,
+    "reason": "User prioritizes evaluation and authorizes bypassing DuckDNS as a blocker."
+  },
+  "normal_trial": {
+    "observed_at": "2026-10-13T10:15:51.211523+00:00",
+    "state": "PASS",
+    "workdir": "vita-fl-td/validation/chapter7-ephemeral-20261013-preparation/normal-smew",
+    "evaluation_complete": false,
+    "remaining_cases": [
+      "four-key lifecycle/image matrix",
+      "replay/admission negatives",
+      "storage audit",
+      "recovery with accepted contributions"
+    ],
+    "result": "normal-findings.json",
+    "driver_checks": 122,
+    "independent_audit_checks": 17,
+    "smew_exit_code": 0
+  }
+}

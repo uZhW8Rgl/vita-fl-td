@@ -1,0 +1,150 @@
+{
+  "execution_stack": "SMEW -> SMA -> vita-fl-td -> Phala/RPC",
+  "runs": {
+    "positive_ephemeral_training": {
+      "status": "PASS",
+      "run_id": "1dd7476a496c433189f96ff7d221db29",
+      "condition_id": "a19b68ddc5a120a84f5a3a30890cc3ecbce7c07933b197bfcf069ea2f845b4d5",
+      "started_at": "2026-10-13T10:15:07.842242+00:00",
+      "elapsed_seconds": 535.4054332971573,
+      "timings_seconds": {
+        "inference_total": 58.0815592110157,
+        "inference_model_execution": 0.002909
+      },
+      "measurement_errors": [],
+      "path": "/home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-ephemeral-20261013-preparation/normal-smew",
+      "checks": 122,
+      "checks_passed": 122,
+      "failed": [],
+      "result_sha256": "75b1aee4b76d75822b70a89d6e63f84ff5a8ab1c0ae0c42b620eb2218833980c"
+    },
+    "four_key_lifecycle": {
+      "status": "PASS",
+      "run_id": "8c2bf32c5dc54a6487f6df475755c390",
+      "condition_id": "e2b3460876e6f567795297865f8f6a74461449dbb681d45f4cfe58545f6a659c",
+      "started_at": "2026-10-13T11:26:35.687973+00:00",
+      "elapsed_seconds": 441.56054919958115,
+      "timings_seconds": {},
+      "measurement_errors": [],
+      "path": "/home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-security-20261013/ephemeral-key-lifecycle-smew",
+      "checks": 138,
+      "checks_passed": 138,
+      "failed": [],
+      "result_sha256": "88e25453dc975e448ad32187069d0edecfc52ce6abc657cd1f326c2ead0e4fbf"
+    },
+    "workload_substitution": {
+      "status": "PASS",
+      "run_id": "3618d0e6b0a44df084ff766f07bc2b43",
+      "condition_id": "a1041f1e387369b6bca3ad867b8567c9a24fb95c2d6fbab4832fc4e6ef116f34",
+      "started_at": "2026-10-13T11:37:15.292701+00:00",
+      "elapsed_seconds": 690.8726994246244,
+      "timings_seconds": {},
+      "measurement_errors": [],
+      "path": "/home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-security-20261013/workload-substitution-smew-configured",
+      "checks": 20,
+      "checks_passed": 20,
+      "failed": [],
+      "result_sha256": "fcc737da1cbcb4e8b4cef9432628605cc76510a4184376ff5c5a8424c977bdd9"
+    },
+    "native_components": {
+      "status": "PASS",
+      "run_id": "d718312a6c49459aa7ff845b0a7e6bcf",
+      "condition_id": "7440fc0fb05a25d9cf25496466e6f0c0669d42d2aa873198755e432f0b5a4049",
+      "started_at": "2026-10-13T11:42:02.503755+00:00",
+      "elapsed_seconds": 7.848394066095352,
+      "timings_seconds": {},
+      "measurement_errors": [],
+      "path": "/home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-security-20261013/cloud-components-confirmed-smew",
+      "checks": 39,
+      "checks_passed": 39,
+      "failed": [],
+      "result_sha256": "ea55730bf277701a7a4e90733a713ea9a07959789d45fc556989736641248f56"
+    },
+    "retained_plaintext": {
+      "status": "FAIL",
+      "run_id": "fb690e3b53aa403ca749f2f2b07e7064",
+      "condition_id": "67451320604bda66e69a383e4bf5d1487ce098224a98e006c1ef2ddff996d9b7",
+      "started_at": "2026-10-13T11:37:18.411193+00:00",
+      "elapsed_seconds": 1.70321886241436,
+      "timings_seconds": {},
+      "measurement_errors": [],
+      "path": "/home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-security-20261013/storage-audit-smew-configured",
+      "checks": 22,
+      "checks_passed": 21,
+      "failed": [
+        "no_plaintext_recoverable_by_substituted_image"
+      ],
+      "result_sha256": "725c3a3b913189450811ee3e296036a2107226e44974a8123e7bc28ff36233a7"
+    },
+    "recovery": {
+      "status": "PASS",
+      "run_id": "1169ca21b7844894bf00448021689089",
+      "condition_id": "afd214162a7ff7f6646def96f5043afb5b5746e1ceeb932ed3c410d4382c78e4",
+      "started_at": "2026-10-13T11:49:32.254580+00:00",
+      "elapsed_seconds": 794.1758419573307,
+      "timings_seconds": {
+        "aggregator_reselection": 249.00853550434113,
+        "recovery_publication": 279.58856400847435
+      },
+      "measurement_errors": [],
+      "path": "/home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-security-20261013/recovery-smew",
+      "checks": 200,
+      "checks_passed": 200,
+      "failed": [],
+      "result_sha256": "fc8e515be61e71d0b298ccdbe9f91fa0142d833ed5d576dbd020644fa9739a71"
+    },
+    "admission_replay": {
+      "status": "PASS",
+      "run_id": "d39e02470eeb4911980ccb606b48c876",
+      "condition_id": "4cb9121b023c0fb205a32f803152da4092512398cf46f3eeb5b8abaecfed8af4",
+      "started_at": "2026-10-13T11:59:05.465084+00:00",
+      "elapsed_seconds": 39.862165212631226,
+      "timings_seconds": {},
+      "measurement_errors": [],
+      "path": "/home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-security-20261013/admission-replay-smew",
+      "checks": 82,
+      "checks_passed": 82,
+      "failed": [],
+      "result_sha256": "00b5b4ed5df7773c25078d3dcd659da2ad416a41f7eefe48ba71205186fb6410"
+    },
+    "recovery_inference": {
+      "status": "PASS",
+      "run_id": "cff39d7f6df74867b30a8ff93adf1374",
+      "condition_id": "c5b9611793ac72a92383169435013c5fbb876a27290f869223ee118304c1bebe",
+      "started_at": "2026-10-13T12:03:39.550968+00:00",
+      "elapsed_seconds": 76.41172133386135,
+      "timings_seconds": {
+        "inference_total": 56.67277751863003,
+        "inference_model_execution": 0.003124
+      },
+      "measurement_errors": [],
+      "path": "/home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-security-20261013/recovery-inference-smew",
+      "checks": 36,
+      "checks_passed": 36,
+      "failed": [],
+      "result_sha256": "424820b43ff2889e0e933293fc595435f9f713803d1410c19c67e9cf5d42efe2"
+    }
+  },
+  "limitations": [
+    "Each reported condition has one replication; assertion counts are not independent trial counts.",
+    "Workload policy parser uses isolated Anvil plus genuine quote appraisal, not new full on-chain DCAP enrollment.",
+    "Native PoP/session components do not capture production HTTP/TLS replay traffic.",
+    "Retained plaintext fixture is on a dedicated persistent volume, not original production-disk forensics.",
+    "Admission replays use eth_call and early guards, not signed/mined attack transactions.",
+    "Recovery does not include inference-service availability or restoration of the old ephemeral identity."
+  ],
+  "setup_attempts": [
+    {
+      "campaign": "workload-substitution",
+      "state": "not-started",
+      "reason": "local Prometheus unavailable",
+      "path": "workload-substitution-smew"
+    },
+    {
+      "campaign": "storage-audit",
+      "state": "not-started",
+      "reason": "local Prometheus unavailable",
+      "path": "storage-audit-smew"
+    }
+  ]
+}

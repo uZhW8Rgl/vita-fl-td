@@ -1,0 +1,43 @@
+{
+  "at": "2026-10-13T09:05:27.070417+00:00",
+  "domain": "vita-fl.duckdns.org",
+  "trusted_https": true,
+  "ipv4": [
+    "66.220.6.109"
+  ],
+  "routing_txt": [
+    "b8135e2a12ec0148b39c6793a779445b0639b101:443"
+  ],
+  "cvm_id": "cvm_EKBbBgKl",
+  "app_id": "412b44fd6db7aac463c4a2defe0006d8edbf2e1b",
+  "cloud_status": "running",
+  "instance_id": "b8135e2a12ec0148b39c6793a779445b0639b101",
+  "unauthenticated_status": 401,
+  "auth_realm": "Basic realm=\"Master Thesis DFL\"",
+  "authenticated_paths": {
+    "/": {
+      "status": 200,
+      "bytes": 72471
+    },
+    "/ui-health": {
+      "status": 200,
+      "bytes": 3
+    },
+    "/grafana/api/health": {
+      "status": 200,
+      "bytes": 101
+    },
+    "/api/control/status": {
+      "status": 200,
+      "bytes": 1640
+    }
+  },
+  "vita_ui_title": true,
+  "passed": true,
+  "deployment_run": "https://github.com/uZhW8Rgl/vita-fl/actions/runs/38371560107",
+  "ci_run": "https://github.com/uZhW8Rgl/vita-fl/actions/runs/38371556836",
+  "configuration_revision": "e5596ead121b47603beaa8e44d519703440e7685",
+  "local_phala_tests": 215,
+  "local_docker_smoke": "Pinned ingress image: trusted test-certificate TLS proxy and authentication forwarding passed; A-record gateway check passed.",
+  "automatic_dns_reconciliation": "Successful deployment job executed runtime-bound DNS update and trusted HTTPS readiness check."
+}

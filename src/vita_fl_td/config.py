@@ -225,6 +225,11 @@ class Config:
     def _validate_adapters(self, *, live: bool) -> None:
         settings = self.faults
         if settings:
+            minimum = settings.get("minimum_accepted_before_failure", 0)
+            if type(minimum) is not int or not 0 <= minimum < self.training.client_limit:
+                raise ValueError("faults.minimum_accepted_before_failure must be below the collection target")
+            if "ephemeral_identity" in settings and type(settings["ephemeral_identity"]) is not bool:
+                raise ValueError("faults.ephemeral_identity must be boolean")
             if (
                 "verify_former_authority" in settings
                 and type(settings["verify_former_authority"]) is not bool

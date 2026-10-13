@@ -1,0 +1,111 @@
+{
+  "runtime_cvm_id": "cvm_EKBbBgKl",
+  "runtime_app_id": "412b44fd6db7aac463c4a2defe0006d8edbf2e1b",
+  "images": {
+    "anvil": "ghcr.io/foundry-rs/foundry:nightly-dd0a687aa36ec731b6ea2cda2aa4f32e192814fa",
+    "rpc-proxy": "ghcr.io/uzhw8rgl/master-thesis-smart-contracts@sha256:b83ab3a8d546ffd60185f6d1ba26054da6fea0afab3382f2055ba13d91d10e69",
+    "ipfs": "ipfs/kubo:latest",
+    "smart-contracts": "ghcr.io/uzhw8rgl/master-thesis-smart-contracts@sha256:b83ab3a8d546ffd60185f6d1ba26054da6fea0afab3382f2055ba13d91d10e69",
+    "control-api": "ghcr.io/uzhw8rgl/master-thesis-control-api@sha256:21210dfecf419c3f19d1a2ae1324a57ffc95f05416dd69a66b45bb397b0806c2",
+    "transparency-log": "ghcr.io/uzhw8rgl/master-thesis-transparency-log@sha256:966e2084177b8d3c753d6598f3085c530dd0b94b7a8f8ddd55fd22a1bfa2e9f1",
+    "agent": "ghcr.io/uzhw8rgl/master-thesis-agent@sha256:7c432d61d304156f4289974b5e50cde2e1035f4d0340b271bd15b15cf3618c08",
+    "observability-init": "ghcr.io/uzhw8rgl/master-thesis-control-api@sha256:21210dfecf419c3f19d1a2ae1324a57ffc95f05416dd69a66b45bb397b0806c2",
+    "prometheus": "prom/prometheus@sha256:5c435642ca4d8427ca26f4901c11114023004709037880cd7860d5b7176aa731",
+    "loki": "grafana/loki@sha256:191d4fdfb7264f16989f0a57f320872620a5a7c2ceeec6229212c4190ec49b86",
+    "alloy": "grafana/alloy@sha256:51aeb9d829239345070619dad3edd6873186f913c84f45b365b74574fcb38ec0",
+    "grafana": "grafana/grafana@sha256:62d2b9d20a19714ebfe48d1bb405086081bc602aa053e28cf6d73c7537640dfb",
+    "ui": "ghcr.io/uzhw8rgl/master-thesis-ui@sha256:2ccac61c97282638baed71f71a9539cc531770c4c15ef091e9dba6487b0c9091",
+    "ui-ingress": "ghcr.io/dstack-tee/dstack-ingress@sha256:c212abb7bedec4d7b54a82bcf9972e58e39a4757cc811faeb6017eee6c0673b0"
+  },
+  "configured_worker_image": "ghcr.io/uzhw8rgl/master-thesis-dfl-worker@sha256:7428cf6a93b617f08bd5738b149911d7a55cf1b7c7824ecc94c0a59696e50384",
+  "status": {
+    "config": {
+      "rounds": 24,
+      "epoch": 2,
+      "worker_count": 6,
+      "client_limit": 5,
+      "model_submission_deadline_ms": 20000,
+      "max_worker_count": 6,
+      "available_workers": [
+        "worker0",
+        "worker1",
+        "worker2",
+        "worker3",
+        "worker4",
+        "worker5"
+      ],
+      "requested_training_rounds": 24,
+      "bootstrap_completion_count": 1,
+      "worker_target_completed_round_count": 25
+    },
+    "runtime": {
+      "contract_initialized": true,
+      "contract_running": false,
+      "contract_admission_ready": true,
+      "training_started": false,
+      "training_phase": "setup",
+      "bootstrap_in_progress": false,
+      "bootstrap_completed": false,
+      "training_completed": false,
+      "agent_running": true,
+      "base_runtime_ready": true,
+      "chain_contracts_ready": true,
+      "contract_completed_successfully": true,
+      "contract_failed": false,
+      "current_round": 0,
+      "completed_round_count": 0,
+      "run_roster": {
+        "address": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "committed": false,
+        "frozen": false,
+        "digest": null,
+        "worker_count": 0,
+        "registered_worker_count": 0,
+        "roster": []
+      },
+      "current_aggregator_address": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+      "current_aggregator_vm": "VM-0",
+      "running_workers": [],
+      "services": {
+        "anvil": {
+          "service": "anvil",
+          "status": "running",
+          "running": true
+        },
+        "ipfs": {
+          "service": "ipfs",
+          "status": "running",
+          "running": true
+        },
+        "smart-contracts": {
+          "service": "smart-contracts",
+          "exists": true,
+          "status": "exited",
+          "running": false,
+          "exit_code": 0,
+          "health": null,
+          "container_id": "85c190f85847",
+          "container_name": "dstack-smart-contracts-1"
+        },
+        "agent": {
+          "service": "agent",
+          "status": "external",
+          "running": true
+        },
+        "zk-inference": {
+          "service": "zk-inference",
+          "status": "external",
+          "running": true
+        },
+        "workers": []
+      },
+      "phala_workers": {
+        "mode": "phala",
+        "desired_worker_count": 0,
+        "deployed_worker_count": 0,
+        "maximum_worker_count": 6,
+        "workers": []
+      }
+    }
+  }
+}

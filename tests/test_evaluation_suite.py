@@ -352,3 +352,57 @@ def test_unapproved_ephemeral_image_needs_a_new_key_and_registry_rejection(tmp_p
             "a" * 64,
             baseline=baseline,
         )
+
+
+@pytest.mark.parametrize("defect", ["missing_air", "same_sello", "python_disagrees", "old_ciphertext_opens"])
+def test_all_key_lifecycle_rejects_incomplete_or_recoverable_identity(tmp_path, defect):
+    from vita_fl_td.hardware_probe import KEY_FINGERPRINTS
+
+    cfg = config("ephemeral-key-lifecycle")
+    baseline = keyfacts(outcome="KEY_HELD_IN_MEMORY")
+    baseline.update(
+        key_lifecycle="ephemeral-workload-v1",
+        state_present_before=False,
+        state_sha256=None,
+        kms_material_obtained=False,
+        retained_ciphertext_sha256="a" * 64,
+    )
+    baseline.update({k: str(i + 1) * 64 for i, k in enumerate(KEY_FINGERPRINTS)})
+    fresh = {
+        **baseline,
+        **{k: str(i + 5) * 64 for i, k in enumerate(KEY_FINGERPRINTS)},
+        "retained_ciphertext_decryptable": False,
+    }
+    fresh.update(
+        {
+            k: True
+            for k in [
+                "python_keys_match",
+                "key_possession_verified",
+                "private_files_on_tmpfs",
+                "private_file_modes",
+                "no_swap",
+                "core_dump_disabled",
+                "within_lifetime_stable",
+            ]
+        }
+    )
+    if defect == "missing_air":
+        fresh.pop("air_public_key_sha256")
+    elif defect == "same_sello":
+        fresh["sello_public_key_sha256"] = baseline["sello_public_key_sha256"]
+    elif defect == "python_disagrees":
+        fresh["python_keys_match"] = False
+    else:
+        fresh["retained_ciphertext_decryptable"] = True
+    with pytest.raises((CheckFailed, ValueError)):
+        check_observation(
+            Results(tmp_path, cfg),
+            cfg.scenario,
+            "approved_image",
+            "DIFFERENT_KEY",
+            observation("approved_image", "DIFFERENT_KEY", fresh),
+            "a" * 64,
+            baseline=baseline,
+            require_all_keys=True,
+        )

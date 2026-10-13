@@ -1,0 +1,29 @@
+DEPRECATED: The legacy builder is deprecated and will be removed in a future release.
+            Install the buildx component to build images with BuildKit:
+            https://docs.docker.com/go/buildx/
+
+Sending build context to Docker daemon  32.77kB
+Step 1/8 : ARG WORKER_BASE=ghcr.io/uzhw8rgl/master-thesis-dfl-worker@sha256:af7edbbbdd890fce60ac7a2abbf8e205671665903945d4483ccc94ed78f31c5f
+Step 2/8 : FROM ${WORKER_BASE}
+ ---> fb60f7a9e1d2
+Step 3/8 : COPY evaluation/phala-key-probe /evaluation/phala-key-probe
+ ---> Using cache
+ ---> 8daac48115ba
+Step 4/8 : ARG VARIANT=approved-a
+ ---> Using cache
+ ---> d4b66c0ac529
+Step 5/8 : RUN printf '%s\n' "${VARIANT}" > /evaluation/phala-key-probe/variant-id
+ ---> Using cache
+ ---> 514cf4405e0c
+Step 6/8 : EXPOSE 8001
+ ---> Using cache
+ ---> 666f4dc3f112
+Step 7/8 : HEALTHCHECK --interval=10s --timeout=3s --start-period=30s CMD curl -fsS http://127.0.0.1:8001/health || exit 1
+Note: overriding previous HEALTHCHECK: [CMD /dfl/container_healthcheck.sh]
+ ---> Using cache
+ ---> 5c6923259982
+Step 8/8 : CMD ["bash", "-ec", "ulimit -c 0; exec node /evaluation/phala-key-probe/server.mjs"]
+ ---> Using cache
+ ---> db51b108a3bf
+Successfully built db51b108a3bf
+Successfully tagged ttl.sh/vita-fl-ephemeral-cdcd2a1af041897ce928b6136f43cfe6:24h

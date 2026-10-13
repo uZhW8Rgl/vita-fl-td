@@ -73,7 +73,8 @@ Die ergänzenden Tests für Schlüsselkontinuität, Workload-Varianten, gültige
 PoP-Replay, Evidenzmutationen, öffentliche History-/Archiv-Audits und lokale
 Provenienz-/Authority-/Job-Prüfungen sind in
 [evaluation-tests.md](docs/evaluation-tests.md) beschrieben. Die neuen
-`component_suite`, `evaluation_suite`, `audit_cli` und `evaluation_render`
+`component_suite`, `evaluation_suite`, `cloud_experiments`, `evidence_experiments`,
+`audit_cli` und `evaluation_render`
 erzeugen ebenfalls den SMEW/SMA-Ergebnisvertrag. Ihre Prüfgrenzen und noch
 benötigten Deployment-Adapter sind dort ausdrücklich aufgeführt.
 

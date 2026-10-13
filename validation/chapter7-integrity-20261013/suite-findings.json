@@ -1,0 +1,107 @@
+{
+  "execution_stack": "SMEW -> SMA -> vita-fl-td",
+  "runs": {
+    "training-mutations": {
+      "status": "PASS",
+      "run_id": "b136ccafc6ff4ca1b75bd84607bf2a6c",
+      "condition_id": "1be92f70dce93b0d82ccbfd429e1fafd514ee2f4766abe8fa36d7de6eef72553",
+      "started_at": "2026-10-13T13:57:26.707431+00:00",
+      "elapsed_seconds": 0.9405705034732819,
+      "boundary": "independent-execution-of-full-pinned-original-history-and-targeted-inner-validator-mutations",
+      "checks": 34,
+      "checks_passed": 34,
+      "result_sha256": "e65d269083580d0e5bc43dbbf82bc1c42458d011f3c0eba8ab9820574ace021c",
+      "path": "validation/chapter7-integrity-20261013/training-mutations-smew-final",
+      "published_rounds": 6,
+      "accepted_contributions": 25
+    },
+    "inference-mutations": {
+      "status": "PASS",
+      "run_id": "e274a48e640a4f2f814c8334c005e75a",
+      "condition_id": "dde9cacafeb32987114c1a0bc4e5bbf3ce5b5a25b696d201745fe8bfaed9d033",
+      "started_at": "2026-10-13T13:54:17.415805+00:00",
+      "elapsed_seconds": 5.839635208249092,
+      "boundary": "genuine-ten-statement-owner-archive-with-fresh-quote-appraisal-and-separate-inner-mutations",
+      "checks": 31,
+      "checks_passed": 31,
+      "result_sha256": "6f2bb99b5c453bef7fafd3539adfc8d9c7625577558a4958d522e6fc26dce7cf",
+      "path": "validation/chapter7-integrity-20261013/inference-mutations-smew-crypto-complete"
+    },
+    "live-score-history": {
+      "status": "PASS",
+      "run_id": "6c7246769e684affbdd23a8dba1eacac",
+      "condition_id": "c11b413354f6884a4548f370aafac5dac26dfec746393cba4fc24232fb03b52b",
+      "started_at": "2026-10-13T13:58:05.988828+00:00",
+      "elapsed_seconds": 107.10970987379551,
+      "boundary": "live-RPC-original-mined-score-transitions-and-historical-read-only-guards",
+      "checks": 290,
+      "checks_passed": 290,
+      "result_sha256": "5bdafe5d1759852bbcce0b4e272c19459bfd9f565ac71010971ff286c198ec54",
+      "path": "validation/chapter7-integrity-20261013/live-score-history-smew-final",
+      "mined_score_credits": 28,
+      "mined_score_penalties": 1,
+      "historical_guard_cases": 8
+    }
+  },
+  "attempts": [
+    {
+      "path": "inference-mutations-smew",
+      "status": "PASS",
+      "run_id": "f7df2d5a0e274022bd51e7161e942fb4",
+      "checks": 26,
+      "selected": false
+    },
+    {
+      "path": "training-mutations-smew-final",
+      "status": "PASS",
+      "run_id": "b136ccafc6ff4ca1b75bd84607bf2a6c",
+      "checks": 34,
+      "selected": true
+    },
+    {
+      "path": "inference-mutations-smew-crypto-complete",
+      "status": "PASS",
+      "run_id": "e274a48e640a4f2f814c8334c005e75a",
+      "checks": 31,
+      "selected": true
+    },
+    {
+      "path": "training-mutations-smew-network",
+      "status": "PASS",
+      "run_id": "17dffc0120284e41a67b8f1feebc4980",
+      "checks": 34,
+      "selected": false
+    },
+    {
+      "path": "live-score-history-smew",
+      "status": "PASS",
+      "run_id": "2f997185dbc44a36876833bf4533286c",
+      "checks": 290,
+      "selected": false
+    },
+    {
+      "path": "live-score-history-smew-final",
+      "status": "PASS",
+      "run_id": "6c7246769e684affbdd23a8dba1eacac",
+      "checks": 290,
+      "selected": true
+    },
+    {
+      "path": "training-mutations-smew",
+      "status": "SUPERVISOR_ERROR",
+      "selected": false,
+      "reason": "sandboxed preparatory launch could not reach Prometheus; not a security rejection"
+    }
+  ],
+  "regression": {
+    "passed": 687,
+    "skipped": 2,
+    "subtests_passed": 7
+  },
+  "boundaries": {
+    "training": "complete pinned positive-run history; trusted historical RPC/export; no model decryption or tensor arithmetic",
+    "inference": "ten genuine statements; fresh online quote appraisal; pinned-log historical clock; owner context used in memory",
+    "scores": "original mined transactions plus eight historical eth_call guards; no new signed attacks; timeout penalty at zero"
+  },
+  "independent_training_repetitions_added": 0
+}

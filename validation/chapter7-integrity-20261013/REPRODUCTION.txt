@@ -1,0 +1,44 @@
+Reproduction of Chapter 7 genuine-evidence experiments (2026-10-13)
+
+Selected reports: training-mutations PASS/34, inference-mutations PASS/31,
+live-score-history PASS/290. These are three verification conditions on previous
+original runs, not three new independent learning or deployment experiments.
+Earlier successful verification variants and the sandbox supervisor error remain
+identified separately. No original FAIL was changed to PASS.
+
+Install the driver dependencies from the recorded pyproject plus the VITA
+checkout dependencies. Recorded Python requirements are included. Adjust the
+absolute checkout/input paths in the public YAMLs; retain original object and
+trust-policy hashes for archive replay. Set PYTHONPATH to driver/src and the
+recorded VITA checkout. The recorded owner HPKE private key must be supplied
+separately in SELLO_OWNER_HPKE_PRIVATE_KEY as 32-byte hex, never in YAML/report.
+No private key is included. Public-only auditing is also available in audit_cli;
+the exact-I/O mutation condition requires the authorized owner capability.
+
+Render: python -m vita_fl_td.evaluation_render --kind evidence --config PATH
+--output generated --prometheus REACHABLE_PROMETHEUS --repetitions 1
+SMEW runs generated/campaign.yaml and invokes SMA; SMA executes the driver.
+The included run_campaign.py shows the exact original three-process invocation.
+UI Basic Auth, if necessary for the configured Prometheus proxy, uses a private
+NETRC; administrator credentials remain environment-only. These audit conditions
+request no worker energy/resource series. Native driver entry point:
+python -m vita_fl_td.evidence_experiments --config PATH --publish-artifacts OUTPUT
+
+Training audit needs only recorded encrypted objects and local pins. Inference
+replay additionally requires fresh official Phala quote appraisal and trusts the
+historical timestamp of an authenticated receipt under the pinned log key. It
+reuses the recorded production verifier implementation in a separate process.
+Original TLS/PoP admission and model tensor arithmetic are not reconstructed.
+
+Score guard re-execution requires the original Anvil historical blocks to remain
+available at the pinned RPC. The included events/receipts/matrix preserve the
+observations, but are not a self-contained EVM state archive. After a chain reset,
+run a new training/recovery condition and supply its independently selected pins;
+do not claim the original historical eth_call probes were rerun. The eight calls
+simulate public senders, not possession of their private action keys. Actual
+credits/penalty come from the original signed and mined workload transactions.
+The timeout penalty was at zero: positive-score decrement, repeated application
+and newly signed negative actions remain separate extensions.
+
+SHA256 manifest covers every included public file. Private diagnostic logs,
+credentials, plaintext owner contexts and model decryption keys are excluded.

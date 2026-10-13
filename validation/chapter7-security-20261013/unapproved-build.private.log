@@ -1,0 +1,33 @@
+DEPRECATED: The legacy builder is deprecated and will be removed in a future release.
+            Install the buildx component to build images with BuildKit:
+            https://docs.docker.com/go/buildx/
+
+Sending build context to Docker daemon  32.77kB
+Step 1/8 : ARG WORKER_BASE=ghcr.io/uzhw8rgl/master-thesis-dfl-worker@sha256:af7edbbbdd890fce60ac7a2abbf8e205671665903945d4483ccc94ed78f31c5f
+Step 2/8 : FROM ${WORKER_BASE}
+ ---> fb60f7a9e1d2
+Step 3/8 : COPY evaluation/phala-key-probe /evaluation/phala-key-probe
+ ---> Using cache
+ ---> 8daac48115ba
+Step 4/8 : ARG VARIANT=approved-a
+ ---> Using cache
+ ---> d4b66c0ac529
+Step 5/8 : RUN printf '%s\n' "${VARIANT}" > /evaluation/phala-key-probe/variant-id
+ ---> Running in 1b4a228ef42a
+Removing intermediate container 1b4a228ef42a
+ ---> 3ad93ffdaf2e
+Step 6/8 : EXPOSE 8001
+ ---> Running in b7bc600b40ea
+Removing intermediate container b7bc600b40ea
+ ---> 43adfc8d7cf6
+Step 7/8 : HEALTHCHECK --interval=10s --timeout=3s --start-period=30s CMD curl -fsS http://127.0.0.1:8001/health || exit 1
+Note: overriding previous HEALTHCHECK: [CMD /dfl/container_healthcheck.sh]
+ ---> Running in e95a97e3984d
+Removing intermediate container e95a97e3984d
+ ---> 8c667e0e1725
+Step 8/8 : CMD ["bash", "-ec", "ulimit -c 0; exec node /evaluation/phala-key-probe/server.mjs"]
+ ---> Running in 2677f010053a
+Removing intermediate container 2677f010053a
+ ---> e67789f2cfb0
+Successfully built e67789f2cfb0
+Successfully tagged ttl.sh/vita-fl-ephemeral-67f263c05169bb41fed5bcca2bad1f6d:24h

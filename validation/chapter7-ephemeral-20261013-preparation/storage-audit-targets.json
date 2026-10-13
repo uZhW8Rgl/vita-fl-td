@@ -1,0 +1,36 @@
+{
+  "status": "SOURCE-IDENTIFIED TEST TARGETS; not a cloud storage verdict",
+  "source_revision": "99687a4ae55c2390a21f7d9342bf00de8b563c75",
+  "targets": [
+    {
+      "path": "/run/vita-fl",
+      "purpose": "RSA private PEM and Sello/AIR signing seeds",
+      "checks": [
+        "private owned tmpfs",
+        "swap disabled",
+        "no core dumps",
+        "cleared at workload destruction"
+      ]
+    },
+    {
+      "path": "${THESIS_NODE_SERVER_DIR:-cwd}/data/results_iid",
+      "source": "vita-fl/dfl/neural_network/cli.py:169",
+      "purpose": "local and aggregated model outputs, aggregation input staging",
+      "checks": [
+        "whether plaintext exists",
+        "whether path is volatile",
+        "retained data after stop/start and image substitution"
+      ]
+    },
+    {
+      "path": "${THESIS_NODE_SERVER_DIR:-cwd}/received_models",
+      "source": "vita-fl/dfl/neural_network/cli.py:177",
+      "purpose": "decrypted received-model files",
+      "checks": [
+        "decrypted files removed or confined to volatile storage",
+        "no recoverable old model in retained application storage"
+      ]
+    }
+  ],
+  "boundary": "Use inside-TEE existence/fingerprint observations; do not export plaintext model bytes or private keys. Only an actual lifecycle/intervention with matched model fingerprints can establish the measured persistence/recovery outcome."
+}

@@ -1,0 +1,106 @@
+[10/13/26 15:46:30] DEBUG    [2026-10-13 15:46:30,341]                main.py:74
+                             kabylake.ise.tu-berlin.de/DEBUG/sma.main           
+                             : Loading configuration...                         
+                    DEBUG    [2026-10-13 15:46:30,367]                main.py:77
+                             kabylake.ise.tu-berlin.de/DEBUG/sma.main           
+                             : Creating Agent...                                
+                    DEBUG    [2026-10-13 15:46:30,368]                 sma.py:55
+                             kabylake.ise.tu-berlin.de/DEBUG/sma.agent          
+                             : Running SMA 0.2.1 with config:                   
+                             <sma.config.Config object at                       
+                             0x7f876afa7860>                                    
+                    INFO     [2026-10-13 15:46:30,370]                 sma.py:93
+                             kabylake.ise.tu-berlin.de/INFO/sma.agent:          
+                             Loading module: subprocess                         
+                    DEBUG    [2026-10-13 15:46:30,371]                sma.py:102
+                             kabylake.ise.tu-berlin.de/DEBUG/sma.agen           
+                             t: Importing module class                          
+                             SubprocessrunnerSmaModule from                     
+                             modules.SubprocessRunner.main...                   
+                    INFO     [2026-10-13 15:46:30,373]                sma.py:110
+                             kabylake.ise.tu-berlin.de/INFO/sma.agent           
+                             : Loaded modules: ['subprocess']                   
+                    DEBUG    [2026-10-13 15:46:30,374]                main.py:81
+                             kabylake.ise.tu-berlin.de/DEBUG/sma.main           
+                             : Loading Modules...                               
+                    DEBUG    [2026-10-13 15:46:30,375]                main.py:82
+                             kabylake.ise.tu-berlin.de/DEBUG/sma.main           
+                             : {'subprocess': {'module':                        
+                             'SubprocessRunner', 'config':                      
+                             {'workdir': '.', 'treatment_command':              
+                             '/home/ramon/master/Master-Thesis/vita-f           
+                             l-td/.venv/bin/python -m                           
+                             vita_fl_td.evidence_experiments --config           
+                             /home/ramon/master/Master-Thesis/vita-fl           
+                             -td/validation/chapter7-integrity-202610           
+                             13/training-mutations-config.yaml                  
+                             --publish-artifacts .',                            
+                             'treatment_parameters': {},                        
+                             'output_files': ['result.json',                    
+                             'junit.xml', 'run-artifacts.zip'],                 
+                             'result_status_file': 'result.json',               
+                             'termination_grace_seconds': 300}}}                
+                    DEBUG    [2026-10-13 15:46:30,377]                main.py:88
+                             kabylake.ise.tu-berlin.de/DEBUG/sma.main           
+                             : Connecting to services...                        
+                    DEBUG    [2026-10-13 15:46:30,378]                sma.py:160
+                             kabylake.ise.tu-berlin.de/DEBUG/sma.agen           
+                             t: Pinging service prometheus...                   
+                    DEBUG    [2026-10-13 15:46:30,380]    connectionpool.py:1081
+                             kabylake.ise.tu-berlin.de/DE                       
+                             BUG/urllib3.connectionpool:                        
+                             Starting new HTTPS                                 
+                             connection (1):                                    
+                             85d2e03f6febe0ac1b62ce93e8a9                       
+                             03aabbd8263d-8088.dstack-pha                       
+                             -prod9.phala.network:443                           
+                    ERROR    [2026-10-13 15:46:30,382]         prometheus.py:332
+                             kabylake.ise.tu-berlin.de/ERROR/s                  
+                             ma.prometheus: Connection error                    
+                             while pinging Prometheus at                        
+                             https://85d2e03f6febe0ac1b62ce93e                  
+                             8a903aabbd8263d-8088.dstack-pha-p                  
+                             rod9.phala.network/grafana/api/da                  
+                             tasources/proxy/uid/Prometheus:                    
+                             HTTPSConnectionPool(host='85d2e03                  
+                             f6febe0ac1b62ce93e8a903aabbd8263d                  
+                             -8088.dstack-pha-prod9.phala.netw                  
+                             ork', port=443): Max retries                       
+                             exceeded with url:                                 
+                             /grafana/api/datasources/proxy/ui                  
+                             d/Prometheus (Caused by                            
+                             NameResolutionError("HTTPSConnect                  
+                             ion(host='85d2e03f6febe0ac1b62ce9                  
+                             3e8a903aabbd8263d-8088.dstack-pha                  
+                             -prod9.phala.network', port=443):                  
+                             Failed to resolve                                  
+                             '85d2e03f6febe0ac1b62ce93e8a903aa                  
+                             bbd8263d-8088.dstack-pha-prod9.ph                  
+                             ala.network' ([Errno -2] Name or                   
+                             service not known)"))                              
+                    ERROR    [2026-10-13 15:46:30,384]                sma.py:164
+                             kabylake.ise.tu-berlin.de/ERROR/sma.agen           
+                             t: Service prometheus is not reachable.            
+Traceback (most recent call last):
+  File "/home/ramon/master/Master-Thesis/sustainability-measurement-agent/cli/main.py", line 202, in <module>
+    cli()
+  File "/home/ramon/master/Master-Thesis/sustainability-measurement-agent/.venv/lib/python3.12/site-packages/click/core.py", line 1631, in __call__
+    return self.main(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ramon/master/Master-Thesis/sustainability-measurement-agent/.venv/lib/python3.12/site-packages/click/core.py", line 1552, in main
+    rv = self.invoke(ctx)
+         ^^^^^^^^^^^^^^^^
+  File "/home/ramon/master/Master-Thesis/sustainability-measurement-agent/.venv/lib/python3.12/site-packages/click/core.py", line 2032, in invoke
+    return _process_result(sub_ctx.command.invoke(sub_ctx))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ramon/master/Master-Thesis/sustainability-measurement-agent/.venv/lib/python3.12/site-packages/click/core.py", line 1415, in invoke
+    return ctx.invoke(self.callback, **ctx.params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ramon/master/Master-Thesis/sustainability-measurement-agent/.venv/lib/python3.12/site-packages/click/core.py", line 910, in invoke
+    return callback(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ramon/master/Master-Thesis/sustainability-measurement-agent/cli/main.py", line 89, in run
+    sma.connect()
+  File "/home/ramon/master/Master-Thesis/sustainability-measurement-agent/sma/sma.py", line 165, in connect
+    raise ValueError(f"Service {k} is not reachable.")
+ValueError: Service prometheus is not reachable.

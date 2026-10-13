@@ -520,6 +520,43 @@ def test_recovery_requires_abort_without_counting_it_as_success(make_runner, mon
                 runner.recovery(baseline, ROSTER)
     finally:
         runner.cleanups.close()
+
+
+@pytest.mark.parametrize("mutated", [False, True])
+def test_ephemeral_recovery_preserves_accepted_inputs_and_defers_restart(make_runner, monkeypatch, mutated):
+    from vita_fl_td import faults
+
+    baseline = snapshot(accepted=2)
+    after = snapshot(round_number=2, completed=1, target_aborted=True, aggregator=REPLACEMENT, accepted=2)
+    if mutated:
+        after["policy"]["input_root"] = "0x" + "cc" * 32
+    recovered = snapshot(round_number=3, completed=2, target_aborted=True, aggregator=REPLACEMENT, accepted=2)
+    runner, _, ledger = make_runner(
+        scenario="recovery",
+        states=[baseline, baseline, after, recovered],
+        faults={
+            "kind": "docker",
+            "targets": {AGGREGATOR: "worker-1"},
+            "minimum_accepted_before_failure": 2,
+            "ephemeral_identity": True,
+        },
+    )
+    ledger.completed_rounds = {0, 2}
+    ledger.aborted_rounds = {1}
+    monkeypatch.setattr(faults, "DockerPauseController", MemoryController)
+    set_clock(monkeypatch, runner, Clock())
+    try:
+        if mutated:
+            with pytest.raises(CheckFailed, match="aborted_round_preserves_input_root"):
+                runner.recovery(baseline, ROSTER)
+        else:
+            runner.recovery(baseline, ROSTER)
+            assert MemoryController.instances[-1].transitions == ["pause"]
+            assert runner.failed_participant == AGGREGATOR
+            assert runner.results.data["restoration"]["participant_identity_restoration_expected"] is False
+    finally:
+        runner.cleanups.close()
+    assert MemoryController.instances[-1].transitions == ["pause", "resume"]
     assert MemoryController.instances[-1].transitions == ["pause", "resume"]
 
 

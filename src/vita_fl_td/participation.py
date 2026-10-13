@@ -5,9 +5,11 @@ from eth_abi import decode
 from .quorum import need, position, topic, word_address
 
 
-def audit_participation(chain, identity, events, *, completed_rounds, roster, block):
+def audit_participation(chain, identity, events, *, completed_rounds, roster, block, expected_inactive=()):
     members = [member.lower() for member in roster]
     need(len(set(members)) == len(members), "duplicate participation roster")
+    inactive = {account.lower() for account in expected_inactive}
+    need(inactive <= set(members), "inactive exemption is outside the committed roster")
     signature = topic("RoundAggregationInputExtended(uint256,address,uint32,bytes32,bytes32)")
     logs = [
         event
@@ -64,13 +66,20 @@ def audit_participation(chain, identity, events, *, completed_rounds, roster, bl
             }
         )
     need(
-        all(worker["contributed_rounds"] or worker["aggregated_rounds"] for worker in workers.values()),
+        all(
+            account in inactive or worker["contributed_rounds"] or worker["aggregated_rounds"]
+            for account, worker in workers.items()
+        ),
         "not every committed worker contributed or aggregated a completed training round",
     )
     return {
         "block": block,
         "workers": list(workers.values()),
         "rounds": rounds,
-        "all_workers_active": True,
+        "all_workers_active": all(
+            worker["contributed_rounds"] or worker["aggregated_rounds"] for worker in workers.values()
+        ),
+        "expected_inactive": sorted(inactive),
+        "all_required_workers_active": True,
         "bootstrap_included": False,
     }

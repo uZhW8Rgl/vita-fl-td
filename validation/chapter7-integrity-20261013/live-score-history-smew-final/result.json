@@ -1,0 +1,1877 @@
+{
+  "schema_version": 1,
+  "run_id": "6c7246769e684affbdd23a8dba1eacac",
+  "scenario": "live-score-history",
+  "condition_id": "c11b413354f6884a4548f370aafac5dac26dfec746393cba4fc24232fb03b52b",
+  "condition": {
+    "scenario": "live-score-history",
+    "target": {
+      "policy_file": "/home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-integrity-20261013/score-policy.json"
+    },
+    "context": {
+      "environment": "original-live-Phala-recovery-ledger-with-read-only-historical-probes",
+      "source_positive_training": "positive-training-archive",
+      "source_recovery_inference": "c606bdb66fd44271b021fbccdcccd506",
+      "trust_boundary": "original pre-run pinned log and platform policy; separately pinned original receiver and complete history",
+      "historical_authorization_trust": "configured RPC/history export; no independent every-enrollment DCAP reappraisal",
+      "source_sha256": {
+        "src/vita_fl_td/__init__.py": "eaee894bf5a37e88cf9f909b094ee74f3d129af47772c6ccc575cdae52333c0f",
+        "src/vita_fl_td/__main__.py": "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d",
+        "src/vita_fl_td/agent_bridge.py": "90f7b0516cf677f8daa236a4f365a59e31218875c6bfa28936884bd254c8ae28",
+        "src/vita_fl_td/archive_replay.py": "dfeace59df0159baee3bac822d65cd4812b2d558af8dded38821aceb28ca6620",
+        "src/vita_fl_td/audit_cli.py": "7c0a1df036fb79cbdeb71c6ecc3b2dee8b522f63a16df8f0d40350c5d32d3674",
+        "src/vita_fl_td/cli.py": "e31dd4092161ea768da54e100e23f2fb2c1bcc6728660a005544897851237fff",
+        "src/vita_fl_td/clients.py": "090f3a92b133b782c89298931bdc7ad5a4057466c1ab84fef29c60150808f8b5",
+        "src/vita_fl_td/cloud_agent_bridge.py": "58f76674662cbf09de8ec1d8b2d3d09133926eb06cbb266b5b96e27c41f5211d",
+        "src/vita_fl_td/cloud_experiments.py": "6a9e1aa5ce7491f10e006ecd89dc16481ed88fba6465ae4290455d4d55ed4389",
+        "src/vita_fl_td/component_suite.py": "b09cbf3000754c8bb809c10bad301a0560c14e5a3d83ad6b1cbd6addb1878f45",
+        "src/vita_fl_td/config.py": "18f94cac338c52e7afb1b0596566b9d7199a43ddcaadb97d05971e857f090002",
+        "src/vita_fl_td/evaluation_render.py": "73e85480ca25247f8897bbfde498ce4c42fa23ab47d2fb873176b322a1a181fb",
+        "src/vita_fl_td/evaluation_suite.py": "d1264ed621929d0166d9bb253b1e1ce254a3a9b5b9f736c609f88402f0bc935e",
+        "src/vita_fl_td/evidence_experiments.py": "3903d195ddf3106027934fed40a1f1365452d5747d9a410858b2cb97e617e82a",
+        "src/vita_fl_td/fault_probe.py": "46b5bb9eae4d83a6bdf38d17c5a0abaea25c1f443aaf16affa77344cb3a20fb5",
+        "src/vita_fl_td/faults.py": "5cdb8eb9127d4797838028c854c710355f5f23e987bb0f4f61bd944dc0ce6681",
+        "src/vita_fl_td/hardware_probe.py": "6bb32ea114a546374ffa832a36e5239dd8b913eb679f6e2fba7489c5d74d8462",
+        "src/vita_fl_td/participation.py": "f75f7b1640ac4d8195cb1d824fd07cde6443e7409076ba0ca79a3f047ec74128",
+        "src/vita_fl_td/phala_lifecycle.py": "614b0d6adfb11343aff82011415c29593bf4f01ffad6fef52bda5867b2e3e406",
+        "src/vita_fl_td/process.py": "7e52655ba5e76587fb4e6270098e3466ed1fc0c6441c438ed27298ebd2d5b40a",
+        "src/vita_fl_td/quorum.py": "485e4d766e487b46340f4476fcfe4cd9d88ad35668b96e6795a434705f03f170",
+        "src/vita_fl_td/recovery_authority.py": "c662839db227cd87cc2e1429c5fb1c0db2295d49e572907b6ed53548dd21669a",
+        "src/vita_fl_td/remote_probe.py": "25428b715f4415ca7bac9b050ddda8fd1066c09eee1c5fdb0316c26713370d77",
+        "src/vita_fl_td/results.py": "870ceaafb71c46f9784ae58dc809fa05acb8cd8b87b9fae358121e85d7e92d12",
+        "src/vita_fl_td/runner.py": "bd21e4d047f386f526b4e1d43956360b248eaf4220bccff3f71f8c6dbba7e1b9",
+        "src/vita_fl_td/score_history.py": "910c72b49628cf28184ab9641dae1a9fe914a9fd05512b225f214b42d1686ad2",
+        "src/vita_fl_td/security_bridge.py": "4e42aa2ae5d5c664fa701100947a4222b3e37889c6b93cfdd79ea4904757a2c4",
+        "src/vita_fl_td/training_audit.py": "fca4b08cf53a88dd0b52f7650e92bd068212ddec43554602d9986fbcb5b91e96",
+        "src/vita_fl_td/training_export.py": "900d48bc02ac78caba74d744c5f9514472fa38a63ba9ac12bd538a142274cc93",
+        "src/vita_fl_td/transparency_air_audit.py": "4b9c668877c92f5903550df178ae3c3c15c3e2d114164e1926878f2aac77a20c",
+        "src/vita_fl_td/transparency_audit.py": "571369c5bfad3b9e840fc340b8493a6f723a8695a56cabda729b4f969e3fa1f8",
+        "src/vita_fl_td/transparency_sello_audit.py": "30d0f8829644448a234bb85fcaa93adee2d4d9358c3320632ab94a9fa8c096b3"
+      },
+      "commits": {
+        "SMEW": "ccf44ceb797fbc49c21b1ead15254f8ecf19c758",
+        "sustainability-measurement-agent": "2fbc202e9a1caca3f8c6221b1f48fd9fd6fae716",
+        "vita-fl-td": "ea900e3ab3aa07c668ec5fc958f4647beb45840c",
+        "vita-fl": "0a9fc9852180276cd58f77f43561fe146a5eaa5d"
+      }
+    },
+    "timeout_seconds": 1800
+  },
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "pinned_chain_identity",
+      "actual": {
+        "chain_id": 31337,
+        "gm_storage": "0x9fe46736679d2d9a65f0992f2272de9f3c7fa6e0",
+        "aggregation_policy": "0x610178da211fef7d417bc0e6fed39f05609ad788",
+        "aggregator_selection": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+        "device_registry": "0x5fbdb2315678afecb367f032d93f642f64180aa3"
+      },
+      "expected": {
+        "chain_id": 31337,
+        "gm_storage": "0x9fe46736679d2d9a65f0992f2272de9f3c7fa6e0",
+        "aggregation_policy": "0x610178da211fef7d417bc0e6fed39f05609ad788",
+        "aggregator_selection": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+        "device_registry": "0x5fbdb2315678afecb367f032d93f642f64180aa3"
+      },
+      "passed": true
+    },
+    {
+      "name": "original_history_still_available",
+      "actual": "0x7599f8925968ab40005caf94d5c623a9feb79336934fba101faacb016215a602",
+      "expected": "0x7599f8925968ab40005caf94d5c623a9feb79336934fba101faacb016215a602",
+      "passed": true
+    },
+    {
+      "name": "completed_recovery_model_round",
+      "actual": 7,
+      "expected": 7,
+      "passed": true
+    },
+    {
+      "name": "genuine_contributions_present",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "genuine_publications_present",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "timeout_penalty_present",
+      "actual": 1,
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "name": "three_real_timeout_votes",
+      "actual": 3,
+      "expected": 3,
+      "passed": true
+    },
+    {
+      "name": "mined:0xe68c761cb4491ac5b1fda73b1e854751adc28c8da255b0d7047961b29f87a2c0",
+      "actual": "0x1",
+      "expected": "0x1",
+      "passed": true
+    },
+    {
+      "name": "receipt_block:0xe68c761cb4491ac5b1fda73b1e854751adc28c8da255b0d7047961b29f87a2c0",
+      "actual": "0xbe8a1a1e25f1ea5453ad6395fc96aacde9b054f68d09a87be26c73b29bbda40c",
+      "expected": "0xbe8a1a1e25f1ea5453ad6395fc96aacde9b054f68d09a87be26c73b29bbda40c",
+      "passed": true
+    },
+    {
+      "name": "receipt_contains_event:0xe68c761cb4491ac5b1fda73b1e854751adc28c8da255b0d7047961b29f87a2c0:0x2",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "score:0:0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266:delta",
+      "actual": 1,
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "name": "score:0:0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266:storage",
+      "actual": 1,
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "name": "score:0:0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266:before",
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "name": "score:0:0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266:one_cause",
+      "actual": 1,
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "name": "score:0:0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266:no_duplicate_credit",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "score:0:0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266:authorised_sender",
+      "actual": "0x78de480732655431b9e15c5b8bb6ac7f95f933b0",
+      "expected": "0x78de480732655431b9e15c5b8bb6ac7f95f933b0",
+      "passed": true
+    },
+    {
+      "name": "mined:0x523b8c3e3b5400d50e429d696fecfbdec7ade934cf84dd84f8f3682cfa44b20c",
+      "actual": "0x1",
+      "expected": "0x1",
+      "passed": true
+    },
+    {
+      "name": "receipt_block:0x523b8c3e3b5400d50e429d696fecfbdec7ade934cf84dd84f8f3682cfa44b20c",
+      "actual": "0xd23709d95c4ada4100af71c37ad577c6732544042b87a225a554a45be3430e4d",
+      "expected": "0xd23709d95c4ada4100af71c37ad577c6732544042b87a225a554a45be3430e4d",
+      "passed": true
+    },
+    {
+      "name": "receipt_contains_event:0x523b8c3e3b5400d50e429d696fecfbdec7ade934cf84dd84f8f3682cfa44b20c:0x2",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "score:1:0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266:delta",
+      "actual": 2,
+      "expected": 2,
+      "passed": true
+    },
+    {
+      "name": "score:1:0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266:storage",
+      "actual": 2,
+      "expected": 2,
+      "passed": true
+    },
+    {
+      "name": "score:1:0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266:before",
+      "actual": 1,
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "name": "score:1:0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266:one_cause",
+      "actual": 1,
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "name": "score:1:0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266:no_duplicate_credit",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "score:1:0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266:authorised_sender",
+      "actual": "0x2d1350596a40b2bb66ae3253e3ebff74926ad832",
+      "expected": "0x2d1350596a40b2bb66ae3253e3ebff74926ad832",
+      "passed": true
+    },
+    {
+      "name": "mined:0x2929d62f14c883bf986de7a56b651f6f2c497d5a004415f7d78731618f27c030",
+      "actual": "0x1",
+      "expected": "0x1",
+      "passed": true
+    },
+    {
+      "name": "receipt_block:0x2929d62f14c883bf986de7a56b651f6f2c497d5a004415f7d78731618f27c030",
+      "actual": "0x700dcff877744fbba66e2f8ced3b23212b35459bcfd4ecfbf083a964c48dcb8b",
+      "expected": "0x700dcff877744fbba66e2f8ced3b23212b35459bcfd4ecfbf083a964c48dcb8b",
+      "passed": true
+    },
+    {
+      "name": "receipt_contains_event:0x2929d62f14c883bf986de7a56b651f6f2c497d5a004415f7d78731618f27c030:0x2",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "score:1:0x70997970c51812dc3a010c7d01b50e0d17dc79c8:delta",
+      "actual": 1,
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "name": "score:1:0x70997970c51812dc3a010c7d01b50e0d17dc79c8:storage",
+      "actual": 1,
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "name": "score:1:0x70997970c51812dc3a010c7d01b50e0d17dc79c8:before",
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "name": "score:1:0x70997970c51812dc3a010c7d01b50e0d17dc79c8:one_cause",
+      "actual": 1,
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "name": "score:1:0x70997970c51812dc3a010c7d01b50e0d17dc79c8:no_duplicate_credit",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "score:1:0x70997970c51812dc3a010c7d01b50e0d17dc79c8:authorised_sender",
+      "actual": "0x2d1350596a40b2bb66ae3253e3ebff74926ad832",
+      "expected": "0x2d1350596a40b2bb66ae3253e3ebff74926ad832",
+      "passed": true
+    },
+    {
+      "name": "mined:0x27dd80328d1ca34c29ff675ec8bcba998f124055f3f5489fb70049bc903a04b8",
+      "actual": "0x1",
+      "expected": "0x1",
+      "passed": true
+    },
+    {
+      "name": "receipt_block:0x27dd80328d1ca34c29ff675ec8bcba998f124055f3f5489fb70049bc903a04b8",
+      "actual": "0x9c3c695581ebbf4e44a48dfcb85013ab2b3c446895446968a189205074924f85",
+      "expected": "0x9c3c695581ebbf4e44a48dfcb85013ab2b3c446895446968a189205074924f85",
+      "passed": true
+    },
+    {
+      "name": "receipt_contains_event:0x27dd80328d1ca34c29ff675ec8bcba998f124055f3f5489fb70049bc903a04b8:0x1",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "score:1:0x3c44cdddb6a900fa2b585dd299e03d12fa4293bc:delta",
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "name": "score:1:0x3c44cdddb6a900fa2b585dd299e03d12fa4293bc:storage",
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "name": "score:1:0x3c44cdddb6a900fa2b585dd299e03d12fa4293bc:before",
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "name": "legitimate_timeout_reason",
+      "actual": "aggregator_timeout_consensus",
+      "expected": "aggregator_timeout_consensus",
+      "passed": true
+    },
+    {
+      "name": "penalty_caller_contract",
+      "actual": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+      "expected": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+      "passed": true
+    },
+    {
+      "name": "penalty_on_quorum_transaction",
+      "actual": "0x27dd80328d1ca34c29ff675ec8bcba998f124055f3f5489fb70049bc903a04b8",
+      "expected": "0x27dd80328d1ca34c29ff675ec8bcba998f124055f3f5489fb70049bc903a04b8",
+      "passed": true
+    },
+    {
+      "name": "mined:0x44eeb0871d7596c988a18e613ab05b05f357f410d1daa50933e5f26652ae5167",
+      "actual": "0x1",
+      "expected": "0x1",
+      "passed": true
+    },
+    {
+      "name": "receipt_block:0x44eeb0871d7596c988a18e613ab05b05f357f410d1daa50933e5f26652ae5167",
+      "actual": "0xe8dac9dd5ef527c4b1bcba8033458bb07b72bed1c2b7fff21542af6a144e1fb6",
+      "expected": "0xe8dac9dd5ef527c4b1bcba8033458bb07b72bed1c2b7fff21542af6a144e1fb6",
+      "passed": true
+    },
+    {
+      "name": "receipt_contains_event:0x44eeb0871d7596c988a18e613ab05b05f357f410d1daa50933e5f26652ae5167:0x2",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "score:2:0x70997970c51812dc3a010c7d01b50e0d17dc79c8:delta",
+      "actual": 2,
+      "expected": 2,
+      "passed": true
+    },
+    {
+      "name": "score:2:0x70997970c51812dc3a010c7d01b50e0d17dc79c8:storage",
+      "actual": 2,
+      "expected": 2,
+      "passed": true
+    },
+    {
+      "name": "score:2:0x70997970c51812dc3a010c7d01b50e0d17dc79c8:before",
+      "actual": 1,
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "name": "score:2:0x70997970c51812dc3a010c7d01b50e0d17dc79c8:one_cause",
+      "actual": 1,
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "name": "score:2:0x70997970c51812dc3a010c7d01b50e0d17dc79c8:no_duplicate_credit",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "score:2:0x70997970c51812dc3a010c7d01b50e0d17dc79c8:authorised_sender",
+      "actual": "0x78de480732655431b9e15c5b8bb6ac7f95f933b0",
+      "expected": "0x78de480732655431b9e15c5b8bb6ac7f95f933b0",
+      "passed": true
+    },
+    {
+      "name": "mined:0x3973d737d06e6e170c8fc04073874eb5e23322c47a8f87cbd5971071d3c6bc11",
+      "actual": "0x1",
+      "expected": "0x1",
+      "passed": true
+    },
+    {
+      "name": "receipt_block:0x3973d737d06e6e170c8fc04073874eb5e23322c47a8f87cbd5971071d3c6bc11",
+      "actual": "0x605300b8a892df0e5c6447103eab45e777932b1c1ac0b518aed42753b47a7823",
+      "expected": "0x605300b8a892df0e5c6447103eab45e777932b1c1ac0b518aed42753b47a7823",
+      "passed": true
+    },
+    {
+      "name": "receipt_contains_event:0x3973d737d06e6e170c8fc04073874eb5e23322c47a8f87cbd5971071d3c6bc11:0x2",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "score:2:0x9965507d1a55bcc2695c58ba16fb37d819b0a4dc:delta",
+      "actual": 1,
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "name": "score:2:0x9965507d1a55bcc2695c58ba16fb37d819b0a4dc:storage",
+      "actual": 1,
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "name": "score:2:0x9965507d1a55bcc2695c58ba16fb37d819b0a4dc:before",
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "name": "score:2:0x9965507d1a55bcc2695c58ba16fb37d819b0a4dc:one_cause",
+      "actual": 1,
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "name": "score:2:0x9965507d1a55bcc2695c58ba16fb37d819b0a4dc:no_duplicate_credit",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "score:2:0x9965507d1a55bcc2695c58ba16fb37d819b0a4dc:authorised_sender",
+      "actual": "0x78de480732655431b9e15c5b8bb6ac7f95f933b0",
+      "expected": "0x78de480732655431b9e15c5b8bb6ac7f95f933b0",
+      "passed": true
+    },
+    {
+      "name": "mined:0x004552f1830f50b1ccd3e14b66794ec08c01f952b50a7f606be48762c883f2f6",
+      "actual": "0x1",
+      "expected": "0x1",
+      "passed": true
+    },
+    {
+      "name": "receipt_block:0x004552f1830f50b1ccd3e14b66794ec08c01f952b50a7f606be48762c883f2f6",
+      "actual": "0xeac4f6dc61f62586ca43b33c7b4167845748f58f74f9703b954435f2bbabd532",
+      "expected": "0xeac4f6dc61f62586ca43b33c7b4167845748f58f74f9703b954435f2bbabd532",
+      "passed": true
+    },
+    {
+      "name": "receipt_contains_event:0x004552f1830f50b1ccd3e14b66794ec08c01f952b50a7f606be48762c883f2f6:0x2",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "score:2:0x90f79bf6eb2c4f870365e785982e1f101e93b906:delta",
+      "actual": 1,
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "name": "score:2:0x90f79bf6eb2c4f870365e785982e1f101e93b906:storage",
+      "actual": 1,
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "name": "score:2:0x90f79bf6eb2c4f870365e785982e1f101e93b906:before",
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "name": "score:2:0x90f79bf6eb2c4f870365e785982e1f101e93b906:one_cause",
+      "actual": 1,
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "name": "score:2:0x90f79bf6eb2c4f870365e785982e1f101e93b906:no_duplicate_credit",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "score:2:0x90f79bf6eb2c4f870365e785982e1f101e93b906:authorised_sender",
+      "actual": "0x78de480732655431b9e15c5b8bb6ac7f95f933b0",
+      "expected": "0x78de480732655431b9e15c5b8bb6ac7f95f933b0",
+      "passed": true
+    },
+    {
+      "name": "mined:0x47964ef5b04aad86e4e39ba084e322d19383c7d90f4cb16d171c8014d738bda5",
+      "actual": "0x1",
+      "expected": "0x1",
+      "passed": true
+    },
+    {
+      "name": "receipt_block:0x47964ef5b04aad86e4e39ba084e322d19383c7d90f4cb16d171c8014d738bda5",
+      "actual": "0x21d2cc546126f62d027ec16a0b26c69e868020e87a745bbccda73b9fd65fc9e9",
+      "expected": "0x21d2cc546126f62d027ec16a0b26c69e868020e87a745bbccda73b9fd65fc9e9",
+      "passed": true
+    },
+    {
+      "name": "receipt_contains_event:0x47964ef5b04aad86e4e39ba084e322d19383c7d90f4cb16d171c8014d738bda5:0x2",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "score:2:0x15d34aaf54267db7d7c367839aaf71a00a2c6a65:delta",
+      "actual": 1,
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "name": "score:2:0x15d34aaf54267db7d7c367839aaf71a00a2c6a65:storage",
+      "actual": 1,
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "name": "score:2:0x15d34aaf54267db7d7c367839aaf71a00a2c6a65:before",
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "name": "score:2:0x15d34aaf54267db7d7c367839aaf71a00a2c6a65:one_cause",
+      "actual": 1,
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "name": "score:2:0x15d34aaf54267db7d7c367839aaf71a00a2c6a65:no_duplicate_credit",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "score:2:0x15d34aaf54267db7d7c367839aaf71a00a2c6a65:authorised_sender",
+      "actual": "0x78de480732655431b9e15c5b8bb6ac7f95f933b0",
+      "expected": "0x78de480732655431b9e15c5b8bb6ac7f95f933b0",
+      "passed": true
+    },
+    {
+      "name": "mined:0xcef643f99ff9095947b00f94a6f2724c9068c6927ffe7755a0c19c3106a2c900",
+      "actual": "0x1",
+      "expected": "0x1",
+      "passed": true
+    },
+    {
+      "name": "receipt_block:0xcef643f99ff9095947b00f94a6f2724c9068c6927ffe7755a0c19c3106a2c900",
+      "actual": "0x8e1289d546c06f5a3522b89dc5a40434648a8b54145891c38581a342fc026abd",
+      "expected": "0x8e1289d546c06f5a3522b89dc5a40434648a8b54145891c38581a342fc026abd",
+      "passed": true
+    },
+    {
+      "name": "receipt_contains_event:0xcef643f99ff9095947b00f94a6f2724c9068c6927ffe7755a0c19c3106a2c900:0x2",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "score:2:0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266:delta",
+      "actual": 3,
+      "expected": 3,
+      "passed": true
+    },
+    {
+      "name": "score:2:0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266:storage",
+      "actual": 3,
+      "expected": 3,
+      "passed": true
+    },
+    {
+      "name": "score:2:0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266:before",
+      "actual": 2,
+      "expected": 2,
+      "passed": true
+    },
+    {
+      "name": "score:2:0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266:one_cause",
+      "actual": 1,
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "name": "score:2:0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266:no_duplicate_credit",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "score:2:0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266:authorised_sender",
+      "actual": "0x78de480732655431b9e15c5b8bb6ac7f95f933b0",
+      "expected": "0x78de480732655431b9e15c5b8bb6ac7f95f933b0",
+      "passed": true
+    },
+    {
+      "name": "mined:0x835e2b9e742defc73880f04d69f271bb2f70c6f6df800f460cc82835cff63968",
+      "actual": "0x1",
+      "expected": "0x1",
+      "passed": true
+    },
+    {
+      "name": "receipt_block:0x835e2b9e742defc73880f04d69f271bb2f70c6f6df800f460cc82835cff63968",
+      "actual": "0xcc933e4e5065f80a0c12a1a818be8da6119b1b7450b3775f54383d6d110766f6",
+      "expected": "0xcc933e4e5065f80a0c12a1a818be8da6119b1b7450b3775f54383d6d110766f6",
+      "passed": true
+    },
+    {
+      "name": "receipt_contains_event:0x835e2b9e742defc73880f04d69f271bb2f70c6f6df800f460cc82835cff63968:0x2",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "score:3:0x15d34aaf54267db7d7c367839aaf71a00a2c6a65:delta",
+      "actual": 2,
+      "expected": 2,
+      "passed": true
+    },
+    {
+      "name": "score:3:0x15d34aaf54267db7d7c367839aaf71a00a2c6a65:storage",
+      "actual": 2,
+      "expected": 2,
+      "passed": true
+    },
+    {
+      "name": "score:3:0x15d34aaf54267db7d7c367839aaf71a00a2c6a65:before",
+      "actual": 1,
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "name": "score:3:0x15d34aaf54267db7d7c367839aaf71a00a2c6a65:one_cause",
+      "actual": 1,
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "name": "score:3:0x15d34aaf54267db7d7c367839aaf71a00a2c6a65:no_duplicate_credit",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "score:3:0x15d34aaf54267db7d7c367839aaf71a00a2c6a65:authorised_sender",
+      "actual": "0x78de480732655431b9e15c5b8bb6ac7f95f933b0",
+      "expected": "0x78de480732655431b9e15c5b8bb6ac7f95f933b0",
+      "passed": true
+    },
+    {
+      "name": "mined:0x1cfdee4c95046e6099f4195198750d36dca1d78a6c586760d9bafded9cbd073f",
+      "actual": "0x1",
+      "expected": "0x1",
+      "passed": true
+    },
+    {
+      "name": "receipt_block:0x1cfdee4c95046e6099f4195198750d36dca1d78a6c586760d9bafded9cbd073f",
+      "actual": "0x0e77df1091c842b3f152e809bdeb4e3865d720fe67c6880dc849c11cb03eb465",
+      "expected": "0x0e77df1091c842b3f152e809bdeb4e3865d720fe67c6880dc849c11cb03eb465",
+      "passed": true
+    },
+    {
+      "name": "receipt_contains_event:0x1cfdee4c95046e6099f4195198750d36dca1d78a6c586760d9bafded9cbd073f:0x2",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "score:3:0x70997970c51812dc3a010c7d01b50e0d17dc79c8:delta",
+      "actual": 3,
+      "expected": 3,
+      "passed": true
+    },
+    {
+      "name": "score:3:0x70997970c51812dc3a010c7d01b50e0d17dc79c8:storage",
+      "actual": 3,
+      "expected": 3,
+      "passed": true
+    },
+    {
+      "name": "score:3:0x70997970c51812dc3a010c7d01b50e0d17dc79c8:before",
+      "actual": 2,
+      "expected": 2,
+      "passed": true
+    },
+    {
+      "name": "score:3:0x70997970c51812dc3a010c7d01b50e0d17dc79c8:one_cause",
+      "actual": 1,
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "name": "score:3:0x70997970c51812dc3a010c7d01b50e0d17dc79c8:no_duplicate_credit",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "score:3:0x70997970c51812dc3a010c7d01b50e0d17dc79c8:authorised_sender",
+      "actual": "0x78de480732655431b9e15c5b8bb6ac7f95f933b0",
+      "expected": "0x78de480732655431b9e15c5b8bb6ac7f95f933b0",
+      "passed": true
+    },
+    {
+      "name": "mined:0xa28a5112793df83dfcd9d6599e7a934b2d3f56fbfac32a6f3b3efb8530ea70ac",
+      "actual": "0x1",
+      "expected": "0x1",
+      "passed": true
+    },
+    {
+      "name": "receipt_block:0xa28a5112793df83dfcd9d6599e7a934b2d3f56fbfac32a6f3b3efb8530ea70ac",
+      "actual": "0xc29cd62dbcb9d130a9bb6b6863539c974a5106304b652d7cccc48e26bcdaf612",
+      "expected": "0xc29cd62dbcb9d130a9bb6b6863539c974a5106304b652d7cccc48e26bcdaf612",
+      "passed": true
+    },
+    {
+      "name": "receipt_contains_event:0xa28a5112793df83dfcd9d6599e7a934b2d3f56fbfac32a6f3b3efb8530ea70ac:0x2",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "score:3:0x9965507d1a55bcc2695c58ba16fb37d819b0a4dc:delta",
+      "actual": 2,
+      "expected": 2,
+      "passed": true
+    },
+    {
+      "name": "score:3:0x9965507d1a55bcc2695c58ba16fb37d819b0a4dc:storage",
+      "actual": 2,
+      "expected": 2,
+      "passed": true
+    },
+    {
+      "name": "score:3:0x9965507d1a55bcc2695c58ba16fb37d819b0a4dc:before",
+      "actual": 1,
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "name": "score:3:0x9965507d1a55bcc2695c58ba16fb37d819b0a4dc:one_cause",
+      "actual": 1,
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "name": "score:3:0x9965507d1a55bcc2695c58ba16fb37d819b0a4dc:no_duplicate_credit",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "score:3:0x9965507d1a55bcc2695c58ba16fb37d819b0a4dc:authorised_sender",
+      "actual": "0x78de480732655431b9e15c5b8bb6ac7f95f933b0",
+      "expected": "0x78de480732655431b9e15c5b8bb6ac7f95f933b0",
+      "passed": true
+    },
+    {
+      "name": "mined:0x23dc3b4a64a7f25321471b47d3f62cdcb76bdee05d22fca8ee05782b8c04808d",
+      "actual": "0x1",
+      "expected": "0x1",
+      "passed": true
+    },
+    {
+      "name": "receipt_block:0x23dc3b4a64a7f25321471b47d3f62cdcb76bdee05d22fca8ee05782b8c04808d",
+      "actual": "0xf6b9fe2b19df62f7f8a179eb0c847b51a1597685508d78fb9542894d71075036",
+      "expected": "0xf6b9fe2b19df62f7f8a179eb0c847b51a1597685508d78fb9542894d71075036",
+      "passed": true
+    },
+    {
+      "name": "receipt_contains_event:0x23dc3b4a64a7f25321471b47d3f62cdcb76bdee05d22fca8ee05782b8c04808d:0x2",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "score:3:0x90f79bf6eb2c4f870365e785982e1f101e93b906:delta",
+      "actual": 2,
+      "expected": 2,
+      "passed": true
+    },
+    {
+      "name": "score:3:0x90f79bf6eb2c4f870365e785982e1f101e93b906:storage",
+      "actual": 2,
+      "expected": 2,
+      "passed": true
+    },
+    {
+      "name": "score:3:0x90f79bf6eb2c4f870365e785982e1f101e93b906:before",
+      "actual": 1,
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "name": "score:3:0x90f79bf6eb2c4f870365e785982e1f101e93b906:one_cause",
+      "actual": 1,
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "name": "score:3:0x90f79bf6eb2c4f870365e785982e1f101e93b906:no_duplicate_credit",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "score:3:0x90f79bf6eb2c4f870365e785982e1f101e93b906:authorised_sender",
+      "actual": "0x78de480732655431b9e15c5b8bb6ac7f95f933b0",
+      "expected": "0x78de480732655431b9e15c5b8bb6ac7f95f933b0",
+      "passed": true
+    },
+    {
+      "name": "mined:0xf74d9518f1fd84fdfec9e64a96b3c17047235e7af851f916e7d019eeb6de1cc9",
+      "actual": "0x1",
+      "expected": "0x1",
+      "passed": true
+    },
+    {
+      "name": "receipt_block:0xf74d9518f1fd84fdfec9e64a96b3c17047235e7af851f916e7d019eeb6de1cc9",
+      "actual": "0xde4262942b4e6fffe3a59d5aa0de8aedaf2c7e70621dab7987d38dc0fd0d7983",
+      "expected": "0xde4262942b4e6fffe3a59d5aa0de8aedaf2c7e70621dab7987d38dc0fd0d7983",
+      "passed": true
+    },
+    {
+      "name": "receipt_contains_event:0xf74d9518f1fd84fdfec9e64a96b3c17047235e7af851f916e7d019eeb6de1cc9:0x2",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "score:3:0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266:delta",
+      "actual": 4,
+      "expected": 4,
+      "passed": true
+    },
+    {
+      "name": "score:3:0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266:storage",
+      "actual": 4,
+      "expected": 4,
+      "passed": true
+    },
+    {
+      "name": "score:3:0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266:before",
+      "actual": 3,
+      "expected": 3,
+      "passed": true
+    },
+    {
+      "name": "score:3:0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266:one_cause",
+      "actual": 1,
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "name": "score:3:0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266:no_duplicate_credit",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "score:3:0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266:authorised_sender",
+      "actual": "0x78de480732655431b9e15c5b8bb6ac7f95f933b0",
+      "expected": "0x78de480732655431b9e15c5b8bb6ac7f95f933b0",
+      "passed": true
+    },
+    {
+      "name": "mined:0xd63f8fd54bd06eac62db245032e90d5ec0f4da8c37fb7234ae936db7a412ea5b",
+      "actual": "0x1",
+      "expected": "0x1",
+      "passed": true
+    },
+    {
+      "name": "receipt_block:0xd63f8fd54bd06eac62db245032e90d5ec0f4da8c37fb7234ae936db7a412ea5b",
+      "actual": "0x637e6f64ee433fe81f2cff0b26affd1a0f0253c93dab08ea0366ad2bf45d7995",
+      "expected": "0x637e6f64ee433fe81f2cff0b26affd1a0f0253c93dab08ea0366ad2bf45d7995",
+      "passed": true
+    },
+    {
+      "name": "receipt_contains_event:0xd63f8fd54bd06eac62db245032e90d5ec0f4da8c37fb7234ae936db7a412ea5b:0x2",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "score:4:0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266:delta",
+      "actual": 5,
+      "expected": 5,
+      "passed": true
+    },
+    {
+      "name": "score:4:0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266:storage",
+      "actual": 5,
+      "expected": 5,
+      "passed": true
+    },
+    {
+      "name": "score:4:0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266:before",
+      "actual": 4,
+      "expected": 4,
+      "passed": true
+    },
+    {
+      "name": "score:4:0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266:one_cause",
+      "actual": 1,
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "name": "score:4:0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266:no_duplicate_credit",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "score:4:0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266:authorised_sender",
+      "actual": "0xccd76e9b11e9f37a4bf060a7cfd7c1bae7baf4a4",
+      "expected": "0xccd76e9b11e9f37a4bf060a7cfd7c1bae7baf4a4",
+      "passed": true
+    },
+    {
+      "name": "mined:0x081b8ab58e5c147043cc81e9c3c335c8a8dff9934b6c33d2e100561fb1f7dfa1",
+      "actual": "0x1",
+      "expected": "0x1",
+      "passed": true
+    },
+    {
+      "name": "receipt_block:0x081b8ab58e5c147043cc81e9c3c335c8a8dff9934b6c33d2e100561fb1f7dfa1",
+      "actual": "0xa8588dc1454049c3032483e1f110156897cfc41cfe4d6f11f9b5f2822a7ed9f4",
+      "expected": "0xa8588dc1454049c3032483e1f110156897cfc41cfe4d6f11f9b5f2822a7ed9f4",
+      "passed": true
+    },
+    {
+      "name": "receipt_contains_event:0x081b8ab58e5c147043cc81e9c3c335c8a8dff9934b6c33d2e100561fb1f7dfa1:0x2",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "score:4:0x90f79bf6eb2c4f870365e785982e1f101e93b906:delta",
+      "actual": 3,
+      "expected": 3,
+      "passed": true
+    },
+    {
+      "name": "score:4:0x90f79bf6eb2c4f870365e785982e1f101e93b906:storage",
+      "actual": 3,
+      "expected": 3,
+      "passed": true
+    },
+    {
+      "name": "score:4:0x90f79bf6eb2c4f870365e785982e1f101e93b906:before",
+      "actual": 2,
+      "expected": 2,
+      "passed": true
+    },
+    {
+      "name": "score:4:0x90f79bf6eb2c4f870365e785982e1f101e93b906:one_cause",
+      "actual": 1,
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "name": "score:4:0x90f79bf6eb2c4f870365e785982e1f101e93b906:no_duplicate_credit",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "score:4:0x90f79bf6eb2c4f870365e785982e1f101e93b906:authorised_sender",
+      "actual": "0xccd76e9b11e9f37a4bf060a7cfd7c1bae7baf4a4",
+      "expected": "0xccd76e9b11e9f37a4bf060a7cfd7c1bae7baf4a4",
+      "passed": true
+    },
+    {
+      "name": "mined:0x7609daea4cb0462ced9b683378c82dfc0aec636f7a651161a6d6da12af43af00",
+      "actual": "0x1",
+      "expected": "0x1",
+      "passed": true
+    },
+    {
+      "name": "receipt_block:0x7609daea4cb0462ced9b683378c82dfc0aec636f7a651161a6d6da12af43af00",
+      "actual": "0x5bd755d86df521749e1ced6d07f1dc58a0fef0846b354b7d141fa11b220f2de5",
+      "expected": "0x5bd755d86df521749e1ced6d07f1dc58a0fef0846b354b7d141fa11b220f2de5",
+      "passed": true
+    },
+    {
+      "name": "receipt_contains_event:0x7609daea4cb0462ced9b683378c82dfc0aec636f7a651161a6d6da12af43af00:0x2",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "score:4:0x15d34aaf54267db7d7c367839aaf71a00a2c6a65:delta",
+      "actual": 3,
+      "expected": 3,
+      "passed": true
+    },
+    {
+      "name": "score:4:0x15d34aaf54267db7d7c367839aaf71a00a2c6a65:storage",
+      "actual": 3,
+      "expected": 3,
+      "passed": true
+    },
+    {
+      "name": "score:4:0x15d34aaf54267db7d7c367839aaf71a00a2c6a65:before",
+      "actual": 2,
+      "expected": 2,
+      "passed": true
+    },
+    {
+      "name": "score:4:0x15d34aaf54267db7d7c367839aaf71a00a2c6a65:one_cause",
+      "actual": 1,
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "name": "score:4:0x15d34aaf54267db7d7c367839aaf71a00a2c6a65:no_duplicate_credit",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "score:4:0x15d34aaf54267db7d7c367839aaf71a00a2c6a65:authorised_sender",
+      "actual": "0xccd76e9b11e9f37a4bf060a7cfd7c1bae7baf4a4",
+      "expected": "0xccd76e9b11e9f37a4bf060a7cfd7c1bae7baf4a4",
+      "passed": true
+    },
+    {
+      "name": "mined:0x0e02b155063ddcda779c7c833c60015d47717d04f02c294f7ab0ddba7fffec13",
+      "actual": "0x1",
+      "expected": "0x1",
+      "passed": true
+    },
+    {
+      "name": "receipt_block:0x0e02b155063ddcda779c7c833c60015d47717d04f02c294f7ab0ddba7fffec13",
+      "actual": "0xcebd91454d7df1d476b077208e145b74570a1d5f135a76d4a8e421cc31b67065",
+      "expected": "0xcebd91454d7df1d476b077208e145b74570a1d5f135a76d4a8e421cc31b67065",
+      "passed": true
+    },
+    {
+      "name": "receipt_contains_event:0x0e02b155063ddcda779c7c833c60015d47717d04f02c294f7ab0ddba7fffec13:0x2",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "score:4:0x9965507d1a55bcc2695c58ba16fb37d819b0a4dc:delta",
+      "actual": 3,
+      "expected": 3,
+      "passed": true
+    },
+    {
+      "name": "score:4:0x9965507d1a55bcc2695c58ba16fb37d819b0a4dc:storage",
+      "actual": 3,
+      "expected": 3,
+      "passed": true
+    },
+    {
+      "name": "score:4:0x9965507d1a55bcc2695c58ba16fb37d819b0a4dc:before",
+      "actual": 2,
+      "expected": 2,
+      "passed": true
+    },
+    {
+      "name": "score:4:0x9965507d1a55bcc2695c58ba16fb37d819b0a4dc:one_cause",
+      "actual": 1,
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "name": "score:4:0x9965507d1a55bcc2695c58ba16fb37d819b0a4dc:no_duplicate_credit",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "score:4:0x9965507d1a55bcc2695c58ba16fb37d819b0a4dc:authorised_sender",
+      "actual": "0xccd76e9b11e9f37a4bf060a7cfd7c1bae7baf4a4",
+      "expected": "0xccd76e9b11e9f37a4bf060a7cfd7c1bae7baf4a4",
+      "passed": true
+    },
+    {
+      "name": "mined:0x487128c0242a6c53152cde578d2e8205a88d960ddbb8bd43f6f89dc6ab9173a7",
+      "actual": "0x1",
+      "expected": "0x1",
+      "passed": true
+    },
+    {
+      "name": "receipt_block:0x487128c0242a6c53152cde578d2e8205a88d960ddbb8bd43f6f89dc6ab9173a7",
+      "actual": "0x90859396c636466a9be3d53ad23fdf6b299014328e28d12c734c0e27aacda463",
+      "expected": "0x90859396c636466a9be3d53ad23fdf6b299014328e28d12c734c0e27aacda463",
+      "passed": true
+    },
+    {
+      "name": "receipt_contains_event:0x487128c0242a6c53152cde578d2e8205a88d960ddbb8bd43f6f89dc6ab9173a7:0x2",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "score:4:0x70997970c51812dc3a010c7d01b50e0d17dc79c8:delta",
+      "actual": 4,
+      "expected": 4,
+      "passed": true
+    },
+    {
+      "name": "score:4:0x70997970c51812dc3a010c7d01b50e0d17dc79c8:storage",
+      "actual": 4,
+      "expected": 4,
+      "passed": true
+    },
+    {
+      "name": "score:4:0x70997970c51812dc3a010c7d01b50e0d17dc79c8:before",
+      "actual": 3,
+      "expected": 3,
+      "passed": true
+    },
+    {
+      "name": "score:4:0x70997970c51812dc3a010c7d01b50e0d17dc79c8:one_cause",
+      "actual": 1,
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "name": "score:4:0x70997970c51812dc3a010c7d01b50e0d17dc79c8:no_duplicate_credit",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "score:4:0x70997970c51812dc3a010c7d01b50e0d17dc79c8:authorised_sender",
+      "actual": "0xccd76e9b11e9f37a4bf060a7cfd7c1bae7baf4a4",
+      "expected": "0xccd76e9b11e9f37a4bf060a7cfd7c1bae7baf4a4",
+      "passed": true
+    },
+    {
+      "name": "mined:0xe7963457c470f57a6c62de784d6e2c25df18f389233e37ef556804f17b672469",
+      "actual": "0x1",
+      "expected": "0x1",
+      "passed": true
+    },
+    {
+      "name": "receipt_block:0xe7963457c470f57a6c62de784d6e2c25df18f389233e37ef556804f17b672469",
+      "actual": "0xa8a81433eb85c056761515756101f7b39320171cf69929dd2475adaeeab8f524",
+      "expected": "0xa8a81433eb85c056761515756101f7b39320171cf69929dd2475adaeeab8f524",
+      "passed": true
+    },
+    {
+      "name": "receipt_contains_event:0xe7963457c470f57a6c62de784d6e2c25df18f389233e37ef556804f17b672469:0x2",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "score:5:0x9965507d1a55bcc2695c58ba16fb37d819b0a4dc:delta",
+      "actual": 4,
+      "expected": 4,
+      "passed": true
+    },
+    {
+      "name": "score:5:0x9965507d1a55bcc2695c58ba16fb37d819b0a4dc:storage",
+      "actual": 4,
+      "expected": 4,
+      "passed": true
+    },
+    {
+      "name": "score:5:0x9965507d1a55bcc2695c58ba16fb37d819b0a4dc:before",
+      "actual": 3,
+      "expected": 3,
+      "passed": true
+    },
+    {
+      "name": "score:5:0x9965507d1a55bcc2695c58ba16fb37d819b0a4dc:one_cause",
+      "actual": 1,
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "name": "score:5:0x9965507d1a55bcc2695c58ba16fb37d819b0a4dc:no_duplicate_credit",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "score:5:0x9965507d1a55bcc2695c58ba16fb37d819b0a4dc:authorised_sender",
+      "actual": "0xccd76e9b11e9f37a4bf060a7cfd7c1bae7baf4a4",
+      "expected": "0xccd76e9b11e9f37a4bf060a7cfd7c1bae7baf4a4",
+      "passed": true
+    },
+    {
+      "name": "mined:0x8b1be1927749f09d3190d1306d54bebc67738e1e8b974778d6546920e5c974fa",
+      "actual": "0x1",
+      "expected": "0x1",
+      "passed": true
+    },
+    {
+      "name": "receipt_block:0x8b1be1927749f09d3190d1306d54bebc67738e1e8b974778d6546920e5c974fa",
+      "actual": "0x993f45ca05519aa0f6c2c0a11636932afbed1bf43dd16ef0bebe5042926773c1",
+      "expected": "0x993f45ca05519aa0f6c2c0a11636932afbed1bf43dd16ef0bebe5042926773c1",
+      "passed": true
+    },
+    {
+      "name": "receipt_contains_event:0x8b1be1927749f09d3190d1306d54bebc67738e1e8b974778d6546920e5c974fa:0x2",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "score:5:0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266:delta",
+      "actual": 6,
+      "expected": 6,
+      "passed": true
+    },
+    {
+      "name": "score:5:0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266:storage",
+      "actual": 6,
+      "expected": 6,
+      "passed": true
+    },
+    {
+      "name": "score:5:0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266:before",
+      "actual": 5,
+      "expected": 5,
+      "passed": true
+    },
+    {
+      "name": "score:5:0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266:one_cause",
+      "actual": 1,
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "name": "score:5:0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266:no_duplicate_credit",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "score:5:0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266:authorised_sender",
+      "actual": "0xccd76e9b11e9f37a4bf060a7cfd7c1bae7baf4a4",
+      "expected": "0xccd76e9b11e9f37a4bf060a7cfd7c1bae7baf4a4",
+      "passed": true
+    },
+    {
+      "name": "mined:0x9789ac619b034f3970d75e1d681fa22780c2c6d34776e70dde25fbc82b84c0ea",
+      "actual": "0x1",
+      "expected": "0x1",
+      "passed": true
+    },
+    {
+      "name": "receipt_block:0x9789ac619b034f3970d75e1d681fa22780c2c6d34776e70dde25fbc82b84c0ea",
+      "actual": "0xe465f09db699019e6a2193854262141017c8c84a681aac841de0c73acf12500c",
+      "expected": "0xe465f09db699019e6a2193854262141017c8c84a681aac841de0c73acf12500c",
+      "passed": true
+    },
+    {
+      "name": "receipt_contains_event:0x9789ac619b034f3970d75e1d681fa22780c2c6d34776e70dde25fbc82b84c0ea:0x2",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "score:5:0x90f79bf6eb2c4f870365e785982e1f101e93b906:delta",
+      "actual": 4,
+      "expected": 4,
+      "passed": true
+    },
+    {
+      "name": "score:5:0x90f79bf6eb2c4f870365e785982e1f101e93b906:storage",
+      "actual": 4,
+      "expected": 4,
+      "passed": true
+    },
+    {
+      "name": "score:5:0x90f79bf6eb2c4f870365e785982e1f101e93b906:before",
+      "actual": 3,
+      "expected": 3,
+      "passed": true
+    },
+    {
+      "name": "score:5:0x90f79bf6eb2c4f870365e785982e1f101e93b906:one_cause",
+      "actual": 1,
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "name": "score:5:0x90f79bf6eb2c4f870365e785982e1f101e93b906:no_duplicate_credit",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "score:5:0x90f79bf6eb2c4f870365e785982e1f101e93b906:authorised_sender",
+      "actual": "0xccd76e9b11e9f37a4bf060a7cfd7c1bae7baf4a4",
+      "expected": "0xccd76e9b11e9f37a4bf060a7cfd7c1bae7baf4a4",
+      "passed": true
+    },
+    {
+      "name": "mined:0x19a0fb6af8bcd495235a2cbce9fec11255b8e2b15827065ac0c204ec439be865",
+      "actual": "0x1",
+      "expected": "0x1",
+      "passed": true
+    },
+    {
+      "name": "receipt_block:0x19a0fb6af8bcd495235a2cbce9fec11255b8e2b15827065ac0c204ec439be865",
+      "actual": "0x9959ce787488dc34c1475642043b1d69f609c69986af36aeec639f7b197059a5",
+      "expected": "0x9959ce787488dc34c1475642043b1d69f609c69986af36aeec639f7b197059a5",
+      "passed": true
+    },
+    {
+      "name": "receipt_contains_event:0x19a0fb6af8bcd495235a2cbce9fec11255b8e2b15827065ac0c204ec439be865:0x2",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "score:5:0x15d34aaf54267db7d7c367839aaf71a00a2c6a65:delta",
+      "actual": 4,
+      "expected": 4,
+      "passed": true
+    },
+    {
+      "name": "score:5:0x15d34aaf54267db7d7c367839aaf71a00a2c6a65:storage",
+      "actual": 4,
+      "expected": 4,
+      "passed": true
+    },
+    {
+      "name": "score:5:0x15d34aaf54267db7d7c367839aaf71a00a2c6a65:before",
+      "actual": 3,
+      "expected": 3,
+      "passed": true
+    },
+    {
+      "name": "score:5:0x15d34aaf54267db7d7c367839aaf71a00a2c6a65:one_cause",
+      "actual": 1,
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "name": "score:5:0x15d34aaf54267db7d7c367839aaf71a00a2c6a65:no_duplicate_credit",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "score:5:0x15d34aaf54267db7d7c367839aaf71a00a2c6a65:authorised_sender",
+      "actual": "0xccd76e9b11e9f37a4bf060a7cfd7c1bae7baf4a4",
+      "expected": "0xccd76e9b11e9f37a4bf060a7cfd7c1bae7baf4a4",
+      "passed": true
+    },
+    {
+      "name": "mined:0x46f0ac899379502c17810760f5b568fac0b0aa166e9d517935b3f958a6cb5193",
+      "actual": "0x1",
+      "expected": "0x1",
+      "passed": true
+    },
+    {
+      "name": "receipt_block:0x46f0ac899379502c17810760f5b568fac0b0aa166e9d517935b3f958a6cb5193",
+      "actual": "0xfce493437f220e6f68e01460478e85f6d9c7056a9e259322ec950881d76bf328",
+      "expected": "0xfce493437f220e6f68e01460478e85f6d9c7056a9e259322ec950881d76bf328",
+      "passed": true
+    },
+    {
+      "name": "receipt_contains_event:0x46f0ac899379502c17810760f5b568fac0b0aa166e9d517935b3f958a6cb5193:0x2",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "score:5:0x70997970c51812dc3a010c7d01b50e0d17dc79c8:delta",
+      "actual": 5,
+      "expected": 5,
+      "passed": true
+    },
+    {
+      "name": "score:5:0x70997970c51812dc3a010c7d01b50e0d17dc79c8:storage",
+      "actual": 5,
+      "expected": 5,
+      "passed": true
+    },
+    {
+      "name": "score:5:0x70997970c51812dc3a010c7d01b50e0d17dc79c8:before",
+      "actual": 4,
+      "expected": 4,
+      "passed": true
+    },
+    {
+      "name": "score:5:0x70997970c51812dc3a010c7d01b50e0d17dc79c8:one_cause",
+      "actual": 1,
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "name": "score:5:0x70997970c51812dc3a010c7d01b50e0d17dc79c8:no_duplicate_credit",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "score:5:0x70997970c51812dc3a010c7d01b50e0d17dc79c8:authorised_sender",
+      "actual": "0xccd76e9b11e9f37a4bf060a7cfd7c1bae7baf4a4",
+      "expected": "0xccd76e9b11e9f37a4bf060a7cfd7c1bae7baf4a4",
+      "passed": true
+    },
+    {
+      "name": "mined:0x10b446b036481906b0b1daf5302208c4cfb12af77b3c76f34fe8161745c4f4cc",
+      "actual": "0x1",
+      "expected": "0x1",
+      "passed": true
+    },
+    {
+      "name": "receipt_block:0x10b446b036481906b0b1daf5302208c4cfb12af77b3c76f34fe8161745c4f4cc",
+      "actual": "0x69378627cbd1aa53fdfb4b3c7bdc5b694dd1e0da2f213e7423bd366f08f8e0dd",
+      "expected": "0x69378627cbd1aa53fdfb4b3c7bdc5b694dd1e0da2f213e7423bd366f08f8e0dd",
+      "passed": true
+    },
+    {
+      "name": "receipt_contains_event:0x10b446b036481906b0b1daf5302208c4cfb12af77b3c76f34fe8161745c4f4cc:0x2",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "score:6:0x70997970c51812dc3a010c7d01b50e0d17dc79c8:delta",
+      "actual": 6,
+      "expected": 6,
+      "passed": true
+    },
+    {
+      "name": "score:6:0x70997970c51812dc3a010c7d01b50e0d17dc79c8:storage",
+      "actual": 6,
+      "expected": 6,
+      "passed": true
+    },
+    {
+      "name": "score:6:0x70997970c51812dc3a010c7d01b50e0d17dc79c8:before",
+      "actual": 5,
+      "expected": 5,
+      "passed": true
+    },
+    {
+      "name": "score:6:0x70997970c51812dc3a010c7d01b50e0d17dc79c8:one_cause",
+      "actual": 1,
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "name": "score:6:0x70997970c51812dc3a010c7d01b50e0d17dc79c8:no_duplicate_credit",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "score:6:0x70997970c51812dc3a010c7d01b50e0d17dc79c8:authorised_sender",
+      "actual": "0xcd1fa15b32a2afc9fd78dae19be7ac6f65823bee",
+      "expected": "0xcd1fa15b32a2afc9fd78dae19be7ac6f65823bee",
+      "passed": true
+    },
+    {
+      "name": "mined:0x07c105b685e93bea54136d496dce1ceb93f5564aefcc3f3c29442a0607711d6f",
+      "actual": "0x1",
+      "expected": "0x1",
+      "passed": true
+    },
+    {
+      "name": "receipt_block:0x07c105b685e93bea54136d496dce1ceb93f5564aefcc3f3c29442a0607711d6f",
+      "actual": "0x4b2a9ad9042bc09af20383ca8d944e00daa3df02db910b0feee7cc0f935e99da",
+      "expected": "0x4b2a9ad9042bc09af20383ca8d944e00daa3df02db910b0feee7cc0f935e99da",
+      "passed": true
+    },
+    {
+      "name": "receipt_contains_event:0x07c105b685e93bea54136d496dce1ceb93f5564aefcc3f3c29442a0607711d6f:0x2",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "score:6:0x15d34aaf54267db7d7c367839aaf71a00a2c6a65:delta",
+      "actual": 5,
+      "expected": 5,
+      "passed": true
+    },
+    {
+      "name": "score:6:0x15d34aaf54267db7d7c367839aaf71a00a2c6a65:storage",
+      "actual": 5,
+      "expected": 5,
+      "passed": true
+    },
+    {
+      "name": "score:6:0x15d34aaf54267db7d7c367839aaf71a00a2c6a65:before",
+      "actual": 4,
+      "expected": 4,
+      "passed": true
+    },
+    {
+      "name": "score:6:0x15d34aaf54267db7d7c367839aaf71a00a2c6a65:one_cause",
+      "actual": 1,
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "name": "score:6:0x15d34aaf54267db7d7c367839aaf71a00a2c6a65:no_duplicate_credit",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "score:6:0x15d34aaf54267db7d7c367839aaf71a00a2c6a65:authorised_sender",
+      "actual": "0xcd1fa15b32a2afc9fd78dae19be7ac6f65823bee",
+      "expected": "0xcd1fa15b32a2afc9fd78dae19be7ac6f65823bee",
+      "passed": true
+    },
+    {
+      "name": "mined:0x56d34416dc9536fcbe81ec1360444fb3dc4f06d66bb32bec76f13c6ddc5b7720",
+      "actual": "0x1",
+      "expected": "0x1",
+      "passed": true
+    },
+    {
+      "name": "receipt_block:0x56d34416dc9536fcbe81ec1360444fb3dc4f06d66bb32bec76f13c6ddc5b7720",
+      "actual": "0x6a65fc555fad276247118b750a8b4613453d45e676c4af8ff140e6989e7b4a3a",
+      "expected": "0x6a65fc555fad276247118b750a8b4613453d45e676c4af8ff140e6989e7b4a3a",
+      "passed": true
+    },
+    {
+      "name": "receipt_contains_event:0x56d34416dc9536fcbe81ec1360444fb3dc4f06d66bb32bec76f13c6ddc5b7720:0x2",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "score:6:0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266:delta",
+      "actual": 7,
+      "expected": 7,
+      "passed": true
+    },
+    {
+      "name": "score:6:0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266:storage",
+      "actual": 7,
+      "expected": 7,
+      "passed": true
+    },
+    {
+      "name": "score:6:0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266:before",
+      "actual": 6,
+      "expected": 6,
+      "passed": true
+    },
+    {
+      "name": "score:6:0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266:one_cause",
+      "actual": 1,
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "name": "score:6:0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266:no_duplicate_credit",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "score:6:0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266:authorised_sender",
+      "actual": "0xcd1fa15b32a2afc9fd78dae19be7ac6f65823bee",
+      "expected": "0xcd1fa15b32a2afc9fd78dae19be7ac6f65823bee",
+      "passed": true
+    },
+    {
+      "name": "mined:0xded12131993298d6ce153486e3e081b81c722c67fe0931baf3541aee0bbd7ebf",
+      "actual": "0x1",
+      "expected": "0x1",
+      "passed": true
+    },
+    {
+      "name": "receipt_block:0xded12131993298d6ce153486e3e081b81c722c67fe0931baf3541aee0bbd7ebf",
+      "actual": "0x0b3eaa4db25cec884bd5d2fc0f6a9453efcff5db488b0f2a88a12a124ccf48f7",
+      "expected": "0x0b3eaa4db25cec884bd5d2fc0f6a9453efcff5db488b0f2a88a12a124ccf48f7",
+      "passed": true
+    },
+    {
+      "name": "receipt_contains_event:0xded12131993298d6ce153486e3e081b81c722c67fe0931baf3541aee0bbd7ebf:0x2",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "score:6:0x90f79bf6eb2c4f870365e785982e1f101e93b906:delta",
+      "actual": 5,
+      "expected": 5,
+      "passed": true
+    },
+    {
+      "name": "score:6:0x90f79bf6eb2c4f870365e785982e1f101e93b906:storage",
+      "actual": 5,
+      "expected": 5,
+      "passed": true
+    },
+    {
+      "name": "score:6:0x90f79bf6eb2c4f870365e785982e1f101e93b906:before",
+      "actual": 4,
+      "expected": 4,
+      "passed": true
+    },
+    {
+      "name": "score:6:0x90f79bf6eb2c4f870365e785982e1f101e93b906:one_cause",
+      "actual": 1,
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "name": "score:6:0x90f79bf6eb2c4f870365e785982e1f101e93b906:no_duplicate_credit",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "score:6:0x90f79bf6eb2c4f870365e785982e1f101e93b906:authorised_sender",
+      "actual": "0xcd1fa15b32a2afc9fd78dae19be7ac6f65823bee",
+      "expected": "0xcd1fa15b32a2afc9fd78dae19be7ac6f65823bee",
+      "passed": true
+    },
+    {
+      "name": "mined:0x1df458bc5057589e186807774a775cf02221d56172f4c0b15687510284581e71",
+      "actual": "0x1",
+      "expected": "0x1",
+      "passed": true
+    },
+    {
+      "name": "receipt_block:0x1df458bc5057589e186807774a775cf02221d56172f4c0b15687510284581e71",
+      "actual": "0xc5f89aea0cbb84295e4ee3e5cad572042cb85bc00a22f9a23bc8f46dc586917e",
+      "expected": "0xc5f89aea0cbb84295e4ee3e5cad572042cb85bc00a22f9a23bc8f46dc586917e",
+      "passed": true
+    },
+    {
+      "name": "receipt_contains_event:0x1df458bc5057589e186807774a775cf02221d56172f4c0b15687510284581e71:0x2",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "score:6:0x9965507d1a55bcc2695c58ba16fb37d819b0a4dc:delta",
+      "actual": 5,
+      "expected": 5,
+      "passed": true
+    },
+    {
+      "name": "score:6:0x9965507d1a55bcc2695c58ba16fb37d819b0a4dc:storage",
+      "actual": 5,
+      "expected": 5,
+      "passed": true
+    },
+    {
+      "name": "score:6:0x9965507d1a55bcc2695c58ba16fb37d819b0a4dc:before",
+      "actual": 4,
+      "expected": 4,
+      "passed": true
+    },
+    {
+      "name": "score:6:0x9965507d1a55bcc2695c58ba16fb37d819b0a4dc:one_cause",
+      "actual": 1,
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "name": "score:6:0x9965507d1a55bcc2695c58ba16fb37d819b0a4dc:no_duplicate_credit",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "score:6:0x9965507d1a55bcc2695c58ba16fb37d819b0a4dc:authorised_sender",
+      "actual": "0xcd1fa15b32a2afc9fd78dae19be7ac6f65823bee",
+      "expected": "0xcd1fa15b32a2afc9fd78dae19be7ac6f65823bee",
+      "passed": true
+    },
+    {
+      "name": "credit_causes_reconciled",
+      "actual": 28,
+      "expected": 28,
+      "passed": true
+    },
+    {
+      "name": "mined:0x44eeb0871d7596c988a18e613ab05b05f357f410d1daa50933e5f26652ae5167",
+      "actual": "0x1",
+      "expected": "0x1",
+      "passed": true
+    },
+    {
+      "name": "receipt_block:0x44eeb0871d7596c988a18e613ab05b05f357f410d1daa50933e5f26652ae5167",
+      "actual": "0xe8dac9dd5ef527c4b1bcba8033458bb07b72bed1c2b7fff21542af6a144e1fb6",
+      "expected": "0xe8dac9dd5ef527c4b1bcba8033458bb07b72bed1c2b7fff21542af6a144e1fb6",
+      "passed": true
+    },
+    {
+      "name": "receipt_contains_event:0x44eeb0871d7596c988a18e613ab05b05f357f410d1daa50933e5f26652ae5167:0x1",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "submission_selector",
+      "actual": "3c9ada41",
+      "expected": "3c9ada41",
+      "passed": true
+    },
+    {
+      "name": "identical_retry",
+      "actual": null,
+      "expected": null,
+      "passed": true
+    },
+    {
+      "name": "conflicting_retry",
+      "actual": "Conflicting model submission hash",
+      "expected": "Conflicting model submission hash",
+      "passed": true
+    },
+    {
+      "name": "closed_unpublished_state_available",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "accepted_worker_penalty",
+      "actual": "Cannot penalize submitted model",
+      "expected": "Cannot penalize submitted model",
+      "passed": true
+    },
+    {
+      "name": "unauthorized_penalty",
+      "actual": "action key not registered",
+      "expected": "action key not registered",
+      "passed": true
+    },
+    {
+      "name": "mined:0xe4abc80a936d92bc6310ae6ab585ef92050d627202b33b194736b1f477c770ec",
+      "actual": "0x1",
+      "expected": "0x1",
+      "passed": true
+    },
+    {
+      "name": "receipt_block:0xe4abc80a936d92bc6310ae6ab585ef92050d627202b33b194736b1f477c770ec",
+      "actual": "0x7169cded3a69ae234c8d911e8a9ce201b7fad21df7446a6128948d9f6484fa5b",
+      "expected": "0x7169cded3a69ae234c8d911e8a9ce201b7fad21df7446a6128948d9f6484fa5b",
+      "passed": true
+    },
+    {
+      "name": "receipt_contains_event:0xe4abc80a936d92bc6310ae6ab585ef92050d627202b33b194736b1f477c770ec:0x0",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "duplicate_vote",
+      "actual": "timeout already reported",
+      "expected": "timeout already reported",
+      "passed": true
+    },
+    {
+      "name": "ineligible_vote",
+      "actual": "action key not registered",
+      "expected": "action key not registered",
+      "passed": true
+    },
+    {
+      "name": "early_vote_window_really_active",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "early_timeout_vote",
+      "actual": "submission window is still active",
+      "expected": "submission window is still active",
+      "passed": true
+    },
+    {
+      "name": "mined:0xcef643f99ff9095947b00f94a6f2724c9068c6927ffe7755a0c19c3106a2c900",
+      "actual": "0x1",
+      "expected": "0x1",
+      "passed": true
+    },
+    {
+      "name": "receipt_block:0xcef643f99ff9095947b00f94a6f2724c9068c6927ffe7755a0c19c3106a2c900",
+      "actual": "0x8e1289d546c06f5a3522b89dc5a40434648a8b54145891c38581a342fc026abd",
+      "expected": "0x8e1289d546c06f5a3522b89dc5a40434648a8b54145891c38581a342fc026abd",
+      "passed": true
+    },
+    {
+      "name": "receipt_contains_event:0xcef643f99ff9095947b00f94a6f2724c9068c6927ffe7755a0c19c3106a2c900:0x1",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "former_aggregator_publish",
+      "actual": "Caller is not the current aggregator",
+      "expected": "Caller is not the current aggregator",
+      "passed": true
+    },
+    {
+      "name": "original_anchor_unchanged",
+      "actual": "0x7599f8925968ab40005caf94d5c623a9feb79336934fba101faacb016215a602",
+      "expected": "0x7599f8925968ab40005caf94d5c623a9feb79336934fba101faacb016215a602",
+      "passed": true
+    }
+  ],
+  "started_at": "2026-10-13T13:58:05.988828+00:00",
+  "timings_seconds": {},
+  "errors": [],
+  "measurement_errors": [],
+  "boundary": "live-RPC-original-mined-score-transitions-and-historical-read-only-guards",
+  "context": {
+    "environment": "original-live-Phala-recovery-ledger-with-read-only-historical-probes",
+    "source_positive_training": "positive-training-archive",
+    "source_recovery_inference": "c606bdb66fd44271b021fbccdcccd506",
+    "trust_boundary": "original pre-run pinned log and platform policy; separately pinned original receiver and complete history",
+    "historical_authorization_trust": "configured RPC/history export; no independent every-enrollment DCAP reappraisal",
+    "source_sha256": {
+      "src/vita_fl_td/__init__.py": "eaee894bf5a37e88cf9f909b094ee74f3d129af47772c6ccc575cdae52333c0f",
+      "src/vita_fl_td/__main__.py": "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d",
+      "src/vita_fl_td/agent_bridge.py": "90f7b0516cf677f8daa236a4f365a59e31218875c6bfa28936884bd254c8ae28",
+      "src/vita_fl_td/archive_replay.py": "dfeace59df0159baee3bac822d65cd4812b2d558af8dded38821aceb28ca6620",
+      "src/vita_fl_td/audit_cli.py": "7c0a1df036fb79cbdeb71c6ecc3b2dee8b522f63a16df8f0d40350c5d32d3674",
+      "src/vita_fl_td/cli.py": "e31dd4092161ea768da54e100e23f2fb2c1bcc6728660a005544897851237fff",
+      "src/vita_fl_td/clients.py": "090f3a92b133b782c89298931bdc7ad5a4057466c1ab84fef29c60150808f8b5",
+      "src/vita_fl_td/cloud_agent_bridge.py": "58f76674662cbf09de8ec1d8b2d3d09133926eb06cbb266b5b96e27c41f5211d",
+      "src/vita_fl_td/cloud_experiments.py": "6a9e1aa5ce7491f10e006ecd89dc16481ed88fba6465ae4290455d4d55ed4389",
+      "src/vita_fl_td/component_suite.py": "b09cbf3000754c8bb809c10bad301a0560c14e5a3d83ad6b1cbd6addb1878f45",
+      "src/vita_fl_td/config.py": "18f94cac338c52e7afb1b0596566b9d7199a43ddcaadb97d05971e857f090002",
+      "src/vita_fl_td/evaluation_render.py": "73e85480ca25247f8897bbfde498ce4c42fa23ab47d2fb873176b322a1a181fb",
+      "src/vita_fl_td/evaluation_suite.py": "d1264ed621929d0166d9bb253b1e1ce254a3a9b5b9f736c609f88402f0bc935e",
+      "src/vita_fl_td/evidence_experiments.py": "3903d195ddf3106027934fed40a1f1365452d5747d9a410858b2cb97e617e82a",
+      "src/vita_fl_td/fault_probe.py": "46b5bb9eae4d83a6bdf38d17c5a0abaea25c1f443aaf16affa77344cb3a20fb5",
+      "src/vita_fl_td/faults.py": "5cdb8eb9127d4797838028c854c710355f5f23e987bb0f4f61bd944dc0ce6681",
+      "src/vita_fl_td/hardware_probe.py": "6bb32ea114a546374ffa832a36e5239dd8b913eb679f6e2fba7489c5d74d8462",
+      "src/vita_fl_td/participation.py": "f75f7b1640ac4d8195cb1d824fd07cde6443e7409076ba0ca79a3f047ec74128",
+      "src/vita_fl_td/phala_lifecycle.py": "614b0d6adfb11343aff82011415c29593bf4f01ffad6fef52bda5867b2e3e406",
+      "src/vita_fl_td/process.py": "7e52655ba5e76587fb4e6270098e3466ed1fc0c6441c438ed27298ebd2d5b40a",
+      "src/vita_fl_td/quorum.py": "485e4d766e487b46340f4476fcfe4cd9d88ad35668b96e6795a434705f03f170",
+      "src/vita_fl_td/recovery_authority.py": "c662839db227cd87cc2e1429c5fb1c0db2295d49e572907b6ed53548dd21669a",
+      "src/vita_fl_td/remote_probe.py": "25428b715f4415ca7bac9b050ddda8fd1066c09eee1c5fdb0316c26713370d77",
+      "src/vita_fl_td/results.py": "870ceaafb71c46f9784ae58dc809fa05acb8cd8b87b9fae358121e85d7e92d12",
+      "src/vita_fl_td/runner.py": "bd21e4d047f386f526b4e1d43956360b248eaf4220bccff3f71f8c6dbba7e1b9",
+      "src/vita_fl_td/score_history.py": "910c72b49628cf28184ab9641dae1a9fe914a9fd05512b225f214b42d1686ad2",
+      "src/vita_fl_td/security_bridge.py": "4e42aa2ae5d5c664fa701100947a4222b3e37889c6b93cfdd79ea4904757a2c4",
+      "src/vita_fl_td/training_audit.py": "fca4b08cf53a88dd0b52f7650e92bd068212ddec43554602d9986fbcb5b91e96",
+      "src/vita_fl_td/training_export.py": "900d48bc02ac78caba74d744c5f9514472fa38a63ba9ac12bd538a142274cc93",
+      "src/vita_fl_td/transparency_air_audit.py": "4b9c668877c92f5903550df178ae3c3c15c3e2d114164e1926878f2aac77a20c",
+      "src/vita_fl_td/transparency_audit.py": "571369c5bfad3b9e840fc340b8493a6f723a8695a56cabda729b4f969e3fa1f8",
+      "src/vita_fl_td/transparency_sello_audit.py": "30d0f8829644448a234bb85fcaa93adee2d4d9358c3320632ab94a9fa8c096b3"
+    },
+    "commits": {
+      "SMEW": "ccf44ceb797fbc49c21b1ead15254f8ecf19c758",
+      "sustainability-measurement-agent": "2fbc202e9a1caca3f8c6221b1f48fd9fd6fae716",
+      "vita-fl-td": "ea900e3ab3aa07c668ec5fc958f4647beb45840c",
+      "vita-fl": "0a9fc9852180276cd58f77f43561fe146a5eaa5d"
+    }
+  },
+  "elapsed_seconds": 107.10970987379551,
+  "mined_score_credits": 28,
+  "mined_score_penalties": 1,
+  "historical_guard_cases": 8,
+  "limitations": [
+    "The configured Anvil RPC, original block hash and contract state are trusted; this is not consensus or light-client validation.",
+    "Eight retry/negative cases are historical eth_call simulations, not newly signed/mined TEE actions.",
+    "The one actual timeout penalty exercises the zero floor; a positive-score decrement and repeated applied penalty need another controlled condition.",
+    "Publications and submissions are real recorded workload transactions; numerical model quality is outside the score oracle."
+  ]
+}

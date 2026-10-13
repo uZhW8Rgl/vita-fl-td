@@ -35,6 +35,7 @@ class Runner:
         self.chain_identity = None
         self.upload_gate = None
         self.fault_scope = None
+        self.failed_participant = None
 
     def wait(self, read, predicate, label):
         while True:
@@ -247,7 +248,7 @@ class Runner:
             self.arm_upload_gate()
         if scenario == "recovery" and self.config.upload_gate:
             # Prevent publication while the cloud stop operation is in flight.
-            self.arm_upload_gate(allowed_clients=0)
+            self.arm_upload_gate(allowed_clients=self.config.faults.get("minimum_accepted_before_failure", 0))
         self.control.start()
         baseline = self.wait(
             lambda: self.chain.snapshot(1),
@@ -285,13 +286,23 @@ class Runner:
                     completed_rounds=completed,
                     roster=roster["roster"],
                     block=final["block"],
+                    **(
+                        {"expected_inactive": [self.failed_participant]}
+                        if self.failed_participant and self.config.faults.get("ephemeral_identity", False)
+                        else {}
+                    ),
                 )
             except QuorumEvidenceError as exc:
                 self.results.observe("participation_evidence_error", {"reason": str(exc)})
                 self.results.check("all_workers_actually_worked", False)
             self.results.data["participation"] = participation
             self.results.observe("worker_participation", participation)
-            self.results.check("all_workers_actually_worked", True)
+            self.results.check(
+                "surviving_workers_actually_worked"
+                if self.failed_participant and self.config.faults.get("ephemeral_identity", False)
+                else "all_workers_actually_worked",
+                True,
+            )
             if scenario in {"early", "partial"} and self.config.upload_gate.get("kind") == "control":
                 first = next(row for row in participation["rounds"] if row["round"] == 1)
                 self.results.check(
@@ -416,6 +427,17 @@ class Runner:
         account = baseline["aggregator"].lower()
         self.results.check("selected_aggregator_in_run_roster", account in roster["roster"])
         settings = self.config.faults
+        minimum = settings.get("minimum_accepted_before_failure", 0)
+        input_before = None
+        if minimum:
+            input_before = self.wait(
+                lambda: self.chain.snapshot(1),
+                lambda state: state["policy"]["accepted"] >= minimum,
+                "recovery_accepted_inputs",
+            )
+            self.results.check("inputs_accepted_before_failure", input_before["policy"]["accepted"], minimum)
+            self.results.check("accepted_input_attempt_still_open", input_before["policy"]["closed"], False)
+            self.results.write("failed-round-inputs-before.json", input_before)
         kind = settings.get("kind")
 
         def permitted_targets(target):
@@ -476,6 +498,7 @@ class Runner:
             activated_fault(controller, target, self.results.directory / "worker-fault.json")
         )
         stopped = time.perf_counter()
+        self.failed_participant = account
         self.results.observe("fault_confirmed", {"target": target, "aggregator": account, "round": 1})
         # Stop operations can take time; reject a run that actually stopped the
         # aggregator only after it had already completed its work.
@@ -495,6 +518,12 @@ class Runner:
             self.budget.sleep(self.config.poll_seconds)
         self.results.data["timings_seconds"]["aggregator_reselection"] = time.perf_counter() - stopped
         self.results.check("failed_round_aborted", state["target_aborted"])
+        if input_before is not None:
+            for key in ("accepted", "input_root", "policy_hash"):
+                self.results.check(
+                    "aborted_round_preserves_" + key, state["policy"][key], input_before["policy"][key]
+                )
+            self.results.write("failed-round-inputs-after.json", state)
         self.verify_attempts(state, expected_aborts=[1])
         self.record_recovery_quorum(state, account)
         if settings.get("verify_former_authority", False):
@@ -518,13 +547,18 @@ class Runner:
         self.results.data["timings_seconds"]["recovery_publication"] = time.perf_counter() - stopped
         self.results.check("new_aggregator_published", recovered["completed"] > 1)
         self.verify_attempts(recovered, expected_aborts=[1])
-        self.fault_scope.close()
+        # Ephemeral identities cannot rejoin the frozen roster after a restart.
+        # Keep the failed workload stopped through the progress measurement;
+        # cleanup resumes the VM only after evidence collection.
+        if not settings.get("ephemeral_identity", False):
+            self.fault_scope.close()
         # Provider RUNNING is not application/model readiness. VITA's /healthz
         # deliberately avoids loading the model; the authenticated model-fetch
         # inside verified inference is the first real readiness check. Keep its
         # failures visible rather than retrying arbitrary verifier exceptions.
         self.results.data["restoration"] = {
-            "provider_running_confirmed": True,
+            "provider_running_confirmed": not settings.get("ephemeral_identity", False),
+            "participant_identity_restoration_expected": not settings.get("ephemeral_identity", False),
             "application_readiness": "not independently checked",
             "system_inference_readiness": "pending" if self.config.verify_inference else "not checked",
         }

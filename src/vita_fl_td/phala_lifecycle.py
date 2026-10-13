@@ -186,8 +186,15 @@ def manifest(image, *, role="0", domain="31337", startup=False, ephemeral=False)
         service["volumes"] = ["/var/run/dstack.sock:/var/run/dstack.sock"]
         service["tmpfs"] = ["/run/vita-fl:size=16m,mode=0700"]
         service["environment"]["PARTICIPANT_KEY_PROVIDER"] = "ephemeral"
+        service["environment"]["EVALUATION_ALL_KEYS"] = "true"
+        service["environment"]["REGISTRY_ADDRESS"] = "0x5fbdb2315678afecb367f032d93f642f64180aa3"
+        # The unmodified production parser supports this named volume. In this
+        # dedicated fixture it retains test artifacts, never participant keys.
+        service["volumes"].append("participant-key-state:/var/lib/vita-fl-fixtures")
     document = {"services": {"dfl-worker": service}}
     if not ephemeral:
+        document["volumes"] = {"participant-key-state": {}}
+    else:
         document["volumes"] = {"participant-key-state": {}}
     compose = yaml.dump(
         document,
@@ -312,7 +319,10 @@ def operation(payload, *, restore=False):
         raise ValueError("Dedicated evaluation application required")
     token = os.environ[configuration["probe_token_env"]]
     api = PhalaLifecycle(os.environ["PHALA_CLOUD_API_KEY"])
-    ephemeral = payload.get("scenario") == "ephemeral-key-lifecycle"
+    ephemeral = (
+        payload.get("scenario") == "ephemeral-key-lifecycle"
+        or configuration.get("ephemeral_workload", False) is True
+    )
 
     def experiment_manifest(*args, **kwargs):
         return manifest(*args, **kwargs, ephemeral=ephemeral)

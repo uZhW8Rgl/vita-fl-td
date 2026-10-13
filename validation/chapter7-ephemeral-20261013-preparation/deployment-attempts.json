@@ -1,0 +1,24 @@
+{
+  "control_api": {
+    "job": 115224247473,
+    "workflow_run": 38364769658,
+    "status": "FAILURE",
+    "stage": "after Terraform apply, DuckDNS gateway identity check",
+    "evaluation_status": "NOT_EXECUTED"
+  },
+  "worker": {
+    "job": 115224251540,
+    "workflow_run": 38364769560,
+    "status": "FAILURE",
+    "stage": "Phala deployment, final log inspection recorded separately",
+    "evaluation_status": "NOT_EXECUTED"
+  },
+  "corrective_deployment": {
+    "run": 38378446531,
+    "job": 115233371174,
+    "conclusion": "success",
+    "runtime_app_id": "85d2e03f6febe0ac1b62ce93e8a903aabbd8263d",
+    "ui_routing": "direct-phala-gateway",
+    "duckdns_status": "also ready; not an evaluation dependency"
+  }
+}

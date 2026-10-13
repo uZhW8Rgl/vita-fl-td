@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "run_id": "c16204e44e2947a7994d1de4a7c99cf2",
+  "scenario": "admission-replay",
+  "condition_id": "d30579c7025d295c44f5df85a5fd432243c59100c7729c709cd1647b51fa4610",
+  "condition": {
+    "scenario": "admission-replay",
+    "context": {
+      "boundary": "deployed-registry-read-only-eth_call",
+      "positive_run_id": "1dd7476a496c433189f96ff7d221db29"
+    }
+  },
+  "status": "ERROR",
+  "checks": [
+    {
+      "name": "registry_roster_frozen",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "six_genuine_registration_events",
+      "actual": 0,
+      "expected": 6,
+      "passed": false
+    }
+  ],
+  "started_at": "2026-10-13T10:54:23.199117+00:00",
+  "timings_seconds": {},
+  "errors": [
+    "CheckFailed"
+  ],
+  "measurement_errors": [],
+  "boundary": "deployed-system",
+  "context": {
+    "boundary": "deployed-registry-read-only-eth_call",
+    "positive_run_id": "1dd7476a496c433189f96ff7d221db29"
+  },
+  "elapsed_seconds": 4.906933903694153
+}

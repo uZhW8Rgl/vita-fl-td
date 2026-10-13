@@ -12,6 +12,8 @@ import hashlib
 import json
 import math
 import os
+import re
+import secrets
 import sys
 from pathlib import Path
 
@@ -20,6 +22,27 @@ import httpx
 from .config import _url
 from .process import run_json_command
 from .transparency_air_audit import _modules, _quote_configuration, checked, need
+
+KEY_FINGERPRINTS = (
+    "rsa_public_key_sha256",
+    "action_public_key_sha256",
+    "sello_public_key_sha256",
+    "air_public_key_sha256",
+)
+CUSTODY_BOOLEANS = (
+    "python_keys_match",
+    "key_possession_verified",
+    "private_files_on_tmpfs",
+    "private_file_modes",
+    "no_swap",
+    "core_dump_disabled",
+    "retained_ciphertext_decryptable",
+)
+ADDITIONAL_KEY_FIELDS = (
+    set(KEY_FINGERPRINTS[1:])
+    | set(CUSTODY_BOOLEANS)
+    | {"retained_ciphertext_sha256", "retained_plaintext_model_sha256"}
+)
 
 
 def appraise(evidence, challenge, policy, *, vita_repo):
@@ -45,10 +68,43 @@ def appraise(evidence, challenge, policy, *, vita_repo):
         "key_outcome",
         "rsa_public_key_sha256",
     }
-    if isinstance(claims, dict) and claims.get("schema_version") in {2, 4}:
+    if isinstance(claims, dict) and claims.get("schema_version") in {2, 4, 5}:
         expected |= {"process_instance_id", "system_boot_id"}
-    if isinstance(claims, dict) and claims.get("schema_version") in {3, 4}:
+    if isinstance(claims, dict) and claims.get("schema_version") in {3, 4, 5}:
         expected.add("key_lifecycle")
+    if isinstance(claims, dict) and claims.get("schema_version") == 5:
+        expected |= ADDITIONAL_KEY_FIELDS
+        if "security_report" in evidence:
+            expected.add("security_report_sha256")
+            report = json.dumps(
+                evidence["security_report"], separators=(",", ":"), ensure_ascii=True
+            ).encode()
+            need(
+                hashlib.sha256(report).hexdigest() == claims.get("security_report_sha256"),
+                "key-probe",
+                "SECURITY_REPORT_HASH_MISMATCH",
+            )
+        need(
+            all(type(claims.get(key)) is bool for key in CUSTODY_BOOLEANS),
+            "key-probe",
+            "CUSTODY_BOOLEAN_REQUIRED",
+        )
+        need(
+            all(re.fullmatch("[0-9a-f]{64}", str(claims.get(key, ""))) for key in KEY_FINGERPRINTS),
+            "key-probe",
+            "ALL_PUBLIC_KEYS_REQUIRED",
+        )
+        need(
+            re.fullmatch("[0-9a-f]{64}", str(claims.get("retained_ciphertext_sha256", ""))) is not None,
+            "key-probe",
+            "CIPHERTEXT_HASH_REQUIRED",
+        )
+        need(
+            claims.get("retained_plaintext_model_sha256") is None
+            or re.fullmatch("[0-9a-f]{64}", str(claims.get("retained_plaintext_model_sha256"))) is not None,
+            "key-probe",
+            "PLAINTEXT_HASH_INVALID",
+        )
     need(
         isinstance(claims, dict) and set(claims) == expected and claims == evidence.get("claims"),
         "key-probe",
@@ -56,7 +112,7 @@ def appraise(evidence, challenge, policy, *, vita_repo):
     )
     need(
         type(claims["schema_version"]) is int
-        and claims["schema_version"] in {1, 2, 3, 4}
+        and claims["schema_version"] in {1, 2, 3, 4, 5}
         and claims["challenge"] == challenge,
         "key-probe",
         "CHALLENGE_MISMATCH",
@@ -77,7 +133,7 @@ def appraise(evidence, challenge, policy, *, vita_repo):
         "key-probe",
         "CLAIMS_VALUE_MISMATCH",
     )
-    if claims["schema_version"] in {3, 4}:
+    if claims["schema_version"] in {3, 4, 5}:
         need(
             claims["key_lifecycle"] == "ephemeral-workload-v1"
             and claims["state_present_before"] is False
@@ -276,6 +332,26 @@ def execute(payload):
                 )
         evidence = json.loads(raw)
         claims, appraisal = appraise(evidence, payload["challenge"], policy, vita_repo=vita_repo)
+        within_lifetime_stable = None
+        if claims["schema_version"] == 5:
+            repeated_challenge = secrets.token_hex(32)
+            with httpx.Client(trust_env=False, follow_redirects=False) as client:
+                repeated = client.post(
+                    configuration["probe_url"],
+                    content=repeated_challenge.encode(),
+                    headers={"Authorization": "Bearer " + os.environ[configuration["probe_token_env"]]},
+                    timeout=120,
+                )
+                repeated.raise_for_status()
+                second = repeated.json()
+            repeated_claims, _ = appraise(second, repeated_challenge, policy, vita_repo=vita_repo)
+            within_lifetime_stable = all(
+                claims[k] == repeated_claims[k]
+                for k in (*KEY_FINGERPRINTS, "process_instance_id", "system_boot_id")
+            )
+            directory = Path(payload.get("evidence_directory", configuration["work_directory"]))
+            directory.mkdir(parents=True, exist_ok=True)
+            (directory / (name + "-repeat-key-evidence.json")).write_text(json.dumps(second, indent=2) + "\n")
         need(
             set(evidence) == {"claims_json", "claims", "quote", "event_log", "app_compose"},
             "key-probe",
@@ -302,7 +378,13 @@ def execute(payload):
         # Relationship decisions are subsequently checked against the baseline
         # fingerprint by the suite; labels alone never establish continuity.
         facts = {
-            **({"key_lifecycle": claims["key_lifecycle"]} if claims["schema_version"] in {3, 4} else {}),
+            **({"key_lifecycle": claims["key_lifecycle"]} if claims["schema_version"] in {3, 4, 5} else {}),
+            **({key: claims[key] for key in ADDITIONAL_KEY_FIELDS} if claims["schema_version"] == 5 else {}),
+            **(
+                {"within_lifetime_stable": within_lifetime_stable}
+                if within_lifetime_stable is not None
+                else {}
+            ),
             "rsa_public_key_sha256": claims["rsa_public_key_sha256"],
             "app_id": claims["app_id"],
             "key_outcome": claims["key_outcome"],
@@ -314,7 +396,7 @@ def execute(payload):
             "registry_policy_accepted": admitted,
             **(
                 {key: claims[key] for key in ("process_instance_id", "system_boot_id")}
-                if claims["schema_version"] in {2, 4}
+                if claims["schema_version"] in {2, 4, 5}
                 else {}
             ),
         }

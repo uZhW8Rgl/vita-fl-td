@@ -118,6 +118,44 @@ def test_bootstrap_events_never_substitute_for_training_participation():
     assert chain.reads == []
 
 
+def test_only_explicit_failed_member_is_exempt_from_completed_participation():
+    chain = Publications([1])
+    chain.records[1]["input_count"] = 4
+    events = contribution_events(1, MEMBERS[1:5])
+    result = audit_participation(
+        chain,
+        IDENTITY,
+        events,
+        completed_rounds=[1],
+        roster=MEMBERS,
+        block="0x99",
+        expected_inactive=[MEMBERS[5]],
+    )
+    assert result["all_workers_active"] is False
+    assert result["all_required_workers_active"] is True
+    assert result["expected_inactive"] == [MEMBERS[5]]
+    with pytest.raises(QuorumEvidenceError, match="not every committed worker"):
+        audit_participation(
+            chain,
+            IDENTITY,
+            events,
+            completed_rounds=[1],
+            roster=MEMBERS,
+            block="0x99",
+            expected_inactive=[MEMBERS[4]],
+        )
+    with pytest.raises(QuorumEvidenceError, match="outside the committed roster"):
+        audit_participation(
+            chain,
+            IDENTITY,
+            events,
+            completed_rounds=[1],
+            roster=MEMBERS,
+            block="0x99",
+            expected_inactive=["0x" + "ff" * 20],
+        )
+
+
 @pytest.mark.parametrize("account", [MEMBERS[0], MEMBERS[1], "0x" + "ff" * 20])
 def test_aggregator_duplicate_or_foreign_client_contribution_is_rejected(account):
     events = contribution_events(1)

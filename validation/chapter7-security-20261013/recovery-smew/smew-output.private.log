@@ -1,0 +1,6 @@
+vita-fl-recovery: 1 run(s), base /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-security-20261013/recovery-campaign/sma.yaml
+
+[1/1] seq=0 3342b5a8a3c6
+  ok        818.0s  /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-security-20261013/recovery-smew/reports/2026_10_13_13_49_22_215fef27
+
+succeeded=1

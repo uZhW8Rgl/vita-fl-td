@@ -1,0 +1,342 @@
+{
+  "schema_version": 1,
+  "run_id": "3618d0e6b0a44df084ff766f07bc2b43",
+  "scenario": "workload-substitution",
+  "condition_id": "a1041f1e387369b6bca3ad867b8567c9a24fb95c2d6fbab4832fc4e6ef116f34",
+  "condition": {
+    "scenario": "workload-substitution",
+    "probe_command": [
+      "/home/ramon/master/Master-Thesis/vita-fl-td/.venv/bin/python",
+      "-m",
+      "vita_fl_td.hardware_probe"
+    ],
+    "context": {
+      "environment": "dedicated-real-Phala-probes",
+      "probe_provenance": {
+        "source_revision": "0a9fc9852180276cd58f77f43561fe146a5eaa5d",
+        "workflow_run": 38386301326,
+        "jobs": {
+          "approved-a": 115258829533,
+          "approved-b": 115258829163,
+          "unapproved": 115258829562
+        },
+        "base_image": "ghcr.io/uzhw8rgl/master-thesis-dfl-worker@sha256:af7edbbbdd890fce60ac7a2abbf8e205671665903945d4483ccc94ed78f31c5f",
+        "publication": "GitHub Actions to existing public GHCR package; no ttl.sh publication"
+      },
+      "worker_basis": "ephemeral-workload-v1",
+      "probe_images": {
+        "approved-a": "ghcr.io/uzhw8rgl/master-thesis-dfl-worker@sha256:447236ea201c78febffdd92b1744e6f72caaa6ac549065bc06beee19a56b7291",
+        "approved-b": "ghcr.io/uzhw8rgl/master-thesis-dfl-worker@sha256:eb5f6e6ce22bef1861c2e779f617b71c02831f66b25f4e0f1a46ac6eaae28532",
+        "unapproved": "ghcr.io/uzhw8rgl/master-thesis-dfl-worker@sha256:87389278856b1cdfa60f82e37d8d452dc69e53356f7b776f30a194fbb5ddeb05"
+      },
+      "registry_scope": "production workload-policy parser on isolated Anvil; genuine quote appraisal is external; no fresh full on-chain DCAP enrollment claimed",
+      "driver_commit": "ea900e3ab3aa07c668ec5fc958f4647beb45840c",
+      "driver_diff_sha256": "4db5fa1e14bf4eecb6f17c94f0ce2cf450fbab164859e46748b31578cb14c5c8"
+    },
+    "cases": {
+      "approved_workload": {
+        "vita_repo": "/home/ramon/master/Master-Thesis/vita-fl",
+        "policy_file": "/home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-security-20261013/hardware-policy.json",
+        "probe_token_env": "VITA_EVALUATION_PROBE_TOKEN",
+        "probe_url": "https://2c5d3919c1c2cea95f979d81f1428b9d2051fd97-8001.dstack-pha-prod5.phala.network/v1/evaluation/key",
+        "expected_app_id": "2c5d3919c1c2cea95f979d81f1428b9d2051fd97",
+        "rpc_url": "http://127.0.0.1:18545",
+        "gm_storage": "0xcf7ed3acca5a467e9e704c703e8d87f634fb0fc9",
+        "registry": "0xcf7ed3acca5a467e9e704c703e8d87f634fb0fc9",
+        "registry_owner": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+        "policy_registry_only": true,
+        "expected_chain_id": 31337,
+        "lifecycle_file": "/home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-security-20261013/baseline-lifecycle.json",
+        "work_directory": "/home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-security-20261013/adapter-private",
+        "lifecycle_timeout_seconds": 900,
+        "variant_image_digest": "ghcr.io/uzhw8rgl/master-thesis-dfl-worker@sha256:447236ea201c78febffdd92b1744e6f72caaa6ac549065bc06beee19a56b7291",
+        "ephemeral_workload": true
+      },
+      "different_image": {
+        "vita_repo": "/home/ramon/master/Master-Thesis/vita-fl",
+        "policy_file": "/home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-security-20261013/hardware-policy.json",
+        "probe_token_env": "VITA_EVALUATION_PROBE_TOKEN",
+        "probe_url": "https://2c5d3919c1c2cea95f979d81f1428b9d2051fd97-8001.dstack-pha-prod5.phala.network/v1/evaluation/key",
+        "expected_app_id": "2c5d3919c1c2cea95f979d81f1428b9d2051fd97",
+        "rpc_url": "http://127.0.0.1:18545",
+        "gm_storage": "0xcf7ed3acca5a467e9e704c703e8d87f634fb0fc9",
+        "registry": "0xcf7ed3acca5a467e9e704c703e8d87f634fb0fc9",
+        "registry_owner": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+        "policy_registry_only": true,
+        "expected_chain_id": 31337,
+        "lifecycle_file": "/home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-security-20261013/baseline-lifecycle.json",
+        "work_directory": "/home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-security-20261013/adapter-private",
+        "lifecycle_timeout_seconds": 900,
+        "variant_image_digest": "ghcr.io/uzhw8rgl/master-thesis-dfl-worker@sha256:87389278856b1cdfa60f82e37d8d452dc69e53356f7b776f30a194fbb5ddeb05",
+        "prepare_command": [
+          "/home/ramon/master/Master-Thesis/vita-fl-td/.venv/bin/python",
+          "-m",
+          "vita_fl_td.phala_lifecycle",
+          "prepare"
+        ],
+        "restore_command": [
+          "/home/ramon/master/Master-Thesis/vita-fl-td/.venv/bin/python",
+          "-m",
+          "vita_fl_td.phala_lifecycle",
+          "restore"
+        ],
+        "ephemeral_workload": true
+      },
+      "different_startup": {
+        "vita_repo": "/home/ramon/master/Master-Thesis/vita-fl",
+        "policy_file": "/home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-security-20261013/hardware-policy.json",
+        "probe_token_env": "VITA_EVALUATION_PROBE_TOKEN",
+        "probe_url": "https://2c5d3919c1c2cea95f979d81f1428b9d2051fd97-8001.dstack-pha-prod5.phala.network/v1/evaluation/key",
+        "expected_app_id": "2c5d3919c1c2cea95f979d81f1428b9d2051fd97",
+        "rpc_url": "http://127.0.0.1:18545",
+        "gm_storage": "0xcf7ed3acca5a467e9e704c703e8d87f634fb0fc9",
+        "registry": "0xcf7ed3acca5a467e9e704c703e8d87f634fb0fc9",
+        "registry_owner": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+        "policy_registry_only": true,
+        "expected_chain_id": 31337,
+        "lifecycle_file": "/home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-security-20261013/baseline-lifecycle.json",
+        "work_directory": "/home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-security-20261013/adapter-private",
+        "lifecycle_timeout_seconds": 900,
+        "variant_image_digest": "ghcr.io/uzhw8rgl/master-thesis-dfl-worker@sha256:447236ea201c78febffdd92b1744e6f72caaa6ac549065bc06beee19a56b7291",
+        "prepare_command": [
+          "/home/ramon/master/Master-Thesis/vita-fl-td/.venv/bin/python",
+          "-m",
+          "vita_fl_td.phala_lifecycle",
+          "prepare"
+        ],
+        "restore_command": [
+          "/home/ramon/master/Master-Thesis/vita-fl-td/.venv/bin/python",
+          "-m",
+          "vita_fl_td.phala_lifecycle",
+          "restore"
+        ],
+        "ephemeral_workload": true
+      },
+      "wrong_role": {
+        "vita_repo": "/home/ramon/master/Master-Thesis/vita-fl",
+        "policy_file": "/home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-security-20261013/hardware-policy.json",
+        "probe_token_env": "VITA_EVALUATION_PROBE_TOKEN",
+        "probe_url": "https://2c5d3919c1c2cea95f979d81f1428b9d2051fd97-8001.dstack-pha-prod5.phala.network/v1/evaluation/key",
+        "expected_app_id": "2c5d3919c1c2cea95f979d81f1428b9d2051fd97",
+        "rpc_url": "http://127.0.0.1:18545",
+        "gm_storage": "0xcf7ed3acca5a467e9e704c703e8d87f634fb0fc9",
+        "registry": "0xcf7ed3acca5a467e9e704c703e8d87f634fb0fc9",
+        "registry_owner": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+        "policy_registry_only": true,
+        "expected_chain_id": 31337,
+        "lifecycle_file": "/home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-security-20261013/baseline-lifecycle.json",
+        "work_directory": "/home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-security-20261013/adapter-private",
+        "lifecycle_timeout_seconds": 900,
+        "variant_image_digest": "ghcr.io/uzhw8rgl/master-thesis-dfl-worker@sha256:447236ea201c78febffdd92b1744e6f72caaa6ac549065bc06beee19a56b7291",
+        "prepare_command": [
+          "/home/ramon/master/Master-Thesis/vita-fl-td/.venv/bin/python",
+          "-m",
+          "vita_fl_td.phala_lifecycle",
+          "prepare"
+        ],
+        "restore_command": [
+          "/home/ramon/master/Master-Thesis/vita-fl-td/.venv/bin/python",
+          "-m",
+          "vita_fl_td.phala_lifecycle",
+          "restore"
+        ],
+        "ephemeral_workload": true
+      },
+      "wrong_domain": {
+        "vita_repo": "/home/ramon/master/Master-Thesis/vita-fl",
+        "policy_file": "/home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-security-20261013/hardware-policy.json",
+        "probe_token_env": "VITA_EVALUATION_PROBE_TOKEN",
+        "probe_url": "https://2c5d3919c1c2cea95f979d81f1428b9d2051fd97-8001.dstack-pha-prod5.phala.network/v1/evaluation/key",
+        "expected_app_id": "2c5d3919c1c2cea95f979d81f1428b9d2051fd97",
+        "rpc_url": "http://127.0.0.1:18545",
+        "gm_storage": "0xcf7ed3acca5a467e9e704c703e8d87f634fb0fc9",
+        "registry": "0xcf7ed3acca5a467e9e704c703e8d87f634fb0fc9",
+        "registry_owner": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+        "policy_registry_only": true,
+        "expected_chain_id": 31337,
+        "lifecycle_file": "/home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-security-20261013/baseline-lifecycle.json",
+        "work_directory": "/home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-security-20261013/adapter-private",
+        "lifecycle_timeout_seconds": 900,
+        "variant_image_digest": "ghcr.io/uzhw8rgl/master-thesis-dfl-worker@sha256:447236ea201c78febffdd92b1744e6f72caaa6ac549065bc06beee19a56b7291",
+        "prepare_command": [
+          "/home/ramon/master/Master-Thesis/vita-fl-td/.venv/bin/python",
+          "-m",
+          "vita_fl_td.phala_lifecycle",
+          "prepare"
+        ],
+        "restore_command": [
+          "/home/ramon/master/Master-Thesis/vita-fl-td/.venv/bin/python",
+          "-m",
+          "vita_fl_td.phala_lifecycle",
+          "restore"
+        ],
+        "ephemeral_workload": true
+      }
+    },
+    "timeout_seconds": 7200,
+    "case_timeout_seconds": 1800,
+    "cleanup_command": [
+      "/home/ramon/master/Master-Thesis/vita-fl-td/.venv/bin/python",
+      "-m",
+      "vita_fl_td.phala_lifecycle",
+      "restore"
+    ],
+    "execution_mode": "deployed-probe",
+    "expected_outcomes": {},
+    "require_restart_markers": false,
+    "require_all_keys": false,
+    "continue_on_failure": true
+  },
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "approved_workload:expected_decision",
+      "actual": "POLICY_ACCEPTED",
+      "expected": "POLICY_ACCEPTED",
+      "passed": true
+    },
+    {
+      "name": "approved_workload:authenticated_quote",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "approved_workload:measured_image",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "approved_workload:registry_decision",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "different_image:expected_decision",
+      "actual": "POLICY_REJECTED",
+      "expected": "POLICY_REJECTED",
+      "passed": true
+    },
+    {
+      "name": "different_image:authenticated_quote",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "different_image:measured_image",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "different_image:registry_decision",
+      "actual": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "name": "different_startup:expected_decision",
+      "actual": "POLICY_REJECTED",
+      "expected": "POLICY_REJECTED",
+      "passed": true
+    },
+    {
+      "name": "different_startup:authenticated_quote",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "different_startup:measured_image",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "different_startup:registry_decision",
+      "actual": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "name": "wrong_role:expected_decision",
+      "actual": "POLICY_REJECTED",
+      "expected": "POLICY_REJECTED",
+      "passed": true
+    },
+    {
+      "name": "wrong_role:authenticated_quote",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "wrong_role:measured_image",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "wrong_role:registry_decision",
+      "actual": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "name": "wrong_domain:expected_decision",
+      "actual": "POLICY_REJECTED",
+      "expected": "POLICY_REJECTED",
+      "passed": true
+    },
+    {
+      "name": "wrong_domain:authenticated_quote",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "wrong_domain:measured_image",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "wrong_domain:registry_decision",
+      "actual": false,
+      "expected": false,
+      "passed": true
+    }
+  ],
+  "started_at": "2026-10-13T11:37:15.292701+00:00",
+  "timings_seconds": {},
+  "errors": [],
+  "measurement_errors": [],
+  "boundary": "externally-observed-deployment-probes",
+  "context": {
+    "environment": "dedicated-real-Phala-probes",
+    "probe_provenance": {
+      "source_revision": "0a9fc9852180276cd58f77f43561fe146a5eaa5d",
+      "workflow_run": 38386301326,
+      "jobs": {
+        "approved-a": 115258829533,
+        "approved-b": 115258829163,
+        "unapproved": 115258829562
+      },
+      "base_image": "ghcr.io/uzhw8rgl/master-thesis-dfl-worker@sha256:af7edbbbdd890fce60ac7a2abbf8e205671665903945d4483ccc94ed78f31c5f",
+      "publication": "GitHub Actions to existing public GHCR package; no ttl.sh publication"
+    },
+    "worker_basis": "ephemeral-workload-v1",
+    "probe_images": {
+      "approved-a": "ghcr.io/uzhw8rgl/master-thesis-dfl-worker@sha256:447236ea201c78febffdd92b1744e6f72caaa6ac549065bc06beee19a56b7291",
+      "approved-b": "ghcr.io/uzhw8rgl/master-thesis-dfl-worker@sha256:eb5f6e6ce22bef1861c2e779f617b71c02831f66b25f4e0f1a46ac6eaae28532",
+      "unapproved": "ghcr.io/uzhw8rgl/master-thesis-dfl-worker@sha256:87389278856b1cdfa60f82e37d8d452dc69e53356f7b776f30a194fbb5ddeb05"
+    },
+    "registry_scope": "production workload-policy parser on isolated Anvil; genuine quote appraisal is external; no fresh full on-chain DCAP enrollment claimed",
+    "driver_commit": "ea900e3ab3aa07c668ec5fc958f4647beb45840c",
+    "driver_diff_sha256": "4db5fa1e14bf4eecb6f17c94f0ce2cf450fbab164859e46748b31578cb14c5c8"
+  },
+  "elapsed_seconds": 690.8726994246244
+}

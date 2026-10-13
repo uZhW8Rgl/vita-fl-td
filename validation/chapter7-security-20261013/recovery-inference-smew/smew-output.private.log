@@ -1,0 +1,6 @@
+vita-fl-recovery-inference: 1 run(s), base /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-security-20261013/recovery-inference-campaign/sma.yaml
+
+[1/1] seq=0 55a2f4c64927
+  ok        100.2s  /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-security-20261013/recovery-inference-smew/reports/2026_10_13_14_03_29_4a03b310
+
+succeeded=1

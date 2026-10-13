@@ -1,0 +1,42 @@
+campaign: vita-fl-cloud-components
+base_config: /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-security-20261013/cloud-components-campaign/sma.yaml
+repetitions: 1
+seed: 20261012
+context:
+  probe_provenance:
+    source_revision: 0a9fc9852180276cd58f77f43561fe146a5eaa5d
+    workflow_run: 38386301326
+    jobs:
+      approved-a: 115258829533
+      approved-b: 115258829163
+      unapproved: 115258829562
+    base_image: ghcr.io/uzhw8rgl/master-thesis-dfl-worker@sha256:af7edbbbdd890fce60ac7a2abbf8e205671665903945d4483ccc94ed78f31c5f
+    publication: GitHub Actions to existing public GHCR package; no ttl.sh publication
+  execution_stack: SMEW -> SMA -> vita-fl-td -> dedicated Phala workload
+  driver_diff_sha256: 4f0cb863f5abb02a46da1d98d70fb7eb22403a56f354ac1ce52de275602d5926
+  evaluation_kind: cloud
+  condition:
+    scenario: cloud-components
+    target:
+      probe_url: https://2c5d3919c1c2cea95f979d81f1428b9d2051fd97-8001.dstack-pha-prod5.phala.network/v1/evaluation/security
+      expected_app_id: 2c5d3919c1c2cea95f979d81f1428b9d2051fd97
+      image_digest: ghcr.io/uzhw8rgl/master-thesis-dfl-worker@sha256:447236ea201c78febffdd92b1744e6f72caaa6ac549065bc06beee19a56b7291
+      policy_file: /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-security-20261013/hardware-policy.json
+      vita_repo: /home/ramon/master/Master-Thesis/vita-fl
+      token_env: VITA_EVALUATION_PROBE_TOKEN
+    context:
+      probe_provenance:
+        source_revision: 0a9fc9852180276cd58f77f43561fe146a5eaa5d
+        workflow_run: 38386301326
+        jobs:
+          approved-a: 115258829533
+          approved-b: 115258829163
+          unapproved: 115258829562
+        base_image: ghcr.io/uzhw8rgl/master-thesis-dfl-worker@sha256:af7edbbbdd890fce60ac7a2abbf8e205671665903945d4483ccc94ed78f31c5f
+        publication: GitHub Actions to existing public GHCR package; no ttl.sh publication
+      execution_stack: SMEW -> SMA -> vita-fl-td -> dedicated Phala workload
+      driver_diff_sha256: 4f0cb863f5abb02a46da1d98d70fb7eb22403a56f354ac1ce52de275602d5926
+    timeout_seconds: 300
+axes: {}
+exclusive:
+- vita-fl-test-deployment

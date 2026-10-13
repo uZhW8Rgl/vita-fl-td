@@ -1,0 +1,8 @@
+{
+  "scenario": "cloud-component-security",
+  "context": {
+    "boundary": "production components in dedicated Phala workload",
+    "http_tls_integration_test": false,
+    "full_production_disk_forensics": false
+  }
+}

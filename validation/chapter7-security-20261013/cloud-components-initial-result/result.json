@@ -1,0 +1,181 @@
+{
+  "schema_version": 1,
+  "run_id": "d0f1ee8b4d7b4999b3a5eff7eea305b3",
+  "scenario": "cloud-component-security",
+  "condition_id": "d14f773c82b5281d4c0d61efd96ff3826f344249ef60a639a2f6cd3712c5732e",
+  "condition": {
+    "scenario": "cloud-component-security",
+    "context": {
+      "boundary": "production components in dedicated Phala workload",
+      "http_tls_integration_test": false,
+      "full_production_disk_forensics": false
+    }
+  },
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "genuine_quote_verified",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "security_report_challenge",
+      "actual": "edb43702c4ea26519e9d99c25f8d901effcdedaaabdbd602a15427b620b4e108",
+      "expected": "edb43702c4ea26519e9d99c25f8d901effcdedaaabdbd602a15427b620b4e108",
+      "passed": true
+    },
+    {
+      "name": "python_keys_match",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "key_possession_verified",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "private_files_on_tmpfs",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "private_file_modes",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "no_swap",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "core_dump_disabled",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "native_component_report",
+      "actual": "PASS",
+      "expected": "PASS",
+      "passed": true
+    },
+    {
+      "name": "native:valid_pop",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "native:same_proof_twice",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "native:concurrent_same_proof",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "native:changed_body",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "native:changed_method",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "native:changed_url",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "native:changed_token",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "native:changed_session",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "native:expired_pop",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "native:valid_token",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "native:expired_token",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "native:valid_real_quote_session",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "native:restart_old_session",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "native:expired_session",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "native:production_model_receive",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    }
+  ],
+  "started_at": "2026-10-13T11:16:34.588748+00:00",
+  "timings_seconds": {},
+  "errors": [],
+  "measurement_errors": [],
+  "boundary": "deployed-system",
+  "context": {
+    "boundary": "production components in dedicated Phala workload",
+    "http_tls_integration_test": false,
+    "full_production_disk_forensics": false
+  },
+  "elapsed_seconds": 10.196698278188705,
+  "storage_observations": {
+    "production_receiver_writes_plaintext": true,
+    "plaintext_on_fixture_persistent_volume": true,
+    "model_bytes": 213584
+  },
+  "limitations": [
+    "production cryptographic/session/model-IO components in dedicated Phala workload; not a full receiver HTTP/TLS integration or production-disk forensic test",
+    "No general statement about host access, forensic disk remanence or complete model confidentiality is established."
+  ]
+}

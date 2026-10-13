@@ -19,7 +19,17 @@ def render(kind, config_path, destination, prometheus, *, repetitions=3, cleanup
     _positive(cleanup_grace, "cleanup_grace")
     if type(repetitions) is not int or repetitions <= 0:
         raise ValueError("positive integer repetitions required")
-    if kind == "component":
+    if kind == "evidence":
+        from .evidence_experiments import load
+
+        config = load(config_path)
+        module, budget = "evidence_experiments", config.timeout_seconds
+    elif kind == "cloud":
+        from .cloud_experiments import load
+
+        config = load(config_path)
+        module, budget = "cloud_experiments", config.timeout_seconds
+    elif kind == "component":
         from .component_suite import load
 
         config = load(config_path)
@@ -101,7 +111,7 @@ def render(kind, config_path, destination, prometheus, *, repetitions=3, cleanup
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--kind", choices=["component", "suite", "audit"], required=True)
+    parser.add_argument("--kind", choices=["component", "suite", "audit", "cloud", "evidence"], required=True)
     parser.add_argument("--config", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--prometheus", required=True)

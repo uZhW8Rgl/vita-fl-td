@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-10-13T10:26:53.484377+00:00",
+  "status": "PASS",
+  "scope": "one normal SMEW/SMA trial against deployed ephemeral-key worker/control images",
+  "run_id": "1dd7476a496c433189f96ff7d221db29",
+  "started_at": "2026-10-13T10:15:07.842242+00:00",
+  "driver_elapsed_seconds": 535.4054332971573,
+  "smew_state": "succeeded",
+  "smew_exit_code": 0,
+  "worker_count": 6,
+  "learned_rounds": 5,
+  "bootstrap_round_separate": true,
+  "completed_attempts": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "aborted_attempts": [],
+  "driver_checks": 122,
+  "failed_checks": 0,
+  "measurement_errors": [],
+  "independent_audit_status": "PASS",
+  "independent_audit_checks": 17,
+  "counting_note": "The 17 audit verdicts are included among the driver checks; they are not 17 additional independent experiments.",
+  "inference_timing_seconds": {
+    "inference_total": 58.0815592110157,
+    "inference_model_execution": 0.002909
+  },
+  "measurement_csv_rows": {
+    "transaction_gas": 201,
+    "aborted_round_attempts": 112,
+    "successful_training_rounds": 112
+  },
+  "ui_routing": "direct-phala-gateway; no DuckDNS dependency",
+  "worker_image": "ghcr.io/uzhw8rgl/master-thesis-dfl-worker@sha256:af7edbbbdd890fce60ac7a2abbf8e205671665903945d4483ccc94ed78f31c5f",
+  "component_revisions": {
+    "worker_image": "99687a4ae55c2390a21f7d9342bf00de8b563c75",
+    "control_api_image": "99687a4ae55c2390a21f7d9342bf00de8b563c75"
+  },
+  "pre_run_trust_keyset_sha256": "ccebcffbbc7b1d57f7013c78b50cb6fcce36ff4f88c31a9165a15c5975515636",
+  "artifacts": {
+    "normal-smew/result.json": {
+      "sha256": "75b1aee4b76d75822b70a89d6e63f84ff5a8ab1c0ae0c42b620eb2218833980c",
+      "bytes": 79248
+    },
+    "normal-smew/reports/2026_10_13_12_14_57_669d2ab8/smew.json": {
+      "sha256": "9d0fa6872f7b369f5e59cd68a3dcda167f13997c4d907f84cd67de740576f83b",
+      "bytes": 7679
+    },
+    "normal-smew/reports/2026_10_13_12_14_57_669d2ab8/subprocess_output/run-artifacts.zip": {
+      "sha256": "7c0dd88298de6bf88f01fd20597f6fce2f6d23cc1499e70a802ed9f45e73bdb4",
+      "bytes": 236651
+    },
+    "audit-policy.json": {
+      "sha256": "7348c513bfc16be72d48ca981aa7acd5248228db874b1d2f1684f631ce22ddf7",
+      "bytes": 1448
+    },
+    "pre-run-trust-anchors.json": {
+      "sha256": "0888648efbaba2db742d962a73b6bc92b227c678c0b2f2a788d2cec18ef1a58c",
+      "bytes": 487
+    }
+  },
+  "audit_limitations": [
+    "Verifier primitives are reused from the recorded VITA checkout; execution and policy selection are independent.",
+    "Quote cryptography/collateral is freshly appraised by the official Phala verifier, not locally reimplemented.",
+    "The original TLS handshake and challenge generation were not observed by this auditor.",
+    "Log signatures prove inclusion under the pinned log key, not global completeness or absence of split views.",
+    "SCITT publisher signatures are checked, but their embedded publisher certificates are not independent identity anchors."
+  ],
+  "remaining_new_implementation_tests": [
+    "four-key restart/image-substitution matrix",
+    "admission/session/PoP replay negatives",
+    "key/plaintext storage, swap and dump audit",
+    "recovery after accepted contributions with ephemeral identities"
+  ],
+  "claim_limits": [
+    "One successful positive trial does not establish statistical reliability.",
+    "This trial does not measure all four keys across restarts or image substitutions.",
+    "No host-controlled secret-extraction or complete disk-remanence claim is established."
+  ]
+}

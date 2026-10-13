@@ -50,6 +50,64 @@ Phala-Ressourcen- oder Energiemessungen.
 
 ## Schlüsselkontinuität und echte Workload-Varianten
 
+Für die flüchtige Implementierung ist `ephemeral-key-lifecycle` das eigene
+Profil. `require_all_keys: true` verlangt RSA-, Action-, Sello- und AIR-
+Fingerprints, Schlüsselnachweise und Übereinstimmung der Node-/Python-Loader.
+Zwei frische Challenges pro Fall prüfen die Stabilität innerhalb einer
+Laufzeit. Neustarts und Imagewechsel müssen alle vier Fingerprints ändern;
+das unveränderte alte RSA-Prüfchiffrat muss danach unentschlüsselbar sein.
+Private Dateien liegen auf tmpfs; Swap, Core-Dumps und Dateimodi werden
+aus der tatsächlichen Prüf-CVM berichtet. Der Action-Fingerprint ist der
+SHA-256-Hash der normalisierten Ethereum-Adresse, kein DER-Public-Key-Hash.
+`ephemeral_workload: true` wählt dieses Manifest auch in der separaten
+Workload-Substitutionssuite. Deren erhaltenes Testvolume enthält nur
+Prüfartefakte, keine privaten Schlüssel.
+
+`cloud_experiments` integriert drei weitere Szenarien in denselben
+Ergebnisvertrag: `cloud-components`, `admission-replay` und `storage-audit`.
+Die erste Prüfung verwendet echte Produktionskomponenten in einer dedizierten
+attestierten CVM; der Bericht wird durch seinen Hash an die Quote gebunden.
+Kontrollierte Uhren prüfen Ablaufzeiten. PoP-Aufrufe auf Komponentenebene
+ersetzen keinen mitgeschnittenen HTTP-/TLS-Replay am Produktionsreceiver.
+Die Registrierungsprüfung übernimmt sechs tatsächlich erfolgreich geminte
+Enrollment-Transaktionen, verändert öffentliche Argumente und prüft
+registrierte Teilnehmer und Senderbindung mittels `eth_call`. Sie sendet
+keine signierten Angriffs-Transaktionen und prüft kein neues DCAP-Enrollment.
+Die Speicherprüfung appraised gespeicherte Baseline-/Ersatzimage-Quotes erneut
+und meldet `FAIL`, wenn das Ersatzimage erhaltene Klartext-Modellbytes lesen
+kann. Ihr Zufallsmodell durchläuft den produktiven Empfangspfad, liegt aber
+auf einem dedizierten persistenten Testvolume; das ist keine Forensik der
+ursprünglichen Produktionsdisks.
+
+```bash
+python -m vita_fl_td.evaluation_render --kind cloud \
+  --config /ABSOLUTE/PATH/cloud-components-config.yaml \
+  --output generated/cloud-components --prometheus https://YOUR-PROMETHEUS \
+  --repetitions 1
+# SMEW führt campaign.yaml aus und startet SMA; SMA ruft cloud_experiments auf.
+```
+
+Die Kampagnen vom 13.10.2026 liegen unter
+`validation/chapter7-security-20261013/`. Dort stehen öffentliche YAML-
+Konfigurationen, Image-Digests, Quellen-Snapshots, Quote-/Eventlog-Artefakte
+und SMEW-/SMA-Berichte. Für neue Ausführungen müssen Checkout-Pfade,
+eigene App-/CVM-IDs, Origins und unabhängige Plattform-Referenzen angepasst
+werden. Administratorzugänge bleiben Umgebungsvariablen; Dateien mit
+`.private` im Namen gehören nicht ins Reproduktionspaket. Jeder neue Versuch
+erhält einen neuen Ausgabeordner; frühere `FAIL`-/`ERROR`-Berichte bleiben
+erhalten. Die publizierten GHCR-Prüfimages sind über unveränderliche Digests
+referenziert.
+
+Recovery mit flüchtiger Identität verwendet
+`faults.minimum_accepted_before_failure` und `faults.ephemeral_identity: true`.
+Der erste Wert legt vorab fest, wie viele Beiträge vor dem Ausfall akzeptiert
+sein müssen. Der zweite hält den ausgefallenen Teilnehmer während der
+Fortschrittsmessung gestoppt und prüft die tatsächliche Arbeit aller
+verbleibenden Teilnehmer. Ein späterer VM-Start stellt seine alte
+eingefrorene Teilnehmeridentität nicht wieder her. Inferenzverfügbarkeit
+ist gesondert zu messen, wenn genau dieser Teilnehmer den einzigen
+zugelassenen Inferenzdienst betreibt.
+
 Die dedizierten Images unter `../vita-fl/evaluation/phala-key-probe/` verwenden
 unverändert den produktiven `loadParticipantKey`-Pfad und
 `evaluation_key_probe.ts` des gepinnten Worker-Basisimages. Der zusätzliche,
@@ -272,3 +330,52 @@ starting condition for testing the volatile design. Extend the tests with fresh
 full enrollment, rejection of old authority and sessions, and checks for private
 key/plaintext persistence, swap and crash dumps. Fingerprint changes alone do
 not establish absence of every disclosure route.
+
+## Audit und Manipulationen echter Originale
+
+`evidence_experiments` verwendet echte archivierte Produktionsobjekte als
+Positivkontrolle. Die drei Profile werden mit `evaluation_render --kind evidence`
+in den bestehenden SMEW/SMA-Ergebnisvertrag eingebunden:
+
+- `training-mutations`: vollständige gepinnte Historie, extern vorgegebene
+  Rundenfolge, Contributor-/Publisher-Signaturen, geordnete Commitments und
+  alle verschlüsselten Veröffentlichungsobjekte. 29 innere Mutationen werden
+  anhand spezifischer Fehlercodes beurteilt; ein äußerer Exporthash-Test wird
+  separat ausgewiesen. Originale und lokale Vertrauensreferenzen bleiben erhalten.
+- `inference-mutations`: zehn authentische SCITT-Statements einschließlich
+  AIR, Session-, Sello- und verschlüsselter Owner-Evidenz. Die Positivkontrolle
+  erhält frische Phala-Appraisals. Der historische Zeitanker kommt ausdrücklich
+  aus einer verifizierten Receipt des vorab gepinnten Logs. 17 innere Mutationen
+  prüfen Signaturen, Kontextbindungen und authentifizierte Entschlüsselung;
+  zehn zusätzliche Fälle prüfen unveränderte ursprüngliche Statement-Digests.
+  Der Owner-Schlüssel kommt ausschließlich aus der in der lokalen Policy
+  benannten Umgebung. Dechiffrierte Tokens und genaue private I/O bleiben im RAM.
+- `live-score-history`: reale RPC-Transaktionen und Receipts sowie historische
+  Storage-Werte werden mit jedem Score-Ereignis und dessen qualifizierender
+  Ursache abgeglichen. Acht zusätzliche Guard-Aufrufe verwenden ausschließlich
+  historisches `eth_call`. Das ist weder Account-Impersonation auf einer
+  veränderten Chain noch ein Nachweis neuer signierter TEE-Angriffstransaktionen.
+
+Die gezielten inneren Mutationen umgehen ausdrücklich die äußere Dateihash-
+oder Inclusion-Prüfung, um den eigentlichen Schutz zu erreichen. Die originale
+Policy wird dafür nicht umgeschrieben. Nur vorab festgelegte Fehlercodes oder
+klassifizierte lokale Kryptografieablehnungen zählen als erwartete Rejection;
+Netzwerkprobleme und unerwartete Exceptions bleiben `ERROR`.
+
+```bash
+python -m vita_fl_td.evaluation_render --kind evidence \
+  --config /ABSOLUTE/PATH/training-mutations-config.yaml \
+  --output generated/training-mutations --prometheus https://YOUR-PROMETHEUS \
+  --repetitions 1
+# SMEW startet SMA mit der erzeugten campaign.yaml.
+```
+
+Die gemessenen Bedingungen, Berichte und Eingabe-Pins liegen unter
+`validation/chapter7-integrity-20261013/`. Der Trainingsaudit umfasst sechs
+Veröffentlichungen und 25 Beiträge des positiven flüchtigen Laufs. Die
+Score-Evidenz stammt getrennt aus dem Recovery-Lauf: 22 Beiträge, sechs
+Publikationen und eine Timeout-Penalty bei bereits null Punkten. Für einen
+positiven Score-Abzug und wiederholte Penalty-Anwendung sind weitere kontrollierte
+Bedingungen erforderlich. Die originale 24-Runden-Lernmessung wird durch diese
+Archivprüfungen nicht nachträglich vervollständigt. Keine zusätzlichen
+Worker-Ressourcen- oder Energiezeitreihen werden für diese Prüfungen behauptet.

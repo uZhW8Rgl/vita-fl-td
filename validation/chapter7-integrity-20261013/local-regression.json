@@ -1,0 +1,13 @@
+{
+  "kind": "local-regression; not cloud evidence",
+  "status": "PASS",
+  "exit_code": 0,
+  "passed": 687,
+  "skipped": 2,
+  "subtests_passed": 7,
+  "elapsed_seconds": 10.13,
+  "command": "PATH=/tmp/node-v24.18.0-linux-x64/bin:$PATH PYTHONPATH=/home/ramon/master/Master-Thesis/vita-fl-td/src:/home/ramon/master/Master-Thesis/vita-fl /tmp/vita-fl-ci-quality312/bin/python -m pytest -q tests",
+  "cwd": "/home/ramon/master/Master-Thesis/vita-fl-td",
+  "summary_basis": "Recorded from the completed execution output; no second regression invocation invented.",
+  "new_test_source_sha256": "f7cfa92b743716e6526171d4fe4b7c3e4bd8926230eee28d66aeed305c7ff8a9"
+}

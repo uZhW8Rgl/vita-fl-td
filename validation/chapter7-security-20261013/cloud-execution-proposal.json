@@ -1,0 +1,50 @@
+{
+  "runtime_app_id": "85d2e03f6febe0ac1b62ce93e8a903aabbd8263d",
+  "phase": "completed",
+  "workers_to_retire": [
+    {
+      "worker": "worker0",
+      "primary_cvm_id": "d7ca7760-1dd8-4a4a-9f7c-38aa37f4c94a",
+      "app_id": "app_5ce22bdb14e0d4992c407c77ec0693b39f7f6a01",
+      "account_address": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266"
+    },
+    {
+      "worker": "worker1",
+      "primary_cvm_id": "ef8ed9e7-ed37-4ba4-87dd-9593f3663b83",
+      "app_id": "app_376ae48c5c0ff2775415fdb0b79b14398e6449e4",
+      "account_address": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8"
+    },
+    {
+      "worker": "worker2",
+      "primary_cvm_id": "59878677-4479-432b-961a-f0102125674c",
+      "app_id": "app_0f2f144dd0de820f81bd05169e491ec76d84574d",
+      "account_address": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC"
+    },
+    {
+      "worker": "worker3",
+      "primary_cvm_id": "2341e2c8-de00-40fd-b83d-370297b17a31",
+      "app_id": "app_d286e1b94889ddec261ea1afadb061907d7d2a1c",
+      "account_address": "0x90F79bf6EB2c4f870365E785982E1f101E93b906"
+    },
+    {
+      "worker": "worker4",
+      "primary_cvm_id": "a01d109e-5cdb-4819-aacc-b8233727e8aa",
+      "app_id": "app_bb41e887ad507987365a96e33fd201773b04474d",
+      "account_address": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65"
+    },
+    {
+      "worker": "worker5",
+      "primary_cvm_id": "c8c56daf-308c-4599-b169-841e7d63ac15",
+      "app_id": "app_8a7c76c71915563f64a5e38eb581a9198e7e746f",
+      "account_address": "0x9965507D1a55bcC2695C58ba16FB37d819B0A4dc"
+    }
+  ],
+  "backup_policy": "positive-training-archive/training-policy.json",
+  "probe_images": "probe-image-pins.json",
+  "actions": [
+    "Reset this archived demo run: delete six completed workers and reset its demo chain/IPFS.",
+    "Create two chapter7-ephemeral-* test CVMs; restart processes/VMs and swap among the three published probe digests.",
+    "Delete owned probes after evidence capture.",
+    "Configure measured recovery gate on retained runtime; run six fresh workers and stop/restart selected failed aggregator for controlled recovery."
+  ]
+}

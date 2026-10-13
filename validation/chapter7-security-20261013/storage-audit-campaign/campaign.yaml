@@ -1,0 +1,45 @@
+campaign: vita-fl-storage-audit
+base_config: /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-security-20261013/storage-audit-campaign/sma.yaml
+repetitions: 1
+seed: 20261012
+context:
+  probe_provenance:
+    source_revision: 0a9fc9852180276cd58f77f43561fe146a5eaa5d
+    workflow_run: 38386301326
+    jobs:
+      approved-a: 115258829533
+      approved-b: 115258829163
+      unapproved: 115258829562
+    base_image: ghcr.io/uzhw8rgl/master-thesis-dfl-worker@sha256:af7edbbbdd890fce60ac7a2abbf8e205671665903945d4483ccc94ed78f31c5f
+    publication: GitHub Actions to existing public GHCR package; no ttl.sh publication
+  execution_stack: SMEW -> SMA -> vita-fl-td -> dedicated Phala workload
+  driver_diff_sha256: 4f0cb863f5abb02a46da1d98d70fb7eb22403a56f354ac1ce52de275602d5926
+  evaluation_kind: cloud
+  condition:
+    scenario: storage-audit
+    target:
+      evidence:
+        baseline: /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-security-20261013/ephemeral-key-lifecycle-smew/results/a0411c003be37f0fb1bea07defdccf96/public-evidence/baseline/baseline-key-evidence.json
+        unapproved_image: /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-security-20261013/ephemeral-key-lifecycle-smew/results/a0411c003be37f0fb1bea07defdccf96/public-evidence/unapproved_image/unapproved_image-key-evidence.json
+      images:
+        baseline: ghcr.io/uzhw8rgl/master-thesis-dfl-worker@sha256:447236ea201c78febffdd92b1744e6f72caaa6ac549065bc06beee19a56b7291
+        unapproved_image: ghcr.io/uzhw8rgl/master-thesis-dfl-worker@sha256:87389278856b1cdfa60f82e37d8d452dc69e53356f7b776f30a194fbb5ddeb05
+      expected_app_id: 2c5d3919c1c2cea95f979d81f1428b9d2051fd97
+      policy_file: /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-security-20261013/hardware-policy.json
+      vita_repo: /home/ramon/master/Master-Thesis/vita-fl
+    context:
+      probe_provenance:
+        source_revision: 0a9fc9852180276cd58f77f43561fe146a5eaa5d
+        workflow_run: 38386301326
+        jobs:
+          approved-a: 115258829533
+          approved-b: 115258829163
+          unapproved: 115258829562
+        base_image: ghcr.io/uzhw8rgl/master-thesis-dfl-worker@sha256:af7edbbbdd890fce60ac7a2abbf8e205671665903945d4483ccc94ed78f31c5f
+        publication: GitHub Actions to existing public GHCR package; no ttl.sh publication
+      execution_stack: SMEW -> SMA -> vita-fl-td -> dedicated Phala workload
+      driver_diff_sha256: 4f0cb863f5abb02a46da1d98d70fb7eb22403a56f354ac1ce52de275602d5926
+    timeout_seconds: 600
+axes: {}
+exclusive:
+- vita-fl-test-deployment

@@ -1,0 +1,7 @@
+{
+  "rpc_url": "http://127.0.0.1:18545",
+  "registry": "0xcf7ed3acca5a467e9e704c703e8d87f634fb0fc9",
+  "owner": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+  "chain_id": 31337,
+  "boundary": "production workload-policy parser on isolated Anvil; genuine quote appraisal is external; no fresh full on-chain DCAP enrollment claimed"
+}

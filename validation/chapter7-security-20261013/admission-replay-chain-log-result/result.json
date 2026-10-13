@@ -1,0 +1,402 @@
+{
+  "schema_version": 1,
+  "run_id": "3c3509f063eb419399166f2ef7201855",
+  "scenario": "admission-replay",
+  "condition_id": "d30579c7025d295c44f5df85a5fd432243c59100c7729c709cd1647b51fa4610",
+  "condition": {
+    "scenario": "admission-replay",
+    "context": {
+      "boundary": "deployed-registry-read-only-eth_call",
+      "positive_run_id": "1dd7476a496c433189f96ff7d221db29"
+    }
+  },
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "registry_roster_frozen",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "six_genuine_registration_events",
+      "actual": 6,
+      "expected": 6,
+      "passed": true
+    },
+    {
+      "name": "0:original_transaction_succeeded",
+      "actual": "0x1",
+      "expected": "0x1",
+      "passed": true
+    },
+    {
+      "name": "0:recorded_admission_selector",
+      "actual": "12e83c07",
+      "expected": "12e83c07",
+      "passed": true
+    },
+    {
+      "name": "0:nonce_advanced_after_admission",
+      "actual": 1,
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "name": "0:exact_registration_replay:reverted",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "0:exact_registration_replay:specific_guard",
+      "actual": "device already registered",
+      "expected": "device already registered",
+      "passed": true
+    },
+    {
+      "name": "0:wrong_enrollment_sender:reverted",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "0:wrong_enrollment_sender:specific_guard",
+      "actual": "sender/action key mismatch",
+      "expected": "sender/action key mismatch",
+      "passed": true
+    },
+    {
+      "name": "0:replacement_keys_in_frozen_roster:reverted",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "0:replacement_keys_in_frozen_roster:specific_guard",
+      "actual": "device already registered",
+      "expected": "device already registered",
+      "passed": true
+    },
+    {
+      "name": "0:registration_nonce_unchanged",
+      "actual": 1,
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "name": "1:original_transaction_succeeded",
+      "actual": "0x1",
+      "expected": "0x1",
+      "passed": true
+    },
+    {
+      "name": "1:recorded_admission_selector",
+      "actual": "12e83c07",
+      "expected": "12e83c07",
+      "passed": true
+    },
+    {
+      "name": "1:nonce_advanced_after_admission",
+      "actual": 1,
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "name": "1:exact_registration_replay:reverted",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "1:exact_registration_replay:specific_guard",
+      "actual": "device already registered",
+      "expected": "device already registered",
+      "passed": true
+    },
+    {
+      "name": "1:wrong_enrollment_sender:reverted",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "1:wrong_enrollment_sender:specific_guard",
+      "actual": "sender/action key mismatch",
+      "expected": "sender/action key mismatch",
+      "passed": true
+    },
+    {
+      "name": "1:replacement_keys_in_frozen_roster:reverted",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "1:replacement_keys_in_frozen_roster:specific_guard",
+      "actual": "device already registered",
+      "expected": "device already registered",
+      "passed": true
+    },
+    {
+      "name": "1:registration_nonce_unchanged",
+      "actual": 1,
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "name": "2:original_transaction_succeeded",
+      "actual": "0x1",
+      "expected": "0x1",
+      "passed": true
+    },
+    {
+      "name": "2:recorded_admission_selector",
+      "actual": "12e83c07",
+      "expected": "12e83c07",
+      "passed": true
+    },
+    {
+      "name": "2:nonce_advanced_after_admission",
+      "actual": 1,
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "name": "2:exact_registration_replay:reverted",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "2:exact_registration_replay:specific_guard",
+      "actual": "device already registered",
+      "expected": "device already registered",
+      "passed": true
+    },
+    {
+      "name": "2:wrong_enrollment_sender:reverted",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "2:wrong_enrollment_sender:specific_guard",
+      "actual": "sender/action key mismatch",
+      "expected": "sender/action key mismatch",
+      "passed": true
+    },
+    {
+      "name": "2:replacement_keys_in_frozen_roster:reverted",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "2:replacement_keys_in_frozen_roster:specific_guard",
+      "actual": "device already registered",
+      "expected": "device already registered",
+      "passed": true
+    },
+    {
+      "name": "2:registration_nonce_unchanged",
+      "actual": 1,
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "name": "3:original_transaction_succeeded",
+      "actual": "0x1",
+      "expected": "0x1",
+      "passed": true
+    },
+    {
+      "name": "3:recorded_admission_selector",
+      "actual": "12e83c07",
+      "expected": "12e83c07",
+      "passed": true
+    },
+    {
+      "name": "3:nonce_advanced_after_admission",
+      "actual": 1,
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "name": "3:exact_registration_replay:reverted",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "3:exact_registration_replay:specific_guard",
+      "actual": "device already registered",
+      "expected": "device already registered",
+      "passed": true
+    },
+    {
+      "name": "3:wrong_enrollment_sender:reverted",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "3:wrong_enrollment_sender:specific_guard",
+      "actual": "sender/action key mismatch",
+      "expected": "sender/action key mismatch",
+      "passed": true
+    },
+    {
+      "name": "3:replacement_keys_in_frozen_roster:reverted",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "3:replacement_keys_in_frozen_roster:specific_guard",
+      "actual": "device already registered",
+      "expected": "device already registered",
+      "passed": true
+    },
+    {
+      "name": "3:registration_nonce_unchanged",
+      "actual": 1,
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "name": "4:original_transaction_succeeded",
+      "actual": "0x1",
+      "expected": "0x1",
+      "passed": true
+    },
+    {
+      "name": "4:recorded_admission_selector",
+      "actual": "12e83c07",
+      "expected": "12e83c07",
+      "passed": true
+    },
+    {
+      "name": "4:nonce_advanced_after_admission",
+      "actual": 1,
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "name": "4:exact_registration_replay:reverted",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "4:exact_registration_replay:specific_guard",
+      "actual": "device already registered",
+      "expected": "device already registered",
+      "passed": true
+    },
+    {
+      "name": "4:wrong_enrollment_sender:reverted",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "4:wrong_enrollment_sender:specific_guard",
+      "actual": "sender/action key mismatch",
+      "expected": "sender/action key mismatch",
+      "passed": true
+    },
+    {
+      "name": "4:replacement_keys_in_frozen_roster:reverted",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "4:replacement_keys_in_frozen_roster:specific_guard",
+      "actual": "device already registered",
+      "expected": "device already registered",
+      "passed": true
+    },
+    {
+      "name": "4:registration_nonce_unchanged",
+      "actual": 1,
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "name": "5:original_transaction_succeeded",
+      "actual": "0x1",
+      "expected": "0x1",
+      "passed": true
+    },
+    {
+      "name": "5:recorded_admission_selector",
+      "actual": "12e83c07",
+      "expected": "12e83c07",
+      "passed": true
+    },
+    {
+      "name": "5:nonce_advanced_after_admission",
+      "actual": 1,
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "name": "5:exact_registration_replay:reverted",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "5:exact_registration_replay:specific_guard",
+      "actual": "device already registered",
+      "expected": "device already registered",
+      "passed": true
+    },
+    {
+      "name": "5:wrong_enrollment_sender:reverted",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "5:wrong_enrollment_sender:specific_guard",
+      "actual": "sender/action key mismatch",
+      "expected": "sender/action key mismatch",
+      "passed": true
+    },
+    {
+      "name": "5:replacement_keys_in_frozen_roster:reverted",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "5:replacement_keys_in_frozen_roster:specific_guard",
+      "actual": "device already registered",
+      "expected": "device already registered",
+      "passed": true
+    },
+    {
+      "name": "5:registration_nonce_unchanged",
+      "actual": 1,
+      "expected": 1,
+      "passed": true
+    }
+  ],
+  "started_at": "2026-10-13T10:56:02.495806+00:00",
+  "timings_seconds": {},
+  "errors": [],
+  "measurement_errors": [],
+  "boundary": "deployed-system",
+  "context": {
+    "boundary": "deployed-registry-read-only-eth_call",
+    "positive_run_id": "1dd7476a496c433189f96ff7d221db29"
+  },
+  "elapsed_seconds": 39.93942828476429,
+  "limitations": [
+    "These are eth_call probes, not signed/mined replay transactions.",
+    "Existing-device and sender guards reject before a second DCAP appraisal; no nonce-only or fresh-enrollment denial is claimed."
+  ]
+}

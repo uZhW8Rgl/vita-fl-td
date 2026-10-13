@@ -1,0 +1,6 @@
+vita-fl-normal: 1 run(s), base /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-ephemeral-20261013-preparation/normal-campaign/sma.yaml
+
+[1/1] seq=0 0ec73c123864
+  ok        559.3s  /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-ephemeral-20261013-preparation/normal-smew/reports/2026_10_13_12_14_57_669d2ab8
+
+succeeded=1

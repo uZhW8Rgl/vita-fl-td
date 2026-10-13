@@ -1,0 +1,69 @@
+{
+  "contract_initialized": true,
+  "contract_running": false,
+  "contract_admission_ready": true,
+  "training_started": false,
+  "training_phase": "setup",
+  "bootstrap_in_progress": false,
+  "bootstrap_completed": false,
+  "training_completed": false,
+  "agent_running": true,
+  "base_runtime_ready": true,
+  "chain_contracts_ready": true,
+  "contract_completed_successfully": true,
+  "contract_failed": false,
+  "current_round": 0,
+  "completed_round_count": 0,
+  "run_roster": {
+    "address": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+    "committed": false,
+    "frozen": false,
+    "digest": null,
+    "worker_count": 0,
+    "registered_worker_count": 0,
+    "roster": []
+  },
+  "current_aggregator_address": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+  "current_aggregator_vm": "VM-0",
+  "running_workers": [],
+  "services": {
+    "anvil": {
+      "service": "anvil",
+      "status": "running",
+      "running": true
+    },
+    "ipfs": {
+      "service": "ipfs",
+      "status": "running",
+      "running": true
+    },
+    "smart-contracts": {
+      "service": "smart-contracts",
+      "exists": true,
+      "status": "exited",
+      "running": false,
+      "exit_code": 0,
+      "health": null,
+      "container_id": "f4973ab76448",
+      "container_name": "dstack-smart-contracts-1"
+    },
+    "agent": {
+      "service": "agent",
+      "status": "external",
+      "running": true
+    },
+    "zk-inference": {
+      "service": "zk-inference",
+      "status": "external",
+      "running": true
+    },
+    "workers": []
+  },
+  "phala_workers": {
+    "mode": "phala",
+    "desired_worker_count": 0,
+    "deployed_worker_count": 0,
+    "maximum_worker_count": 6,
+    "workers": []
+  }
+}

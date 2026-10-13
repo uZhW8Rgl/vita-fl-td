@@ -1,0 +1,93 @@
+{
+  "started_at": "2026-10-13T17:39:35.746958+00:00",
+  "requested_scope": "stop all eight identified VITA-FL CVMs and delete only six training workers",
+  "stopped": [
+    {
+      "cvm_id": "cvm_2eaNr5Kn",
+      "name": "master-thesis-dfl-worker-4",
+      "status": "stopped"
+    },
+    {
+      "cvm_id": "cvm_3jxG9QwR",
+      "name": "master-thesis-dfl-worker-3",
+      "status": "stopped"
+    },
+    {
+      "cvm_id": "cvm_5wVNgMwd",
+      "name": "master-thesis-dfl-worker-0",
+      "status": "stopped"
+    },
+    {
+      "cvm_id": "cvm_EeQN0vKk",
+      "name": "master-thesis-ollama",
+      "status": "stopped"
+    },
+    {
+      "cvm_id": "cvm_MeDZn8wQ",
+      "name": "master-thesis-dfl-worker-1",
+      "status": "stopped"
+    },
+    {
+      "cvm_id": "cvm_NKqYrlK4",
+      "name": "master-thesis-contract-runtime-phala",
+      "status": "stopped"
+    },
+    {
+      "cvm_id": "cvm_dw1gapeM",
+      "name": "master-thesis-dfl-worker-5",
+      "status": "stopped"
+    },
+    {
+      "cvm_id": "cvm_vKG9AWj8",
+      "name": "master-thesis-dfl-worker-2",
+      "status": "stopped"
+    }
+  ],
+  "deleted": [
+    {
+      "cvm_id": "cvm_5wVNgMwd",
+      "name": "master-thesis-dfl-worker-0",
+      "confirmed_absent": true
+    },
+    {
+      "cvm_id": "cvm_3jxG9QwR",
+      "name": "master-thesis-dfl-worker-3",
+      "confirmed_absent": true
+    },
+    {
+      "cvm_id": "cvm_vKG9AWj8",
+      "name": "master-thesis-dfl-worker-2",
+      "confirmed_absent": true
+    },
+    {
+      "cvm_id": "cvm_dw1gapeM",
+      "name": "master-thesis-dfl-worker-5",
+      "confirmed_absent": true
+    },
+    {
+      "cvm_id": "cvm_MeDZn8wQ",
+      "name": "master-thesis-dfl-worker-1",
+      "confirmed_absent": true
+    },
+    {
+      "cvm_id": "cvm_2eaNr5Kn",
+      "name": "master-thesis-dfl-worker-4",
+      "confirmed_absent": true
+    }
+  ],
+  "errors": [],
+  "status": "PASS",
+  "completed_at": "2026-10-13T17:42:18.928273+00:00",
+  "retained": [
+    {
+      "cvm_id": "cvm_NKqYrlK4",
+      "name": "master-thesis-contract-runtime-phala",
+      "status": "stopped"
+    },
+    {
+      "cvm_id": "cvm_EeQN0vKk",
+      "name": "master-thesis-ollama",
+      "status": "stopped"
+    }
+  ]
+}

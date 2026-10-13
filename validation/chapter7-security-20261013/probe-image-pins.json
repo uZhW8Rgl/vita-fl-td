@@ -1,0 +1,5 @@
+{
+  "approved-a": "ghcr.io/uzhw8rgl/master-thesis-dfl-worker@sha256:447236ea201c78febffdd92b1744e6f72caaa6ac549065bc06beee19a56b7291",
+  "approved-b": "ghcr.io/uzhw8rgl/master-thesis-dfl-worker@sha256:eb5f6e6ce22bef1861c2e779f617b71c02831f66b25f4e0f1a46ac6eaae28532",
+  "unapproved": "ghcr.io/uzhw8rgl/master-thesis-dfl-worker@sha256:87389278856b1cdfa60f82e37d8d452dc69e53356f7b776f30a194fbb5ddeb05"
+}

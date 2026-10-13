@@ -1,0 +1,212 @@
+[10/13/26 13:36:09] DEBUG    [2026-10-13 13:36:09,478]                main.py:74
+                             kabylake.ise.tu-berlin.de/DEBUG/sma.main           
+                             : Loading configuration...                         
+                    DEBUG    [2026-10-13 13:36:09,503]                main.py:77
+                             kabylake.ise.tu-berlin.de/DEBUG/sma.main           
+                             : Creating Agent...                                
+                    DEBUG    [2026-10-13 13:36:09,504]                 sma.py:55
+                             kabylake.ise.tu-berlin.de/DEBUG/sma.agent          
+                             : Running SMA 0.2.1 with config:                   
+                             <sma.config.Config object at                       
+                             0x7f29903e9a30>                                    
+                    INFO     [2026-10-13 13:36:09,505]                 sma.py:93
+                             kabylake.ise.tu-berlin.de/INFO/sma.agent:          
+                             Loading module: subprocess                         
+                    DEBUG    [2026-10-13 13:36:09,505]                sma.py:102
+                             kabylake.ise.tu-berlin.de/DEBUG/sma.agen           
+                             t: Importing module class                          
+                             SubprocessrunnerSmaModule from                     
+                             modules.SubprocessRunner.main...                   
+                    INFO     [2026-10-13 13:36:09,508]                sma.py:110
+                             kabylake.ise.tu-berlin.de/INFO/sma.agent           
+                             : Loaded modules: ['subprocess']                   
+                    DEBUG    [2026-10-13 13:36:09,509]                main.py:81
+                             kabylake.ise.tu-berlin.de/DEBUG/sma.main           
+                             : Loading Modules...                               
+                    DEBUG    [2026-10-13 13:36:09,509]                main.py:82
+                             kabylake.ise.tu-berlin.de/DEBUG/sma.main           
+                             : {'subprocess': {'module':                        
+                             'SubprocessRunner', 'config':                      
+                             {'workdir': '.', 'treatment_command':              
+                             '/home/ramon/master/Master-Thesis/vita-f           
+                             l-td/.venv/bin/python -m                           
+                             vita_fl_td.evaluation_suite --config               
+                             /home/ramon/master/Master-Thesis/vita-fl           
+                             -td/validation/chapter7-security-2026101           
+                             3/workload-substitution-config.yaml                
+                             --publish-artifacts .',                            
+                             'treatment_parameters': {},                        
+                             'output_files': ['result.json',                    
+                             'junit.xml', 'run-artifacts.zip'],                 
+                             'result_status_file': 'result.json',               
+                             'termination_grace_seconds': 300}}}                
+                    DEBUG    [2026-10-13 13:36:09,511]                main.py:88
+                             kabylake.ise.tu-berlin.de/DEBUG/sma.main           
+                             : Connecting to services...                        
+                    DEBUG    [2026-10-13 13:36:09,512]                sma.py:160
+                             kabylake.ise.tu-berlin.de/DEBUG/sma.agen           
+                             t: Pinging service prometheus...                   
+                    DEBUG    [2026-10-13 13:36:09,513]     connectionpool.py:247
+                             kabylake.ise.tu-berlin.de/DEB                      
+                             UG/urllib3.connectionpool:                         
+                             Starting new HTTP connection                       
+                             (1): 127.0.0.1:9090                                
+                    DEBUG    [2026-10-13 13:36:09,514]              retry.py:557
+                             kabylake.ise.tu-berlin.de/DEBUG/urllib             
+                             3.util.retry: Incremented Retry for                
+                             (url='/'): Retry(total=4,                          
+                             connect=None, read=None,                           
+                             redirect=None, status=None)                        
+                    WARNING  [2026-10-13 13:36:09,516]     connectionpool.py:874
+                             kabylake.ise.tu-berlin.de/WAR                      
+                             NING/urllib3.connectionpool:                       
+                             Retrying (Retry(total=4,                           
+                             connect=None, read=None,                           
+                             redirect=None, status=None))                       
+                             after connection broken by                         
+                             'NewConnectionError("HTTPConn                      
+                             ection(host='127.0.0.1',                           
+                             port=9090): Failed to                              
+                             establish a new connection:                        
+                             [Errno 111] Connection                             
+                             refused")': /                                      
+                    DEBUG    [2026-10-13 13:36:09,517]     connectionpool.py:247
+                             kabylake.ise.tu-berlin.de/DEB                      
+                             UG/urllib3.connectionpool:                         
+                             Starting new HTTP connection                       
+                             (2): 127.0.0.1:9090                                
+                    DEBUG    [2026-10-13 13:36:09,518]              retry.py:557
+                             kabylake.ise.tu-berlin.de/DEBUG/urllib             
+                             3.util.retry: Incremented Retry for                
+                             (url='/'): Retry(total=3,                          
+                             connect=None, read=None,                           
+                             redirect=None, status=None)                        
+                    WARNING  [2026-10-13 13:36:09,720]     connectionpool.py:874
+                             kabylake.ise.tu-berlin.de/WAR                      
+                             NING/urllib3.connectionpool:                       
+                             Retrying (Retry(total=3,                           
+                             connect=None, read=None,                           
+                             redirect=None, status=None))                       
+                             after connection broken by                         
+                             'NewConnectionError("HTTPConn                      
+                             ection(host='127.0.0.1',                           
+                             port=9090): Failed to                              
+                             establish a new connection:                        
+                             [Errno 111] Connection                             
+                             refused")': /                                      
+                    DEBUG    [2026-10-13 13:36:09,727]     connectionpool.py:247
+                             kabylake.ise.tu-berlin.de/DEB                      
+                             UG/urllib3.connectionpool:                         
+                             Starting new HTTP connection                       
+                             (3): 127.0.0.1:9090                                
+                    DEBUG    [2026-10-13 13:36:09,732]              retry.py:557
+                             kabylake.ise.tu-berlin.de/DEBUG/urllib             
+                             3.util.retry: Incremented Retry for                
+                             (url='/'): Retry(total=2,                          
+                             connect=None, read=None,                           
+                             redirect=None, status=None)                        
+[10/13/26 13:36:10] WARNING  [2026-10-13 13:36:10,138]     connectionpool.py:874
+                             kabylake.ise.tu-berlin.de/WAR                      
+                             NING/urllib3.connectionpool:                       
+                             Retrying (Retry(total=2,                           
+                             connect=None, read=None,                           
+                             redirect=None, status=None))                       
+                             after connection broken by                         
+                             'NewConnectionError("HTTPConn                      
+                             ection(host='127.0.0.1',                           
+                             port=9090): Failed to                              
+                             establish a new connection:                        
+                             [Errno 111] Connection                             
+                             refused")': /                                      
+                    DEBUG    [2026-10-13 13:36:10,144]     connectionpool.py:247
+                             kabylake.ise.tu-berlin.de/DEB                      
+                             UG/urllib3.connectionpool:                         
+                             Starting new HTTP connection                       
+                             (4): 127.0.0.1:9090                                
+                    DEBUG    [2026-10-13 13:36:10,145]              retry.py:557
+                             kabylake.ise.tu-berlin.de/DEBUG/urllib             
+                             3.util.retry: Incremented Retry for                
+                             (url='/'): Retry(total=1,                          
+                             connect=None, read=None,                           
+                             redirect=None, status=None)                        
+                    WARNING  [2026-10-13 13:36:10,947]     connectionpool.py:874
+                             kabylake.ise.tu-berlin.de/WAR                      
+                             NING/urllib3.connectionpool:                       
+                             Retrying (Retry(total=1,                           
+                             connect=None, read=None,                           
+                             redirect=None, status=None))                       
+                             after connection broken by                         
+                             'NewConnectionError("HTTPConn                      
+                             ection(host='127.0.0.1',                           
+                             port=9090): Failed to                              
+                             establish a new connection:                        
+                             [Errno 111] Connection                             
+                             refused")': /                                      
+                    DEBUG    [2026-10-13 13:36:10,952]     connectionpool.py:247
+                             kabylake.ise.tu-berlin.de/DEB                      
+                             UG/urllib3.connectionpool:                         
+                             Starting new HTTP connection                       
+                             (5): 127.0.0.1:9090                                
+                    DEBUG    [2026-10-13 13:36:10,953]              retry.py:557
+                             kabylake.ise.tu-berlin.de/DEBUG/urllib             
+                             3.util.retry: Incremented Retry for                
+                             (url='/'): Retry(total=0,                          
+                             connect=None, read=None,                           
+                             redirect=None, status=None)                        
+[10/13/26 13:36:12] WARNING  [2026-10-13 13:36:12,555]     connectionpool.py:874
+                             kabylake.ise.tu-berlin.de/WAR                      
+                             NING/urllib3.connectionpool:                       
+                             Retrying (Retry(total=0,                           
+                             connect=None, read=None,                           
+                             redirect=None, status=None))                       
+                             after connection broken by                         
+                             'NewConnectionError("HTTPConn                      
+                             ection(host='127.0.0.1',                           
+                             port=9090): Failed to                              
+                             establish a new connection:                        
+                             [Errno 111] Connection                             
+                             refused")': /                                      
+                    DEBUG    [2026-10-13 13:36:12,560]     connectionpool.py:247
+                             kabylake.ise.tu-berlin.de/DEB                      
+                             UG/urllib3.connectionpool:                         
+                             Starting new HTTP connection                       
+                             (6): 127.0.0.1:9090                                
+                    ERROR    [2026-10-13 13:36:12,561]         prometheus.py:332
+                             kabylake.ise.tu-berlin.de/ERROR/s                  
+                             ma.prometheus: Connection error                    
+                             while pinging Prometheus at                        
+                             http://127.0.0.1:9090:                             
+                             HTTPConnectionPool(host='127.0.0.                  
+                             1', port=9090): Max retries                        
+                             exceeded with url: / (Caused by                    
+                             NewConnectionError("HTTPConnectio                  
+                             n(host='127.0.0.1', port=9090):                    
+                             Failed to establish a new                          
+                             connection: [Errno 111]                            
+                             Connection refused"))                              
+                    ERROR    [2026-10-13 13:36:12,562]                sma.py:164
+                             kabylake.ise.tu-berlin.de/ERROR/sma.agen           
+                             t: Service prometheus is not reachable.            
+Traceback (most recent call last):
+  File "/home/ramon/master/Master-Thesis/sustainability-measurement-agent/cli/main.py", line 202, in <module>
+    cli()
+  File "/home/ramon/master/Master-Thesis/sustainability-measurement-agent/.venv/lib/python3.12/site-packages/click/core.py", line 1631, in __call__
+    return self.main(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ramon/master/Master-Thesis/sustainability-measurement-agent/.venv/lib/python3.12/site-packages/click/core.py", line 1552, in main
+    rv = self.invoke(ctx)
+         ^^^^^^^^^^^^^^^^
+  File "/home/ramon/master/Master-Thesis/sustainability-measurement-agent/.venv/lib/python3.12/site-packages/click/core.py", line 2032, in invoke
+    return _process_result(sub_ctx.command.invoke(sub_ctx))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ramon/master/Master-Thesis/sustainability-measurement-agent/.venv/lib/python3.12/site-packages/click/core.py", line 1415, in invoke
+    return ctx.invoke(self.callback, **ctx.params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ramon/master/Master-Thesis/sustainability-measurement-agent/.venv/lib/python3.12/site-packages/click/core.py", line 910, in invoke
+    return callback(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ramon/master/Master-Thesis/sustainability-measurement-agent/cli/main.py", line 89, in run
+    sma.connect()
+  File "/home/ramon/master/Master-Thesis/sustainability-measurement-agent/sma/sma.py", line 165, in connect
+    raise ValueError(f"Service {k} is not reachable.")
+ValueError: Service prometheus is not reachable.

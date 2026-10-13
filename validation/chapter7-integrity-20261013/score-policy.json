@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "rpc_url": "https://85d2e03f6febe0ac1b62ce93e8a903aabbd8263d-8545.dstack-pha-prod9.phala.network",
+  "expected_system": {
+    "chain_id": 31337,
+    "gm_storage": "0x9fE46736679d2D9a65F0992F2272dE9f3c7fa6e0",
+    "aggregation_policy": "0x610178da211fef7d417bc0e6fed39f05609ad788",
+    "aggregator_selection": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+    "device_registry": "0x5fbdb2315678afecb367f032d93f642f64180aa3"
+  },
+  "anchor": {
+    "number": "0x6d",
+    "hash": "0x7599f8925968ab40005caf94d5c623a9feb79336934fba101faacb016215a602"
+  },
+  "expected_final_model_round": 7,
+  "source_run": "1169ca21b7844894bf00448021689089"
+}

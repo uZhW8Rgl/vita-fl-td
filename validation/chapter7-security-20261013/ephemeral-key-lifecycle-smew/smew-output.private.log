@@ -1,0 +1,6 @@
+vita-fl-ephemeral-key-lifecycle: 1 run(s), base /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-security-20261013/ephemeral-key-lifecycle-campaign/sma.yaml
+
+[1/1] seq=0 57c9a19ca1ea
+  ok        463.4s  /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-security-20261013/ephemeral-key-lifecycle-smew/reports/2026_10_13_13_26_25_9db6ba22
+
+succeeded=1

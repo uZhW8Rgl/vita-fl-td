@@ -1,0 +1,41 @@
+campaign: vita-fl-admission-replay
+base_config: /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-security-20261013/admission-replay-campaign/sma.yaml
+repetitions: 1
+seed: 20261012
+context:
+  probe_provenance:
+    source_revision: 0a9fc9852180276cd58f77f43561fe146a5eaa5d
+    workflow_run: 38386301326
+    jobs:
+      approved-a: 115258829533
+      approved-b: 115258829163
+      unapproved: 115258829562
+    base_image: ghcr.io/uzhw8rgl/master-thesis-dfl-worker@sha256:af7edbbbdd890fce60ac7a2abbf8e205671665903945d4483ccc94ed78f31c5f
+    publication: GitHub Actions to existing public GHCR package; no ttl.sh publication
+  execution_stack: SMEW -> SMA -> vita-fl-td -> dedicated Phala workload
+  driver_diff_sha256: 4f0cb863f5abb02a46da1d98d70fb7eb22403a56f354ac1ce52de275602d5926
+  evaluation_kind: cloud
+  condition:
+    scenario: admission-replay
+    target:
+      rpc_url: https://85d2e03f6febe0ac1b62ce93e8a903aabbd8263d-8545.dstack-pha-prod9.phala.network
+      gm_storage: '0x9fe46736679d2d9a65f0992f2272de9f3c7fa6e0'
+      expected_registry: '0x5fbdb2315678afecb367f032d93f642f64180aa3'
+      expected_chain_id: 31337
+      expected_worker_count: 6
+    context:
+      probe_provenance:
+        source_revision: 0a9fc9852180276cd58f77f43561fe146a5eaa5d
+        workflow_run: 38386301326
+        jobs:
+          approved-a: 115258829533
+          approved-b: 115258829163
+          unapproved: 115258829562
+        base_image: ghcr.io/uzhw8rgl/master-thesis-dfl-worker@sha256:af7edbbbdd890fce60ac7a2abbf8e205671665903945d4483ccc94ed78f31c5f
+        publication: GitHub Actions to existing public GHCR package; no ttl.sh publication
+      execution_stack: SMEW -> SMA -> vita-fl-td -> dedicated Phala workload
+      driver_diff_sha256: 4f0cb863f5abb02a46da1d98d70fb7eb22403a56f354ac1ce52de275602d5926
+    timeout_seconds: 600
+axes: {}
+exclusive:
+- vita-fl-test-deployment

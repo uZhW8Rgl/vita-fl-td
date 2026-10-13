@@ -1,0 +1,6 @@
+vita-fl-inference-mutations: 1 run(s), base /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-integrity-20261013/inference-mutations-campaign/sma.yaml
+
+[1/1] seq=0 f202f4a5ffc4
+  ok         27.5s  /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-integrity-20261013/inference-mutations-smew/reports/2026_10_13_15_47_18_b2a99271
+
+succeeded=1

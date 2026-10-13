@@ -1,0 +1,18 @@
+{
+  "SMEW": {
+    "revision": "ccf44ceb797fbc49c21b1ead15254f8ecf19c758",
+    "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "sustainability-measurement-agent": {
+    "revision": "2fbc202e9a1caca3f8c6221b1f48fd9fd6fae716",
+    "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "vita-fl": {
+    "revision": "0a9fc9852180276cd58f77f43561fe146a5eaa5d",
+    "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "vita-fl-td": {
+    "revision": "ea900e3ab3aa07c668ec5fc958f4647beb45840c",
+    "tracked_diff_sha256": "8e719f9509a706fb6501ab7a7f46dd2beae740360686346e4036f20d4270f321"
+  }
+}

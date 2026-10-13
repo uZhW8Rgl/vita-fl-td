@@ -1,0 +1,7 @@
+{
+  "scenario": "admission-replay",
+  "context": {
+    "boundary": "deployed-registry-read-only-eth_call",
+    "positive_run_id": "1dd7476a496c433189f96ff7d221db29"
+  }
+}
