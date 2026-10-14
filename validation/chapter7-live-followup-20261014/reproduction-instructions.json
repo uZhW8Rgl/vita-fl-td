@@ -1,0 +1,24 @@
+{
+  "stack": "SMEW -> SMA -> vita-fl-td",
+  "entry_point": "run_campaign.py NAME NEW-ATTEMPT-ID",
+  "prerequisites": [
+    "Recreate recorded Python/Node/Foundry runtime dependencies; prepare_environment.py in the archive follow-up creates the isolated Python interpreter.",
+    "Supply private Phala/bootstrap/UI/owner credentials locally; they are excluded from public packages.",
+    "Rebase absolute workspace and interpreter paths in campaign/SMA/TD configurations when moving the checkout.",
+    "Preserve archived attempts and use a new safe attempt identifier."
+  ],
+  "ordered_live_campaigns": [
+    "Restore/start the two identity-pinned central apps and enable the bounded agent evaluation route.",
+    "normal: original production images, fresh roster and ledger per condition",
+    "live-manipulation: derive both original model/session references from successful normal reports",
+    "transport: current production model; whole-CVM stop/start intentionally ends its inference identity",
+    "live-contract: dedicated roles, final approved/unapproved image pins, fresh source-bound compiled contract artifacts; roles cleaned by driver",
+    "native-normal: prepare_native.py, fresh measured worker/agent image configuration and enrollment",
+    "native-transport and native-fault: prepare_native_cases.py derives current genuine session/model/receipt references",
+    "repeat: prepare_repeat.py, SMA restore_production.py restores production images, removes native workers, initializes fresh ledger",
+    "collect_findings.py; cleanup.py verifies archived originals before removing final workers and stopping central apps; collect_findings.py again"
+  ],
+  "references": "Completed machine-readable configurations, source snapshots, compiler metadata, public immutable image pins and original evidence are authoritative. Do not reuse archived volatile credentials/session IDs for a new live run.",
+  "image_source_branch": "chapter7-live-evaluation-20261014",
+  "live_result_contract": "PASS only if TD assertions and SMA/SMEW results all pass; original ERROR/FAIL outcomes remain retained."
+}

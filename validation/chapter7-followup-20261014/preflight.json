@@ -1,0 +1,18 @@
+{
+  "checked_at": "2026-10-14T06:42:41.476982+00:00",
+  "kind": "read-only provider preflight",
+  "mutations": false,
+  "cvms": [
+    {
+      "name": "master-thesis-contract-runtime-phala",
+      "identifier": "cvm_NKqYrlK4",
+      "status": "stopped"
+    },
+    {
+      "name": "master-thesis-ollama",
+      "identifier": "cvm_EeQN0vKk",
+      "status": "stopped"
+    }
+  ],
+  "status": "READ_COMPLETE"
+}

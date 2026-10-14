@@ -1,0 +1,20 @@
+{
+  "kind": "local driver/orchestration regression; not a fresh Phala execution",
+  "status": "PASS",
+  "passed": 690,
+  "subtests_passed": 7,
+  "skipped": 0,
+  "elapsed_seconds": 13.475,
+  "junit_file": "driver-regression-final.xml",
+  "prepared_environment": "/tmp/vita-fl-chapter7-followup-env",
+  "preparatory_attempts": [
+    {
+      "file": "driver-regression-sandbox.xml",
+      "cause": "Sandbox denied local socket creation"
+    },
+    {
+      "file": "driver-regression.xml",
+      "cause": "SMA runtime dependencies unavailable to child interpreter"
+    }
+  ]
+}

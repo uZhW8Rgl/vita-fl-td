@@ -1,0 +1,6 @@
+vita-fl-normal: 1 run(s), base /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-live-followup-20261014/native-normal-campaign/sma.yaml
+
+[1/1] seq=0 041fae50356e
+  ok       1261.4s  /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-live-followup-20261014/native-normal-smew-routed-control/reports/2026_10_14_12_12_46_8049e253
+
+succeeded=1

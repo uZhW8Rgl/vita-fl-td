@@ -1,0 +1,101 @@
+schema_version: 1
+scenario: transport-replay
+probe_command:
+- /tmp/vita-fl-chapter7-followup-env/bin/python
+- -m
+- vita_fl_td.remote_probe
+timeout_seconds: 3600
+case_timeout_seconds: 700
+cases:
+  valid_request:
+    agent_url: https://85d2e03f6febe0ac1b62ce93e8a903aabbd8263d-8088.dstack-pha-prod9.phala.network
+    agent_session_id: e89c8fc67e82
+    timeout_seconds: 600
+    work_directory: /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-live-followup-20261014/transport-private
+    receiver_identity: &id001
+      cvm_id: 9564412d-f3e5-4128-9c72-30f6902ad113
+      app_id: 6fee0381768141997e9a7602525eb96e184638d0
+  same_proof_twice:
+    agent_url: https://85d2e03f6febe0ac1b62ce93e8a903aabbd8263d-8088.dstack-pha-prod9.phala.network
+    agent_session_id: e89c8fc67e82
+    timeout_seconds: 600
+    work_directory: /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-live-followup-20261014/transport-private
+    receiver_identity: *id001
+  concurrent_same_proof:
+    agent_url: https://85d2e03f6febe0ac1b62ce93e8a903aabbd8263d-8088.dstack-pha-prod9.phala.network
+    agent_session_id: e89c8fc67e82
+    timeout_seconds: 600
+    work_directory: /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-live-followup-20261014/transport-private
+    receiver_identity: *id001
+  changed_body:
+    agent_url: https://85d2e03f6febe0ac1b62ce93e8a903aabbd8263d-8088.dstack-pha-prod9.phala.network
+    agent_session_id: e89c8fc67e82
+    timeout_seconds: 600
+    work_directory: /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-live-followup-20261014/transport-private
+    receiver_identity: *id001
+  changed_method:
+    agent_url: https://85d2e03f6febe0ac1b62ce93e8a903aabbd8263d-8088.dstack-pha-prod9.phala.network
+    agent_session_id: e89c8fc67e82
+    timeout_seconds: 600
+    work_directory: /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-live-followup-20261014/transport-private
+    receiver_identity: *id001
+  changed_url:
+    agent_url: https://85d2e03f6febe0ac1b62ce93e8a903aabbd8263d-8088.dstack-pha-prod9.phala.network
+    agent_session_id: e89c8fc67e82
+    timeout_seconds: 600
+    work_directory: /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-live-followup-20261014/transport-private
+    receiver_identity: *id001
+  changed_token:
+    agent_url: https://85d2e03f6febe0ac1b62ce93e8a903aabbd8263d-8088.dstack-pha-prod9.phala.network
+    agent_session_id: e89c8fc67e82
+    timeout_seconds: 600
+    work_directory: /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-live-followup-20261014/transport-private
+    receiver_identity: *id001
+  changed_session:
+    agent_url: https://85d2e03f6febe0ac1b62ce93e8a903aabbd8263d-8088.dstack-pha-prod9.phala.network
+    agent_session_id: e89c8fc67e82
+    timeout_seconds: 600
+    work_directory: /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-live-followup-20261014/transport-private
+    receiver_identity: *id001
+  expired_proof:
+    agent_url: https://85d2e03f6febe0ac1b62ce93e8a903aabbd8263d-8088.dstack-pha-prod9.phala.network
+    agent_session_id: e89c8fc67e82
+    timeout_seconds: 600
+    work_directory: /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-live-followup-20261014/transport-private
+    receiver_identity: *id001
+  expired_token:
+    agent_url: https://85d2e03f6febe0ac1b62ce93e8a903aabbd8263d-8088.dstack-pha-prod9.phala.network
+    agent_session_id: e89c8fc67e82
+    timeout_seconds: 600
+    work_directory: /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-live-followup-20261014/transport-private
+    receiver_identity: *id001
+  expired_session:
+    agent_url: https://85d2e03f6febe0ac1b62ce93e8a903aabbd8263d-8088.dstack-pha-prod9.phala.network
+    agent_session_id: e89c8fc67e82
+    timeout_seconds: 600
+    work_directory: /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-live-followup-20261014/transport-private
+    receiver_identity: *id001
+  restart_old_session:
+    agent_url: https://85d2e03f6febe0ac1b62ce93e8a903aabbd8263d-8088.dstack-pha-prod9.phala.network
+    agent_session_id: e89c8fc67e82
+    timeout_seconds: 600
+    work_directory: /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-live-followup-20261014/transport-private
+    receiver_identity: *id001
+    prepare_command:
+    - /tmp/vita-fl-chapter7-followup-env/bin/python
+    - /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-live-followup-20261014/transport_restart.py
+    - prepare
+    restore_command:
+    - /tmp/vita-fl-chapter7-followup-env/bin/python
+    - /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-live-followup-20261014/transport_restart.py
+    - restore
+cleanup_command:
+- /tmp/vita-fl-chapter7-followup-env/bin/python
+- /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-live-followup-20261014/transport_restart.py
+- cleanup
+context:
+  environment: real Phala HTTP/TLS
+  whole_workload_restart: true
+  baseline_session: e89c8fc67e82
+  receiver_identity: *id001
+  note: An unavailable receiver is ERROR, never AUTH_REJECTED

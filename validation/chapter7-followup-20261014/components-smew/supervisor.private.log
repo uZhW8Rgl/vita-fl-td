@@ -1,0 +1,11 @@
+vita-fl-component-security: 1 run(s), base /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-followup-20261014/components-campaign/sma.yaml
+
+[1/1] seq=0 0ad8863a4a9e
+  FAIL       20.5s  /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-followup-20261014/components-smew/reports/2026_10_14_08_45_45_a149a480
+    |                              file for this run: run-artifacts.zip               
+    |                     ERROR    [2026-10-14 08:46:05,248]               main.py:139
+    |                              kabylake.ise.tu-berlin.de/ERROR/sma.mai            
+    |                              n: SMA run finished with status error;             
+    |                              report and subprocess logs were saved.
+
+failed=1

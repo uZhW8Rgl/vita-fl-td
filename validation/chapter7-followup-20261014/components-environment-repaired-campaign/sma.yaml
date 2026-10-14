@@ -1,0 +1,31 @@
+sma:
+  version: 0.2.0
+  services:
+    prometheus:
+      address: http://127.0.0.1:39865
+  modules:
+    subprocess:
+      module: SubprocessRunner
+      config:
+        workdir: .
+        treatment_command: /tmp/vita-fl-chapter7-followup-env/bin/python -m vita_fl_td.component_suite
+          --config /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-followup-20261014/components-environment-repaired-config.yaml
+          --publish-artifacts .
+        treatment_parameters: {}
+        output_files:
+        - result.json
+        - junit.xml
+        - run-artifacts.zip
+        result_status_file: result.json
+        termination_grace_seconds: 300
+  observation:
+    mode: module
+    module_trigger: subprocess
+    max_duration: 2100s
+    window:
+      left: 10s
+      right: 10s
+  report:
+    location: reports/${startTime}_${runHash}
+    format: csv
+  measurements: []

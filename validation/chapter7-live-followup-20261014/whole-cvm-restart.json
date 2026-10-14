@@ -1,0 +1,21 @@
+{
+  "case": "restart_old_session",
+  "challenge": "f3fe70a431ccf882cffd3c67c3923da6e84408c1aa8d4df338355681477f3ec8",
+  "cvm_id": "9564412d-f3e5-4128-9c72-30f6902ad113",
+  "app_id": "6fee0381768141997e9a7602525eb96e184638d0",
+  "provider_stop_start_confirmed": true,
+  "positive_before": {
+    "schema_version": 1,
+    "execution_mode": "deployed-probe",
+    "case": "valid_request",
+    "challenge": "f3fe70a431ccf882cffd3c67c3923da6e84408c1aa8d4df338355681477f3ec8",
+    "code": "ACCEPTED",
+    "facts": {
+      "tls_peer_verified": true,
+      "side_effect_count": 1,
+      "accepted": true,
+      "reason_matches": false
+    }
+  },
+  "boundary": "whole workload, fresh random keys"
+}

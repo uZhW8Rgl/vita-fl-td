@@ -50,6 +50,11 @@ class EvidenceConfig:
                 raise ValueError("independently selected complete round sequence required")
         if self.scenario == "inference-mutations" and self.target.get("owner") is not True:
             raise ValueError("owner capability required for exact-I/O mutation campaign")
+        if "cross_session_substitution" in self.target and (
+            self.scenario != "inference-mutations"
+            or type(self.target["cross_session_substitution"]) is not bool
+        ):
+            raise ValueError("cross-session substitution requires an explicit inference boolean")
 
 
 def load(path):
@@ -386,6 +391,48 @@ def inference(result, config):
     raw = contents[air_record["transaction_id"]]
     bundle = cbor2.loads(raw)
     now = positive["air"]["verification_time"]  # Verified pinned-log receipt, not AIR iat.
+    if target.get("cross_session_substitution", False):
+        # Each statement has already passed its pinned hash, signature, and
+        # inclusion checks. Require two distinct original session payloads;
+        # duplicated fixture bytes cannot establish cross-session coverage.
+        from .transparency_air_audit import audit_session
+
+        foreign = {
+            sha(contents[c["transaction_id"]]): contents[c["transaction_id"]]
+            for c in records
+            if c["evidence_type"] == "attestation-session"
+            and contents[c["transaction_id"]] != bundle[11]
+        }
+        result.check("distinct_genuine_foreign_session_controls", len(foreign), 2)
+        seen_session_ids = set()
+        for number, (fingerprint, session_raw) in enumerate(sorted(foreign.items()), 1):
+            control = audit_session(
+                session_raw, receiver, vita_repo=target["vita_repo"], verification_time=now
+            )
+            result.check(
+                "foreign_session_control:" + str(number),
+                control["session_id"] != bundle[12].hex()
+                and control["session_id"] not in seen_session_ids,
+            )
+            seen_session_ids.add(control["session_id"])
+            changed = copy.deepcopy(bundle)
+            changed[11] = session_raw
+            encoded = cbor2.dumps(changed, canonical=True)
+            expect_rejection(
+                result,
+                "genuine_foreign_session:" + str(number),
+                lambda: audit_evidence(
+                    encoded, receiver, vita_repo=target["vita_repo"], verification_time=now
+                ),
+                "session-binding:SESSION_HASH_MISMATCH",
+                boundary="individually-verified-original-session-substitution; outer-AIR-SCITT-pins-bypassed",
+                evidence_sha256=sha(encoded),
+            )
+            result.observe("foreign-session-provenance", {
+                "session_statement_payload_sha256": fingerprint,
+                "original_air_session_sha256": sha(bundle[11]),
+                "modified_bundle_sha256": sha(encoded),
+            })
     boundary = "inner-AIR-validator-on-genuine-payload-copy; outer-SCITT-hash-and-inclusion-bypassed"
     cases = []
 
@@ -575,6 +622,10 @@ def inference(result, config):
         "AIR and owner-ciphertext mutations bypass outer SCITT indexing deliberately to exercise inner protections; outer pin checks are separate.",
         "Public inspection cannot decrypt owner-only authorization and exact I/O; authorized owner key used only in auditor memory.",
     ]
+    if target.get("cross_session_substitution", False):
+        result.data["limitations"].append(
+            "Cross-substitution uses two valid original sessions from the same archived workflow; it is neither a different-model substitution nor a live transport attack."
+        )
 
 
 def execute(config, output):

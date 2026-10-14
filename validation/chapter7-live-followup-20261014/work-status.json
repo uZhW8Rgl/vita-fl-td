@@ -1,0 +1,128 @@
+{
+  "active_request": "Finish live evaluation through SMEW -> SMA -> vita-fl-td; no TXT citations in thesis",
+  "status": "complete",
+  "completed_campaigns": {
+    "live-contract-smew-current-contract-build": [
+      {
+        "path": "live-contract-smew-current-contract-build/results/df6d97cab47ae77c241895d41c4346b3/result.json",
+        "run_id": "76e624d878ff4c248e0fda4cedea7293",
+        "status": "PASS",
+        "assertions": 208,
+        "failed_assertions": [],
+        "boundary": "production contracts, genuine DCAP enrollment, real signed mined operations; synthetic public commitments",
+        "sha256": "a5ce5ea3885ce88dba600af540711ab7428bd7c95df552807919d71a93955f3a"
+      }
+    ],
+    "live-manipulation-smew": [
+      {
+        "path": "live-manipulation-smew/results/1fa73bb7794f4bebacba629e84a718ae/result.json",
+        "run_id": "5949301d6d854f688fc50c2a9c3e3da1",
+        "status": "PASS",
+        "assertions": 44,
+        "failed_assertions": [],
+        "boundary": "deployed-agent-verifier",
+        "sha256": "8a54f83659ac27df97bc25bdf5ff5aceeee2bb39267002b9742a927db2be8183"
+      },
+      {
+        "path": "live-manipulation-smew/results/c0b03df443e54e2cb07a2d1a17d42c45/result.json",
+        "run_id": "ad8930224ae241c88d3de74dfa6701dc",
+        "status": "PASS",
+        "assertions": 44,
+        "failed_assertions": [],
+        "boundary": "deployed-agent-verifier",
+        "sha256": "a314719cdf19d58204ac20a8c1681c243bc2ea2a8eaccecc959ef1153c765122"
+      }
+    ],
+    "native-fault-smew": [
+      {
+        "path": "native-fault-smew/results/3af7b00a6395c8c9ffc76cbddd315dfe/result.json",
+        "run_id": "ed77fdcc88e746bba7d3dd206a80c145",
+        "status": "PASS",
+        "assertions": 74,
+        "failed_assertions": [],
+        "boundary": "live agent/native receiver, dedicated measured fault images, real dependency connections and IPFS responses",
+        "sha256": "540bcf265994bc33c95899800909584dc560ecdf5b81d5e431ae319e3968d94e"
+      }
+    ],
+    "native-normal-smew-routed-control": [
+      {
+        "path": "native-normal-smew-routed-control/results/2dab38282f1949428bbdfb880e420660/result.json",
+        "run_id": "44075ea09cd14253949eecdfc4f80d79",
+        "status": "PASS",
+        "assertions": 122,
+        "failed_assertions": [],
+        "boundary": "deployed-system",
+        "sha256": "c5af4c3117e9ce0d043ef2b0475b254b4bd87401dfc7c4420640b238c0919657"
+      }
+    ],
+    "native-transport-smew": [
+      {
+        "path": "native-transport-smew/results/0f6051105186f9d708d245ad513ec0d9/result.json",
+        "run_id": "44d07bd143234162aa14943054dffcae",
+        "status": "PASS",
+        "assertions": 57,
+        "failed_assertions": [],
+        "boundary": "externally-observed-deployment-probes",
+        "sha256": "2f8266b3d37fe3b653b80aa9c109b1a0155e58e08fc08f3524fea7a92ac79bd2"
+      }
+    ],
+    "normal-smew": [
+      {
+        "path": "normal-smew/results/8d5dd913982e4f37b0bedcf3deccc752/result.json",
+        "run_id": "1734296b524d4ab5960595722b23082b",
+        "status": "PASS",
+        "assertions": 122,
+        "failed_assertions": [],
+        "boundary": "deployed-system",
+        "sha256": "7a04158a1e0679c29607e8c3ca846a7866029dd59558b99ec515cef8a54de3bd"
+      },
+      {
+        "path": "normal-smew/results/8ab2abb2dd774d42b57c48701c4089ae/result.json",
+        "run_id": "a5dd65fb14d34f4083cecd8fedae65bc",
+        "status": "PASS",
+        "assertions": 122,
+        "failed_assertions": [],
+        "boundary": "deployed-system",
+        "sha256": "affe8d915c4f45f1fe53d09210610e11ca6cfc90112565609b1cf71014cbd7f5"
+      }
+    ],
+    "repeat-smew": [
+      {
+        "path": "repeat-smew/results/21631f89dad24d4c8fe8e8851a2efc4e/result.json",
+        "run_id": "eb96172f5ed940cda13e51f702617fbc",
+        "status": "PASS",
+        "assertions": 122,
+        "failed_assertions": [],
+        "boundary": "deployed-system",
+        "sha256": "eae0bd598e2441d2667641188da6bbd1db62a9e5a02943ec3cdd42e46e939610"
+      }
+    ],
+    "transport-smew": [
+      {
+        "path": "transport-smew/results/15606f2b9b4b5a505d0a829f14a71381/result.json",
+        "run_id": "863494255d53463ba23ea6fb3673010f",
+        "status": "ERROR",
+        "assertions": 52,
+        "failed_assertions": [],
+        "boundary": "externally-observed-deployment-probes",
+        "sha256": "bcd5222b91076bbb4f6c2e8c15ac534b9bde82f7557cead036a10b7703306233"
+      }
+    ]
+  },
+  "regression": {
+    "passed": 696,
+    "subtests_passed": 7,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "record": "driver-regression-final.xml"
+  },
+  "cloud_cleanup": "cleanup.json",
+  "scope": {
+    "whole_cvm_restart": "ERROR503 retained; availability failure, not authentication rejection",
+    "native_receiver_restart": "same-workload receiver replacement with test supervisor; not production restart support",
+    "contract_matrix": "genuine admission and signed production-contract transitions using synthetic commitments",
+    "cross_model_cross_workflow_substitution": "not part of this campaign",
+    "forensic_storage": "outside evaluated production scope"
+  }
+}

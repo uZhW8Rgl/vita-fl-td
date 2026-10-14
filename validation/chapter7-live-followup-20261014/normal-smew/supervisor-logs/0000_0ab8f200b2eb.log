@@ -1,0 +1,430 @@
+[10/14/26 09:15:12] DEBUG    [2026-10-14 09:15:12,050]                main.py:74
+                             kabylake.ise.tu-berlin.de/DEBUG/sma.main           
+                             : Loading configuration...                         
+                    DEBUG    [2026-10-14 09:15:12,068]                main.py:77
+                             kabylake.ise.tu-berlin.de/DEBUG/sma.main           
+                             : Creating Agent...                                
+                    DEBUG    [2026-10-14 09:15:12,069]                 sma.py:55
+                             kabylake.ise.tu-berlin.de/DEBUG/sma.agent          
+                             : Running SMA 0.2.1 with config:                   
+                             <sma.config.Config object at                       
+                             0x7f23f3c658e0>                                    
+                    INFO     [2026-10-14 09:15:12,070]                 sma.py:93
+                             kabylake.ise.tu-berlin.de/INFO/sma.agent:          
+                             Loading module: subprocess                         
+                    DEBUG    [2026-10-14 09:15:12,071]                sma.py:102
+                             kabylake.ise.tu-berlin.de/DEBUG/sma.agen           
+                             t: Importing module class                          
+                             SubprocessrunnerSmaModule from                     
+                             modules.SubprocessRunner.main...                   
+                    INFO     [2026-10-14 09:15:12,073]                sma.py:110
+                             kabylake.ise.tu-berlin.de/INFO/sma.agent           
+                             : Loaded modules: ['subprocess']                   
+                    DEBUG    [2026-10-14 09:15:12,074]                main.py:81
+                             kabylake.ise.tu-berlin.de/DEBUG/sma.main           
+                             : Loading Modules...                               
+                    DEBUG    [2026-10-14 09:15:12,075]                main.py:82
+                             kabylake.ise.tu-berlin.de/DEBUG/sma.main           
+                             : {'subprocess': {'module':                        
+                             'SubprocessRunner', 'config':                      
+                             {'workdir': '.', 'treatment_command':              
+                             '/tmp/vita-fl-chapter7-followup-env/bin/           
+                             python -m vita_fl_td run --config                  
+                             /home/ramon/master/Master-Thesis/vita-fl           
+                             -td/validation/chapter7-live-followup-20           
+                             261014/normal-config.yaml                          
+                             --publish-artifacts .',                            
+                             'treatment_parameters': {'scenario':               
+                             'normal', 'worker_count': 6,                       
+                             'client_limit': 5, 'rounds': 5, 'epoch':           
+                             1, 'model_submission_deadline_ms':                 
+                             45000, 'allowed_clients': 2},                      
+                             'output_files': ['result.json',                    
+                             'junit.xml', 'run-artifacts.zip'],                 
+                             'result_status_file': 'result.json',               
+                             'termination_grace_seconds': 90}}}                 
+                    DEBUG    [2026-10-14 09:15:12,076]                main.py:88
+                             kabylake.ise.tu-berlin.de/DEBUG/sma.main           
+                             : Connecting to services...                        
+                    DEBUG    [2026-10-14 09:15:12,077]                sma.py:160
+                             kabylake.ise.tu-berlin.de/DEBUG/sma.agen           
+                             t: Pinging service prometheus...                   
+                    DEBUG    [2026-10-14 09:15:12,079]    connectionpool.py:1081
+                             kabylake.ise.tu-berlin.de/DE                       
+                             BUG/urllib3.connectionpool:                        
+                             Starting new HTTPS                                 
+                             connection (1):                                    
+                             85d2e03f6febe0ac1b62ce93e8a9                       
+                             03aabbd8263d-8088.dstack-pha                       
+                             -prod9.phala.network:443                           
+                    DEBUG    [2026-10-14 09:15:12,950]     connectionpool.py:550
+                             kabylake.ise.tu-berlin.de/DEB                      
+                             UG/urllib3.connectionpool:                         
+                             https://85d2e03f6febe0ac1b62c                      
+                             e93e8a903aabbd8263d-8088.dsta                      
+                             ck-pha-prod9.phala.network:44                      
+                             3 "GET                                             
+                             /grafana/api/datasources/prox                      
+                             y/uid/Prometheus HTTP/1.1"                         
+                             302 29                                             
+[10/14/26 09:15:13] DEBUG    [2026-10-14 09:15:13,113]     connectionpool.py:550
+                             kabylake.ise.tu-berlin.de/DEB                      
+                             UG/urllib3.connectionpool:                         
+                             https://85d2e03f6febe0ac1b62c                      
+                             e93e8a903aabbd8263d-8088.dsta                      
+                             ck-pha-prod9.phala.network:44                      
+                             3 "GET /graph HTTP/1.1" 200                        
+                             72471                                              
+                    INFO     [2026-10-14 09:15:13,421]                sma.py:162
+                             kabylake.ise.tu-berlin.de/INFO/sma.agent           
+                             : Service prometheus is reachable.                 
+                    INFO     [2026-10-14 09:15:13,423]                main.py:92
+                             kabylake.ise.tu-berlin.de/INFO/sma.main:           
+                             Probing measurements...                            
+                    DEBUG    [2026-10-14 09:15:13,424]                sma.py:178
+                             kabylake.ise.tu-berlin.de/DEBUG/sma.agen           
+                             t: Probing measurement                             
+                             successful_training_rounds:                        
+                             MetricResponse(name=successful_training_           
+                             rounds, step=5)                                    
+                    DEBUG    [2026-10-14 09:15:13,667]     connectionpool.py:550
+                             kabylake.ise.tu-berlin.de/DEB                      
+                             UG/urllib3.connectionpool:                         
+                             https://85d2e03f6febe0ac1b62c                      
+                             e93e8a903aabbd8263d-8088.dsta                      
+                             ck-pha-prod9.phala.network:44                      
+                             3 "GET                                             
+                             /grafana/api/datasources/prox                      
+                             y/uid/Prometheus/api/v1/query                      
+                             ?query=dfl_successful_trainin                      
+                             g_rounds%7Bjob%3D%22control-a                      
+                             pi%22%7D HTTP/1.1" 200 171                         
+                    DEBUG    [2026-10-14 09:15:13,676]         prometheus.py:515
+                             kabylake.ise.tu-berlin.de/DEBUG/s                  
+                             ma.prometheus: Prometheus metric                   
+                             successful_training_rounds                         
+                             returned [{'metric': {'__name__':                  
+                             'dfl_successful_training_rounds',                  
+                             'instance': 'control-api:8091',                    
+                             'job': 'control-api'}, 'value':                    
+                             [1791962113.513, '0']}]                            
+                    DEBUG    [2026-10-14 09:15:13,682]                sma.py:178
+                             kabylake.ise.tu-berlin.de/DEBUG/sma.agen           
+                             t: Probing measurement                             
+                             aborted_round_attempts:                            
+                             MetricResponse(name=aborted_round_attemp           
+                             ts, step=5)                                        
+                    DEBUG    [2026-10-14 09:15:13,852]     connectionpool.py:550
+                             kabylake.ise.tu-berlin.de/DEB                      
+                             UG/urllib3.connectionpool:                         
+                             https://85d2e03f6febe0ac1b62c                      
+                             e93e8a903aabbd8263d-8088.dsta                      
+                             ck-pha-prod9.phala.network:44                      
+                             3 "GET                                             
+                             /grafana/api/datasources/prox                      
+                             y/uid/Prometheus/api/v1/query                      
+                             ?query=dfl_aborted_round_atte                      
+                             mpts%7Bjob%3D%22control-api%2                      
+                             2%7D HTTP/1.1" 200 171                             
+                    DEBUG    [2026-10-14 09:15:13,858]         prometheus.py:515
+                             kabylake.ise.tu-berlin.de/DEBUG/s                  
+                             ma.prometheus: Prometheus metric                   
+                             aborted_round_attempts returned                    
+                             [{'metric': {'__name__':                           
+                             'dfl_aborted_round_attempts',                      
+                             'instance': 'control-api:8091',                    
+                             'job': 'control-api'}, 'value':                    
+                             [1791962113.77, '0']}]                             
+                    DEBUG    [2026-10-14 09:15:13,864]                sma.py:178
+                             kabylake.ise.tu-berlin.de/DEBUG/sma.agen           
+                             t: Probing measurement transaction_gas:            
+                             MetricResponse(name=transaction_gas,               
+                             step=5)                                            
+[10/14/26 09:15:14] DEBUG    [2026-10-14 09:15:14,036]     connectionpool.py:550
+                             kabylake.ise.tu-berlin.de/DEB                      
+                             UG/urllib3.connectionpool:                         
+                             https://85d2e03f6febe0ac1b62c                      
+                             e93e8a903aabbd8263d-8088.dsta                      
+                             ck-pha-prod9.phala.network:44                      
+                             3 "GET                                             
+                             /grafana/api/datasources/prox                      
+                             y/uid/Prometheus/api/v1/query                      
+                             ?query=dfl_transaction_gas_us                      
+                             ed_total%7Bjob%3D%22control-a                      
+                             pi%22%7D HTTP/1.1" 200 219                         
+                    DEBUG    [2026-10-14 09:15:14,038]         prometheus.py:515
+                             kabylake.ise.tu-berlin.de/DEBUG/s                  
+                             ma.prometheus: Prometheus metric                   
+                             transaction_gas returned                           
+                             [{'metric': {'__name__':                           
+                             'dfl_transaction_gas_used_total',                  
+                             'instance': 'control-api:8091',                    
+                             'job': 'control-api', 'scope':                     
+                             'worker'}, 'value':                                
+                             [1791962113.952, '497454654']},                    
+                             {'metric': {'__name__':                            
+                             'dfl_transaction_gas_used_total',                  
+                             'instance': 'control-api:8091',                    
+                             'job': 'control-api', 'scope':                     
+                             'smart_contracts_init'}, 'value':                  
+                             [1791962113.952, '57643739']}]                     
+                    INFO     [2026-10-14 09:15:14,040]                main.py:97
+                             kabylake.ise.tu-berlin.de/INFO/sma.main:           
+                             ✅ successful_training_rounds is                   
+                             available.                                         
+                    INFO     [2026-10-14 09:15:14,042]                main.py:97
+                             kabylake.ise.tu-berlin.de/INFO/sma.main:           
+                             ✅ aborted_round_attempts is available.            
+                    INFO     [2026-10-14 09:15:14,044]                main.py:97
+                             kabylake.ise.tu-berlin.de/INFO/sma.main:           
+                             ✅ transaction_gas is available.                   
+                    DEBUG    [2026-10-14 09:15:14,045]               main.py:115
+                             kabylake.ise.tu-berlin.de/DEBUG/sma.mai            
+                             n: Starting SMA run...                             
+                    DEBUG    [2026-10-14 09:15:14,047]                 sma.py:77
+                             kabylake.ise.tu-berlin.de/DEBUG/sma.agent          
+                             : Starting session...                              
+                    INFO     [2026-10-14 09:15:14,048]                sma.py:135
+                             kabylake.ise.tu-berlin.de/INFO/sma.agent           
+                             : Notifying observers of event: onSetup            
+                    DEBUG    [2026-10-14 09:15:14,050]                sma.py:120
+                             kabylake.ise.tu-berlin.de/DEBUG/sma.agen           
+                             t: Setting up logger with session                  
+                             SMASession(name='TestSession',                     
+                             extras=None)                                       
+                    INFO     [2026-10-14 09:15:14,051]                sma.py:135
+                             kabylake.ise.tu-berlin.de/INFO/sma.agent           
+                             : Notifying observers of event:                    
+                             onSessionStart                                     
+                    INFO     [2026-10-14 09:15:14,053]                sma.py:256
+                             kabylake.ise.tu-berlin.de/INFO/sma.agent           
+                             : Observation mode: module                         
+                    INFO     [2026-10-14 09:15:14,054]                sma.py:260
+                             kabylake.ise.tu-berlin.de/INFO/sma.agent           
+                             : Max duration: 3690s                              
+                    INFO     [2026-10-14 09:15:14,056]                sma.py:264
+                             kabylake.ise.tu-berlin.de/INFO/sma.agent           
+                             : Observation window: left=10s,                    
+                             right=10s                                          
+                    INFO     [2026-10-14 09:15:14,057]                sma.py:292
+                             kabylake.ise.tu-berlin.de/INFO/sma.agent           
+                             : Waiting for module trigger from                  
+                             module: subprocess                                 
+                    INFO     [2026-10-14 09:15:14,059]                sma.py:135
+                             kabylake.ise.tu-berlin.de/INFO/sma.agent           
+                             : Notifying observers of event:                    
+                             onRunStart                                         
+                    INFO     [2026-10-14 09:15:14,060]                sma.py:135
+                             kabylake.ise.tu-berlin.de/INFO/sma.agent           
+                             : Notifying observers of event:                    
+                             onLeftStart                                        
+                    WARNING  [2026-10-14 09:15:14,062]                sma.py:137
+                             kabylake.ise.tu-berlin.de/WARNING/sma.ag           
+                             ent: Observer does not implement event             
+                             onLeftStart                                        
+                    DEBUG    [2026-10-14 09:15:14,063]                sma.py:150
+                             kabylake.ise.tu-berlin.de/DEBUG/sma.agen           
+                             t: tried calling inexistent event                  
+                             onLeftStart on observer                            
+                             <modules.SubprocessRunner.main.Subproces           
+                             srunnerSmaModule object at                         
+                             0x7f23f3c1f4d0>                                    
+                    INFO     [2026-10-14 09:15:14,065]                sma.py:310
+                             kabylake.ise.tu-berlin.de/INFO/sma.agent           
+                             : Waiting for left window: 10s                     
+[10/14/26 09:15:24] INFO     [2026-10-14 09:15:24,067]                sma.py:135
+                             kabylake.ise.tu-berlin.de/INFO/sma.agent           
+                             : Notifying observers of event:                    
+                             onLeftEnd                                          
+                    WARNING  [2026-10-14 09:15:24,071]                sma.py:137
+                             kabylake.ise.tu-berlin.de/WARNING/sma.ag           
+                             ent: Observer does not implement event             
+                             onLeftEnd                                          
+                    DEBUG    [2026-10-14 09:15:24,072]                sma.py:150
+                             kabylake.ise.tu-berlin.de/DEBUG/sma.agen           
+                             t: tried calling inexistent event                  
+                             onLeftEnd on observer                              
+                             <modules.SubprocessRunner.main.Subproces           
+                             srunnerSmaModule object at                         
+                             0x7f23f3c1f4d0>                                    
+                    INFO     [2026-10-14 09:15:24,073]                sma.py:314
+                             kabylake.ise.tu-berlin.de/INFO/sma.agent           
+                             : Starting Treatment Phase                         
+                    INFO     [2026-10-14 09:15:24,074]                sma.py:135
+                             kabylake.ise.tu-berlin.de/INFO/sma.agent           
+                             : Notifying observers of event:                    
+                             onTreatmentStart                                   
+                    INFO     [2026-10-14 09:15:24,075]               main.py:143
+                             kabylake.ise.tu-berlin.de/INFO/modules.            
+                             SubprocessRunner.main: Running                     
+                             subprocess treatment                               
+[10/14/26 09:26:48] INFO     [2026-10-14 09:26:48,984]               main.py:165
+                             kabylake.ise.tu-berlin.de/INFO/modules.            
+                             SubprocessRunner.main: Subprocess                  
+                             treatment finished with exit code 0                
+                    INFO     [2026-10-14 09:26:48,985]                sma.py:350
+                             kabylake.ise.tu-berlin.de/INFO/sma.agent           
+                             : Trigger execution finished with                  
+                             status: ok                                         
+                    DEBUG    [2026-10-14 09:26:48,986]                sma.py:351
+                             kabylake.ise.tu-berlin.de/DEBUG/sma.agen           
+                             t: Trigger metadata:                               
+                             {'subprocess_exit_code': 0,                        
+                             'subprocess_cancelled': False}                     
+                    INFO     [2026-10-14 09:26:48,987]                sma.py:354
+                             kabylake.ise.tu-berlin.de/INFO/sma.agent           
+                             : Treatment duration: 0:11:24.912390               
+                    INFO     [2026-10-14 09:26:48,988]                sma.py:135
+                             kabylake.ise.tu-berlin.de/INFO/sma.agent           
+                             : Notifying observers of event:                    
+                             onTreatmentEnd                                     
+                    INFO     [2026-10-14 09:26:48,988]                sma.py:135
+                             kabylake.ise.tu-berlin.de/INFO/sma.agent           
+                             : Notifying observers of event:                    
+                             onRightStart                                       
+                    WARNING  [2026-10-14 09:26:48,989]                sma.py:137
+                             kabylake.ise.tu-berlin.de/WARNING/sma.ag           
+                             ent: Observer does not implement event             
+                             onRightStart                                       
+                    DEBUG    [2026-10-14 09:26:48,990]                sma.py:150
+                             kabylake.ise.tu-berlin.de/DEBUG/sma.agen           
+                             t: tried calling inexistent event                  
+                             onRightStart on observer                           
+                             <modules.SubprocessRunner.main.Subproces           
+                             srunnerSmaModule object at                         
+                             0x7f23f3c1f4d0>                                    
+                    INFO     [2026-10-14 09:26:48,991]                sma.py:359
+                             kabylake.ise.tu-berlin.de/INFO/sma.agent           
+                             : Waiting for right window: 10s                    
+[10/14/26 09:26:58] INFO     [2026-10-14 09:26:58,992]                sma.py:135
+                             kabylake.ise.tu-berlin.de/INFO/sma.agent           
+                             : Notifying observers of event:                    
+                             onRightEnd                                         
+                    WARNING  [2026-10-14 09:26:58,997]                sma.py:137
+                             kabylake.ise.tu-berlin.de/WARNING/sma.ag           
+                             ent: Observer does not implement event             
+                             onRightEnd                                         
+                    DEBUG    [2026-10-14 09:26:58,998]                sma.py:150
+                             kabylake.ise.tu-berlin.de/DEBUG/sma.agen           
+                             t: tried calling inexistent event                  
+                             onRightEnd on observer                             
+                             <modules.SubprocessRunner.main.Subproces           
+                             srunnerSmaModule object at                         
+                             0x7f23f3c1f4d0>                                    
+                    INFO     [2026-10-14 09:26:58,999]                sma.py:368
+                             kabylake.ise.tu-berlin.de/INFO/sma.agent           
+                             : Total observation duration:                      
+                             0:11:44.939970                                     
+[10/14/26 09:26:59] INFO     [2026-10-14 09:26:59,000]                sma.py:401
+                             kabylake.ise.tu-berlin.de/INFO/sma.agent           
+                             : Querying measurement:                            
+                             successful_training_rounds                         
+                    DEBUG    [2026-10-14 09:26:59,001]     connectionpool.py:295
+                             kabylake.ise.tu-berlin.de/DEB                      
+                             UG/urllib3.connectionpool:                         
+                             Resetting dropped connection:                      
+                             85d2e03f6febe0ac1b62ce93e8a90                      
+                             3aabbd8263d-8088.dstack-pha-p                      
+                             rod9.phala.network                                 
+                    DEBUG    [2026-10-14 09:26:59,785]     connectionpool.py:550
+                             kabylake.ise.tu-berlin.de/DEB                      
+                             UG/urllib3.connectionpool:                         
+                             https://85d2e03f6febe0ac1b62c                      
+                             e93e8a903aabbd8263d-8088.dsta                      
+                             ck-pha-prod9.phala.network:44                      
+                             3 "GET                                             
+                             /grafana/api/datasources/prox                      
+                             y/uid/Prometheus//api/v1/quer                      
+                             y_range?query=dfl_successful_                      
+                             training_rounds%7Bjob%3D%22co                      
+                             ntrol-api%22%7D&start=1791962                      
+                             114.059133&end=1791962818.999                      
+                             103&step=5 HTTP/1.1" 200 488                       
+                    INFO     [2026-10-14 09:26:59,791]                sma.py:401
+                             kabylake.ise.tu-berlin.de/INFO/sma.agent           
+                             : Querying measurement:                            
+                             aborted_round_attempts                             
+                    DEBUG    [2026-10-14 09:26:59,958]     connectionpool.py:550
+                             kabylake.ise.tu-berlin.de/DEB                      
+                             UG/urllib3.connectionpool:                         
+                             https://85d2e03f6febe0ac1b62c                      
+                             e93e8a903aabbd8263d-8088.dsta                      
+                             ck-pha-prod9.phala.network:44                      
+                             3 "GET                                             
+                             /grafana/api/datasources/prox                      
+                             y/uid/Prometheus//api/v1/quer                      
+                             y_range?query=dfl_aborted_rou                      
+                             nd_attempts%7Bjob%3D%22contro                      
+                             l-api%22%7D&start=1791962114.                      
+                             059133&end=1791962818.999103&                      
+                             step=5 HTTP/1.1" 200 455                           
+                    INFO     [2026-10-14 09:26:59,961]                sma.py:401
+                             kabylake.ise.tu-berlin.de/INFO/sma.agent           
+                             : Querying measurement: transaction_gas            
+[10/14/26 09:27:00] DEBUG    [2026-10-14 09:27:00,129]     connectionpool.py:550
+                             kabylake.ise.tu-berlin.de/DEB                      
+                             UG/urllib3.connectionpool:                         
+                             https://85d2e03f6febe0ac1b62c                      
+                             e93e8a903aabbd8263d-8088.dsta                      
+                             ck-pha-prod9.phala.network:44                      
+                             3 "GET                                             
+                             /grafana/api/datasources/prox                      
+                             y/uid/Prometheus//api/v1/quer                      
+                             y_range?query=dfl_transaction                      
+                             _gas_used_total%7Bjob%3D%22co                      
+                             ntrol-api%22%7D&start=1791962                      
+                             114.059133&end=1791962818.999                      
+                             103&step=5 HTTP/1.1" 200 1002                      
+                    INFO     [2026-10-14 09:27:00,144]              report.py:83
+                             kabylake.ise.tu-berlin.de/INFO/sma.Rep             
+                             ort: Created report location                       
+                             reports/2026_10_14_09_15_14_d57cd554.              
+                    INFO     [2026-10-14 09:27:00,149]             report.py:139
+                             kabylake.ise.tu-berlin.de/INFO/sma.Re              
+                             port: Persisting report to                         
+                             reports/2026_10_14_09_15_14_d57cd554               
+                    DEBUG    [2026-10-14 09:27:00,164]             report.py:163
+                             kabylake.ise.tu-berlin.de/DEBUG/sma.R              
+                             eport: Saved measurement                           
+                             'successful_training_rounds' to                    
+                             reports/2026_10_14_09_15_14_d57cd554/              
+                             data/successful_training_rounds.csv                
+                    DEBUG    [2026-10-14 09:27:00,171]             report.py:163
+                             kabylake.ise.tu-berlin.de/DEBUG/sma.R              
+                             eport: Saved measurement                           
+                             'aborted_round_attempts' to                        
+                             reports/2026_10_14_09_15_14_d57cd554/              
+                             data/aborted_round_attempts.csv                    
+                    DEBUG    [2026-10-14 09:27:00,178]             report.py:163
+                             kabylake.ise.tu-berlin.de/DEBUG/sma.R              
+                             eport: Saved measurement                           
+                             'transaction_gas' to                               
+                             reports/2026_10_14_09_15_14_d57cd554/              
+                             data/transaction_gas.csv                           
+                    INFO     [2026-10-14 09:27:00,180]             report.py:183
+                             kabylake.ise.tu-berlin.de/INFO/sma.Re              
+                             port: Copied config file to report                 
+                             location.                                          
+                    INFO     [2026-10-14 09:27:00,181]             report.py:203
+                             kabylake.ise.tu-berlin.de/INFO/sma.Re              
+                             port: Report persisted successfully                
+                             to                                                 
+                             reports/2026_10_14_09_15_14_d57cd554               
+                    INFO     [2026-10-14 09:27:00,183]                sma.py:135
+                             kabylake.ise.tu-berlin.de/INFO/sma.agent           
+                             : Notifying observers of event: onReport           
+                    INFO     [2026-10-14 09:27:00,185]                sma.py:135
+                             kabylake.ise.tu-berlin.de/INFO/sma.agent           
+                             : Notifying observers of event: onRunEnd           
+                    INFO     [2026-10-14 09:27:00,186]                sma.py:135
+                             kabylake.ise.tu-berlin.de/INFO/sma.agent           
+                             : Notifying observers of event:                    
+                             onSessionEnd                                       
+                    INFO     [2026-10-14 09:27:00,188]                sma.py:135
+                             kabylake.ise.tu-berlin.de/INFO/sma.agent           
+                             : Notifying observers of event:                    
+                             onTeardown                                         
+                    INFO     [2026-10-14 09:27:00,190]               main.py:147
+                             kabylake.ise.tu-berlin.de/INFO/sma.main            
+                             : Sustainability Measurement Agent                 
+                             finished.                                          

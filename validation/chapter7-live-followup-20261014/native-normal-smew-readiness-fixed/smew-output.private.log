@@ -1,0 +1,11 @@
+vita-fl-normal: 1 run(s), base /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-live-followup-20261014/native-normal-campaign/sma.yaml
+
+[1/1] seq=0 7c4f50092b1f
+  FAIL      370.5s  /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-live-followup-20261014/native-normal-smew-readiness-fixed/reports/2026_10_14_11_59_54_b12086e7
+    |                              file for this run: run-artifacts.zip               
+    |                     ERROR    [2026-10-14 12:00:15,276]               main.py:139
+    |                              kabylake.ise.tu-berlin.de/ERROR/sma.mai            
+    |                              n: SMA run finished with status error;             
+    |                              report and subprocess logs were saved.
+
+failed=1

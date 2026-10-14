@@ -29,6 +29,16 @@ def render(kind, config_path, destination, prometheus, *, repetitions=3, cleanup
 
         config = load(config_path)
         module, budget = "cloud_experiments", config.timeout_seconds
+    elif kind == "live-fault":
+        from .live_fault_experiments import load
+
+        config = load(config_path)
+        module, budget = "live_fault_experiments", config.timeout_seconds
+    elif kind == "live-contract":
+        from .live_contract_experiments import load
+
+        config = load(config_path)
+        module, budget = "live_contract_experiments", config.timeout_seconds
     elif kind == "component":
         from .component_suite import load
 
@@ -111,7 +121,11 @@ def render(kind, config_path, destination, prometheus, *, repetitions=3, cleanup
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--kind", choices=["component", "suite", "audit", "cloud", "evidence"], required=True)
+    parser.add_argument(
+        "--kind",
+        choices=["component", "suite", "audit", "cloud", "evidence", "live-contract", "live-fault"],
+        required=True,
+    )
     parser.add_argument("--config", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--prometheus", required=True)

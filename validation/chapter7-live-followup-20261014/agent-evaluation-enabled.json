@@ -1,0 +1,5 @@
+{
+  "status": "PASS",
+  "scope": "existing opt-in authenticated agent route enabled; published images unchanged",
+  "manifest_sha256": "1a6c1a6c84be58c5b19607f47d0c12539ad46681619369efbaa513db83124046"
+}

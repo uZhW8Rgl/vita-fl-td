@@ -1,0 +1,112 @@
+campaign: vita-fl-live-fault-integrity
+base_config: /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-live-followup-20261014/native-fault-campaign/sma.yaml
+repetitions: 1
+seed: 20261012
+context:
+  images:
+    workflow_run: 38546436443
+    commit: b1a5361b5e156225942308e210eb486b9495b712
+    worker: ghcr.io/uzhw8rgl/master-thesis-dfl-worker@sha256:08109866f095d10b31c75f5aaaadad9ba889f78953e373e7463f1dc40e66fe17
+    agent: ghcr.io/uzhw8rgl/master-thesis-agent@sha256:921785f9366f5b11dacf02755022c610067fd1f32e6c01e6cd3cc9aa3fccc4c5
+  instrumentation: actual storage response/DNS/header faults; quote-bound workload
+    observations
+  case_oracles:
+    missing_artifact:
+    - fetch_latest_verified_tee_model_bundle
+    - 'HTTP Error 404: Not Found'
+    substituted_artifact:
+    - fetch_latest_verified_tee_model_bundle
+    - 'Expecting value: line 1 column 1'
+    wrong_key_round:
+    - fetch_latest_verified_tee_model_bundle
+    - Encrypted global model key-bundle round does not match the finalized on-chain
+      round.
+    log_unavailable:
+    - fetch_latest_verified_tee_model_bundle
+    - receiver response lacks X-Sello-Receipt
+    appraisal_unavailable:
+    - fetch_latest_verified_tee_model_bundle
+    - Phala quote verification is unavailable
+    missing_receipt:
+    - generate_random_tee_chestmnist_image
+    - receiver response lacks X-Sello-Receipt
+    changed_inference_response:
+    - run_and_verify_tee_inference
+    - receipt output hash does not match the exact response
+  source_model:
+    chain_id: 31337
+    gm_storage: '0x9fe46736679d2d9a65f0992f2272de9f3c7fa6e0'
+    round: 6
+    model_cid: bafybeicbqebaadmmkfnmljrrkgfuipeb6bxn2lc5s5eqwiocufj7xnkxia
+  evaluation_kind: live-fault
+  condition:
+    scenario: live-fault-integrity
+    target:
+      agent_url: https://85d2e03f6febe0ac1b62ce93e8a903aabbd8263d-8088.dstack-pha-prod9.phala.network
+      agent_session_id: 583e383ea317
+      timeout_seconds: 650
+      work_directory: /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-live-followup-20261014/native-transport-private
+      rpc_url: https://85d2e03f6febe0ac1b62ce93e8a903aabbd8263d-8545.dstack-pha-prod9.phala.network
+      gm_storage: '0x9fe46736679d2d9a65f0992f2272de9f3c7fa6e0'
+      registry: '0x5fbdb2315678afecb367f032d93f642f64180aa3'
+      chain_id: 31337
+      participant: '0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266'
+      image_digest: sha256:08109866f095d10b31c75f5aaaadad9ba889f78953e373e7463f1dc40e66fe17
+      scitt_url: https://85d2e03f6febe0ac1b62ce93e8a903aabbd8263d-8000s.dstack-pha-prod9.phala.network
+      audit_policy: /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-live-followup-20261014/native-audit-policy.json
+      vita_repo: /home/ramon/master/Master-Thesis/vita-fl
+      cases:
+      - missing_artifact
+      - substituted_artifact
+      - wrong_key_round
+      - log_unavailable
+      - appraisal_unavailable
+      - missing_receipt
+      - changed_inference_response
+      expected_system:
+        chain_id: 31337
+        device_registry: '0x5fbdb2315678afecb367f032d93f642f64180aa3'
+        gm_storage: '0x9fe46736679d2d9a65f0992f2272de9f3c7fa6e0'
+      expected_model:
+        model_round: 6
+        model: bafybeicbqebaadmmkfnmljrrkgfuipeb6bxn2lc5s5eqwiocufj7xnkxia
+    context:
+      images:
+        workflow_run: 38546436443
+        commit: b1a5361b5e156225942308e210eb486b9495b712
+        worker: ghcr.io/uzhw8rgl/master-thesis-dfl-worker@sha256:08109866f095d10b31c75f5aaaadad9ba889f78953e373e7463f1dc40e66fe17
+        agent: ghcr.io/uzhw8rgl/master-thesis-agent@sha256:921785f9366f5b11dacf02755022c610067fd1f32e6c01e6cd3cc9aa3fccc4c5
+      instrumentation: actual storage response/DNS/header faults; quote-bound workload
+        observations
+      case_oracles:
+        missing_artifact:
+        - fetch_latest_verified_tee_model_bundle
+        - 'HTTP Error 404: Not Found'
+        substituted_artifact:
+        - fetch_latest_verified_tee_model_bundle
+        - 'Expecting value: line 1 column 1'
+        wrong_key_round:
+        - fetch_latest_verified_tee_model_bundle
+        - Encrypted global model key-bundle round does not match the finalized on-chain
+          round.
+        log_unavailable:
+        - fetch_latest_verified_tee_model_bundle
+        - receiver response lacks X-Sello-Receipt
+        appraisal_unavailable:
+        - fetch_latest_verified_tee_model_bundle
+        - Phala quote verification is unavailable
+        missing_receipt:
+        - generate_random_tee_chestmnist_image
+        - receiver response lacks X-Sello-Receipt
+        changed_inference_response:
+        - run_and_verify_tee_inference
+        - receipt output hash does not match the exact response
+      source_model:
+        chain_id: 31337
+        gm_storage: '0x9fe46736679d2d9a65f0992f2272de9f3c7fa6e0'
+        round: 6
+        model_cid: bafybeicbqebaadmmkfnmljrrkgfuipeb6bxn2lc5s5eqwiocufj7xnkxia
+    timeout_seconds: 7200
+axes: {}
+exclusive:
+- vita-fl-test-deployment

@@ -1,0 +1,11 @@
+vita-fl-training-mutations: 1 run(s), base /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-followup-20261014/training-mutations-campaign/sma.yaml
+
+[1/1] seq=0 5969e628d67e
+  FAIL       20.5s  /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-followup-20261014/training-mutations-smew/reports/2026_10_14_08_46_06_8f45a007
+    |                              file for this run: run-artifacts.zip               
+    |                     ERROR    [2026-10-14 08:46:26,468]               main.py:139
+    |                              kabylake.ise.tu-berlin.de/ERROR/sma.mai            
+    |                              n: SMA run finished with status error;             
+    |                              report and subprocess logs were saved.
+
+failed=1

@@ -1,0 +1,6 @@
+vita-fl-live-fault-integrity: 1 run(s), base /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-live-followup-20261014/native-fault-campaign/sma.yaml
+
+[1/1] seq=0 321bd168bfd7
+  ok        898.8s  /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-live-followup-20261014/native-fault-smew/reports/2026_10_14_12_35_30_661e7179
+
+succeeded=1

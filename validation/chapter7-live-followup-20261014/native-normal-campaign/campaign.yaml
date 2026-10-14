@@ -1,0 +1,13 @@
+campaign: vita-fl-normal
+base_config: /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-live-followup-20261014/native-normal-campaign/sma.yaml
+repetitions: 1
+seed: 20260925
+context:
+  environment: Phala native receiver fault fixture
+  worker_image: ghcr.io/uzhw8rgl/master-thesis-dfl-worker@sha256:08109866f095d10b31c75f5aaaadad9ba889f78953e373e7463f1dc40e66fe17
+  agent_image: ghcr.io/uzhw8rgl/master-thesis-agent@sha256:921785f9366f5b11dacf02755022c610067fd1f32e6c01e6cd3cc9aa3fccc4c5
+  instrumentation: fixed receiver-process restart, storage response substitution,
+    DNS evidence dependency faults, live receipt-header removal
+axes: {}
+exclusive:
+- vita-fl-test-deployment

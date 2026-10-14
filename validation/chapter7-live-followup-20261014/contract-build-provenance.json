@@ -1,0 +1,30 @@
+{
+  "DeviceRegistry": {
+    "artifact_sha256": "50cf98932568df2ec234253bd17c7c8216b1a1b8c54bbabff682ab4d28564801",
+    "compiler": {
+      "version": "0.8.34+commit.80d5c536"
+    },
+    "source": "0xbcf6073c63aa1a1cf2665cce2446e54b0db434f3b4fd5a5887f6fd033b867520"
+  },
+  "AggregatorSelection": {
+    "artifact_sha256": "19198f242a4024d221b20248601d5d9f039b156fcff61f083afe69057f8c72d3",
+    "compiler": {
+      "version": "0.8.34+commit.80d5c536"
+    },
+    "source": "0xdd87b2a7f6fbbf17cb6bbc84ac4df9725afb6102b363178d0883b05136fd4942"
+  },
+  "GMStorage": {
+    "artifact_sha256": "f28b7dd2a7f96dcebbff687bd68dd9c4c95fc914ef55cafcbb39db3dc67e3812",
+    "compiler": {
+      "version": "0.8.34+commit.80d5c536"
+    },
+    "source": "0x285bf5c1fda5e66ef25122991dc8b87319d6fbc8c3da219156f95ff7037228f2"
+  },
+  "AggregationPolicy": {
+    "artifact_sha256": "527c34d585d7d258aae855476eafccd0655944c846ac94a829728bc218e44939",
+    "compiler": {
+      "version": "0.8.34+commit.80d5c536"
+    },
+    "source": "0x51d93237f24200b3e69b343e0538bee3a98afb372e7bbf2dc08a17b149cffd84"
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "ready": true,
+  "worker_image_digest": "af7edbbbdd890fce60ac7a2abbf8e205671665903945d4483ccc94ed78f31c5f",
+  "native_test_workers_removed": 6
+}

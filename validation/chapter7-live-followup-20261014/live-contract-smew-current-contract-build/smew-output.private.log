@@ -1,0 +1,6 @@
+vita-fl-live-contract-matrix: 1 run(s), base /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-live-followup-20261014/live-contract-campaign/sma.yaml
+
+[1/1] seq=0 d0965d061e30
+  ok        906.1s  /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-live-followup-20261014/live-contract-smew-current-contract-build/reports/2026_10_14_11_25_51_061f359c
+
+succeeded=1

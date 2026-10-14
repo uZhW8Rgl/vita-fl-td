@@ -1,0 +1,501 @@
+{
+  "schema_version": 1,
+  "run_id": "863494255d53463ba23ea6fb3673010f",
+  "scenario": "transport-replay",
+  "condition_id": "4ac349669e4419c1431eeb8dbbd205725a84959468d6f68798d36b1e5b92c355",
+  "condition": {
+    "scenario": "transport-replay",
+    "probe_command": [
+      "/tmp/vita-fl-chapter7-followup-env/bin/python",
+      "-m",
+      "vita_fl_td.remote_probe"
+    ],
+    "context": {
+      "environment": "real Phala HTTP/TLS",
+      "whole_workload_restart": true,
+      "baseline_session": "e89c8fc67e82",
+      "receiver_identity": {
+        "cvm_id": "9564412d-f3e5-4128-9c72-30f6902ad113",
+        "app_id": "6fee0381768141997e9a7602525eb96e184638d0"
+      },
+      "note": "An unavailable receiver is ERROR, never AUTH_REJECTED"
+    },
+    "cases": {
+      "valid_request": {
+        "agent_url": "https://85d2e03f6febe0ac1b62ce93e8a903aabbd8263d-8088.dstack-pha-prod9.phala.network",
+        "agent_session_id": "e89c8fc67e82",
+        "timeout_seconds": 600,
+        "work_directory": "/home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-live-followup-20261014/transport-private",
+        "receiver_identity": {
+          "cvm_id": "9564412d-f3e5-4128-9c72-30f6902ad113",
+          "app_id": "6fee0381768141997e9a7602525eb96e184638d0"
+        }
+      },
+      "same_proof_twice": {
+        "agent_url": "https://85d2e03f6febe0ac1b62ce93e8a903aabbd8263d-8088.dstack-pha-prod9.phala.network",
+        "agent_session_id": "e89c8fc67e82",
+        "timeout_seconds": 600,
+        "work_directory": "/home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-live-followup-20261014/transport-private",
+        "receiver_identity": {
+          "cvm_id": "9564412d-f3e5-4128-9c72-30f6902ad113",
+          "app_id": "6fee0381768141997e9a7602525eb96e184638d0"
+        }
+      },
+      "concurrent_same_proof": {
+        "agent_url": "https://85d2e03f6febe0ac1b62ce93e8a903aabbd8263d-8088.dstack-pha-prod9.phala.network",
+        "agent_session_id": "e89c8fc67e82",
+        "timeout_seconds": 600,
+        "work_directory": "/home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-live-followup-20261014/transport-private",
+        "receiver_identity": {
+          "cvm_id": "9564412d-f3e5-4128-9c72-30f6902ad113",
+          "app_id": "6fee0381768141997e9a7602525eb96e184638d0"
+        }
+      },
+      "changed_body": {
+        "agent_url": "https://85d2e03f6febe0ac1b62ce93e8a903aabbd8263d-8088.dstack-pha-prod9.phala.network",
+        "agent_session_id": "e89c8fc67e82",
+        "timeout_seconds": 600,
+        "work_directory": "/home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-live-followup-20261014/transport-private",
+        "receiver_identity": {
+          "cvm_id": "9564412d-f3e5-4128-9c72-30f6902ad113",
+          "app_id": "6fee0381768141997e9a7602525eb96e184638d0"
+        }
+      },
+      "changed_method": {
+        "agent_url": "https://85d2e03f6febe0ac1b62ce93e8a903aabbd8263d-8088.dstack-pha-prod9.phala.network",
+        "agent_session_id": "e89c8fc67e82",
+        "timeout_seconds": 600,
+        "work_directory": "/home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-live-followup-20261014/transport-private",
+        "receiver_identity": {
+          "cvm_id": "9564412d-f3e5-4128-9c72-30f6902ad113",
+          "app_id": "6fee0381768141997e9a7602525eb96e184638d0"
+        }
+      },
+      "changed_url": {
+        "agent_url": "https://85d2e03f6febe0ac1b62ce93e8a903aabbd8263d-8088.dstack-pha-prod9.phala.network",
+        "agent_session_id": "e89c8fc67e82",
+        "timeout_seconds": 600,
+        "work_directory": "/home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-live-followup-20261014/transport-private",
+        "receiver_identity": {
+          "cvm_id": "9564412d-f3e5-4128-9c72-30f6902ad113",
+          "app_id": "6fee0381768141997e9a7602525eb96e184638d0"
+        }
+      },
+      "changed_token": {
+        "agent_url": "https://85d2e03f6febe0ac1b62ce93e8a903aabbd8263d-8088.dstack-pha-prod9.phala.network",
+        "agent_session_id": "e89c8fc67e82",
+        "timeout_seconds": 600,
+        "work_directory": "/home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-live-followup-20261014/transport-private",
+        "receiver_identity": {
+          "cvm_id": "9564412d-f3e5-4128-9c72-30f6902ad113",
+          "app_id": "6fee0381768141997e9a7602525eb96e184638d0"
+        }
+      },
+      "changed_session": {
+        "agent_url": "https://85d2e03f6febe0ac1b62ce93e8a903aabbd8263d-8088.dstack-pha-prod9.phala.network",
+        "agent_session_id": "e89c8fc67e82",
+        "timeout_seconds": 600,
+        "work_directory": "/home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-live-followup-20261014/transport-private",
+        "receiver_identity": {
+          "cvm_id": "9564412d-f3e5-4128-9c72-30f6902ad113",
+          "app_id": "6fee0381768141997e9a7602525eb96e184638d0"
+        }
+      },
+      "expired_proof": {
+        "agent_url": "https://85d2e03f6febe0ac1b62ce93e8a903aabbd8263d-8088.dstack-pha-prod9.phala.network",
+        "agent_session_id": "e89c8fc67e82",
+        "timeout_seconds": 600,
+        "work_directory": "/home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-live-followup-20261014/transport-private",
+        "receiver_identity": {
+          "cvm_id": "9564412d-f3e5-4128-9c72-30f6902ad113",
+          "app_id": "6fee0381768141997e9a7602525eb96e184638d0"
+        }
+      },
+      "expired_token": {
+        "agent_url": "https://85d2e03f6febe0ac1b62ce93e8a903aabbd8263d-8088.dstack-pha-prod9.phala.network",
+        "agent_session_id": "e89c8fc67e82",
+        "timeout_seconds": 600,
+        "work_directory": "/home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-live-followup-20261014/transport-private",
+        "receiver_identity": {
+          "cvm_id": "9564412d-f3e5-4128-9c72-30f6902ad113",
+          "app_id": "6fee0381768141997e9a7602525eb96e184638d0"
+        }
+      },
+      "expired_session": {
+        "agent_url": "https://85d2e03f6febe0ac1b62ce93e8a903aabbd8263d-8088.dstack-pha-prod9.phala.network",
+        "agent_session_id": "e89c8fc67e82",
+        "timeout_seconds": 600,
+        "work_directory": "/home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-live-followup-20261014/transport-private",
+        "receiver_identity": {
+          "cvm_id": "9564412d-f3e5-4128-9c72-30f6902ad113",
+          "app_id": "6fee0381768141997e9a7602525eb96e184638d0"
+        }
+      },
+      "restart_old_session": {
+        "agent_url": "https://85d2e03f6febe0ac1b62ce93e8a903aabbd8263d-8088.dstack-pha-prod9.phala.network",
+        "agent_session_id": "e89c8fc67e82",
+        "timeout_seconds": 600,
+        "work_directory": "/home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-live-followup-20261014/transport-private",
+        "receiver_identity": {
+          "cvm_id": "9564412d-f3e5-4128-9c72-30f6902ad113",
+          "app_id": "6fee0381768141997e9a7602525eb96e184638d0"
+        },
+        "prepare_command": [
+          "/tmp/vita-fl-chapter7-followup-env/bin/python",
+          "/home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-live-followup-20261014/transport_restart.py",
+          "prepare"
+        ],
+        "restore_command": [
+          "/tmp/vita-fl-chapter7-followup-env/bin/python",
+          "/home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-live-followup-20261014/transport_restart.py",
+          "restore"
+        ]
+      }
+    },
+    "timeout_seconds": 3600,
+    "case_timeout_seconds": 700,
+    "cleanup_command": [
+      "/tmp/vita-fl-chapter7-followup-env/bin/python",
+      "/home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-live-followup-20261014/transport_restart.py",
+      "cleanup"
+    ],
+    "execution_mode": "deployed-probe",
+    "expected_outcomes": {},
+    "require_restart_markers": false,
+    "require_all_keys": false,
+    "continue_on_failure": false
+  },
+  "status": "ERROR",
+  "checks": [
+    {
+      "name": "valid_request:expected_decision",
+      "actual": "ACCEPTED",
+      "expected": "ACCEPTED",
+      "passed": true
+    },
+    {
+      "name": "valid_request:authenticated_peer",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "valid_request:acceptance",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "same_proof_twice:expected_decision",
+      "actual": "REPLAY_REJECTED",
+      "expected": "REPLAY_REJECTED",
+      "passed": true
+    },
+    {
+      "name": "same_proof_twice:authenticated_peer",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "same_proof_twice:first_accepted",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "same_proof_twice:second_rejected",
+      "actual": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "name": "same_proof_twice:one_side_effect",
+      "actual": 1,
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "name": "concurrent_same_proof:expected_decision",
+      "actual": "EXACTLY_ONE_ACCEPTED",
+      "expected": "EXACTLY_ONE_ACCEPTED",
+      "passed": true
+    },
+    {
+      "name": "concurrent_same_proof:authenticated_peer",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "concurrent_same_proof:one_acceptance",
+      "actual": 1,
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "name": "concurrent_same_proof:one_side_effect",
+      "actual": 1,
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "name": "changed_body:expected_decision",
+      "actual": "AUTH_REJECTED",
+      "expected": "AUTH_REJECTED",
+      "passed": true
+    },
+    {
+      "name": "changed_body:authenticated_peer",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "changed_body:acceptance",
+      "actual": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "name": "changed_body:reason_matches",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "changed_body:no_extra_effect",
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "name": "changed_method:expected_decision",
+      "actual": "AUTH_REJECTED",
+      "expected": "AUTH_REJECTED",
+      "passed": true
+    },
+    {
+      "name": "changed_method:authenticated_peer",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "changed_method:acceptance",
+      "actual": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "name": "changed_method:reason_matches",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "changed_method:no_extra_effect",
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "name": "changed_url:expected_decision",
+      "actual": "AUTH_REJECTED",
+      "expected": "AUTH_REJECTED",
+      "passed": true
+    },
+    {
+      "name": "changed_url:authenticated_peer",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "changed_url:acceptance",
+      "actual": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "name": "changed_url:reason_matches",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "changed_url:no_extra_effect",
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "name": "changed_token:expected_decision",
+      "actual": "AUTH_REJECTED",
+      "expected": "AUTH_REJECTED",
+      "passed": true
+    },
+    {
+      "name": "changed_token:authenticated_peer",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "changed_token:acceptance",
+      "actual": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "name": "changed_token:reason_matches",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "changed_token:no_extra_effect",
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "name": "changed_session:expected_decision",
+      "actual": "AUTH_REJECTED",
+      "expected": "AUTH_REJECTED",
+      "passed": true
+    },
+    {
+      "name": "changed_session:authenticated_peer",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "changed_session:acceptance",
+      "actual": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "name": "changed_session:reason_matches",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "changed_session:no_extra_effect",
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "name": "expired_proof:expected_decision",
+      "actual": "AUTH_REJECTED",
+      "expected": "AUTH_REJECTED",
+      "passed": true
+    },
+    {
+      "name": "expired_proof:authenticated_peer",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "expired_proof:acceptance",
+      "actual": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "name": "expired_proof:reason_matches",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "expired_proof:no_extra_effect",
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "name": "expired_token:expected_decision",
+      "actual": "AUTH_REJECTED",
+      "expected": "AUTH_REJECTED",
+      "passed": true
+    },
+    {
+      "name": "expired_token:authenticated_peer",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "expired_token:acceptance",
+      "actual": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "name": "expired_token:reason_matches",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "expired_token:no_extra_effect",
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "name": "expired_session:expected_decision",
+      "actual": "AUTH_REJECTED",
+      "expected": "AUTH_REJECTED",
+      "passed": true
+    },
+    {
+      "name": "expired_session:authenticated_peer",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "expired_session:acceptance",
+      "actual": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "name": "expired_session:reason_matches",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "expired_session:no_extra_effect",
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    }
+  ],
+  "started_at": "2026-10-14T07:51:22.007603+00:00",
+  "timings_seconds": {},
+  "errors": [
+    "probe execution, evidence or restoration unavailable"
+  ],
+  "measurement_errors": [],
+  "boundary": "externally-observed-deployment-probes",
+  "context": {
+    "environment": "real Phala HTTP/TLS",
+    "whole_workload_restart": true,
+    "baseline_session": "e89c8fc67e82",
+    "receiver_identity": {
+      "cvm_id": "9564412d-f3e5-4128-9c72-30f6902ad113",
+      "app_id": "6fee0381768141997e9a7602525eb96e184638d0"
+    },
+    "note": "An unavailable receiver is ERROR, never AUTH_REJECTED"
+  },
+  "elapsed_seconds": 459.3226065784693
+}

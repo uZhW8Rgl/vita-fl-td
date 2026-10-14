@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "run_id": "983c91fd2c2640f8ac919d7fd9b94fea",
+  "scenario": "live-contract-matrix",
+  "condition_id": "0896fc22b74f76c79f258193cd5ef148a6c2dc27a0dc4b1088a225ed53be4dff",
+  "condition": {
+    "scenario": "live-contract-matrix",
+    "target": {
+      "rpc_url": "https://85d2e03f6febe0ac1b62ce93e8a903aabbd8263d-8545.dstack-pha-prod9.phala.network",
+      "source_gm": "0x9fE46736679d2D9a65F0992F2272dE9f3c7fa6e0",
+      "chain_id": 31337,
+      "vita_repo": "/home/ramon/master/Master-Thesis/vita-fl",
+      "gateway_domain": "dstack-pha-prod9.phala.network",
+      "agent_url": "https://85d2e03f6febe0ac1b62ce93e8a903aabbd8263d-8088.dstack-pha-prod9.phala.network",
+      "restarted_receiver_record": "/home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-live-followup-20261014/whole-cvm-restart.json",
+      "images": {
+        "unapproved": "ghcr.io/uzhw8rgl/master-thesis-dfl-worker@sha256:b980a8ea8af16406004d5a43d3c1bff54d7ce13f00da625b847670830e32fa11",
+        "approved": "ghcr.io/uzhw8rgl/master-thesis-dfl-worker@sha256:7aceaac7d951cd8b80c4e93e319743650b2190ec2a9de250d01110bb686c3fa5"
+      },
+      "retired_workers": [
+        {
+          "cvm_id": "9564412d-f3e5-4128-9c72-30f6902ad113",
+          "app_id": "6fee0381768141997e9a7602525eb96e184638d0"
+        },
+        {
+          "cvm_id": "5067b48d-0b5d-4979-8947-1d59ad288d27",
+          "app_id": "a7cef0109b47073356a4064b532e146bb6c2c0f3"
+        },
+        {
+          "cvm_id": "fd80ed2d-cd04-400a-9905-6e5fe2cd8f47",
+          "app_id": "d7389d14b93f3b4734b8c9fb4cfed2ada655274f"
+        },
+        {
+          "cvm_id": "b509a8fb-4ccc-4240-831a-bf89ee6d376a",
+          "app_id": "c82ecd192a4fa6e2b6da49d74b4a6f0bd7434279"
+        },
+        {
+          "cvm_id": "23519cb3-0195-4429-bbd0-ba65feef3f7b",
+          "app_id": "46bec435452eefe36908e07cf5ea426bde148e99"
+        },
+        {
+          "cvm_id": "72e41658-74f7-4d68-a0b9-d3c5834ce49f",
+          "app_id": "49e882bfd76e1f1592e96c4c96edd6e2ff6ddb93"
+        }
+      ]
+    },
+    "context": {
+      "environment": "Phala TDX + live demo chain",
+      "commitments": "synthetic public contract fixtures",
+      "action_keys": "random, retained inside bounded attested roles",
+      "production_dcap": true,
+      "late_authority": "signed mined call after real timeout consensus"
+    },
+    "timeout_seconds": 7200
+  },
+  "status": "ERROR",
+  "checks": [
+    {
+      "name": "expected_chain",
+      "actual": 31337,
+      "expected": 31337,
+      "passed": true
+    },
+    {
+      "name": "whole_restart:positive_before",
+      "actual": "ACCEPTED",
+      "expected": "ACCEPTED",
+      "passed": true
+    },
+    {
+      "name": "whole_restart:provider_transition",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    }
+  ],
+  "started_at": "2026-10-14T08:01:13.106581+00:00",
+  "timings_seconds": {},
+  "errors": [
+    "Live fixture operation unavailable: KeyError"
+  ],
+  "measurement_errors": [],
+  "boundary": "production contracts, genuine DCAP enrollment, real signed mined operations; synthetic public commitments",
+  "context": {
+    "environment": "Phala TDX + live demo chain",
+    "commitments": "synthetic public contract fixtures",
+    "action_keys": "random, retained inside bounded attested roles",
+    "production_dcap": true,
+    "late_authority": "signed mined call after real timeout consensus"
+  },
+  "elapsed_seconds": 2.6066628843545914
+}

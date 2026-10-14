@@ -1,0 +1,8 @@
+vita-fl-normal: 2 run(s), base /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-live-followup-20261014/live-manipulation-campaign/sma.yaml
+
+[1/2] seq=0 df04e48583c4 model_submission_deadline_ms=45000
+  ok        107.7s  /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-live-followup-20261014/live-manipulation-smew/reports/2026_10_14_09_36_37_99f90e9a
+[2/2] seq=1 d30c89f081ef model_submission_deadline_ms=90000
+  ok        102.7s  /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-live-followup-20261014/live-manipulation-smew/reports/2026_10_14_09_38_25_8db02664
+
+succeeded=2

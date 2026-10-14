@@ -1,0 +1,9 @@
+{
+  "campaign": "components",
+  "smew_exit_code": 0,
+  "status": "PASS",
+  "run_id": "685e5cee91e84e5692a5624170fc71c6",
+  "checks": 38,
+  "failed_checks": [],
+  "boundary": "local-component-tests-with-synthetic-provider-boundaries"
+}

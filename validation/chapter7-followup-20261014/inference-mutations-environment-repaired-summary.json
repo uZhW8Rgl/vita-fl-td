@@ -1,0 +1,9 @@
+{
+  "campaign": "inference-mutations",
+  "smew_exit_code": 0,
+  "status": "PASS",
+  "run_id": "db67e7f5a4eb42ba83854cc499b3e34a",
+  "checks": 31,
+  "failed_checks": [],
+  "boundary": "genuine-ten-statement-owner-archive-with-fresh-quote-appraisal-and-separate-inner-mutations"
+}

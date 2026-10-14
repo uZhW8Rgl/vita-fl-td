@@ -1,0 +1,101 @@
+campaign: vita-fl-inference-mutations
+base_config: /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-followup-20261014/inference-mutations-cross-session-checked-campaign/sma.yaml
+repetitions: 1
+seed: 20261012
+context:
+  environment: reassessment-of-original-Phala-evidence
+  new_training_execution: false
+  historical_authority: unchanged independently pinned archive policy
+  online_quote_appraisal: true
+  cross_substitution_scope: two authentic other sessions from the same original workflow;
+    not different-model or live-transport substitution
+  source_sha256:
+    vita-fl-td/src/vita_fl_td/__init__.py: eaee894bf5a37e88cf9f909b094ee74f3d129af47772c6ccc575cdae52333c0f
+    vita-fl-td/src/vita_fl_td/__main__.py: 935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d
+    vita-fl-td/src/vita_fl_td/agent_bridge.py: 90f7b0516cf677f8daa236a4f365a59e31218875c6bfa28936884bd254c8ae28
+    vita-fl-td/src/vita_fl_td/archive_replay.py: dfeace59df0159baee3bac822d65cd4812b2d558af8dded38821aceb28ca6620
+    vita-fl-td/src/vita_fl_td/audit_cli.py: 7c0a1df036fb79cbdeb71c6ecc3b2dee8b522f63a16df8f0d40350c5d32d3674
+    vita-fl-td/src/vita_fl_td/cli.py: e31dd4092161ea768da54e100e23f2fb2c1bcc6728660a005544897851237fff
+    vita-fl-td/src/vita_fl_td/clients.py: 090f3a92b133b782c89298931bdc7ad5a4057466c1ab84fef29c60150808f8b5
+    vita-fl-td/src/vita_fl_td/cloud_agent_bridge.py: 58f76674662cbf09de8ec1d8b2d3d09133926eb06cbb266b5b96e27c41f5211d
+    vita-fl-td/src/vita_fl_td/cloud_experiments.py: 6a9e1aa5ce7491f10e006ecd89dc16481ed88fba6465ae4290455d4d55ed4389
+    vita-fl-td/src/vita_fl_td/component_suite.py: b09cbf3000754c8bb809c10bad301a0560c14e5a3d83ad6b1cbd6addb1878f45
+    vita-fl-td/src/vita_fl_td/config.py: 18f94cac338c52e7afb1b0596566b9d7199a43ddcaadb97d05971e857f090002
+    vita-fl-td/src/vita_fl_td/evaluation_render.py: 73e85480ca25247f8897bbfde498ce4c42fa23ab47d2fb873176b322a1a181fb
+    vita-fl-td/src/vita_fl_td/evaluation_suite.py: d1264ed621929d0166d9bb253b1e1ce254a3a9b5b9f736c609f88402f0bc935e
+    vita-fl-td/src/vita_fl_td/evidence_experiments.py: ea60df2e9e617a9d570a358a5da25c4cf4af63768fb0034158a8e1e67094fa86
+    vita-fl-td/src/vita_fl_td/fault_probe.py: 46b5bb9eae4d83a6bdf38d17c5a0abaea25c1f443aaf16affa77344cb3a20fb5
+    vita-fl-td/src/vita_fl_td/faults.py: 5cdb8eb9127d4797838028c854c710355f5f23e987bb0f4f61bd944dc0ce6681
+    vita-fl-td/src/vita_fl_td/hardware_probe.py: 6bb32ea114a546374ffa832a36e5239dd8b913eb679f6e2fba7489c5d74d8462
+    vita-fl-td/src/vita_fl_td/participation.py: f75f7b1640ac4d8195cb1d824fd07cde6443e7409076ba0ca79a3f047ec74128
+    vita-fl-td/src/vita_fl_td/phala_lifecycle.py: 614b0d6adfb11343aff82011415c29593bf4f01ffad6fef52bda5867b2e3e406
+    vita-fl-td/src/vita_fl_td/process.py: 7e52655ba5e76587fb4e6270098e3466ed1fc0c6441c438ed27298ebd2d5b40a
+    vita-fl-td/src/vita_fl_td/quorum.py: 485e4d766e487b46340f4476fcfe4cd9d88ad35668b96e6795a434705f03f170
+    vita-fl-td/src/vita_fl_td/recovery_authority.py: c662839db227cd87cc2e1429c5fb1c0db2295d49e572907b6ed53548dd21669a
+    vita-fl-td/src/vita_fl_td/remote_probe.py: 25428b715f4415ca7bac9b050ddda8fd1066c09eee1c5fdb0316c26713370d77
+    vita-fl-td/src/vita_fl_td/results.py: 870ceaafb71c46f9784ae58dc809fa05acb8cd8b87b9fae358121e85d7e92d12
+    vita-fl-td/src/vita_fl_td/runner.py: bd21e4d047f386f526b4e1d43956360b248eaf4220bccff3f71f8c6dbba7e1b9
+    vita-fl-td/src/vita_fl_td/score_history.py: 910c72b49628cf28184ab9641dae1a9fe914a9fd05512b225f214b42d1686ad2
+    vita-fl-td/src/vita_fl_td/security_bridge.py: 4e42aa2ae5d5c664fa701100947a4222b3e37889c6b93cfdd79ea4904757a2c4
+    vita-fl-td/src/vita_fl_td/training_audit.py: fca4b08cf53a88dd0b52f7650e92bd068212ddec43554602d9986fbcb5b91e96
+    vita-fl-td/src/vita_fl_td/training_export.py: 900d48bc02ac78caba74d744c5f9514472fa38a63ba9ac12bd538a142274cc93
+    vita-fl-td/src/vita_fl_td/transparency_air_audit.py: 4b9c668877c92f5903550df178ae3c3c15c3e2d114164e1926878f2aac77a20c
+    vita-fl-td/src/vita_fl_td/transparency_audit.py: 571369c5bfad3b9e840fc340b8493a6f723a8695a56cabda729b4f969e3fa1f8
+    vita-fl-td/src/vita_fl_td/transparency_sello_audit.py: 30d0f8829644448a234bb85fcaa93adee2d4d9358c3320632ab94a9fa8c096b3
+    vita-fl/smart_contracts/test/GMStoragePenalty.t.sol: 077c9c72b5303126012e1ce88239a5b78adbdfc0ff41cf64f55944dbb195fd0e
+  measurements: none; loopback connectivity endpoint supplies no metrics
+  evaluation_kind: evidence
+  condition:
+    scenario: inference-mutations
+    target:
+      policy_file: /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-integrity-20261013/archive-policy.json
+      archive_file: /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-security-20261013/recovery-inference-smew/results/c606bdb66fd44271b021fbccdcccd506/transparency-evidence.zip
+      vita_repo: /home/ramon/master/Master-Thesis/vita-fl
+      owner: true
+      cross_session_substitution: true
+    context:
+      environment: reassessment-of-original-Phala-evidence
+      new_training_execution: false
+      historical_authority: unchanged independently pinned archive policy
+      online_quote_appraisal: true
+      cross_substitution_scope: two authentic other sessions from the same original
+        workflow; not different-model or live-transport substitution
+      source_sha256:
+        vita-fl-td/src/vita_fl_td/__init__.py: eaee894bf5a37e88cf9f909b094ee74f3d129af47772c6ccc575cdae52333c0f
+        vita-fl-td/src/vita_fl_td/__main__.py: 935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d
+        vita-fl-td/src/vita_fl_td/agent_bridge.py: 90f7b0516cf677f8daa236a4f365a59e31218875c6bfa28936884bd254c8ae28
+        vita-fl-td/src/vita_fl_td/archive_replay.py: dfeace59df0159baee3bac822d65cd4812b2d558af8dded38821aceb28ca6620
+        vita-fl-td/src/vita_fl_td/audit_cli.py: 7c0a1df036fb79cbdeb71c6ecc3b2dee8b522f63a16df8f0d40350c5d32d3674
+        vita-fl-td/src/vita_fl_td/cli.py: e31dd4092161ea768da54e100e23f2fb2c1bcc6728660a005544897851237fff
+        vita-fl-td/src/vita_fl_td/clients.py: 090f3a92b133b782c89298931bdc7ad5a4057466c1ab84fef29c60150808f8b5
+        vita-fl-td/src/vita_fl_td/cloud_agent_bridge.py: 58f76674662cbf09de8ec1d8b2d3d09133926eb06cbb266b5b96e27c41f5211d
+        vita-fl-td/src/vita_fl_td/cloud_experiments.py: 6a9e1aa5ce7491f10e006ecd89dc16481ed88fba6465ae4290455d4d55ed4389
+        vita-fl-td/src/vita_fl_td/component_suite.py: b09cbf3000754c8bb809c10bad301a0560c14e5a3d83ad6b1cbd6addb1878f45
+        vita-fl-td/src/vita_fl_td/config.py: 18f94cac338c52e7afb1b0596566b9d7199a43ddcaadb97d05971e857f090002
+        vita-fl-td/src/vita_fl_td/evaluation_render.py: 73e85480ca25247f8897bbfde498ce4c42fa23ab47d2fb873176b322a1a181fb
+        vita-fl-td/src/vita_fl_td/evaluation_suite.py: d1264ed621929d0166d9bb253b1e1ce254a3a9b5b9f736c609f88402f0bc935e
+        vita-fl-td/src/vita_fl_td/evidence_experiments.py: ea60df2e9e617a9d570a358a5da25c4cf4af63768fb0034158a8e1e67094fa86
+        vita-fl-td/src/vita_fl_td/fault_probe.py: 46b5bb9eae4d83a6bdf38d17c5a0abaea25c1f443aaf16affa77344cb3a20fb5
+        vita-fl-td/src/vita_fl_td/faults.py: 5cdb8eb9127d4797838028c854c710355f5f23e987bb0f4f61bd944dc0ce6681
+        vita-fl-td/src/vita_fl_td/hardware_probe.py: 6bb32ea114a546374ffa832a36e5239dd8b913eb679f6e2fba7489c5d74d8462
+        vita-fl-td/src/vita_fl_td/participation.py: f75f7b1640ac4d8195cb1d824fd07cde6443e7409076ba0ca79a3f047ec74128
+        vita-fl-td/src/vita_fl_td/phala_lifecycle.py: 614b0d6adfb11343aff82011415c29593bf4f01ffad6fef52bda5867b2e3e406
+        vita-fl-td/src/vita_fl_td/process.py: 7e52655ba5e76587fb4e6270098e3466ed1fc0c6441c438ed27298ebd2d5b40a
+        vita-fl-td/src/vita_fl_td/quorum.py: 485e4d766e487b46340f4476fcfe4cd9d88ad35668b96e6795a434705f03f170
+        vita-fl-td/src/vita_fl_td/recovery_authority.py: c662839db227cd87cc2e1429c5fb1c0db2295d49e572907b6ed53548dd21669a
+        vita-fl-td/src/vita_fl_td/remote_probe.py: 25428b715f4415ca7bac9b050ddda8fd1066c09eee1c5fdb0316c26713370d77
+        vita-fl-td/src/vita_fl_td/results.py: 870ceaafb71c46f9784ae58dc809fa05acb8cd8b87b9fae358121e85d7e92d12
+        vita-fl-td/src/vita_fl_td/runner.py: bd21e4d047f386f526b4e1d43956360b248eaf4220bccff3f71f8c6dbba7e1b9
+        vita-fl-td/src/vita_fl_td/score_history.py: 910c72b49628cf28184ab9641dae1a9fe914a9fd05512b225f214b42d1686ad2
+        vita-fl-td/src/vita_fl_td/security_bridge.py: 4e42aa2ae5d5c664fa701100947a4222b3e37889c6b93cfdd79ea4904757a2c4
+        vita-fl-td/src/vita_fl_td/training_audit.py: fca4b08cf53a88dd0b52f7650e92bd068212ddec43554602d9986fbcb5b91e96
+        vita-fl-td/src/vita_fl_td/training_export.py: 900d48bc02ac78caba74d744c5f9514472fa38a63ba9ac12bd538a142274cc93
+        vita-fl-td/src/vita_fl_td/transparency_air_audit.py: 4b9c668877c92f5903550df178ae3c3c15c3e2d114164e1926878f2aac77a20c
+        vita-fl-td/src/vita_fl_td/transparency_audit.py: 571369c5bfad3b9e840fc340b8493a6f723a8695a56cabda729b4f969e3fa1f8
+        vita-fl-td/src/vita_fl_td/transparency_sello_audit.py: 30d0f8829644448a234bb85fcaa93adee2d4d9358c3320632ab94a9fa8c096b3
+        vita-fl/smart_contracts/test/GMStoragePenalty.t.sol: 077c9c72b5303126012e1ce88239a5b78adbdfc0ff41cf64f55944dbb195fd0e
+      measurements: none; loopback connectivity endpoint supplies no metrics
+    timeout_seconds: 1800
+axes: {}
+exclusive:
+- vita-fl-test-deployment

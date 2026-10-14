@@ -1,0 +1,9 @@
+{
+  "campaign": "training-mutations",
+  "smew_exit_code": 0,
+  "status": "PASS",
+  "run_id": "ea6ca8a8c11e40128ee295a6fa5ad44d",
+  "checks": 34,
+  "failed_checks": [],
+  "boundary": "independent-execution-of-full-pinned-original-history-and-targeted-inner-validator-mutations"
+}

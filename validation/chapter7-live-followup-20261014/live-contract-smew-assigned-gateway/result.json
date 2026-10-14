@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "run_id": "5c91cdaaa4604d6b859ead951072cde9",
+  "scenario": "live-contract-matrix",
+  "condition_id": "91afe06575e82bea4147018127d0cd8f240c12faf2a1154e4a37a44797d81254",
+  "condition": {
+    "scenario": "live-contract-matrix",
+    "target": {
+      "rpc_url": "https://85d2e03f6febe0ac1b62ce93e8a903aabbd8263d-8545.dstack-pha-prod9.phala.network",
+      "source_gm": "0x9fE46736679d2D9a65F0992F2272dE9f3c7fa6e0",
+      "chain_id": 31337,
+      "vita_repo": "/home/ramon/master/Master-Thesis/vita-fl",
+      "gateway_domain": "dstack-pha-prod5.phala.network",
+      "agent_url": "https://85d2e03f6febe0ac1b62ce93e8a903aabbd8263d-8088.dstack-pha-prod9.phala.network",
+      "restarted_receiver_record": "/home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-live-followup-20261014/whole-cvm-restart.json",
+      "images": {
+        "unapproved": "ghcr.io/uzhw8rgl/master-thesis-dfl-worker@sha256:b980a8ea8af16406004d5a43d3c1bff54d7ce13f00da625b847670830e32fa11",
+        "approved": "ghcr.io/uzhw8rgl/master-thesis-dfl-worker@sha256:7aceaac7d951cd8b80c4e93e319743650b2190ec2a9de250d01110bb686c3fa5"
+      },
+      "retired_workers": []
+    },
+    "context": {
+      "environment": "Phala TDX + live demo chain",
+      "commitments": "synthetic public contract fixtures",
+      "action_keys": "random, retained inside bounded attested roles",
+      "production_dcap": true,
+      "late_authority": "signed mined call after real timeout consensus",
+      "retirement": "Six pinned completed workers removed by the preceding recorded attempt; chain preserved"
+    },
+    "timeout_seconds": 7200
+  },
+  "status": "ERROR",
+  "checks": [
+    {
+      "name": "expected_chain",
+      "actual": 31337,
+      "expected": 31337,
+      "passed": true
+    },
+    {
+      "name": "whole_restart:positive_before",
+      "actual": "ACCEPTED",
+      "expected": "ACCEPTED",
+      "passed": true
+    },
+    {
+      "name": "whole_restart:provider_transition",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "whole_restart:explicit_agent_error",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "whole_restart:no_verified_claim",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "whole_restart:accepted_publication_preserved",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "role0:approved:participant",
+      "actual": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+      "expected": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+      "passed": true
+    },
+    {
+      "name": "role1:approved:participant",
+      "actual": "0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+      "expected": "0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+      "passed": true
+    },
+    {
+      "name": "role2:approved:participant",
+      "actual": "0x3c44cdddb6a900fa2b585dd299e03d12fa4293bc",
+      "expected": "0x3c44cdddb6a900fa2b585dd299e03d12fa4293bc",
+      "passed": true
+    },
+    {
+      "name": "role3:approved:participant",
+      "actual": "0x90f79bf6eb2c4f870365e785982e1f101e93b906",
+      "expected": "0x90f79bf6eb2c4f870365e785982e1f101e93b906",
+      "passed": true
+    },
+    {
+      "name": "role4:approved:participant",
+      "actual": "0x15d34aaf54267db7d7c367839aaf71a00a2c6a65",
+      "expected": "0x15d34aaf54267db7d7c367839aaf71a00a2c6a65",
+      "passed": true
+    },
+    {
+      "name": "role5:unapproved:participant",
+      "actual": "0x9965507d1a55bcc2695c58ba16fb37d819b0a4dc",
+      "expected": "0x9965507d1a55bcc2695c58ba16fb37d819b0a4dc",
+      "passed": true
+    },
+    {
+      "name": "quote_online:b71f864dac92f99673750fc42a60a7514d403e7d",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    }
+  ],
+  "started_at": "2026-10-14T08:13:07.498343+00:00",
+  "timings_seconds": {},
+  "errors": [
+    "Live fixture operation unavailable: HTTPStatusError"
+  ],
+  "measurement_errors": [],
+  "boundary": "production contracts, genuine DCAP enrollment, real signed mined operations; synthetic public commitments",
+  "context": {
+    "environment": "Phala TDX + live demo chain",
+    "commitments": "synthetic public contract fixtures",
+    "action_keys": "random, retained inside bounded attested roles",
+    "production_dcap": true,
+    "late_authority": "signed mined call after real timeout consensus",
+    "retirement": "Six pinned completed workers removed by the preceding recorded attempt; chain preserved"
+  },
+  "elapsed_seconds": 806.7236842215061
+}

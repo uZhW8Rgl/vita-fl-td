@@ -1,0 +1,48 @@
+schema_version: 1
+scenario: live-contract-matrix
+timeout_seconds: 7200
+target:
+  rpc_url: https://85d2e03f6febe0ac1b62ce93e8a903aabbd8263d-8545.dstack-pha-prod9.phala.network
+  source_gm: '0x9fE46736679d2D9a65F0992F2272dE9f3c7fa6e0'
+  chain_id: 31337
+  vita_repo: /home/ramon/master/Master-Thesis/vita-fl
+  gateway_domain: dstack-pha-prod5.phala.network
+  agent_url: https://85d2e03f6febe0ac1b62ce93e8a903aabbd8263d-8088.dstack-pha-prod9.phala.network
+  restarted_receiver_record: /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-live-followup-20261014/whole-cvm-restart.json
+  images:
+    approved: ghcr.io/uzhw8rgl/master-thesis-dfl-worker@sha256:ed7d7922569232b5569a951a14f9838f291e8f11b5f4c6371cc0caf3ea47ae60
+    unapproved: ghcr.io/uzhw8rgl/master-thesis-dfl-worker@sha256:5c2fbb7a976d6e815b278e9cce1c8a484f39e5e33780c4d4b4594803d5d8218a
+  retired_workers: []
+  contract_artifacts: /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-live-followup-20261014/contract-build-out
+context:
+  environment: Phala TDX + live demo chain
+  commitments: synthetic public contract fixtures
+  action_keys: random, retained inside bounded attested roles
+  production_dcap: true
+  late_authority: signed mined call after real timeout consensus
+  retirement: Six pinned completed workers removed by the preceding recorded attempt;
+    chain preserved
+  rpc_adapter: complete envelope, raw pending-receipt polling, confirmed mined sender/destination
+  enrollment_sequence: full bootstrap enrollment first; exact fixed role/gateway policy
+    profiles before immutable roster commitment
+  compiled_production_sources:
+    DeviceRegistry:
+      artifact_sha256: 50cf98932568df2ec234253bd17c7c8216b1a1b8c54bbabff682ab4d28564801
+      compiler:
+        version: 0.8.34+commit.80d5c536
+      source: '0xbcf6073c63aa1a1cf2665cce2446e54b0db434f3b4fd5a5887f6fd033b867520'
+    AggregatorSelection:
+      artifact_sha256: 19198f242a4024d221b20248601d5d9f039b156fcff61f083afe69057f8c72d3
+      compiler:
+        version: 0.8.34+commit.80d5c536
+      source: '0xdd87b2a7f6fbbf17cb6bbc84ac4df9725afb6102b363178d0883b05136fd4942'
+    GMStorage:
+      artifact_sha256: f28b7dd2a7f96dcebbff687bd68dd9c4c95fc914ef55cafcbb39db3dc67e3812
+      compiler:
+        version: 0.8.34+commit.80d5c536
+      source: '0x285bf5c1fda5e66ef25122991dc8b87319d6fbc8c3da219156f95ff7037228f2'
+    AggregationPolicy:
+      artifact_sha256: 527c34d585d7d258aae855476eafccd0655944c846ac94a829728bc218e44939
+      compiler:
+        version: 0.8.34+commit.80d5c536
+      source: '0x51d93237f24200b3e69b343e0538bee3a98afb372e7bbf2dc08a17b149cffd84'

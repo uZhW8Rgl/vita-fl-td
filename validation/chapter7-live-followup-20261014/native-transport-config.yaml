@@ -1,0 +1,166 @@
+schema_version: 1
+scenario: transport-replay
+probe_command:
+- /tmp/vita-fl-chapter7-followup-env/bin/python
+- -m
+- vita_fl_td.remote_probe
+timeout_seconds: 3600
+case_timeout_seconds: 700
+cases:
+  valid_request:
+    agent_url: https://85d2e03f6febe0ac1b62ce93e8a903aabbd8263d-8088.dstack-pha-prod9.phala.network
+    agent_session_id: 583e383ea317
+    timeout_seconds: 650
+    work_directory: /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-live-followup-20261014/native-transport-private
+    rpc_url: https://85d2e03f6febe0ac1b62ce93e8a903aabbd8263d-8545.dstack-pha-prod9.phala.network
+    gm_storage: '0x9fe46736679d2d9a65f0992f2272de9f3c7fa6e0'
+    registry: '0x5fbdb2315678afecb367f032d93f642f64180aa3'
+    chain_id: 31337
+    participant: '0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266'
+    image_digest: sha256:08109866f095d10b31c75f5aaaadad9ba889f78953e373e7463f1dc40e66fe17
+  same_proof_twice:
+    agent_url: https://85d2e03f6febe0ac1b62ce93e8a903aabbd8263d-8088.dstack-pha-prod9.phala.network
+    agent_session_id: 583e383ea317
+    timeout_seconds: 650
+    work_directory: /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-live-followup-20261014/native-transport-private
+    rpc_url: https://85d2e03f6febe0ac1b62ce93e8a903aabbd8263d-8545.dstack-pha-prod9.phala.network
+    gm_storage: '0x9fe46736679d2d9a65f0992f2272de9f3c7fa6e0'
+    registry: '0x5fbdb2315678afecb367f032d93f642f64180aa3'
+    chain_id: 31337
+    participant: '0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266'
+    image_digest: sha256:08109866f095d10b31c75f5aaaadad9ba889f78953e373e7463f1dc40e66fe17
+  concurrent_same_proof:
+    agent_url: https://85d2e03f6febe0ac1b62ce93e8a903aabbd8263d-8088.dstack-pha-prod9.phala.network
+    agent_session_id: 583e383ea317
+    timeout_seconds: 650
+    work_directory: /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-live-followup-20261014/native-transport-private
+    rpc_url: https://85d2e03f6febe0ac1b62ce93e8a903aabbd8263d-8545.dstack-pha-prod9.phala.network
+    gm_storage: '0x9fe46736679d2d9a65f0992f2272de9f3c7fa6e0'
+    registry: '0x5fbdb2315678afecb367f032d93f642f64180aa3'
+    chain_id: 31337
+    participant: '0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266'
+    image_digest: sha256:08109866f095d10b31c75f5aaaadad9ba889f78953e373e7463f1dc40e66fe17
+  changed_body:
+    agent_url: https://85d2e03f6febe0ac1b62ce93e8a903aabbd8263d-8088.dstack-pha-prod9.phala.network
+    agent_session_id: 583e383ea317
+    timeout_seconds: 650
+    work_directory: /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-live-followup-20261014/native-transport-private
+    rpc_url: https://85d2e03f6febe0ac1b62ce93e8a903aabbd8263d-8545.dstack-pha-prod9.phala.network
+    gm_storage: '0x9fe46736679d2d9a65f0992f2272de9f3c7fa6e0'
+    registry: '0x5fbdb2315678afecb367f032d93f642f64180aa3'
+    chain_id: 31337
+    participant: '0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266'
+    image_digest: sha256:08109866f095d10b31c75f5aaaadad9ba889f78953e373e7463f1dc40e66fe17
+  changed_method:
+    agent_url: https://85d2e03f6febe0ac1b62ce93e8a903aabbd8263d-8088.dstack-pha-prod9.phala.network
+    agent_session_id: 583e383ea317
+    timeout_seconds: 650
+    work_directory: /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-live-followup-20261014/native-transport-private
+    rpc_url: https://85d2e03f6febe0ac1b62ce93e8a903aabbd8263d-8545.dstack-pha-prod9.phala.network
+    gm_storage: '0x9fe46736679d2d9a65f0992f2272de9f3c7fa6e0'
+    registry: '0x5fbdb2315678afecb367f032d93f642f64180aa3'
+    chain_id: 31337
+    participant: '0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266'
+    image_digest: sha256:08109866f095d10b31c75f5aaaadad9ba889f78953e373e7463f1dc40e66fe17
+  changed_url:
+    agent_url: https://85d2e03f6febe0ac1b62ce93e8a903aabbd8263d-8088.dstack-pha-prod9.phala.network
+    agent_session_id: 583e383ea317
+    timeout_seconds: 650
+    work_directory: /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-live-followup-20261014/native-transport-private
+    rpc_url: https://85d2e03f6febe0ac1b62ce93e8a903aabbd8263d-8545.dstack-pha-prod9.phala.network
+    gm_storage: '0x9fe46736679d2d9a65f0992f2272de9f3c7fa6e0'
+    registry: '0x5fbdb2315678afecb367f032d93f642f64180aa3'
+    chain_id: 31337
+    participant: '0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266'
+    image_digest: sha256:08109866f095d10b31c75f5aaaadad9ba889f78953e373e7463f1dc40e66fe17
+  changed_token:
+    agent_url: https://85d2e03f6febe0ac1b62ce93e8a903aabbd8263d-8088.dstack-pha-prod9.phala.network
+    agent_session_id: 583e383ea317
+    timeout_seconds: 650
+    work_directory: /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-live-followup-20261014/native-transport-private
+    rpc_url: https://85d2e03f6febe0ac1b62ce93e8a903aabbd8263d-8545.dstack-pha-prod9.phala.network
+    gm_storage: '0x9fe46736679d2d9a65f0992f2272de9f3c7fa6e0'
+    registry: '0x5fbdb2315678afecb367f032d93f642f64180aa3'
+    chain_id: 31337
+    participant: '0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266'
+    image_digest: sha256:08109866f095d10b31c75f5aaaadad9ba889f78953e373e7463f1dc40e66fe17
+  changed_session:
+    agent_url: https://85d2e03f6febe0ac1b62ce93e8a903aabbd8263d-8088.dstack-pha-prod9.phala.network
+    agent_session_id: 583e383ea317
+    timeout_seconds: 650
+    work_directory: /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-live-followup-20261014/native-transport-private
+    rpc_url: https://85d2e03f6febe0ac1b62ce93e8a903aabbd8263d-8545.dstack-pha-prod9.phala.network
+    gm_storage: '0x9fe46736679d2d9a65f0992f2272de9f3c7fa6e0'
+    registry: '0x5fbdb2315678afecb367f032d93f642f64180aa3'
+    chain_id: 31337
+    participant: '0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266'
+    image_digest: sha256:08109866f095d10b31c75f5aaaadad9ba889f78953e373e7463f1dc40e66fe17
+  expired_proof:
+    agent_url: https://85d2e03f6febe0ac1b62ce93e8a903aabbd8263d-8088.dstack-pha-prod9.phala.network
+    agent_session_id: 583e383ea317
+    timeout_seconds: 650
+    work_directory: /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-live-followup-20261014/native-transport-private
+    rpc_url: https://85d2e03f6febe0ac1b62ce93e8a903aabbd8263d-8545.dstack-pha-prod9.phala.network
+    gm_storage: '0x9fe46736679d2d9a65f0992f2272de9f3c7fa6e0'
+    registry: '0x5fbdb2315678afecb367f032d93f642f64180aa3'
+    chain_id: 31337
+    participant: '0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266'
+    image_digest: sha256:08109866f095d10b31c75f5aaaadad9ba889f78953e373e7463f1dc40e66fe17
+  expired_token:
+    agent_url: https://85d2e03f6febe0ac1b62ce93e8a903aabbd8263d-8088.dstack-pha-prod9.phala.network
+    agent_session_id: 583e383ea317
+    timeout_seconds: 650
+    work_directory: /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-live-followup-20261014/native-transport-private
+    rpc_url: https://85d2e03f6febe0ac1b62ce93e8a903aabbd8263d-8545.dstack-pha-prod9.phala.network
+    gm_storage: '0x9fe46736679d2d9a65f0992f2272de9f3c7fa6e0'
+    registry: '0x5fbdb2315678afecb367f032d93f642f64180aa3'
+    chain_id: 31337
+    participant: '0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266'
+    image_digest: sha256:08109866f095d10b31c75f5aaaadad9ba889f78953e373e7463f1dc40e66fe17
+  expired_session:
+    agent_url: https://85d2e03f6febe0ac1b62ce93e8a903aabbd8263d-8088.dstack-pha-prod9.phala.network
+    agent_session_id: 583e383ea317
+    timeout_seconds: 650
+    work_directory: /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-live-followup-20261014/native-transport-private
+    rpc_url: https://85d2e03f6febe0ac1b62ce93e8a903aabbd8263d-8545.dstack-pha-prod9.phala.network
+    gm_storage: '0x9fe46736679d2d9a65f0992f2272de9f3c7fa6e0'
+    registry: '0x5fbdb2315678afecb367f032d93f642f64180aa3'
+    chain_id: 31337
+    participant: '0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266'
+    image_digest: sha256:08109866f095d10b31c75f5aaaadad9ba889f78953e373e7463f1dc40e66fe17
+  restart_old_session:
+    agent_url: https://85d2e03f6febe0ac1b62ce93e8a903aabbd8263d-8088.dstack-pha-prod9.phala.network
+    agent_session_id: 583e383ea317
+    timeout_seconds: 650
+    work_directory: /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-live-followup-20261014/native-transport-private
+    rpc_url: https://85d2e03f6febe0ac1b62ce93e8a903aabbd8263d-8545.dstack-pha-prod9.phala.network
+    gm_storage: '0x9fe46736679d2d9a65f0992f2272de9f3c7fa6e0'
+    registry: '0x5fbdb2315678afecb367f032d93f642f64180aa3'
+    chain_id: 31337
+    participant: '0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266'
+    image_digest: sha256:08109866f095d10b31c75f5aaaadad9ba889f78953e373e7463f1dc40e66fe17
+    prepare_command:
+    - /tmp/vita-fl-chapter7-followup-env/bin/python
+    - /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-live-followup-20261014/native_transport_restart.py
+    - prepare
+    restore_command:
+    - /tmp/vita-fl-chapter7-followup-env/bin/python
+    - /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-live-followup-20261014/native_transport_restart.py
+    - restore
+cleanup_command:
+- /tmp/vita-fl-chapter7-followup-env/bin/python
+- /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-live-followup-20261014/native_transport_restart.py
+- cleanup
+context:
+  environment: real Phala TLS/HTTP
+  restart_boundary: only native receiver process, within same workload
+  images:
+    workflow_run: 38546436443
+    commit: b1a5361b5e156225942308e210eb486b9495b712
+    worker: ghcr.io/uzhw8rgl/master-thesis-dfl-worker@sha256:08109866f095d10b31c75f5aaaadad9ba889f78953e373e7463f1dc40e66fe17
+    agent: ghcr.io/uzhw8rgl/master-thesis-agent@sha256:921785f9366f5b11dacf02755022c610067fd1f32e6c01e6cd3cc9aa3fccc4c5
+  normal_reference:
+    chain_id: 31337
+    gm_storage: '0x9fe46736679d2d9a65f0992f2272de9f3c7fa6e0'
+    round: 6
+    model_cid: bafybeicbqebaadmmkfnmljrrkgfuipeb6bxn2lc5s5eqwiocufj7xnkxia

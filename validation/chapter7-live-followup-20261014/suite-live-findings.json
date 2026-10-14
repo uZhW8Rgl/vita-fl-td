@@ -1,0 +1,400 @@
+{
+  "schema_version": 1,
+  "execution_stack": "SMEW -> SMA -> vita-fl-td",
+  "attempts": [
+    {
+      "folder": "live-contract-smew",
+      "supervisor": {
+        "campaign": "live-contract",
+        "smew_exit_code": 1,
+        "status": "ERROR",
+        "run_id": "983c91fd2c2640f8ac919d7fd9b94fea",
+        "checks": 3,
+        "failed_checks": []
+      },
+      "driver_reports": [
+        {
+          "path": "live-contract-smew/results/72f92b7a0f18dd70df7146c87578e1c8/result.json",
+          "run_id": "983c91fd2c2640f8ac919d7fd9b94fea",
+          "status": "ERROR",
+          "assertions": 3,
+          "failed_assertions": [],
+          "boundary": "production contracts, genuine DCAP enrollment, real signed mined operations; synthetic public commitments",
+          "sha256": "ec005531c70055dff936b3e8faabcd7864b748d94c9de5f198a9708e77e32232"
+        }
+      ]
+    },
+    {
+      "folder": "live-contract-smew-assigned-gateway",
+      "supervisor": {
+        "campaign": "live-contract",
+        "smew_exit_code": 1,
+        "status": "ERROR",
+        "run_id": "5c91cdaaa4604d6b859ead951072cde9",
+        "checks": 13,
+        "failed_checks": []
+      },
+      "driver_reports": [
+        {
+          "path": "live-contract-smew-assigned-gateway/results/9813244f33f82a6f08cd37ea0f02cc3b/result.json",
+          "run_id": "5c91cdaaa4604d6b859ead951072cde9",
+          "status": "ERROR",
+          "assertions": 13,
+          "failed_assertions": [],
+          "boundary": "production contracts, genuine DCAP enrollment, real signed mined operations; synthetic public commitments",
+          "sha256": "61c1df7fade1fd80d6e82a8534afb0927f08ebacfda9bcd6628c15bc1720fdf7"
+        }
+      ]
+    },
+    {
+      "folder": "live-contract-smew-current-contract-build",
+      "supervisor": {
+        "campaign": "live-contract",
+        "smew_exit_code": 0,
+        "status": "PASS",
+        "run_id": "76e624d878ff4c248e0fda4cedea7293",
+        "checks": 208,
+        "failed_checks": []
+      },
+      "driver_reports": [
+        {
+          "path": "live-contract-smew-current-contract-build/results/df6d97cab47ae77c241895d41c4346b3/result.json",
+          "run_id": "76e624d878ff4c248e0fda4cedea7293",
+          "status": "PASS",
+          "assertions": 208,
+          "failed_assertions": [],
+          "boundary": "production contracts, genuine DCAP enrollment, real signed mined operations; synthetic public commitments",
+          "sha256": "a5ce5ea3885ce88dba600af540711ab7428bd7c95df552807919d71a93955f3a"
+        }
+      ]
+    },
+    {
+      "folder": "live-contract-smew-envelope-fixed",
+      "supervisor": {
+        "campaign": "live-contract",
+        "smew_exit_code": 1,
+        "status": "ERROR",
+        "run_id": "c5ab216edfcf4493a415b447ee5c061a",
+        "checks": 6,
+        "failed_checks": [
+          "whole_restart:accepted_publication_preserved"
+        ]
+      },
+      "driver_reports": [
+        {
+          "path": "live-contract-smew-envelope-fixed/results/52a8046a49786d27eb8dc731ff44e0ae/result.json",
+          "run_id": "c5ab216edfcf4493a415b447ee5c061a",
+          "status": "ERROR",
+          "assertions": 6,
+          "failed_assertions": [
+            "whole_restart:accepted_publication_preserved"
+          ],
+          "boundary": "production contracts, genuine DCAP enrollment, real signed mined operations; synthetic public commitments",
+          "sha256": "969d3eb33b6fd09dbc7791424d942a18bb08da88e17000414f9e28c852977932"
+        }
+      ]
+    },
+    {
+      "folder": "live-contract-smew-public-facts",
+      "supervisor": {
+        "campaign": "live-contract",
+        "smew_exit_code": 1,
+        "status": "ERROR",
+        "run_id": "9d004c3fe5124d848eaeeadab38c4d62",
+        "checks": 6,
+        "failed_checks": []
+      },
+      "driver_reports": [
+        {
+          "path": "live-contract-smew-public-facts/results/2894c0eae2825e42c398259e83cbaf50/result.json",
+          "run_id": "9d004c3fe5124d848eaeeadab38c4d62",
+          "status": "ERROR",
+          "assertions": 6,
+          "failed_assertions": [],
+          "boundary": "production contracts, genuine DCAP enrollment, real signed mined operations; synthetic public commitments",
+          "sha256": "5c227dce50af4d32dda42ba61816624bfe45ec1fd635e3477057a26fbbc62767"
+        }
+      ]
+    },
+    {
+      "folder": "live-contract-smew-raw-receipt-polling",
+      "supervisor": {
+        "campaign": "live-contract",
+        "smew_exit_code": 1,
+        "status": "FAIL",
+        "run_id": "da7f7bc7d4b544abb2e6949fc33cea37",
+        "checks": 92,
+        "failed_checks": [
+          "close:1:mined_success"
+        ]
+      },
+      "driver_reports": [
+        {
+          "path": "live-contract-smew-raw-receipt-polling/results/c2d0d5760b553e5cd9934ee8381bac27/result.json",
+          "run_id": "da7f7bc7d4b544abb2e6949fc33cea37",
+          "status": "FAIL",
+          "assertions": 92,
+          "failed_assertions": [
+            "close:1:mined_success"
+          ],
+          "boundary": "production contracts, genuine DCAP enrollment, real signed mined operations; synthetic public commitments",
+          "sha256": "e09d6b55d8f25201179ae1c7f4c68b18ae6b5403c9c1ea4d07400d52a502e409"
+        }
+      ]
+    },
+    {
+      "folder": "live-contract-smew-serialization-fixed",
+      "supervisor": {
+        "campaign": "live-contract",
+        "smew_exit_code": 1,
+        "status": "ERROR",
+        "run_id": "31b9d773dde54120b38098f9443922b3",
+        "checks": 6,
+        "failed_checks": []
+      },
+      "driver_reports": [
+        {
+          "path": "live-contract-smew-serialization-fixed/results/2983957d0cd7191d1256a69d9aa350fe/result.json",
+          "run_id": "31b9d773dde54120b38098f9443922b3",
+          "status": "ERROR",
+          "assertions": 6,
+          "failed_assertions": [],
+          "boundary": "production contracts, genuine DCAP enrollment, real signed mined operations; synthetic public commitments",
+          "sha256": "d491b3eb0c6faadb3882c605800c681b440f1ea1b43d2850d440a14835163e44"
+        }
+      ]
+    },
+    {
+      "folder": "live-contract-smew-signed-rpc-fixed",
+      "supervisor": {
+        "campaign": "live-contract",
+        "smew_exit_code": 1,
+        "status": "ERROR",
+        "run_id": "057bf245bed0431fbde47a9b940fffdd",
+        "checks": 13,
+        "failed_checks": []
+      },
+      "driver_reports": [
+        {
+          "path": "live-contract-smew-signed-rpc-fixed/results/763ffbe4fe814e3316e37dd1255d27b3/result.json",
+          "run_id": "057bf245bed0431fbde47a9b940fffdd",
+          "status": "ERROR",
+          "assertions": 13,
+          "failed_assertions": [],
+          "boundary": "production contracts, genuine DCAP enrollment, real signed mined operations; synthetic public commitments",
+          "sha256": "bf8fc1cc6a290c904ec3c7e5db655d20a13edba922a5bdbbd1e1fd67b418db85"
+        }
+      ]
+    },
+    {
+      "folder": "live-manipulation-smew",
+      "supervisor": {
+        "campaign": "live-manipulation",
+        "smew_exit_code": 0,
+        "status": "PASS",
+        "run_id": "ad8930224ae241c88d3de74dfa6701dc",
+        "checks": 44,
+        "failed_checks": []
+      },
+      "driver_reports": [
+        {
+          "path": "live-manipulation-smew/results/1fa73bb7794f4bebacba629e84a718ae/result.json",
+          "run_id": "5949301d6d854f688fc50c2a9c3e3da1",
+          "status": "PASS",
+          "assertions": 44,
+          "failed_assertions": [],
+          "boundary": "deployed-agent-verifier",
+          "sha256": "8a54f83659ac27df97bc25bdf5ff5aceeee2bb39267002b9742a927db2be8183"
+        },
+        {
+          "path": "live-manipulation-smew/results/c0b03df443e54e2cb07a2d1a17d42c45/result.json",
+          "run_id": "ad8930224ae241c88d3de74dfa6701dc",
+          "status": "PASS",
+          "assertions": 44,
+          "failed_assertions": [],
+          "boundary": "deployed-agent-verifier",
+          "sha256": "a314719cdf19d58204ac20a8c1681c243bc2ea2a8eaccecc959ef1153c765122"
+        }
+      ]
+    },
+    {
+      "folder": "native-fault-smew",
+      "supervisor": {
+        "campaign": "native-fault",
+        "smew_exit_code": 0,
+        "status": "PASS",
+        "run_id": "ed77fdcc88e746bba7d3dd206a80c145",
+        "checks": 74,
+        "failed_checks": []
+      },
+      "driver_reports": [
+        {
+          "path": "native-fault-smew/results/3af7b00a6395c8c9ffc76cbddd315dfe/result.json",
+          "run_id": "ed77fdcc88e746bba7d3dd206a80c145",
+          "status": "PASS",
+          "assertions": 74,
+          "failed_assertions": [],
+          "boundary": "live agent/native receiver, dedicated measured fault images, real dependency connections and IPFS responses",
+          "sha256": "540bcf265994bc33c95899800909584dc560ecdf5b81d5e431ae319e3968d94e"
+        }
+      ]
+    },
+    {
+      "folder": "native-normal-smew",
+      "supervisor": {
+        "campaign": "native-normal",
+        "smew_exit_code": 1,
+        "status": "ERROR",
+        "run_id": "bf4489f35f884956b095b8f0f4416a1a",
+        "checks": 0,
+        "failed_checks": []
+      },
+      "driver_reports": [
+        {
+          "path": "native-normal-smew/results/9bff85e9905b414bb1fb9dea13b1c173/result.json",
+          "run_id": "bf4489f35f884956b095b8f0f4416a1a",
+          "status": "ERROR",
+          "assertions": 0,
+          "failed_assertions": [],
+          "boundary": "deployed-system",
+          "sha256": "2d3673c5fd5f0f1fb0bd36a38f0d2cd807d76f70cced5f3b012d366e72e84e02"
+        }
+      ]
+    },
+    {
+      "folder": "native-normal-smew-readiness-fixed",
+      "supervisor": {
+        "campaign": "native-normal",
+        "smew_exit_code": 1,
+        "status": "ERROR"
+      },
+      "driver_reports": []
+    },
+    {
+      "folder": "native-normal-smew-routed-control",
+      "supervisor": {
+        "campaign": "native-normal",
+        "smew_exit_code": 0,
+        "status": "PASS",
+        "run_id": "44075ea09cd14253949eecdfc4f80d79",
+        "checks": 122,
+        "failed_checks": []
+      },
+      "driver_reports": [
+        {
+          "path": "native-normal-smew-routed-control/results/2dab38282f1949428bbdfb880e420660/result.json",
+          "run_id": "44075ea09cd14253949eecdfc4f80d79",
+          "status": "PASS",
+          "assertions": 122,
+          "failed_assertions": [],
+          "boundary": "deployed-system",
+          "sha256": "c5af4c3117e9ce0d043ef2b0475b254b4bd87401dfc7c4420640b238c0919657"
+        }
+      ]
+    },
+    {
+      "folder": "native-transport-smew",
+      "supervisor": {
+        "campaign": "native-transport",
+        "smew_exit_code": 0,
+        "status": "PASS",
+        "run_id": "44d07bd143234162aa14943054dffcae",
+        "checks": 57,
+        "failed_checks": []
+      },
+      "driver_reports": [
+        {
+          "path": "native-transport-smew/results/0f6051105186f9d708d245ad513ec0d9/result.json",
+          "run_id": "44d07bd143234162aa14943054dffcae",
+          "status": "PASS",
+          "assertions": 57,
+          "failed_assertions": [],
+          "boundary": "externally-observed-deployment-probes",
+          "sha256": "2f8266b3d37fe3b653b80aa9c109b1a0155e58e08fc08f3524fea7a92ac79bd2"
+        }
+      ]
+    },
+    {
+      "folder": "normal-smew",
+      "supervisor": {
+        "campaign": "normal",
+        "smew_exit_code": 0,
+        "status": "PASS",
+        "run_id": "a5dd65fb14d34f4083cecd8fedae65bc",
+        "checks": 122,
+        "failed_checks": []
+      },
+      "driver_reports": [
+        {
+          "path": "normal-smew/results/8d5dd913982e4f37b0bedcf3deccc752/result.json",
+          "run_id": "1734296b524d4ab5960595722b23082b",
+          "status": "PASS",
+          "assertions": 122,
+          "failed_assertions": [],
+          "boundary": "deployed-system",
+          "sha256": "7a04158a1e0679c29607e8c3ca846a7866029dd59558b99ec515cef8a54de3bd"
+        },
+        {
+          "path": "normal-smew/results/8ab2abb2dd774d42b57c48701c4089ae/result.json",
+          "run_id": "a5dd65fb14d34f4083cecd8fedae65bc",
+          "status": "PASS",
+          "assertions": 122,
+          "failed_assertions": [],
+          "boundary": "deployed-system",
+          "sha256": "affe8d915c4f45f1fe53d09210610e11ca6cfc90112565609b1cf71014cbd7f5"
+        }
+      ]
+    },
+    {
+      "folder": "repeat-smew",
+      "supervisor": {
+        "campaign": "repeat",
+        "smew_exit_code": 0,
+        "status": "PASS",
+        "run_id": "eb96172f5ed940cda13e51f702617fbc",
+        "checks": 122,
+        "failed_checks": []
+      },
+      "driver_reports": [
+        {
+          "path": "repeat-smew/results/21631f89dad24d4c8fe8e8851a2efc4e/result.json",
+          "run_id": "eb96172f5ed940cda13e51f702617fbc",
+          "status": "PASS",
+          "assertions": 122,
+          "failed_assertions": [],
+          "boundary": "deployed-system",
+          "sha256": "eae0bd598e2441d2667641188da6bbd1db62a9e5a02943ec3cdd42e46e939610"
+        }
+      ]
+    },
+    {
+      "folder": "transport-smew",
+      "supervisor": {
+        "campaign": "transport",
+        "smew_exit_code": 1,
+        "status": "ERROR",
+        "run_id": "863494255d53463ba23ea6fb3673010f",
+        "checks": 52,
+        "failed_checks": []
+      },
+      "driver_reports": [
+        {
+          "path": "transport-smew/results/15606f2b9b4b5a505d0a829f14a71381/result.json",
+          "run_id": "863494255d53463ba23ea6fb3673010f",
+          "status": "ERROR",
+          "assertions": 52,
+          "failed_assertions": [],
+          "boundary": "externally-observed-deployment-probes",
+          "sha256": "bcd5222b91076bbb4f6c2e8c15ac534b9bde82f7557cead036a10b7703306233"
+        }
+      ]
+    }
+  ],
+  "scope": {
+    "contract_matrix": "source-bound production contracts, genuine full enrollment, signed synthetic commitments and mined negative calls",
+    "whole_cvm_restart": "receiver unavailable; ERROR preserved, not HTTP authentication rejection",
+    "native_receiver_restart": "actual receiver-process replacement inside same workload; keys and TLS identity retained",
+    "faults": "actual live storage/DNS/response manipulation in dedicated measured test images",
+    "forensic_storage": "excluded; prior extra persistent-volume fixture unchanged"
+  }
+}

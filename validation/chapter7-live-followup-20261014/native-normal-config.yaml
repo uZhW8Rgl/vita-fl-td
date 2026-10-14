@@ -1,0 +1,42 @@
+scenario: normal
+control_url: https://85d2e03f6febe0ac1b62ce93e8a903aabbd8263d-8091.dstack-pha-prod9.phala.network
+rpc_url: https://85d2e03f6febe0ac1b62ce93e8a903aabbd8263d-8545.dstack-pha-prod9.phala.network
+gm_storage_address: '0x9fE46736679d2D9a65F0992F2272dE9f3c7fa6e0'
+admin_token_env: CONTROL_ADMIN_TOKEN
+training:
+  worker_count: 6
+  client_limit: 5
+  rounds: 5
+  epoch: 1
+  model_submission_deadline_ms: 45000
+reset: true
+scenario_timeout_seconds: 3600
+poll_seconds: 2
+verify_inference: true
+train_before_inference: true
+verify_worker_participation: true
+inference:
+  mode: cloud-agent
+  command:
+  - /tmp/vita-fl-chapter7-followup-env/bin/python
+  - -m
+  - vita_fl_td.cloud_agent_bridge
+  - --agent-url
+  - https://85d2e03f6febe0ac1b62ce93e8a903aabbd8263d-8088.dstack-pha-prod9.phala.network
+  - --scitt-url
+  - https://85d2e03f6febe0ac1b62ce93e8a903aabbd8263d-8000s.dstack-pha-prod9.phala.network
+  - --scitt-development
+  - --audit-policy
+  - /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-live-followup-20261014/native-audit-policy.json
+  - --vita-repo
+  - /home/ramon/master/Master-Thesis/vita-fl
+  expected_image_digest: sha256:08109866f095d10b31c75f5aaaadad9ba889f78953e373e7463f1dc40e66fe17
+  require_dcap: true
+  timeout_seconds: 600
+  transparency_audit: true
+context:
+  environment: Phala native receiver fault fixture
+  worker_image: ghcr.io/uzhw8rgl/master-thesis-dfl-worker@sha256:08109866f095d10b31c75f5aaaadad9ba889f78953e373e7463f1dc40e66fe17
+  agent_image: ghcr.io/uzhw8rgl/master-thesis-agent@sha256:921785f9366f5b11dacf02755022c610067fd1f32e6c01e6cd3cc9aa3fccc4c5
+  instrumentation: fixed receiver-process restart, storage response substitution,
+    DNS evidence dependency faults, live receipt-header removal

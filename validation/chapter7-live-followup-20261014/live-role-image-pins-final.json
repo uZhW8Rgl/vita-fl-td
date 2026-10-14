@@ -1,0 +1,8 @@
+{
+  "workflow_run": 38538373314,
+  "source_commit": "2ba6df29ff321d7bac95c6b4e2b26a6436e8dc3e",
+  "images": {
+    "approved": "ghcr.io/uzhw8rgl/master-thesis-dfl-worker@sha256:ed7d7922569232b5569a951a14f9838f291e8f11b5f4c6371cc0caf3ea47ae60",
+    "unapproved": "ghcr.io/uzhw8rgl/master-thesis-dfl-worker@sha256:5c2fbb7a976d6e815b278e9cce1c8a484f39e5e33780c4d4b4594803d5d8218a"
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "started_at": "2026-10-14T11:22:58.709318+00:00",
+  "original_evidence_archive_verified": true,
+  "deleted_workers": [
+    {
+      "cvm_id": "5cb60e1d-0def-4330-962e-12d790a4b02a",
+      "app_id": "78fd07a1bffb8ea3557b6537e6c4e8b8556501fa",
+      "name": "master-thesis-dfl-worker-0"
+    },
+    {
+      "cvm_id": "b9ff44c9-a9d0-4d0f-909b-39372da577c8",
+      "app_id": "15101583234e9af38ca17e76b9cdf39ed52774f4",
+      "name": "master-thesis-dfl-worker-1"
+    },
+    {
+      "cvm_id": "042096b8-3679-43f9-aaa4-506d7b571b34",
+      "app_id": "ff61110ae2ff7e6ed38fc979092c1babfcb5a498",
+      "name": "master-thesis-dfl-worker-2"
+    },
+    {
+      "cvm_id": "7c6931bb-c7ef-426d-b99f-007991ef52a0",
+      "app_id": "255f89abe80d63e5407f3d670576d11c78580eb5",
+      "name": "master-thesis-dfl-worker-3"
+    },
+    {
+      "cvm_id": "56bf9a1a-7b06-4345-a0da-04cd29069bf6",
+      "app_id": "3bbd505a7aae8dc7a28fe75091c21c2119cb10ce",
+      "name": "master-thesis-dfl-worker-4"
+    },
+    {
+      "cvm_id": "6b6c95d9-5bc1-48b3-af02-459b63fc9d04",
+      "app_id": "b8f169c9ce22b9ed2be054bbe5be369c132b5cc0",
+      "name": "master-thesis-dfl-worker-5"
+    }
+  ],
+  "central_apps": [
+    {
+      "cvm_id": "cvm_NKqYrlK4",
+      "app_id": "85d2e03f6febe0ac1b62ce93e8a903aabbd8263d",
+      "name": "master-thesis-contract-runtime-phala",
+      "status": "stopped"
+    },
+    {
+      "cvm_id": "cvm_EeQN0vKk",
+      "app_id": "bbabfb0da4f0a640e9d3bf71897cdefbeb13b0a1",
+      "name": "master-thesis-ollama",
+      "status": "stopped"
+    }
+  ],
+  "remaining_inventory": [
+    {
+      "cvm_id": "cvm_NKqYrlK4",
+      "app_id": "85d2e03f6febe0ac1b62ce93e8a903aabbd8263d",
+      "name": "master-thesis-contract-runtime-phala"
+    },
+    {
+      "cvm_id": "cvm_EeQN0vKk",
+      "app_id": "bbabfb0da4f0a640e9d3bf71897cdefbeb13b0a1",
+      "name": "master-thesis-ollama"
+    }
+  ],
+  "no_training_or_test_workers": true,
+  "completed_at": "2026-10-14T11:23:33.974197+00:00"
+}

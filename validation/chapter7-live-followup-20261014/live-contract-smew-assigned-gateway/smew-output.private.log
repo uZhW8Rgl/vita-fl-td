@@ -1,0 +1,11 @@
+vita-fl-live-contract-matrix: 1 run(s), base /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-live-followup-20261014/live-contract-campaign/sma.yaml
+
+[1/1] seq=0 1d60ccf4d345
+  FAIL      829.0s  /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-live-followup-20261014/live-contract-smew-assigned-gateway/reports/2026_10_14_10_12_57_e613f3b3
+    |                              onTeardown                                         
+    |                     ERROR    [2026-10-14 10:26:44,357]               main.py:139
+    |                              kabylake.ise.tu-berlin.de/ERROR/sma.mai            
+    |                              n: SMA run finished with status error;             
+    |                              report and subprocess logs were saved.
+
+failed=1

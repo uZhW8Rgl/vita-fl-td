@@ -1,0 +1,48 @@
+{
+  "execution_stack": "SMEW -> SMA -> vita-fl-td",
+  "scope": "production-component tests with simulated boundaries and original archive audits, not new live learning",
+  "driver_reports": [
+    {
+      "path": "components-environment-repaired-smew/results/910330dfee672adbdcd4880148d098f7/result.json",
+      "run_id": "685e5cee91e84e5692a5624170fc71c6",
+      "status": "PASS",
+      "assertions": 38,
+      "failed_assertions": []
+    },
+    {
+      "path": "inference-mutations-cross-session-checked-smew/results/dd57f959823332f6b4235eb04ca313ab/result.json",
+      "run_id": "4115996577ed4bfc862ef3c48c467b3e",
+      "status": "PASS",
+      "assertions": 36,
+      "failed_assertions": []
+    },
+    {
+      "path": "inference-mutations-cross-session-final-smew/results/9e779be7ebbf022fd1c3ed5f01866c3c/result.json",
+      "run_id": "220ac8978d164470afbbf7036f4c8137",
+      "status": "PASS",
+      "assertions": 31,
+      "failed_assertions": []
+    },
+    {
+      "path": "inference-mutations-cross-session-smew/results/186b849aa798f51f0d1da5acb6c92556/result.json",
+      "run_id": "9daf69b17e704aa388c3435258729ed4",
+      "status": "PASS",
+      "assertions": 36,
+      "failed_assertions": []
+    },
+    {
+      "path": "inference-mutations-environment-repaired-smew/results/886b55d41950ffc1a69f6eb2d8af8750/result.json",
+      "run_id": "db67e7f5a4eb42ba83854cc499b3e34a",
+      "status": "PASS",
+      "assertions": 31,
+      "failed_assertions": []
+    },
+    {
+      "path": "training-mutations-environment-repaired-smew/results/c050655e46248a0b96e26f0f72d0d6bd/result.json",
+      "run_id": "ea6ca8a8c11e40128ee295a6fa5ad44d",
+      "status": "PASS",
+      "assertions": 34,
+      "failed_assertions": []
+    }
+  ]
+}

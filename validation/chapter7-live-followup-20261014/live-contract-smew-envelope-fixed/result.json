@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "run_id": "c5ab216edfcf4493a415b447ee5c061a",
+  "scenario": "live-contract-matrix",
+  "condition_id": "0896fc22b74f76c79f258193cd5ef148a6c2dc27a0dc4b1088a225ed53be4dff",
+  "condition": {
+    "scenario": "live-contract-matrix",
+    "target": {
+      "rpc_url": "https://85d2e03f6febe0ac1b62ce93e8a903aabbd8263d-8545.dstack-pha-prod9.phala.network",
+      "source_gm": "0x9fE46736679d2D9a65F0992F2272dE9f3c7fa6e0",
+      "chain_id": 31337,
+      "vita_repo": "/home/ramon/master/Master-Thesis/vita-fl",
+      "gateway_domain": "dstack-pha-prod9.phala.network",
+      "agent_url": "https://85d2e03f6febe0ac1b62ce93e8a903aabbd8263d-8088.dstack-pha-prod9.phala.network",
+      "restarted_receiver_record": "/home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-live-followup-20261014/whole-cvm-restart.json",
+      "images": {
+        "unapproved": "ghcr.io/uzhw8rgl/master-thesis-dfl-worker@sha256:b980a8ea8af16406004d5a43d3c1bff54d7ce13f00da625b847670830e32fa11",
+        "approved": "ghcr.io/uzhw8rgl/master-thesis-dfl-worker@sha256:7aceaac7d951cd8b80c4e93e319743650b2190ec2a9de250d01110bb686c3fa5"
+      },
+      "retired_workers": [
+        {
+          "cvm_id": "9564412d-f3e5-4128-9c72-30f6902ad113",
+          "app_id": "6fee0381768141997e9a7602525eb96e184638d0"
+        },
+        {
+          "cvm_id": "5067b48d-0b5d-4979-8947-1d59ad288d27",
+          "app_id": "a7cef0109b47073356a4064b532e146bb6c2c0f3"
+        },
+        {
+          "cvm_id": "fd80ed2d-cd04-400a-9905-6e5fe2cd8f47",
+          "app_id": "d7389d14b93f3b4734b8c9fb4cfed2ada655274f"
+        },
+        {
+          "cvm_id": "b509a8fb-4ccc-4240-831a-bf89ee6d376a",
+          "app_id": "c82ecd192a4fa6e2b6da49d74b4a6f0bd7434279"
+        },
+        {
+          "cvm_id": "23519cb3-0195-4429-bbd0-ba65feef3f7b",
+          "app_id": "46bec435452eefe36908e07cf5ea426bde148e99"
+        },
+        {
+          "cvm_id": "72e41658-74f7-4d68-a0b9-d3c5834ce49f",
+          "app_id": "49e882bfd76e1f1592e96c4c96edd6e2ff6ddb93"
+        }
+      ]
+    },
+    "context": {
+      "environment": "Phala TDX + live demo chain",
+      "commitments": "synthetic public contract fixtures",
+      "action_keys": "random, retained inside bounded attested roles",
+      "production_dcap": true,
+      "late_authority": "signed mined call after real timeout consensus"
+    },
+    "timeout_seconds": 7200
+  },
+  "status": "ERROR",
+  "checks": [
+    {
+      "name": "expected_chain",
+      "actual": 31337,
+      "expected": 31337,
+      "passed": true
+    },
+    {
+      "name": "whole_restart:positive_before",
+      "actual": "ACCEPTED",
+      "expected": "ACCEPTED",
+      "passed": true
+    },
+    {
+      "name": "whole_restart:provider_transition",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "whole_restart:explicit_agent_error",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "whole_restart:no_verified_claim",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "whole_restart:accepted_publication_preserved",
+      "actual": [
+        "bafybeie7chyqay724clop3xm2lwube736egtfccgexxrbtaumwcuwb2kqa",
+        "bafkreihbuvhrv7w624s5dk66n4v4kz3ezsntiuf7l7drxniplhzgbnjihe",
+        "bafkreidpfxpqdwgxjsjj7okx2nwuibxyuhktaqkwv3z76a3ynohcjnz4ny",
+        "0x9965507d1a55bcc2695c58ba16fb37d819b0a4dc",
+        6,
+        "b'0\\x82\\x01\\xa20\\r\\x06\\t*\\x86H\\x86\\xf7\\r\\x01\\x01\\x01\\x05\\x00\\x03\\x82\\x01\\x8f\\x000\\x82\\x01\\x8a\\x02\\x82\\x01\\x81\\x00\\xd6m\\xf6\\xdc2\\xdf\\x91\\xb2\\xda\\x80?z\\x14/2\\x8c\\xb4zj\\xa2Qx:\\xfc\\xa2\\x9ej=\\xf4\\xe9BF\\x11>\\xc5\\xec\\x8b$Y\\x8b\\x02dK\\xcdw\\x81\\xf4\\x99ni\\xa5\\x13\\x8b\\xd6\\xb3\\xde\\x98B\\x8f\\x95\\xcf*\\xe3\\x110o\\xe1@\\'\\xb4\\xc4\\xdd\\x10\\xe2KA\\x1c\\x81\\xa9\\xf7V\\xdf\\xf3%\\x9d|\\xa9P{j\\xd6Y\\xe4Y!\\xbc\\xab\\xd3\\xd4G\\x1c\\xb1_\\xfd3#\\xba\\x82\\x89\\x9df\\xdf\\xa7q\\xeeF=[\\xa91\\x9b-\\x03\\xd6bp[\\xf8i\\xdbRc\\xd4\\xbf\\xf2\\xa7\\xf7\\xea\\xe4\\xbc=LE\\xa2>n\\xc3\"\\xf8c3j^L\\x9a\\x8d0\\xc1\\x03\\xab\\x1e\\x1c\\xdb5\\x97[\\x8c\\xce\\x08\\xca\\xa2g\\xdd\\xedoL\\xdc\\\\=\\x00\\xc3\\xdb6J\\x0c\\x9bc\\xf3\\xb7\\xe2\\x906\\xa8\\x0e\\xd3B\\xc6\\xc0\\xcb\\xba5\\xd2\\xadky\\x87\\x06\\x84A\\xfc\\x84.r\\x1dd\\xfe|\\xca\\x8e\\xa9)%_\\xaeM\\xae\\xad\\x0b\\x00\\x12\\xdfE\\xb5\\xf8\\x80\\xbbe\\xc0\\xfeO\\x17\\xb4`\\xee\\xd9N(VU\\xb2s\\xef\\t\\xb3-\\x85\\xb4[\\xf4\\x0b\\x827\\xefrJ\\xe5U.\\x07\\xde\\x8a\\xa1\\x05\\xb1\\xff\\x845\\x97~\\x84_!\\xe2\\x1f\\'\\xc8\\x11\\x97/\\xaf1/\\x13\\xce\\x92W\\xb6\\\\p\\xe4?\\xcd\\x93\\xf4\\xdf\\xb0\\xf5dp\\x97\\xef@,\\xca\\t\\x0bGm\\xff\\x8d\\xd3\\xa3c\\xa8zY\\x8a\\x98\\xc6\\x85)7\\x99\\xd8\\x99\\xa3\\\\\\xef\\xf8@E\\x94\\xff\\xc4\\xd8\\x89\\xa1FIoB\\xcf\\xa78\\xad\\xe2\\xa7\\xc3\\x8a\\x0f\\x8ba\\xdc\\xc7\\xb7C f\\x10\\x10\\r\\xca\\xb4do\\x8a\\xde\\x9b\\xf0?\\xaaqa\\xad\\x02\\x03\\x01\\x00\\x01'"
+      ],
+      "expected": [
+        "bafybeie7chyqay724clop3xm2lwube736egtfccgexxrbtaumwcuwb2kqa",
+        "bafkreihbuvhrv7w624s5dk66n4v4kz3ezsntiuf7l7drxniplhzgbnjihe",
+        "bafkreidpfxpqdwgxjsjj7okx2nwuibxyuhktaqkwv3z76a3ynohcjnz4ny",
+        "0x9965507d1a55bcc2695c58ba16fb37d819b0a4dc",
+        6,
+        "b'0\\x82\\x01\\xa20\\r\\x06\\t*\\x86H\\x86\\xf7\\r\\x01\\x01\\x01\\x05\\x00\\x03\\x82\\x01\\x8f\\x000\\x82\\x01\\x8a\\x02\\x82\\x01\\x81\\x00\\xd6m\\xf6\\xdc2\\xdf\\x91\\xb2\\xda\\x80?z\\x14/2\\x8c\\xb4zj\\xa2Qx:\\xfc\\xa2\\x9ej=\\xf4\\xe9BF\\x11>\\xc5\\xec\\x8b$Y\\x8b\\x02dK\\xcdw\\x81\\xf4\\x99ni\\xa5\\x13\\x8b\\xd6\\xb3\\xde\\x98B\\x8f\\x95\\xcf*\\xe3\\x110o\\xe1@\\'\\xb4\\xc4\\xdd\\x10\\xe2KA\\x1c\\x81\\xa9\\xf7V\\xdf\\xf3%\\x9d|\\xa9P{j\\xd6Y\\xe4Y!\\xbc\\xab\\xd3\\xd4G\\x1c\\xb1_\\xfd3#\\xba\\x82\\x89\\x9df\\xdf\\xa7q\\xeeF=[\\xa91\\x9b-\\x03\\xd6bp[\\xf8i\\xdbRc\\xd4\\xbf\\xf2\\xa7\\xf7\\xea\\xe4\\xbc=LE\\xa2>n\\xc3\"\\xf8c3j^L\\x9a\\x8d0\\xc1\\x03\\xab\\x1e\\x1c\\xdb5\\x97[\\x8c\\xce\\x08\\xca\\xa2g\\xdd\\xedoL\\xdc\\\\=\\x00\\xc3\\xdb6J\\x0c\\x9bc\\xf3\\xb7\\xe2\\x906\\xa8\\x0e\\xd3B\\xc6\\xc0\\xcb\\xba5\\xd2\\xadky\\x87\\x06\\x84A\\xfc\\x84.r\\x1dd\\xfe|\\xca\\x8e\\xa9)%_\\xaeM\\xae\\xad\\x0b\\x00\\x12\\xdfE\\xb5\\xf8\\x80\\xbbe\\xc0\\xfeO\\x17\\xb4`\\xee\\xd9N(VU\\xb2s\\xef\\t\\xb3-\\x85\\xb4[\\xf4\\x0b\\x827\\xefrJ\\xe5U.\\x07\\xde\\x8a\\xa1\\x05\\xb1\\xff\\x845\\x97~\\x84_!\\xe2\\x1f\\'\\xc8\\x11\\x97/\\xaf1/\\x13\\xce\\x92W\\xb6\\\\p\\xe4?\\xcd\\x93\\xf4\\xdf\\xb0\\xf5dp\\x97\\xef@,\\xca\\t\\x0bGm\\xff\\x8d\\xd3\\xa3c\\xa8zY\\x8a\\x98\\xc6\\x85)7\\x99\\xd8\\x99\\xa3\\\\\\xef\\xf8@E\\x94\\xff\\xc4\\xd8\\x89\\xa1FIoB\\xcf\\xa78\\xad\\xe2\\xa7\\xc3\\x8a\\x0f\\x8ba\\xdc\\xc7\\xb7C f\\x10\\x10\\r\\xca\\xb4do\\x8a\\xde\\x9b\\xf0?\\xaaqa\\xad\\x02\\x03\\x01\\x00\\x01'"
+      ],
+      "passed": false
+    }
+  ],
+  "started_at": "2026-10-14T08:02:05.482166+00:00",
+  "timings_seconds": {},
+  "errors": [
+    "Live fixture operation unavailable: TypeError"
+  ],
+  "measurement_errors": [],
+  "boundary": "production contracts, genuine DCAP enrollment, real signed mined operations; synthetic public commitments",
+  "context": {
+    "environment": "Phala TDX + live demo chain",
+    "commitments": "synthetic public contract fixtures",
+    "action_keys": "random, retained inside bounded attested roles",
+    "production_dcap": true,
+    "late_authority": "signed mined call after real timeout consensus"
+  },
+  "elapsed_seconds": 3.506744921207428
+}

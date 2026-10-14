@@ -1,0 +1,10 @@
+{
+  "campaign": "live-contract",
+  "smew_exit_code": 1,
+  "status": "FAIL",
+  "run_id": "da7f7bc7d4b544abb2e6949fc33cea37",
+  "checks": 92,
+  "failed_checks": [
+    "close:1:mined_success"
+  ]
+}

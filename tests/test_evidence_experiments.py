@@ -128,3 +128,23 @@ def test_evidence_campaign_has_deadline_artifact_and_status_contract(tmp_path):
     assert subprocess_config["result_status_file"] == "result.json"
     assert subprocess_config["output_files"] == ["result.json", "junit.xml", "run-artifacts.zip"]
     assert sma["observation"]["max_duration"] == "2100s"
+
+
+def test_cross_session_campaign_rejects_valid_foreign_sessions_with_synthetic_dcap(exported, tmp_path):  # noqa: F811
+    archive, policy, _owner, _files, _ = exported
+    cfg = experiments.EvidenceConfig(
+        "inference-mutations",
+        {"policy_file": str(policy), "archive_file": str(archive),
+         "vita_repo": str(VITA_REPO), "owner": True, "cross_session_substitution": True},
+    )
+    result = experiments.execute(cfg, tmp_path / "cross-session-result")
+    assert result["status"] == "PASS", result
+    assert len(result["checks"]) == 36
+    controls = [c for c in result["checks"] if c["name"].startswith("foreign_session_control:")]
+    rejections = [c for c in result["checks"] if c["name"].startswith("genuine_foreign_session:")]
+    assert len(controls) == len(rejections) == 2
+    assert all(c["passed"] for c in controls + rejections)
+    mutations = [v["value"] for v in map(json.loads, (tmp_path / "cross-session-result/observations.jsonl").read_text().splitlines())
+                 if v["kind"] == "foreign-session-provenance"]
+    assert len({m["session_statement_payload_sha256"] for m in mutations}) == 2
+    assert all(m["session_statement_payload_sha256"] != m["original_air_session_sha256"] for m in mutations)

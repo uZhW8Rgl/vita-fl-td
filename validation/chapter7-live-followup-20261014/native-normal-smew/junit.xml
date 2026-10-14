@@ -1,0 +1,2 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="vita-fl" tests="1" failures="0" errors="1" skipped="0" time="7.992840841412544"><testcase classname="vita_fl_td" name="normal" time="7.992840841412544"><error message="RuntimeError: Control API POST /api/training/reset: HTTP 500, expected 200">[]</error></testcase></testsuite>

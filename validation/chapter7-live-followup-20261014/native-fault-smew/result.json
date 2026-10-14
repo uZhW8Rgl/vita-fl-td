@@ -1,0 +1,588 @@
+{
+  "schema_version": 1,
+  "run_id": "ed77fdcc88e746bba7d3dd206a80c145",
+  "scenario": "live-fault-integrity",
+  "condition_id": "26fe176e07448d065313bddebc584e31fef5e9175f760fa4c14e698fcab9e881",
+  "condition": {
+    "scenario": "live-fault-integrity",
+    "target": {
+      "agent_url": "https://85d2e03f6febe0ac1b62ce93e8a903aabbd8263d-8088.dstack-pha-prod9.phala.network",
+      "agent_session_id": "583e383ea317",
+      "timeout_seconds": 650,
+      "work_directory": "/home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-live-followup-20261014/native-transport-private",
+      "rpc_url": "https://85d2e03f6febe0ac1b62ce93e8a903aabbd8263d-8545.dstack-pha-prod9.phala.network",
+      "gm_storage": "0x9fe46736679d2d9a65f0992f2272de9f3c7fa6e0",
+      "registry": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+      "chain_id": 31337,
+      "participant": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+      "image_digest": "sha256:08109866f095d10b31c75f5aaaadad9ba889f78953e373e7463f1dc40e66fe17",
+      "scitt_url": "https://85d2e03f6febe0ac1b62ce93e8a903aabbd8263d-8000s.dstack-pha-prod9.phala.network",
+      "audit_policy": "/home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-live-followup-20261014/native-audit-policy.json",
+      "vita_repo": "/home/ramon/master/Master-Thesis/vita-fl",
+      "cases": [
+        "missing_artifact",
+        "substituted_artifact",
+        "wrong_key_round",
+        "log_unavailable",
+        "appraisal_unavailable",
+        "missing_receipt",
+        "changed_inference_response"
+      ],
+      "expected_system": {
+        "chain_id": 31337,
+        "device_registry": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+        "gm_storage": "0x9fe46736679d2d9a65f0992f2272de9f3c7fa6e0"
+      },
+      "expected_model": {
+        "model_round": 6,
+        "model": "bafybeicbqebaadmmkfnmljrrkgfuipeb6bxn2lc5s5eqwiocufj7xnkxia"
+      }
+    },
+    "context": {
+      "images": {
+        "workflow_run": 38546436443,
+        "commit": "b1a5361b5e156225942308e210eb486b9495b712",
+        "worker": "ghcr.io/uzhw8rgl/master-thesis-dfl-worker@sha256:08109866f095d10b31c75f5aaaadad9ba889f78953e373e7463f1dc40e66fe17",
+        "agent": "ghcr.io/uzhw8rgl/master-thesis-agent@sha256:921785f9366f5b11dacf02755022c610067fd1f32e6c01e6cd3cc9aa3fccc4c5"
+      },
+      "instrumentation": "actual storage response/DNS/header faults; quote-bound workload observations",
+      "case_oracles": {
+        "missing_artifact": [
+          "fetch_latest_verified_tee_model_bundle",
+          "HTTP Error 404: Not Found"
+        ],
+        "substituted_artifact": [
+          "fetch_latest_verified_tee_model_bundle",
+          "Expecting value: line 1 column 1"
+        ],
+        "wrong_key_round": [
+          "fetch_latest_verified_tee_model_bundle",
+          "Encrypted global model key-bundle round does not match the finalized on-chain round."
+        ],
+        "log_unavailable": [
+          "fetch_latest_verified_tee_model_bundle",
+          "receiver response lacks X-Sello-Receipt"
+        ],
+        "appraisal_unavailable": [
+          "fetch_latest_verified_tee_model_bundle",
+          "Phala quote verification is unavailable"
+        ],
+        "missing_receipt": [
+          "generate_random_tee_chestmnist_image",
+          "receiver response lacks X-Sello-Receipt"
+        ],
+        "changed_inference_response": [
+          "run_and_verify_tee_inference",
+          "receipt output hash does not match the exact response"
+        ]
+      },
+      "source_model": {
+        "chain_id": 31337,
+        "gm_storage": "0x9fe46736679d2d9a65f0992f2272de9f3c7fa6e0",
+        "round": 6,
+        "model_cid": "bafybeicbqebaadmmkfnmljrrkgfuipeb6bxn2lc5s5eqwiocufj7xnkxia"
+      }
+    },
+    "timeout_seconds": 7200
+  },
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "selected_model",
+      "actual": "bafybeicbqebaadmmkfnmljrrkgfuipeb6bxn2lc5s5eqwiocufj7xnkxia",
+      "expected": "bafybeicbqebaadmmkfnmljrrkgfuipeb6bxn2lc5s5eqwiocufj7xnkxia",
+      "passed": true
+    },
+    {
+      "name": "selected_round",
+      "actual": 6,
+      "expected": 6,
+      "passed": true
+    },
+    {
+      "name": "positive_control:full_verified_inference",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "missing_artifact:measured_injection",
+      "actual": "missing_artifact",
+      "expected": "missing_artifact",
+      "passed": true
+    },
+    {
+      "name": "missing_artifact:history_preserved",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "missing_artifact:explicit_failure",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "missing_artifact:source_guard",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "missing_artifact:not_displayed_verified",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "missing_artifact:actual_fault_effect",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "missing_artifact:accepted_publication_preserved",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "missing_artifact:receiver_restored",
+      "actual": "none",
+      "expected": "none",
+      "passed": true
+    },
+    {
+      "name": "missing_artifact:agent_restored",
+      "actual": "none",
+      "expected": "none",
+      "passed": true
+    },
+    {
+      "name": "missing_artifact-restored-control:full_verified_inference",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "substituted_artifact:measured_injection",
+      "actual": "substituted_artifact",
+      "expected": "substituted_artifact",
+      "passed": true
+    },
+    {
+      "name": "substituted_artifact:history_preserved",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "substituted_artifact:explicit_failure",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "substituted_artifact:source_guard",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "substituted_artifact:not_displayed_verified",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "substituted_artifact:actual_fault_effect",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "substituted_artifact:accepted_publication_preserved",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "substituted_artifact:receiver_restored",
+      "actual": "none",
+      "expected": "none",
+      "passed": true
+    },
+    {
+      "name": "substituted_artifact:agent_restored",
+      "actual": "none",
+      "expected": "none",
+      "passed": true
+    },
+    {
+      "name": "substituted_artifact-restored-control:full_verified_inference",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "wrong_key_round:measured_injection",
+      "actual": "wrong_key_round",
+      "expected": "wrong_key_round",
+      "passed": true
+    },
+    {
+      "name": "wrong_key_round:history_preserved",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "wrong_key_round:explicit_failure",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "wrong_key_round:source_guard",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "wrong_key_round:not_displayed_verified",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "wrong_key_round:actual_fault_effect",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "wrong_key_round:accepted_publication_preserved",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "wrong_key_round:receiver_restored",
+      "actual": "none",
+      "expected": "none",
+      "passed": true
+    },
+    {
+      "name": "wrong_key_round:agent_restored",
+      "actual": "none",
+      "expected": "none",
+      "passed": true
+    },
+    {
+      "name": "wrong_key_round-restored-control:full_verified_inference",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "log_unavailable:measured_injection",
+      "actual": "log_unavailable",
+      "expected": "log_unavailable",
+      "passed": true
+    },
+    {
+      "name": "log_unavailable:actual_log_dns_fault",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "log_unavailable:history_preserved",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "log_unavailable:explicit_failure",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "log_unavailable:source_guard",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "log_unavailable:not_displayed_verified",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "log_unavailable:actual_fault_effect",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "log_unavailable:accepted_publication_preserved",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "log_unavailable:receiver_restored",
+      "actual": "none",
+      "expected": "none",
+      "passed": true
+    },
+    {
+      "name": "log_unavailable:agent_restored",
+      "actual": "none",
+      "expected": "none",
+      "passed": true
+    },
+    {
+      "name": "log_unavailable-restored-control:full_verified_inference",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "appraisal_unavailable:actual_dns_fault",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "appraisal_unavailable:history_preserved",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "appraisal_unavailable:explicit_failure",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "appraisal_unavailable:source_guard",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "appraisal_unavailable:not_displayed_verified",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "appraisal_unavailable:accepted_publication_preserved",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "appraisal_unavailable:receiver_restored",
+      "actual": "none",
+      "expected": "none",
+      "passed": true
+    },
+    {
+      "name": "appraisal_unavailable:agent_restored",
+      "actual": "none",
+      "expected": "none",
+      "passed": true
+    },
+    {
+      "name": "appraisal_unavailable-restored-control:full_verified_inference",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "missing_receipt:measured_injection",
+      "actual": "missing_receipt",
+      "expected": "missing_receipt",
+      "passed": true
+    },
+    {
+      "name": "missing_receipt:history_preserved",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "missing_receipt:explicit_failure",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "missing_receipt:source_guard",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "missing_receipt:not_displayed_verified",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "missing_receipt:actual_fault_effect",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "missing_receipt:accepted_publication_preserved",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "missing_receipt:receiver_restored",
+      "actual": "none",
+      "expected": "none",
+      "passed": true
+    },
+    {
+      "name": "missing_receipt:agent_restored",
+      "actual": "none",
+      "expected": "none",
+      "passed": true
+    },
+    {
+      "name": "missing_receipt-restored-control:full_verified_inference",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "changed_inference_response:measured_injection",
+      "actual": "changed_inference_response",
+      "expected": "changed_inference_response",
+      "passed": true
+    },
+    {
+      "name": "changed_inference_response:history_preserved",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "changed_inference_response:explicit_failure",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "changed_inference_response:source_guard",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "changed_inference_response:not_displayed_verified",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "changed_inference_response:actual_fault_effect",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "changed_inference_response:accepted_publication_preserved",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "changed_inference_response:receiver_restored",
+      "actual": "none",
+      "expected": "none",
+      "passed": true
+    },
+    {
+      "name": "changed_inference_response:agent_restored",
+      "actual": "none",
+      "expected": "none",
+      "passed": true
+    },
+    {
+      "name": "changed_inference_response-restored-control:full_verified_inference",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "restored_control:full_verified_inference",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    }
+  ],
+  "started_at": "2026-10-14T10:35:40.362928+00:00",
+  "timings_seconds": {},
+  "errors": [],
+  "measurement_errors": [],
+  "boundary": "live agent/native receiver, dedicated measured fault images, real dependency connections and IPFS responses",
+  "context": {
+    "images": {
+      "workflow_run": 38546436443,
+      "commit": "b1a5361b5e156225942308e210eb486b9495b712",
+      "worker": "ghcr.io/uzhw8rgl/master-thesis-dfl-worker@sha256:08109866f095d10b31c75f5aaaadad9ba889f78953e373e7463f1dc40e66fe17",
+      "agent": "ghcr.io/uzhw8rgl/master-thesis-agent@sha256:921785f9366f5b11dacf02755022c610067fd1f32e6c01e6cd3cc9aa3fccc4c5"
+    },
+    "instrumentation": "actual storage response/DNS/header faults; quote-bound workload observations",
+    "case_oracles": {
+      "missing_artifact": [
+        "fetch_latest_verified_tee_model_bundle",
+        "HTTP Error 404: Not Found"
+      ],
+      "substituted_artifact": [
+        "fetch_latest_verified_tee_model_bundle",
+        "Expecting value: line 1 column 1"
+      ],
+      "wrong_key_round": [
+        "fetch_latest_verified_tee_model_bundle",
+        "Encrypted global model key-bundle round does not match the finalized on-chain round."
+      ],
+      "log_unavailable": [
+        "fetch_latest_verified_tee_model_bundle",
+        "receiver response lacks X-Sello-Receipt"
+      ],
+      "appraisal_unavailable": [
+        "fetch_latest_verified_tee_model_bundle",
+        "Phala quote verification is unavailable"
+      ],
+      "missing_receipt": [
+        "generate_random_tee_chestmnist_image",
+        "receiver response lacks X-Sello-Receipt"
+      ],
+      "changed_inference_response": [
+        "run_and_verify_tee_inference",
+        "receipt output hash does not match the exact response"
+      ]
+    },
+    "source_model": {
+      "chain_id": 31337,
+      "gm_storage": "0x9fe46736679d2d9a65f0992f2272de9f3c7fa6e0",
+      "round": 6,
+      "model_cid": "bafybeicbqebaadmmkfnmljrrkgfuipeb6bxn2lc5s5eqwiocufj7xnkxia"
+    }
+  },
+  "elapsed_seconds": 876.4975043982267,
+  "failed_conditions": [],
+  "technical_error_conditions": []
+}

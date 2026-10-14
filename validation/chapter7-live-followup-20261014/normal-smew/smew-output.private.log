@@ -1,0 +1,8 @@
+vita-fl-normal: 2 run(s), base /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-live-followup-20261014/normal-campaign/sma.yaml
+
+[1/2] seq=0 0ab8f200b2eb model_submission_deadline_ms=45000
+  ok        708.6s  /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-live-followup-20261014/normal-smew/reports/2026_10_14_09_15_14_d57cd554
+[2/2] seq=1 8820d5be7ba2 model_submission_deadline_ms=90000
+  ok        819.4s  /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-live-followup-20261014/normal-smew/reports/2026_10_14_09_27_02_a9fd5fce
+
+succeeded=2

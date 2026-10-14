@@ -1,0 +1,6 @@
+vita-fl-inference-mutations: 1 run(s), base /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-followup-20261014/inference-mutations-cross-session-final-campaign/sma.yaml
+
+[1/1] seq=0 e583c6181a02
+  ok         26.8s  /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-followup-20261014/inference-mutations-cross-session-final-smew/reports/2026_10_14_08_55_50_cad6506c
+
+succeeded=1
