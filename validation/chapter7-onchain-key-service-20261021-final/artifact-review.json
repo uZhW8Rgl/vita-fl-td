@@ -1,0 +1,7 @@
+{
+  "known_private_credentials_found": false,
+  "files_scanned": 83,
+  "zip_contents_scanned": true,
+  "private_material_exported_by_probe": false,
+  "scope": "campaign outputs and reproduction files; excludes private local configuration"
+}

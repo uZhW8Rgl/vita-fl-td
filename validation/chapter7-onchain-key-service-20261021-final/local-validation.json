@@ -1,0 +1,26 @@
+{
+  "revision": "cfc8d563970eeff87346f64c49e0636d1ac53a5e",
+  "python_key_service": {
+    "passed": 23
+  },
+  "docker_build_contexts": {
+    "passed": 5
+  },
+  "node_memory_roots_and_anvil_integration": {
+    "passed": 3,
+    "quote_verifier": "labelled synthetic fixture; actual local Anvil transactions, encryption and HTTP",
+    "cases": [
+      "independent roots per worker",
+      "worker session restoration while service remains alive",
+      "service restart denies restoration without creating replacement root",
+      "registration reuses recorded admission without another appraisal"
+    ]
+  },
+  "foundry_admission_tests": {
+    "passed": 6
+  },
+  "foundry_script_build": "passed",
+  "shell_syntax": "passed",
+  "ruff": "passed",
+  "full_ci": "https://github.com/uZhW8Rgl/vita-fl/actions/runs/39615570396"
+}

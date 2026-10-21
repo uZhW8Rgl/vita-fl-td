@@ -1,0 +1,16 @@
+{
+  "vita_fl_revision": "9cbf012d",
+  "vita_fl_td_revision": "af79a53c5df96db15ce5ab476400cfb194896acb",
+  "image_publication": "https://github.com/uZhW8Rgl/vita-fl/actions/runs/39607168646",
+  "runtime_cvm_id": "cvm_NKqYrlK4",
+  "runtime_name": "master-thesis-contract-runtime-phala",
+  "runtime_app_id": "85d2e03f6febe0ac1b62ce93e8a903aabbd8263d",
+  "root_custody": "independent random root per worker, persisted in trusted Phala contract runtime",
+  "quote_appraisal": "real on-chain DCAP on Anvil 31337; online API used only for independent observation checks",
+  "ci_revision": "7282f0d9",
+  "ci_run": "https://github.com/uZhW8Rgl/vita-fl/actions/runs/39609177130",
+  "ci_conclusion": "success",
+  "SMEW_revision": "ccf44ceb797fbc49c21b1ead15254f8ecf19c758",
+  "sustainability-measurement-agent_revision": "2fbc202e9a1caca3f8c6221b1f48fd9fd6fae716",
+  "image_revision": "9cbf012d55115c309dad20b488f1cc4d70bbf369"
+}

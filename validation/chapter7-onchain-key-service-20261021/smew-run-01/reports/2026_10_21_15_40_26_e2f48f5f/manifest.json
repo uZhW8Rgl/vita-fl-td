@@ -1,0 +1,11 @@
+{
+    "version": "1.1",
+    "created_at": "2026-10-21T15:44:25.186721",
+    "format": "csv",
+    "data_files": {},
+    "files": {
+        "session": "session.json",
+        "run": "run.json",
+        "config": "config.yaml"
+    }
+}

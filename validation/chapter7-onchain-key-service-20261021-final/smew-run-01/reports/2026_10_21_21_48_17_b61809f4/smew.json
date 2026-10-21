@@ -1,0 +1,14 @@
+{
+    "smew": {},
+    "state": "succeeded",
+    "exit_code": 0,
+    "run_hash": "b61809f4",
+    "started_at": "2026-10-21 19:48:17.594906+00:00",
+    "ended_at": "2026-10-21 19:52:18.163246+00:00",
+    "command": [
+        "/home/ramon/master/Master-Thesis/sustainability-measurement-agent/.venv/bin/python",
+        "/home/ramon/master/Master-Thesis/sustainability-measurement-agent/cli/main.py",
+        "run",
+        "/home/ramon/.vscode-tmp/vita-key-temp/smew-ct7xl4z8.yaml"
+    ]
+}

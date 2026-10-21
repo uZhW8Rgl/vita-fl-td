@@ -1,0 +1,18 @@
+{
+  "worker_deleted": true,
+  "worker_name": "chapter7-broker-3dd5a3ce2b44",
+  "worker_app_id": "b769fd5f099df092d71066db959e90562acf795a",
+  "runtime_stopped": true,
+  "remaining_instances": [
+    {
+      "name": "master-thesis-contract-runtime-phala",
+      "app_id": "85d2e03f6febe0ac1b62ce93e8a903aabbd8263d",
+      "status": "stopped"
+    },
+    {
+      "name": "master-thesis-ollama",
+      "app_id": "bbabfb0da4f0a640e9d3bf71897cdefbeb13b0a1",
+      "status": "stopped"
+    }
+  ]
+}

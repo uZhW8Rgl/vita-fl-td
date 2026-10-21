@@ -1,0 +1,79 @@
+{
+  "name": "master-thesis-contract-runtime-phala",
+  "app_id": "85d2e03f6febe0ac1b62ce93e8a903aabbd8263d",
+  "compose_hash": "f0d2ea670628c735454cab3ad1ee981ce9edcf282690445e1e886fc524c545a3",
+  "status": "running",
+  "key-service": {
+    "image": "ghcr.io/uzhw8rgl/master-thesis-dfl-worker@sha256:e423eaa9af5f4c97cd9efdf4f4251b76f226546ed689eb8c8fc3dd20c4d9da0d",
+    "read_only": true,
+    "cap_drop": [
+      "ALL"
+    ],
+    "security_opt": [
+      "no-new-privileges:true"
+    ],
+    "environment": {
+      "KEY_SERVICE_RPC_URL": "http://anvil:8545",
+      "KEY_SERVICE_REGISTRY": "0x5FbDB2315678afecb367f032d93F642f64180aa3"
+    },
+    "user": "10001:10001",
+    "restart": "unless-stopped",
+    "depends_on": {
+      "smart-contracts": {
+        "condition": "service_completed_successfully"
+      }
+    },
+    "ports": [
+      "19002:8000"
+    ],
+    "healthcheck": {
+      "test": [
+        "CMD",
+        "node",
+        "-e",
+        "fetch('http://127.0.0.1:8000/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
+      ],
+      "interval": "10s",
+      "timeout": "5s",
+      "retries": 12
+    }
+  },
+  "anvil": {
+    "image": "ghcr.io/foundry-rs/foundry:nightly-dd0a687aa36ec731b6ea2cda2aa4f32e192814fa",
+    "restart": "unless-stopped",
+    "environment": {
+      "ANVIL_IP_ADDR": "0.0.0.0",
+      "FOUNDRY_DISABLE_NIGHTLY_WARNING": "1"
+    },
+    "entrypoint": [
+      "anvil"
+    ],
+    "command": [
+      "--quiet",
+      "--accounts",
+      "6",
+      "--hardfork",
+      "osaka",
+      "--code-size-limit",
+      "999999",
+      "--gas-limit",
+      "1000000000"
+    ],
+    "healthcheck": {
+      "test": [
+        "CMD",
+        "cast",
+        "chain-id",
+        "--rpc-url",
+        "http://127.0.0.1:8545"
+      ],
+      "interval": "5s",
+      "timeout": "3s",
+      "retries": 24
+    }
+  },
+  "base_ipfs_unchanged": true,
+  "base_volumes_unchanged": true,
+  "original_foundry_starter_unchanged": true,
+  "admission_deployed_through_foundry": true
+}

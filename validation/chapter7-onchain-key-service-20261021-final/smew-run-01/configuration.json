@@ -1,0 +1,21 @@
+{
+  "vita_repo": "/home/ramon/master/Master-Thesis/vita-fl",
+  "settings_file": "/home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-onchain-key-service-20261021-final/settings.json",
+  "policy_file": "/home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-onchain-key-service-20261021-final/hardware-policy.json",
+  "state_file": "/home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-onchain-key-service-20261021-final/deployment.json",
+  "service_url": "https://85d2e03f6febe0ac1b62ce93e8a903aabbd8263d-19002.dstack-pha-prod9.phala.network",
+  "original_image": "ghcr.io/uzhw8rgl/master-thesis-dfl-worker@sha256:3b022384b5dfa336441c9dae86e651a037405b4c17395e8c5b943a916a9eb18c",
+  "replacement_image": "ghcr.io/uzhw8rgl/master-thesis-dfl-worker@sha256:2c3ef617d7abb32ab1e8cb9f472676b9752b0643befc9bd509e8d438dd3eea40",
+  "os_image": "dstack-0.5.12",
+  "region": "US-WEST-1",
+  "scenario": "attested-key-service",
+  "protocol": "onchain-v2",
+  "context": {
+    "source_revision": "cfc8d563",
+    "image_publication": "https://github.com/uZhW8Rgl/vita-fl/actions/runs/39615569211",
+    "root_custody": "independent random root per worker held only in the running key-service process RAM",
+    "policy_chain": "ephemeral runtime-hosted Anvil 31337, deployed through Foundry",
+    "measurement_scope": "security experiment timings; no cloud energy attribution",
+    "lifetime": "worker restarts supported only while the same key-service process remains alive; service restart deliberately loses all roots"
+  }
+}

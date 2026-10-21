@@ -1,0 +1,17 @@
+{
+  "vita_fl_revision": "cfc8d563970eeff87346f64c49e0636d1ac53a5e",
+  "vita_fl_td_revision": "af79a53c5df96db15ce5ab476400cfb194896acb",
+  "image_publication": "https://github.com/uZhW8Rgl/vita-fl/actions/runs/39615569211",
+  "runtime_cvm_id": "cvm_NKqYrlK4",
+  "runtime_name": "master-thesis-contract-runtime-phala",
+  "runtime_app_id": "85d2e03f6febe0ac1b62ce93e8a903aabbd8263d",
+  "root_custody": "independent random root per worker, process RAM only; no persistent store or volume",
+  "quote_appraisal": "real on-chain DCAP on Anvil 31337; online API used only for independent observation checks",
+  "ci_revision": "cfc8d563970eeff87346f64c49e0636d1ac53a5e",
+  "ci_run": "https://github.com/uZhW8Rgl/vita-fl/actions/runs/39615570396",
+  "ci_conclusion": "success",
+  "SMEW_revision": "ccf44ceb797fbc49c21b1ead15254f8ecf19c758",
+  "sustainability-measurement-agent_revision": "2fbc202e9a1caca3f8c6221b1f48fd9fd6fae716",
+  "image_revision": "cfc8d563970eeff87346f64c49e0636d1ac53a5e",
+  "anvil_state": "ephemeral; no --state or state volume"
+}

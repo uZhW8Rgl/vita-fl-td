@@ -1,0 +1,20 @@
+{
+  "vita_repo": "/home/ramon/master/Master-Thesis/vita-fl",
+  "settings_file": "/home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-onchain-key-service-20261021/settings.json",
+  "policy_file": "/home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-onchain-key-service-20261021/hardware-policy.json",
+  "state_file": "/home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-onchain-key-service-20261021/deployment.json",
+  "service_url": "https://85d2e03f6febe0ac1b62ce93e8a903aabbd8263d-19002.dstack-pha-prod9.phala.network",
+  "original_image": "ghcr.io/uzhw8rgl/master-thesis-dfl-worker@sha256:947c60c4398d0ccff4c83661ad59a1787d92bbd7862436d63656816e5c90e6c0",
+  "replacement_image": "ghcr.io/uzhw8rgl/master-thesis-dfl-worker@sha256:cfe7d34f57ecb0f753c869b52a1f2b7ebe20a4af04625babf52f867d286aa1a6",
+  "os_image": "dstack-0.5.12",
+  "region": "US-WEST-1",
+  "scenario": "attested-key-service",
+  "protocol": "onchain-v2",
+  "context": {
+    "source_revision": "9cbf012d",
+    "image_publication": "https://github.com/uZhW8Rgl/vita-fl/actions/runs/39607168646",
+    "root_custody": "independent random per-worker root in trusted Phala contract runtime",
+    "policy_chain": "persistent runtime-hosted Anvil 31337",
+    "measurement_scope": "security experiment timings; no cloud energy attribution"
+  }
+}

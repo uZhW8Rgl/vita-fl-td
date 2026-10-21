@@ -1,0 +1,15 @@
+{
+  "verified_absent_during_migration": [
+    "dstack_key-anvil-state",
+    "dstack_key-contract-bootstrap",
+    "dstack_key-ipfs-state",
+    "dstack_key-persist-v2-anvil-state",
+    "dstack_key-persist-v2-contract-bootstrap",
+    "dstack_key-persist-v2-ipfs-state",
+    "dstack_key-persist-v2-service-state",
+    "dstack_key-service-state"
+  ],
+  "evidence": "Phala serial console markers, emitted only after docker volume inspect confirms absence",
+  "scope": "only eight named volumes introduced by the superseded persistence experiment",
+  "worker_roots_exported": false
+}

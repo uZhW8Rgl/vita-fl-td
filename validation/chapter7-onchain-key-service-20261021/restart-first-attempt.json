@@ -1,0 +1,7 @@
+{
+  "status": "ERROR",
+  "stage": "central runtime reboot",
+  "phala_boot_error": "failed to start containers",
+  "action": "Preserved existing state; collecting startup diagnostics before repair.",
+  "key_path_campaign": "smew-run-01/result.json remains PASS 39/39"
+}

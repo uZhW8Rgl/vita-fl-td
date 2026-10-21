@@ -1,0 +1,8 @@
+{
+  "cvm_id": "cvm_NKqYrlK4",
+  "app_id": "85d2e03f6febe0ac1b62ce93e8a903aabbd8263d",
+  "name": "master-thesis-contract-runtime-phala",
+  "compose_sha256": "c5c6e13fcfd64d1bd21f5adc2bd45016904d525412d612c6f9c33c95ebd9b68c",
+  "status": "running",
+  "encrypted_environment": "retained without modification"
+}

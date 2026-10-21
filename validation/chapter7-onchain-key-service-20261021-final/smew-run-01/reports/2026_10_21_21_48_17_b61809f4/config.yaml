@@ -1,0 +1,29 @@
+sma:
+  version: 0.2.0
+  services: {}
+  modules:
+    subprocess:
+      module: SubprocessRunner
+      config:
+        workdir: .
+        treatment_command: /home/ramon/master/Master-Thesis/vita-fl-td/.venv/bin/python -m vita_fl_td.broker_key_experiment
+          run --config /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-onchain-key-service-20261021-final/config.yaml
+          --output .
+        treatment_parameters: {}
+        output_files:
+        - result.json
+        - junit.xml
+        - run-artifacts.zip
+        result_status_file: result.json
+        termination_grace_seconds: 600
+  observation:
+    mode: module
+    module_trigger: subprocess
+    max_duration: 5400s
+    window:
+      left: 1s
+      right: 1s
+  report:
+    location: reports/${startTime}_${runHash}
+    format: csv
+  measurements: []
