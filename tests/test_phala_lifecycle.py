@@ -138,7 +138,13 @@ def test_deployment_environment_update_is_identity_bound_and_encrypted(monkeypat
             sealed = bytes.fromhex(body["encrypted_env"])
             key = receiver.exchange(X25519PublicKey.from_public_bytes(sealed[:32]))
             raw = AESGCM(key).decrypt(sealed[32:44], sealed[44:], None)
-            assert json.loads(raw) == {"env": [{"key": "SECRET", "value": "test-private-value"}]}
+            assert json.loads(raw) == {
+                "env": [
+                    {"key": "SECOND", "value": "another-private-value"},
+                    {"key": "SECRET", "value": "test-private-value"},
+                ]
+            }
+            assert body["env_keys"] == ["SECRET", "SECOND"]
             assert b"test-private-value" not in request.content
             return httpx.Response(202)
         return httpx.Response(200, json={**identity, "kms_type": "PHALA"})
@@ -150,7 +156,11 @@ def test_deployment_environment_update_is_identity_bound_and_encrypted(monkeypat
         ),
     )
     monkeypatch.setattr(api, "wait_idle", lambda _: None)
-    api.update_with_environment(identity, {"allowed_envs": ["SECRET"]}, {"SECRET": "test-private-value"})
+    api.update_with_environment(
+        identity,
+        {"allowed_envs": ["SECRET", "SECOND"]},
+        {"SECOND": "another-private-value", "SECRET": "test-private-value"},
+    )
     with pytest.raises(ValueError, match="identity changed"):
         api.update_with_environment(
             {**identity, "name": "other"}, {"allowed_envs": ["SECRET"]}, {"SECRET": "test-private-value"}

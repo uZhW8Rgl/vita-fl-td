@@ -120,7 +120,7 @@ class PhalaLifecycle:
                 f"/cvms/{cvm_id}/envs",
                 {
                     "encrypted_env": encrypted,
-                    "env_keys": list(environment),
+                    "env_keys": list(compose["allowed_envs"]),
                 },
             )
             return
@@ -131,7 +131,10 @@ class PhalaLifecycle:
                 "compose_hash": provision["compose_hash"],
                 "update_env_vars": True,
                 "encrypted_env": encrypted,
-                "env_keys": list(environment),
+                # Phala uses this order for the measured allowed_envs list.
+                # Preserve the provisioned manifest even if the values dict
+                # was assembled in a different insertion order.
+                "env_keys": list(compose["allowed_envs"]),
             },
         )
 
