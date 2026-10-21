@@ -147,3 +147,28 @@ def test_v2_probe_uses_explicit_remote_rpc_and_command(tmp_path):
     # spelling, rather than an explicit YAML null scalar.
     assert "  participant-key-state:\n" in app["docker_compose_file"]
     assert "participant-key-state: null" not in app["docker_compose_file"]
+
+
+def test_v3_probe_binds_independent_service_policy_to_measured_configuration(tmp_path):
+    cfg = replace(config(tmp_path), protocol="onchain-v3")
+    with pytest.raises(ValueError, match="Independent service trust policy"):
+        cfg.validate()
+    policy = {"origin": cfg.service_url, "composeHash": "ab" * 32}
+    policy_path = tmp_path / "service-policy.json"
+    policy_path.write_text(json.dumps(policy))
+    cfg = replace(cfg, service_trust_policy_file=str(policy_path))
+    cfg.validate()
+    settings = {
+        "registry": "0x" + "33" * 20,
+        "policy": "0x" + "44" * 20,
+        "serviceId": "55" * 32,
+        "rpcUrl": "https://pinned-runtime.example",
+    }
+    app = broker.document(cfg, settings, cfg.original_image, "0x" + "66" * 20)
+    worker = broker.yaml.safe_load(app["docker_compose_file"])["services"]["dfl-worker"]
+    assert worker["environment"]["KEY_SERVICE_PROTOCOL"] == "onchain-v3"
+    assert json.loads(worker["environment"]["KEY_SERVICE_TRUST_POLICY"]) == policy
+    policy["origin"] = "https://substituted.example"
+    policy_path.write_text(json.dumps(policy))
+    with pytest.raises(ValueError, match="origin mismatch"):
+        broker.document(cfg, settings, cfg.original_image, "0x" + "66" * 20)

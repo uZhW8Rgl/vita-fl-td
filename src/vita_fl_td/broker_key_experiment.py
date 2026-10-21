@@ -46,10 +46,13 @@ class Config:
     scenario: str = "attested-key-service"
     protocol: str = "online-v1"
     context: dict = field(default_factory=dict)
+    service_trust_policy_file: str | None = None
 
     def validate(self):
-        if self.protocol not in {"online-v1", "onchain-v2"}:
+        if self.protocol not in {"online-v1", "onchain-v2", "onchain-v3"}:
             raise ValueError("Explicit supported key-service protocol required")
+        if self.protocol == "onchain-v3" and not self.service_trust_policy_file:
+            raise ValueError("Independent service trust policy required")
         for value in (self.original_image, self.replacement_image):
             if not re.fullmatch(r"ghcr\.io/uzhw8rgl/master-thesis-dfl-worker@sha256:[a-f0-9]{64}", value):
                 raise ValueError("Explicit published test-image digest required")
@@ -74,8 +77,15 @@ def document(config, settings, image, participant):
         KEY_SERVICE_POLICY=settings["policy"],
         KEY_SERVICE_ID=settings["serviceId"],
     )
-    if config.protocol == "onchain-v2":
-        worker["environment"].update(KEY_SERVICE_PROTOCOL="onchain-v2", RPC_URL=settings["rpcUrl"])
+    if config.protocol in {"onchain-v2", "onchain-v3"}:
+        worker["environment"].update(KEY_SERVICE_PROTOCOL=config.protocol, RPC_URL=settings["rpcUrl"])
+        if config.protocol == "onchain-v3":
+            trust = json.loads(Path(config.service_trust_policy_file).read_text())
+            if trust["origin"] != config.service_url:
+                raise ValueError("Service policy origin mismatch")
+            worker["environment"]["KEY_SERVICE_TRUST_POLICY"] = json.dumps(
+                trust, sort_keys=True, separators=(",", ":")
+            )
         worker["command"] = ["node", "/evaluation/phala-broker-probe/server.mjs"]
 
         class IndentedDumper(yaml.SafeDumper):
@@ -253,7 +263,7 @@ def prepare(config, settings, api, token):
     state["url"] = candidates[0].rstrip("/")
     state["authorisation_transaction"] = (
         authorise_v2(config, participant, app_id, state["original_compose_hash"], canonical)
-        if config.protocol == "onchain-v2"
+        if config.protocol in {"onchain-v2", "onchain-v3"}
         else authorise(settings, participant, app_id, state["original_compose_hash"])
     )
     path.write_text(json.dumps(state, indent=2) + "\n")
@@ -311,14 +321,41 @@ def run(config, settings, api, token, result):
     state = json.loads(Path(config.state_file).read_text())
     identity(api, state)
     baseline = observe(config, state, token, result, "baseline", config.original_image)
-    if config.protocol == "onchain-v2":
+    if config.protocol in {"onchain-v2", "onchain-v3"}:
         result.check(
             "baseline:on-chain four-key identity",
             baseline["fingerprints"],
             admitted_fingerprints(settings, state["participant"], state["app_id"]),
         )
 
+    def service_proof(case, observation):
+        if config.protocol != "onchain-v3":
+            return
+        with tempfile.NamedTemporaryFile(mode="w", suffix=".json", dir=result.directory) as public_input:
+            json.dump(
+                {
+                    "proof": observation["service_attestation"],
+                    "policy": json.loads(Path(config.service_trust_policy_file).read_text()),
+                    "scope": {
+                        k: settings[k] for k in ("chainId", "registry", "policy", "serviceId", "codeHash")
+                    },
+                },
+                public_input,
+            )
+            public_input.flush()
+            with open(public_input.name) as source:
+                checked = subprocess.run(
+                    ["node", str(Path(config.vita_repo) / "key_service/check_service_proof.mjs")],
+                    stdin=source,
+                    capture_output=True,
+                    text=True,
+                    timeout=60,
+                    check=True,
+                )
+        result.check(case + ":independent service attestation", json.loads(checked.stdout)["verified"])
+
     def restored(case, value, previous=None):
+        service_proof(case, value)
         result.check(case + ":release", value["key_release_denied"], False)
         result.check(case + ":four-key possession", value["key_possession_verified"])
         result.check(case + ":runtime keys", value["runtime_keys_present"])
@@ -369,6 +406,7 @@ def run(config, settings, api, token, result):
             state["original_compose_hash"],
         )
         for case, value in (("image_replacement", denied), ("forged_measurement", forged)):
+            service_proof(case, value)
             result.check(
                 case + ":explicit denial", value["key_release_denied"] and value["denial_http_status"] == 403
             )
