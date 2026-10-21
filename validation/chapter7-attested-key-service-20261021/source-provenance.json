@@ -1,0 +1,9 @@
+{
+  "vita_source_revision": "bd1f6bff971ead3b9be933099539726a5533e301",
+  "driver_base_revision": "24e8e6503b0ee0d56d812ce057526aec98af2ab9",
+  "driver_source_sha256": "c1bda045bb41db5092123f2601bda1be9da3f2676f5c6d4d58744bfd184c4c0e",
+  "driver_source_captured_after_run": true,
+  "image_workflow": "https://github.com/uZhW8Rgl/vita-fl/actions/runs/39593345224",
+  "worker_ci": "https://github.com/uZhW8Rgl/vita-fl/actions/runs/39593297558",
+  "scope": "new independent-broker key path; not thesis revision 0a9fc985 and not a complete training/inference campaign"
+}

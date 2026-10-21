@@ -1,0 +1,31 @@
+{
+  "local_service_tests": {
+    "python_and_sello_runtime": {
+      "passed": 29
+    },
+    "node_http_crypto": {
+      "passed": 6
+    },
+    "solidity_policy": {
+      "passed": 5
+    },
+    "anvil_integration": {
+      "passed": 1,
+      "quote_appraisal": "explicitly synthetic"
+    },
+    "existing_worker_node_suite": {
+      "passed": 117,
+      "skipped": 1
+    },
+    "driver_adapter": {
+      "passed": 6
+    }
+  },
+  "real_phala_campaign": {
+    "assertions_passed": 38,
+    "status": "PASS",
+    "sma": "ok",
+    "smew": "succeeded"
+  },
+  "scope": "Unit/integration quote doubles are distinct from real hardware evidence in smew-run-02."
+}

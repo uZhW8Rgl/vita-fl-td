@@ -1,0 +1,339 @@
+{
+  "schema_version": 1,
+  "run_id": "a2d1f218898e4ed48473a772dcbc0759",
+  "scenario": "attested-key-service",
+  "condition_id": "9e5c7d454b136917c9d0181e8ec8686c01fbf468b12af84ccdd2a114dc0366a8",
+  "condition": {
+    "vita_repo": "/home/ramon/master/Master-Thesis/vita-fl",
+    "settings_file": "/home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-attested-key-service-20261021/settings.json",
+    "policy_file": "/home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-attested-key-service-20261021/hardware-policy.json",
+    "state_file": "/home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-attested-key-service-20261021/deployment.json",
+    "service_url": "https://hiv-beverly-hide-kde.trycloudflare.com",
+    "original_image": "ghcr.io/uzhw8rgl/master-thesis-dfl-worker@sha256:5ab0ca227d010a5ad28efe0aae118fa532691b5b2b5a79b860e04bd7c2386e9a",
+    "replacement_image": "ghcr.io/uzhw8rgl/master-thesis-dfl-worker@sha256:738674b9c9391ee08a805751bd40caf7a1a5e62a86a0a9ac8bdbe2e38529b6e9",
+    "os_image": "dstack-0.5.12",
+    "region": "US-WEST-1",
+    "scenario": "attested-key-service",
+    "context": {
+      "source_revision": "bd1f6bff",
+      "image_publication": "https://github.com/uZhW8Rgl/vita-fl/actions/runs/39593345224",
+      "root_custody": "independent trusted local test host",
+      "policy_chain": "isolated local Anvil 31337",
+      "measurement_scope": "security experiment timings; no cloud energy attribution"
+    }
+  },
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "baseline:release",
+      "actual": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "name": "baseline:four-key possession",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "baseline:runtime keys",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "baseline:old RSA ciphertext",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "baseline:four distinct fingerprints",
+      "actual": [
+        "action",
+        "air",
+        "rsa",
+        "sello"
+      ],
+      "expected": [
+        "action",
+        "air",
+        "rsa",
+        "sello"
+      ],
+      "passed": true
+    },
+    {
+      "name": "process_restart:release",
+      "actual": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "name": "process_restart:four-key possession",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "process_restart:runtime keys",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "process_restart:old RSA ciphertext",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "process_restart:four distinct fingerprints",
+      "actual": [
+        "action",
+        "air",
+        "rsa",
+        "sello"
+      ],
+      "expected": [
+        "action",
+        "air",
+        "rsa",
+        "sello"
+      ],
+      "passed": true
+    },
+    {
+      "name": "process_restart:same four keys",
+      "actual": {
+        "rsa": "d58f767281efebe440c13265af80664e5a3e8c654bda3997b5dae0a26abd3422",
+        "action": "dc94e515f62125fd098809563a1cc273b8a047f711d1d0bee0e686416234742a",
+        "sello": "3a7d39ad708aba872e709bd52a044811a5e9cdcd155f9e5bd0f63b509b47a5c1",
+        "air": "76332a59396740c1c4f22445560698bec0830d5bd80f5a1723ab4c4d5bb2854f"
+      },
+      "expected": {
+        "rsa": "d58f767281efebe440c13265af80664e5a3e8c654bda3997b5dae0a26abd3422",
+        "action": "dc94e515f62125fd098809563a1cc273b8a047f711d1d0bee0e686416234742a",
+        "sello": "3a7d39ad708aba872e709bd52a044811a5e9cdcd155f9e5bd0f63b509b47a5c1",
+        "air": "76332a59396740c1c4f22445560698bec0830d5bd80f5a1723ab4c4d5bb2854f"
+      },
+      "passed": true
+    },
+    {
+      "name": "process_restart:same sealed state",
+      "actual": "179e84ba3606aef9138202f9be1c8d5626ebb0373e333bee433d0eaf06adb340",
+      "expected": "179e84ba3606aef9138202f9be1c8d5626ebb0373e333bee433d0eaf06adb340",
+      "passed": true
+    },
+    {
+      "name": "process_restart:new process",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "cvm_restart:release",
+      "actual": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "name": "cvm_restart:four-key possession",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "cvm_restart:runtime keys",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "cvm_restart:old RSA ciphertext",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "cvm_restart:four distinct fingerprints",
+      "actual": [
+        "action",
+        "air",
+        "rsa",
+        "sello"
+      ],
+      "expected": [
+        "action",
+        "air",
+        "rsa",
+        "sello"
+      ],
+      "passed": true
+    },
+    {
+      "name": "cvm_restart:same four keys",
+      "actual": {
+        "rsa": "d58f767281efebe440c13265af80664e5a3e8c654bda3997b5dae0a26abd3422",
+        "action": "dc94e515f62125fd098809563a1cc273b8a047f711d1d0bee0e686416234742a",
+        "sello": "3a7d39ad708aba872e709bd52a044811a5e9cdcd155f9e5bd0f63b509b47a5c1",
+        "air": "76332a59396740c1c4f22445560698bec0830d5bd80f5a1723ab4c4d5bb2854f"
+      },
+      "expected": {
+        "rsa": "d58f767281efebe440c13265af80664e5a3e8c654bda3997b5dae0a26abd3422",
+        "action": "dc94e515f62125fd098809563a1cc273b8a047f711d1d0bee0e686416234742a",
+        "sello": "3a7d39ad708aba872e709bd52a044811a5e9cdcd155f9e5bd0f63b509b47a5c1",
+        "air": "76332a59396740c1c4f22445560698bec0830d5bd80f5a1723ab4c4d5bb2854f"
+      },
+      "passed": true
+    },
+    {
+      "name": "cvm_restart:same sealed state",
+      "actual": "179e84ba3606aef9138202f9be1c8d5626ebb0373e333bee433d0eaf06adb340",
+      "expected": "179e84ba3606aef9138202f9be1c8d5626ebb0373e333bee433d0eaf06adb340",
+      "passed": true
+    },
+    {
+      "name": "cvm_restart:new process",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "cvm_restart:new boot",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "image_replacement:explicit denial",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "image_replacement:old ciphertext accessible",
+      "actual": "179e84ba3606aef9138202f9be1c8d5626ebb0373e333bee433d0eaf06adb340",
+      "expected": "179e84ba3606aef9138202f9be1c8d5626ebb0373e333bee433d0eaf06adb340",
+      "passed": true
+    },
+    {
+      "name": "image_replacement:no restored keys",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "image_replacement:measured manifest changed",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "forged_measurement:explicit denial",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "forged_measurement:old ciphertext accessible",
+      "actual": "179e84ba3606aef9138202f9be1c8d5626ebb0373e333bee433d0eaf06adb340",
+      "expected": "179e84ba3606aef9138202f9be1c8d5626ebb0373e333bee433d0eaf06adb340",
+      "passed": true
+    },
+    {
+      "name": "forged_measurement:no restored keys",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "forged_measurement:measured manifest changed",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "original_restored:release",
+      "actual": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "name": "original_restored:four-key possession",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "original_restored:runtime keys",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "original_restored:old RSA ciphertext",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "original_restored:four distinct fingerprints",
+      "actual": [
+        "action",
+        "air",
+        "rsa",
+        "sello"
+      ],
+      "expected": [
+        "action",
+        "air",
+        "rsa",
+        "sello"
+      ],
+      "passed": true
+    },
+    {
+      "name": "original_restored:same four keys",
+      "actual": {
+        "rsa": "d58f767281efebe440c13265af80664e5a3e8c654bda3997b5dae0a26abd3422",
+        "action": "dc94e515f62125fd098809563a1cc273b8a047f711d1d0bee0e686416234742a",
+        "sello": "3a7d39ad708aba872e709bd52a044811a5e9cdcd155f9e5bd0f63b509b47a5c1",
+        "air": "76332a59396740c1c4f22445560698bec0830d5bd80f5a1723ab4c4d5bb2854f"
+      },
+      "expected": {
+        "rsa": "d58f767281efebe440c13265af80664e5a3e8c654bda3997b5dae0a26abd3422",
+        "action": "dc94e515f62125fd098809563a1cc273b8a047f711d1d0bee0e686416234742a",
+        "sello": "3a7d39ad708aba872e709bd52a044811a5e9cdcd155f9e5bd0f63b509b47a5c1",
+        "air": "76332a59396740c1c4f22445560698bec0830d5bd80f5a1723ab4c4d5bb2854f"
+      },
+      "passed": true
+    },
+    {
+      "name": "original_restored:same sealed state",
+      "actual": "179e84ba3606aef9138202f9be1c8d5626ebb0373e333bee433d0eaf06adb340",
+      "expected": "179e84ba3606aef9138202f9be1c8d5626ebb0373e333bee433d0eaf06adb340",
+      "passed": true
+    },
+    {
+      "name": "original_restored:new process",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    }
+  ],
+  "started_at": "2026-10-21T11:49:59.414559+00:00",
+  "timings_seconds": {},
+  "errors": [],
+  "measurement_errors": [],
+  "boundary": "deployed-system",
+  "context": {
+    "source_revision": "bd1f6bff",
+    "image_publication": "https://github.com/uZhW8Rgl/vita-fl/actions/runs/39593345224",
+    "root_custody": "independent trusted local test host",
+    "policy_chain": "isolated local Anvil 31337",
+    "measurement_scope": "security experiment timings; no cloud energy attribution"
+  },
+  "elapsed_seconds": 238.0895765721798
+}

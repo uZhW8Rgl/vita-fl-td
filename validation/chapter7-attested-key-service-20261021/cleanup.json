@@ -1,0 +1,24 @@
+{
+  "test_cvm_deleted": "cvm_yKl8rOKx",
+  "test_app_id": "db54f7c64f99f45e92f8a969930c615e737ae036",
+  "confirmed_absent_from_workspace": true,
+  "local_test_containers_removed": [
+    "vita-attested-key-test-broker",
+    "vita-attested-key-test-anvil",
+    "vita-attested-key-test-os-verifier"
+  ],
+  "temporary_https_tunnel_stopped": true,
+  "remaining_deployments": [
+    {
+      "id": "cvm_NKqYrlK4",
+      "name": "master-thesis-contract-runtime-phala",
+      "status": "stopped"
+    },
+    {
+      "id": "cvm_EeQN0vKk",
+      "name": "master-thesis-ollama",
+      "status": "stopped"
+    }
+  ],
+  "confirmed_at": "2026-10-21T11:57:24.154050+00:00"
+}

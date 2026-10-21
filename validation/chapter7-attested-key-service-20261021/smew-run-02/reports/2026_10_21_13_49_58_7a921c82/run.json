@@ -1,0 +1,15 @@
+{
+    "startTime": "2026_10_21_13_49_58",
+    "endTime": "2026_10_21_13_53_58",
+    "treatment_start": "2026_10_21_13_49_59",
+    "treatment_end": "2026_10_21_13_53_57",
+    "runHash": "7a921c82",
+    "duration": 240.401812,
+    "treatment_duration": 238.377374,
+    "user_data": {
+        "subprocess_exit_code": 0,
+        "subprocess_cancelled": false
+    },
+    "fetch_date": "2026-10-21T13:53:58.595675",
+    "status": "ok"
+}

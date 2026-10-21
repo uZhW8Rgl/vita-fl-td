@@ -1,0 +1,7 @@
+{
+  "rpcUrl": "http://127.0.0.1:19545",
+  "policy": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+  "registry": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+  "codeHash": "0x4a59553bd22e8b776bcd940062dee0171e82da6b75d2518547816dc5e9b9a315",
+  "serviceId": "9201a2040155b91695f802dca2a1e4520fe91ea7e3e164bd4c35f60496f41f66"
+}

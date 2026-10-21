@@ -1,0 +1,15 @@
+vita_repo: /home/ramon/master/Master-Thesis/vita-fl
+settings_file: /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-attested-key-service-20261021/settings.json
+policy_file: /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-attested-key-service-20261021/hardware-policy.json
+state_file: /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-attested-key-service-20261021/deployment.json
+service_url: https://hiv-beverly-hide-kde.trycloudflare.com
+original_image: ghcr.io/uzhw8rgl/master-thesis-dfl-worker@sha256:5ab0ca227d010a5ad28efe0aae118fa532691b5b2b5a79b860e04bd7c2386e9a
+replacement_image: ghcr.io/uzhw8rgl/master-thesis-dfl-worker@sha256:738674b9c9391ee08a805751bd40caf7a1a5e62a86a0a9ac8bdbe2e38529b6e9
+os_image: dstack-0.5.12
+region: US-WEST-1
+context:
+  source_revision: bd1f6bff
+  image_publication: https://github.com/uZhW8Rgl/vita-fl/actions/runs/39593345224
+  root_custody: independent trusted local test host
+  policy_chain: isolated local Anvil 31337
+  measurement_scope: security experiment timings; no cloud energy attribution
