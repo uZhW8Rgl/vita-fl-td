@@ -115,3 +115,31 @@ def test_cleanup_waits_for_actual_disappearance(monkeypatch):
     monkeypatch.setattr(broker.time, "sleep", lambda _: None)
     broker.cleanup(api, state)
     assert api.deleted and api.reads == 2
+
+
+def test_remote_runtime_requires_pinned_app_and_forbids_unlocked_admin_methods():
+    settings = {"rpcUrl": "https://" + "ab" * 20 + "-8545.dstack-pha-prod9.phala.network"}
+    with pytest.raises(ValueError, match="identity"):
+        broker.rpc(settings, "eth_chainId", [])
+    settings["runtimeAppId"] = "ab" * 20
+    with pytest.raises(ValueError, match="read-only"):
+        broker.rpc(settings, "eth_sendTransaction", [{}])
+    settings["runtimeAppId"] = "cd" * 20
+    with pytest.raises(ValueError, match="identity"):
+        broker.rpc(settings, "eth_getCode", [])
+
+
+def test_v2_probe_uses_explicit_remote_rpc_and_command(tmp_path):
+    cfg = replace(config(tmp_path), protocol="onchain-v2")
+    settings = {
+        "registry": "0x" + "33" * 20,
+        "policy": "0x" + "44" * 20,
+        "serviceId": "55" * 32,
+        "rpcUrl": "https://pinned-runtime.example",
+    }
+    app = broker.document(cfg, settings, cfg.original_image, "0x" + "66" * 20)
+    worker = broker.yaml.safe_load(app["docker_compose_file"])["services"]["dfl-worker"]
+    assert worker["environment"]["KEY_SERVICE_PROTOCOL"] == "onchain-v2"
+    assert worker["environment"]["RPC_URL"] == settings["rpcUrl"]
+    assert worker["command"] == ["node", "/evaluation/phala-broker-probe/server.mjs"]
+    assert worker["volumes"][-1] == "participant-key-state:/var/lib/vita-fl"

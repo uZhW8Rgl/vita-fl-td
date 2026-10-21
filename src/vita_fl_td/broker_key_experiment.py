@@ -13,7 +13,9 @@ import os
 import re
 import secrets
 import signal
+import subprocess
 import sys
+import tempfile
 import time
 import zipfile
 from dataclasses import dataclass, field
@@ -22,7 +24,7 @@ from urllib.parse import urlsplit
 
 import httpx
 import yaml
-from eth_abi import encode
+from eth_abi import decode, encode
 from eth_keys import keys
 from eth_utils import keccak
 
@@ -42,9 +44,12 @@ class Config:
     os_image: str = "dstack-0.5.12"
     region: str = "US-WEST-1"
     scenario: str = "attested-key-service"
+    protocol: str = "online-v1"
     context: dict = field(default_factory=dict)
 
     def validate(self):
+        if self.protocol not in {"online-v1", "onchain-v2"}:
+            raise ValueError("Explicit supported key-service protocol required")
         for value in (self.original_image, self.replacement_image):
             if not re.fullmatch(r"ghcr\.io/uzhw8rgl/master-thesis-dfl-worker@sha256:[a-f0-9]{64}", value):
                 raise ValueError("Explicit published test-image digest required")
@@ -69,14 +74,34 @@ def document(config, settings, image, participant):
         KEY_SERVICE_POLICY=settings["policy"],
         KEY_SERVICE_ID=settings["serviceId"],
     )
-    app["docker_compose_file"] = yaml.safe_dump(spec, sort_keys=False)
+    if config.protocol == "onchain-v2":
+        worker["environment"].update(KEY_SERVICE_PROTOCOL="onchain-v2", RPC_URL=settings["rpcUrl"])
+        worker["command"] = ["node", "/evaluation/phala-broker-probe/server.mjs"]
+
+        class IndentedDumper(yaml.SafeDumper):
+            def increase_indent(self, flow=False, indentless=False):
+                return super().increase_indent(flow, False)
+
+        app["docker_compose_file"] = yaml.dump(spec, Dumper=IndentedDumper, sort_keys=False)
+    else:
+        app["docker_compose_file"] = yaml.safe_dump(spec, sort_keys=False)
     return app
 
 
 def rpc(settings, method, params):
     url = urlsplit(settings["rpcUrl"])
     if url.hostname not in {"127.0.0.1", "localhost", "::1"}:
-        raise ValueError("Isolated loopback Anvil required")
+        app_id = settings.get("runtimeAppId", "")
+        if (
+            not re.fullmatch(r"[a-f0-9]{40}", app_id)
+            or url.scheme != "https"
+            or not re.fullmatch(
+                re.escape(app_id) + r"-8545\.dstack(?:-pha)?-prod[0-9]+\.phala\.network", url.hostname or ""
+            )
+            or method
+            not in {"eth_chainId", "eth_getCode", "eth_call", "eth_getLogs", "eth_getTransactionReceipt"}
+        ):
+            raise ValueError("Explicit Phala Anvil identity and read-only method required")
     with httpx.Client(timeout=30, trust_env=False) as client:
         r = client.post(
             settings["rpcUrl"], json={"jsonrpc": "2.0", "id": 1, "method": method, "params": params}
@@ -112,6 +137,50 @@ def authorise(settings, participant, app_id, compose_hash):
     if not receipt or int(receipt["status"], 16) != 1:
         raise RuntimeError("Anvil grant failed")
     return tx
+
+
+def authorise_v2(config, participant, app_id, compose_hash, canonical):
+    # The helper signs locally; the remote RPC never receives an unlocked-account request.
+    with tempfile.NamedTemporaryFile(
+        mode="w", suffix=".json", dir=Path(config.state_file).parent
+    ) as document:
+        json.dump(canonical, document)
+        document.flush()
+        result = subprocess.run(
+            [
+                "node",
+                str(Path(config.vita_repo) / "key_service/grant_probe.mjs"),
+                config.settings_file,
+                document.name,
+                participant,
+                "0x" + app_id,
+                compose_hash,
+            ],
+            capture_output=True,
+            text=True,
+            timeout=120,
+            check=True,
+        )
+    return json.loads(result.stdout)["transactionHash"]
+
+
+def admitted_fingerprints(settings, participant, app_id):
+    from cryptography.hazmat.primitives import serialization
+
+    call = keccak(text="identityFor(address,address)")[:4] + encode(
+        ["address", "address"], [participant, "0x" + app_id]
+    )
+    result = rpc(settings, "eth_call", [{"to": settings["policy"], "data": "0x" + call.hex()}, "latest"])
+    ((action, rsa, sello, air),) = decode(["(address,bytes,bytes32,bytes32)"], bytes.fromhex(result[2:]))
+    public = serialization.load_der_public_key(rsa).public_bytes(
+        serialization.Encoding.PEM, serialization.PublicFormat.SubjectPublicKeyInfo
+    )
+    return {
+        "action": hashlib.sha256(action.lower().encode()).hexdigest(),
+        "rsa": hashlib.sha256(public).hexdigest(),
+        "sello": hashlib.sha256(sello).hexdigest(),
+        "air": hashlib.sha256(air).hexdigest(),
+    }
 
 
 def identity(api, state):
@@ -180,8 +249,10 @@ def prepare(config, settings, api, token):
             raise ValueError("Cannot identify the dedicated probe HTTPS gateway")
         candidates = [f"https://{app_id}-8001.dstack-pha-{suffix}.phala.network"]
     state["url"] = candidates[0].rstrip("/")
-    state["authorisation_transaction"] = authorise(
-        settings, participant, app_id, state["original_compose_hash"]
+    state["authorisation_transaction"] = (
+        authorise_v2(config, participant, app_id, state["original_compose_hash"], canonical)
+        if config.protocol == "onchain-v2"
+        else authorise(settings, participant, app_id, state["original_compose_hash"])
     )
     path.write_text(json.dumps(state, indent=2) + "\n")
     wait_ready(state["url"], token, seconds=900)
@@ -220,7 +291,7 @@ def appraise(evidence, challenge, *, config, state, image, claimed_hash=None):
 
 def observe(config, state, token, result, case, image, claimed_hash=None):
     challenge = secrets.token_hex(32)
-    with httpx.Client(timeout=90, follow_redirects=False, trust_env=False) as client:
+    with httpx.Client(timeout=240, follow_redirects=False, trust_env=False) as client:
         r = client.post(
             state["url"] + "/observe",
             headers={"Authorization": "Bearer " + token},
@@ -238,6 +309,12 @@ def run(config, settings, api, token, result):
     state = json.loads(Path(config.state_file).read_text())
     identity(api, state)
     baseline = observe(config, state, token, result, "baseline", config.original_image)
+    if config.protocol == "onchain-v2":
+        result.check(
+            "baseline:on-chain four-key identity",
+            baseline["fingerprints"],
+            admitted_fingerprints(settings, state["participant"], state["app_id"]),
+        )
 
     def restored(case, value, previous=None):
         result.check(case + ":release", value["key_release_denied"], False)
