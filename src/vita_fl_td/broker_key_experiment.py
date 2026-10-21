@@ -351,6 +351,13 @@ def run(config, settings, api, token, result):
                     text=True,
                     timeout=60,
                     check=True,
+                    env={
+                        **os.environ,
+                        # The independent Node checker invokes python3 with a
+                        # sanitised environment; use this driver's installed
+                        # attestation dependencies, including in SMA runs.
+                        "PATH": str(Path(sys.executable).parent) + os.pathsep + os.environ.get("PATH", ""),
+                    },
                 )
         result.check(case + ":independent service attestation", json.loads(checked.stdout)["verified"])
 
