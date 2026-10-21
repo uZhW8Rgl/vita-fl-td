@@ -1,0 +1,9 @@
+{
+  "known_credential_scan": "PASS",
+  "files_checked": 71,
+  "archive_members_checked": 26,
+  "credential_values_checked": 55,
+  "matches": [],
+  "publication": "local only; no new validation payload pushed",
+  "scope": "Known local credentials only; public hardware evidence, deployment metadata and source are retained"
+}

@@ -1,0 +1,7 @@
+{
+  "initial_self_appraisal": "refused before serving roots",
+  "cause": "Phala update replaced the measured allowed_envs order with env_keys insertion order; expected Compose hash differed",
+  "expected_compose_hash": "05a04ab585cc803ab855ff7d41f2eeedc1ae946f4499fc20da96ba06cfe95667",
+  "initial_actual_compose_hash": "da849e9809fea1b630a15950d8d31149dc3417bf1fbf8a952fbcb1e2c8ccdc70",
+  "fix": "Preserve provisioned allowed_envs order in env_keys; no appraisal bypass or service-supplied trust reference accepted"
+}

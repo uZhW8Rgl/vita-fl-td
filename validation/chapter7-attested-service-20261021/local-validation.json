@@ -1,0 +1,33 @@
+{
+  "python_key_service": {
+    "passed": 35,
+    "skipped": 0
+  },
+  "node_key_service_integration": {
+    "passed": 6,
+    "hardware_evidence": "labelled synthetic fixtures"
+  },
+  "solidity_key_admission": {
+    "passed": 8
+  },
+  "existing_node_server_tests": {
+    "passed": 118
+  },
+  "test_driver": {
+    "passed": 18
+  },
+  "typescript_build": "passed",
+  "ci": "https://github.com/uZhW8Rgl/vita-fl/actions/runs/39677744532",
+  "new_cloud_campaign": {
+    "status": "PASS",
+    "checks": 45,
+    "driver_result": "smew-run-02/result.json",
+    "smew_sma_elapsed_seconds": 261.9
+  },
+  "ci_result": "success, including regular worker build with attestation import check",
+  "genuine_service_proof_mutations": {
+    "status": "PASS",
+    "checks": 6,
+    "result": "service-tamper-tests.json"
+  }
+}

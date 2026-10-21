@@ -1,0 +1,14 @@
+{
+  "vita-fl": "959cbeea15eff6aa3470d492fa9ed977d519bd97",
+  "vita-fl-td": "41e943a",
+  "images": {
+    "service": "ghcr.io/uzhw8rgl/master-thesis-dfl-worker@sha256:6aed52e0fb5fb8a1186147c0df99de773c1dfefdebcdeff4d7dc591fff45e449",
+    "replacement": "ghcr.io/uzhw8rgl/master-thesis-dfl-worker@sha256:3397d7a403df6ca956c083ab724b10bfc2ee0f4219aa5a40e23da66302381b1a",
+    "contracts": "ghcr.io/uzhw8rgl/master-thesis-dfl-worker@sha256:ac0ac16c4c626a9c3f399771a00bd378579881612591d1de89f203a53ba0f2ff",
+    "worker": "ghcr.io/uzhw8rgl/master-thesis-dfl-worker@sha256:24efdccf3657ac3328b23ec8d41097b9cd9b4fe194fe01fdc2ad43c6c29684d4"
+  },
+  "ci": "https://github.com/uZhW8Rgl/vita-fl/actions/runs/39677744532",
+  "image_publication": "https://github.com/uZhW8Rgl/vita-fl/actions/runs/39677675687",
+  "scope": "onchain-v3; no claim based on prior v2 cloud results",
+  "regular_worker_packaging_revision": "b03ed491ed7baf90f8839e5b8112eee0fb4fc933"
+}

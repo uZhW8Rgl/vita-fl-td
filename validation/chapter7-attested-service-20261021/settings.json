@@ -1,0 +1,13 @@
+{
+  "status": "ok",
+  "protocol": "onchain-v3",
+  "chainId": "31337",
+  "policy": "0x70e0ba845a1a0f2da3359c97e0285013525ffc49",
+  "registry": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+  "serviceId": "95183cfcb03339a44bc26ed6a28a149ccea1bcbd2fe6521d0902435cbc8568e2",
+  "codeHash": "0x74346453027de62491e3cc9e0335b292e8f834001e976430fff09b00070c1ad9",
+  "rootMode": "per-worker-memory-v1",
+  "completedAdmissions": 0,
+  "runtimeAppId": "85d2e03f6febe0ac1b62ce93e8a903aabbd8263d",
+  "rpcUrl": "https://85d2e03f6febe0ac1b62ce93e8a903aabbd8263d-8545.dstack-pha-prod9.phala.network"
+}

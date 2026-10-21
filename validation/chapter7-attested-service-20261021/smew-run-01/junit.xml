@@ -1,0 +1,2 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="vita-fl" tests="1" failures="0" errors="1" skipped="0" time="2.9079731553792953"><testcase classname="vita_fl_td" name="attested-key-service" time="2.9079731553792953"><error message="HTTPStatusError: Server error '503 Service Unavailable' for url 'https://d06f801af114a6c6ca354e8dfadf9f2a36435e85-8001.dstack-pha-prod5.phala.network/observe'&#10;For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/503">[]</error></testcase></testsuite>

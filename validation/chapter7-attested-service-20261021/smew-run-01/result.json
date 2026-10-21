@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "run_id": "347b80f58eb54d26be19adf6fbfc4bbc",
+  "scenario": "attested-key-service",
+  "condition_id": "cbbafe38d3928879d1975ca5125cf329a256d686cc7ba1d1bd82868f09a3e2a8",
+  "condition": {
+    "vita_repo": "/home/ramon/master/Master-Thesis/vita-fl",
+    "settings_file": "/home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-attested-service-20261021/settings.json",
+    "policy_file": "/home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-attested-service-20261021/hardware-policy.json",
+    "state_file": "/home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-attested-service-20261021/deployment.json",
+    "service_url": "https://85d2e03f6febe0ac1b62ce93e8a903aabbd8263d-19002.dstack-pha-prod9.phala.network",
+    "original_image": "ghcr.io/uzhw8rgl/master-thesis-dfl-worker@sha256:6a625b5c314c201d58049334adcc6c5bd91247636c973391f9080a50cf908aa9",
+    "replacement_image": "ghcr.io/uzhw8rgl/master-thesis-dfl-worker@sha256:e170259e0f92cda6ba2dc54fa904f988ca4ff92e9096f49cc5a8be67c532cf55",
+    "os_image": "dstack-0.5.12",
+    "region": "US-WEST-1",
+    "scenario": "attested-key-service",
+    "protocol": "onchain-v3",
+    "context": {
+      "source_revision": "d11b9297e344e4dc45fa431252babd6388d80cc5",
+      "image_publication": "https://github.com/uZhW8Rgl/vita-fl/actions/runs/39674709472",
+      "root_custody": "independent random root per worker held only in the running key-service process RAM",
+      "policy_chain": "ephemeral runtime-hosted Anvil 31337, deployed through Foundry",
+      "measurement_scope": "security experiment timings; no cloud energy attribution",
+      "lifetime": "worker restarts supported only while the same key-service process remains alive; service restart deliberately loses all roots",
+      "test_driver_revision": "41e943a",
+      "service_authentication": "fresh signer-bound TDX quote independently verified by worker and test driver; signed nonce-bound responses; self-authorised RAM roots",
+      "participant_preapproval": false
+    },
+    "service_trust_policy_file": "/home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-attested-service-20261021/service-policy.json"
+  },
+  "status": "ERROR",
+  "checks": [],
+  "started_at": "2026-10-21T21:15:32.507880+00:00",
+  "timings_seconds": {},
+  "errors": [
+    "HTTPStatusError: Server error '503 Service Unavailable' for url 'https://d06f801af114a6c6ca354e8dfadf9f2a36435e85-8001.dstack-pha-prod5.phala.network/observe'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/503"
+  ],
+  "measurement_errors": [],
+  "boundary": "deployed-system",
+  "context": {
+    "source_revision": "d11b9297e344e4dc45fa431252babd6388d80cc5",
+    "image_publication": "https://github.com/uZhW8Rgl/vita-fl/actions/runs/39674709472",
+    "root_custody": "independent random root per worker held only in the running key-service process RAM",
+    "policy_chain": "ephemeral runtime-hosted Anvil 31337, deployed through Foundry",
+    "measurement_scope": "security experiment timings; no cloud energy attribution",
+    "lifetime": "worker restarts supported only while the same key-service process remains alive; service restart deliberately loses all roots",
+    "test_driver_revision": "41e943a",
+    "service_authentication": "fresh signer-bound TDX quote independently verified by worker and test driver; signed nonce-bound responses; self-authorised RAM roots",
+    "participant_preapproval": false
+  },
+  "elapsed_seconds": 2.9079731553792953
+}

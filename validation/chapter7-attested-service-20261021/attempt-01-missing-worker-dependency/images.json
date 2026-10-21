@@ -1,0 +1,6 @@
+{
+  "service": "ghcr.io/uzhw8rgl/master-thesis-dfl-worker@sha256:8e827be441af621e7ee899dfa90db9d42b9a26f6754c4244f53c20e4833c74b3",
+  "worker": "ghcr.io/uzhw8rgl/master-thesis-dfl-worker@sha256:6a625b5c314c201d58049334adcc6c5bd91247636c973391f9080a50cf908aa9",
+  "replacement": "ghcr.io/uzhw8rgl/master-thesis-dfl-worker@sha256:e170259e0f92cda6ba2dc54fa904f988ca4ff92e9096f49cc5a8be67c532cf55",
+  "contracts": "ghcr.io/uzhw8rgl/master-thesis-dfl-worker@sha256:e93d40ab2bd7076e34a425f2a60dd15ef8faa95cd21df6436fd8d066e40d3694"
+}

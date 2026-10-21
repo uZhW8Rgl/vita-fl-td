@@ -1,0 +1,21 @@
+{
+  "recorded_at": "2026-10-21T21:35:57.810580+00:00",
+  "worker_deleted": true,
+  "worker_app_id": "d06f801af114a6c6ca354e8dfadf9f2a36435e85",
+  "runtime_stopped": true,
+  "runtime_name": "master-thesis-contract-runtime-phala",
+  "remaining_cvms": [
+    {
+      "name": "master-thesis-contract-runtime-phala",
+      "app_id": "85d2e03f6febe0ac1b62ce93e8a903aabbd8263d",
+      "status": "stopped",
+      "in_progress": false
+    },
+    {
+      "name": "master-thesis-ollama",
+      "app_id": "bbabfb0da4f0a640e9d3bf71897cdefbeb13b0a1",
+      "status": "stopped",
+      "in_progress": false
+    }
+  ]
+}

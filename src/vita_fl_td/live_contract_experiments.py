@@ -260,8 +260,6 @@ class Experiment:
                     ["bytes32", "bool"],
                     [policy, True],
                 )
-        roster = [os.environ[f"W{i}_ACCOUNT_ADDRESS"] for i in range(6)]
-        self.admin(self.registry, "commitRunRoster(address[])", ["address[]"], [roster])
         self.enroll(self.roles[0])
         # Provision independently, then let their boots overlap within the six-slot quota.
         for slot in range(1, 6):
@@ -302,6 +300,7 @@ class Experiment:
         public = wait_ready(bad["origin"], None, seconds=900, previous_process=previous_process)
         self.bind_role(bad, public)
         self.enroll(bad)
+        self.success("all_registered_snapshot", self.role(self.roles[0], "snapshot"))
         self.result.check("roster_frozen", self.call(self.registry, "runRosterFrozen()", ["bool"])[0], True)
         self.result.write(
             "registered-role-inventory.json",
