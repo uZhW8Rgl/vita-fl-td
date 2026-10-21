@@ -82,7 +82,9 @@ def document(config, settings, image, participant):
             def increase_indent(self, flow=False, indentless=False):
                 return super().increase_indent(flow, False)
 
-        app["docker_compose_file"] = yaml.dump(spec, Dumper=IndentedDumper, sort_keys=False)
+        app["docker_compose_file"] = yaml.dump(spec, Dumper=IndentedDumper, sort_keys=False).replace(
+            "  participant-key-state: null", "  participant-key-state:"
+        )
     else:
         app["docker_compose_file"] = yaml.safe_dump(spec, sort_keys=False)
     return app

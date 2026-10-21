@@ -143,3 +143,7 @@ def test_v2_probe_uses_explicit_remote_rpc_and_command(tmp_path):
     assert worker["environment"]["RPC_URL"] == settings["rpcUrl"]
     assert worker["command"] == ["node", "/evaluation/phala-broker-probe/server.mjs"]
     assert worker["volumes"][-1] == "participant-key-state:/var/lib/vita-fl"
+    # Solidity's deliberately narrow YAML parser requires the empty mapping
+    # spelling, rather than an explicit YAML null scalar.
+    assert "  participant-key-state:\n" in app["docker_compose_file"]
+    assert "participant-key-state: null" not in app["docker_compose_file"]
