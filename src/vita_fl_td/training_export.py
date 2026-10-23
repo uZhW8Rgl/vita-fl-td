@@ -15,10 +15,9 @@ import re
 from pathlib import Path
 from types import SimpleNamespace
 
-import httpx
-
 from .clients import Budget, Chain
 from .config import _url
+from .tls import verified_client
 from .training_audit import audit_history, export_history
 
 
@@ -80,7 +79,7 @@ def main(argv=None):
     config = SimpleNamespace(rpc_url=args.rpc_url, gm_storage_address=args.gm_storage)
     chain = Chain(config, Budget(900))
     try:
-        with httpx.Client(trust_env=False, follow_redirects=False) as client:
+        with verified_client() as client:
 
             def fetch(cid):
                 with client.stream("GET", args.gateway_url.rstrip("/") + "/" + cid, timeout=60) as reply:

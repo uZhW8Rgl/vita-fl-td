@@ -21,7 +21,6 @@ security:
     - https://YOUR-UI-ORIGIN
     - --scitt-url
     - https://YOUR-SCITT-ORIGIN
-    - --scitt-development
   timeout_seconds: 600
 ```
 
@@ -55,9 +54,13 @@ artifacts. `control_url` must be the **direct** Control origin: the authenticate
 UI proxy itself injects an administrator token, so testing a wrong Bearer token
 through that proxy would not test Control authorization.
 
-`--scitt-development` affects only the separate unauthenticated SCITT read client,
-matching the deployment's development certificate mode. UI, Control and RPC use
-normal certificate verification, with redirects and environment proxies disabled.
+`--scitt-development` is rejected. The separate SCITT reader validates the
+server chain, validity and hostname using `SCITT_CA_CERT`, a configured HTTPS
+certificate-distribution origin, or the managed Phala runtime's authenticated
+`-8002` certificate endpoint before using direct `-8000s` TLS. Publicly trusted
+log certificates use the ordinary root store. UI, Control and RPC also verify
+TLS; remote plaintext HTTP is refused. The receiver probe retains its explicit
+attested-key pin instead of substituting ordinary Web-PKI authentication.
 
 ## Executed probes and oracles
 

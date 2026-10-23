@@ -29,6 +29,13 @@ def configuration(**values):
     return Config(gm_storage_address=GM, verify_inference=False, **values)
 
 
+@pytest.mark.parametrize("section", ["inference", "security"])
+def test_unverified_scitt_is_rejected_before_any_scenario_runs(section):
+    config = configuration(**{section: {"command": [sys.executable, "bridge.py", "--scitt-development"]}})
+    with pytest.raises(ValueError, match="verified SCITT TLS"):
+        config.validate(live=False)
+
+
 def command_fault(**values):
     return {
         "kind": "command",

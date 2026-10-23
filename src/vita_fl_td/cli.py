@@ -20,7 +20,7 @@ from pathlib import Path
 
 import yaml
 
-from .config import SCENARIOS, Config, load_config
+from .config import SCENARIOS, Config, _url, load_config
 from .results import Cancelled, Results
 
 
@@ -273,6 +273,7 @@ def write_detail_tables(runs, groups, output):
 
 
 def render(config_path: Path, destination: Path, prometheus: str):
+    _url(prometheus, "prometheus")
     config = load_config(config_path)
     destination.mkdir(parents=True, exist_ok=True)
     executable = str(Path(sys.executable).absolute())

@@ -1,5 +1,5 @@
 # Replace UI/SCITT origins and the zero image-digest placeholder before a real run.
-# --scitt-development is only for the existing CCF development TLS profile.
+# SCITT TLS is verified; use SCITT_CA_CERT or managed Phala CA distribution.
 scenario: normal
 control_url: ${VITA_FL_CONTROL_URL}
 rpc_url: ${VITA_FL_RPC_URL}
@@ -34,7 +34,6 @@ inference:
   - https://YOUR-PHALA-UI
   - --scitt-url
   - https://YOUR-PHALA-SCITT
-  - --scitt-development
   expected_image_digest: sha256:0000000000000000000000000000000000000000000000000000000000000000
   require_dcap: true
   timeout_seconds: 600

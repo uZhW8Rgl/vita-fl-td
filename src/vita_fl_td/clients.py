@@ -6,11 +6,11 @@ import os
 import time
 from dataclasses import asdict
 
-import httpx
 from eth_abi import decode, encode
 from eth_utils import keccak
 
 from .results import ScenarioTimeout
+from .tls import verified_client
 
 
 class Budget:
@@ -32,7 +32,7 @@ class Control:
     def __init__(self, config, budget, *, transport=None):
         self.config, self.budget = config, budget
         token = os.environ.get(config.admin_token_env, "")
-        self.http = httpx.Client(
+        self.http = verified_client(
             base_url=config.control_url,
             transport=transport,
             headers={"Authorization": f"Bearer {token}"} if token else {},
@@ -127,7 +127,7 @@ class Chain:
     def __init__(self, config, budget, *, transport=None):
         self.gm = config.gm_storage_address
         self.budget = budget
-        self.http = httpx.Client(base_url=config.rpc_url, transport=transport)
+        self.http = verified_client(base_url=config.rpc_url, transport=transport)
         self.sequence = 0
         self.policy_address = self.selection_address = None
 

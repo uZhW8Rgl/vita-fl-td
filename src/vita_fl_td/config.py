@@ -14,6 +14,8 @@ from urllib.parse import urlsplit
 
 import yaml
 
+from .tls import require_secure_url
+
 SCENARIOS = (
     "normal",
     "early",
@@ -48,6 +50,7 @@ def _url(value: Any, name: str, *, https: bool = False, origin_only: bool = Fals
         if not isinstance(value, str) or any(char.isspace() for char in value):
             raise ValueError
         parsed = urlsplit(value)
+        require_secure_url(value)
         port = parsed.port
         if (
             parsed.scheme not in ({"https"} if https else {"http", "https"})
@@ -202,6 +205,8 @@ class Config:
         self._validate_inference(live=live)
         if self.security or self.scenario == "security":
             _argv(self.security.get("command"), "security.command")
+            if "--scitt-development" in self.security["command"]:
+                raise ValueError("security.command must use verified SCITT TLS; remove --scitt-development")
             if "timeout_seconds" in self.security:
                 _positive(self.security["timeout_seconds"], "security.timeout_seconds")
             if live and self.scenario == "security":
@@ -299,6 +304,8 @@ class Config:
         )
         if "command" in settings:
             _argv(settings["command"], "inference.command")
+            if "--scitt-development" in settings["command"]:
+                raise ValueError("inference.command must use verified SCITT TLS; remove --scitt-development")
         elif live and needed:
             raise ValueError(
                 "verified inference requires inference.command; choose the cloud-agent or local-verifier bridge"

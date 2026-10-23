@@ -152,7 +152,6 @@ inference:
     - https://YOUR-PHALA-UI
     - --scitt-url
     - https://YOUR-PHALA-SCITT
-    - --scitt-development
   expected_image_digest: sha256:ACTUAL_64_HEX_DIGEST
   require_dcap: true
   timeout_seconds: 600
@@ -160,11 +159,26 @@ inference:
 
 `NETRC` verweist auf eine private Datei mit dem Login für genau den UI-Host.
 Der Cloud-Adapter benötigt keine Sello-Ausstellerschlüssel oder Agent-PoP-Schlüssel
-auf dem Testrechner. `--scitt-development` entspricht dem vorhandenen CCF-
-Entwicklungsprofil mit eigenem TLS-Zertifikat; es gilt ausschließlich für den
-separaten, anonymen SCITT-Lesezugriff. Der authentifizierte UI-Zugriff prüft TLS
-weiterhin regulär. Die Hashwerte des gelesenen Statements und der Evidenz müssen
+auf dem Testrechner. Alle entfernten Zugriffe verwenden geprüftes HTTPS.
+`--scitt-development` wird abgewiesen. Für das verwaltete Phala-Log lädt der
+Adapter dessen öffentliches CCF-Dienstzertifikat über den Web-PKI-geprüften
+`-8002`-Endpunkt derselben konfigurierten Runtime und prüft damit die direkte
+`-8000s`-Verbindung. Alternativ bezeichnet `SCITT_CA_CERT` eine sicher verteilte
+öffentliche CA-Datei; `SCITT_CA_URL` kann einen ausdrücklich konfigurierten
+HTTPS-Zertifikatsendpunkt angeben. Die Verteilung vertraut dem Plattform-Gateway
+und stellt keine Attestierung des Logs dar. Es werden dabei keine UI-Zugangsdaten
+übertragen. Der authentifizierte UI-Zugriff prüft TLS ebenfalls regulär.
+Die Hashwerte des gelesenen Statements und der Evidenz müssen
 mit der Antwort des deployten Agenten übereinstimmen.
+
+Control API, RPC und Export lehnen entferntes HTTP vor dem Versand ab;
+Loopback-HTTP bleibt für lokale Tests möglich. `VITA_FL_CA_CERT` konfiguriert
+bei Bedarf die CA für private HTTPS-Endpunkte. Für SMA-Messungen gilt dieselbe
+Adressregel; `SMA_CA_CERT` beziehungsweise `services.<name>.ca_cert` stellt deren
+öffentlichen Vertrauensanker bereit. Die tatsächlichen Phala-Messjobs verwenden
+bereits den HTTPS-Grafana-Proxy. Die Messkette benötigt kein Kubernetes: SMEW
+startet SMA und den Testtreiber als lokale Unterprozesse. Unveränderte ältere
+Run-Konfigurationen bleiben historische Nachweise, keine aktuellen Startvorlagen.
 
 Pro Versuch legt der Treiber eine neue Chat-Sitzung an und ruft nacheinander
 `fetch_latest_verified_tee_model_bundle`, `generate_random_tee_chestmnist_image`

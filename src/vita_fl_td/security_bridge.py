@@ -699,7 +699,7 @@ def run(
     try:
         with contextlib.ExitStack() as stack:
             client = probe_client or stack.enter_context(
-                httpx.Client(verify=True, trust_env=False, follow_redirects=False)
+                httpx.Client(verify=cloud.client_context(), trust_env=False, follow_redirects=False)
             )
             need(
                 not client.headers.get("Authorization")

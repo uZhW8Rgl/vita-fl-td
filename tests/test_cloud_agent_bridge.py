@@ -307,7 +307,7 @@ def execute(payload, cloud, **kwargs):
 
 def test_real_workflow_contract_and_hash_bound_provenance(payload):
     cloud = ScriptedCloud()
-    result = execute(payload, cloud, scitt_development=True)
+    result = execute(payload, cloud)
     assert result["ok"] is True
     assert result["execution_mode"] == "cloud-agent"
     assert result["agent_session_id"] == SESSION
@@ -548,11 +548,20 @@ def test_separate_client_tls_and_proxy_configuration(payload, monkeypatch, devel
         return client_class(**kwargs, transport=httpx.MockTransport(cloud.handle))
 
     monkeypatch.setattr(bridge.httpx, "Client", factory)
+    if development:
+        with pytest.raises(bridge.BridgeError, match="Unverified SCITT TLS"):
+            bridge.run(payload, agent_url=UI, scitt_url=SCITT, scitt_development=True)
+        assert factory_calls == []
+        return
     bridge.run(payload, agent_url=UI, scitt_url=SCITT, scitt_development=development)
-    assert factory_calls == [
-        {"verify": True, "trust_env": False, "follow_redirects": False},
-        {"verify": not development, "trust_env": False, "follow_redirects": False},
-    ]
+    import ssl
+
+    assert len(factory_calls) == 2
+    for options in factory_calls:
+        assert isinstance(options["verify"], ssl.SSLContext)
+        assert options["verify"].verify_mode == ssl.CERT_REQUIRED
+        assert options["verify"].check_hostname
+        assert options["trust_env"] is False and options["follow_redirects"] is False
 
 
 def test_cli_enforces_absolute_wall_deadline(payload, monkeypatch, capsys):

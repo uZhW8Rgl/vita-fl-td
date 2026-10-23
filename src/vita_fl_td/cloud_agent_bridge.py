@@ -24,6 +24,8 @@ import cbor2
 import httpx
 import yaml
 
+from .tls import client_context, scitt_context
+
 STEPS = (
     ("fetch_latest_verified_tee_model_bundle", "verified-model-ready"),
     ("generate_random_tee_chestmnist_image", "tee-query-ready"),
@@ -660,6 +662,7 @@ def run(
 ):
     """Run three deterministic skills; injected clients are for offline tests."""
     stage = "configuration"
+    require(not scitt_development, stage, "Unverified SCITT TLS is disabled; configure SCITT_CA_CERT instead")
     require(isinstance(payload, dict), stage, "object payload required")
     require(payload.get("index") is None, stage, "cloud agent supports random index only")
     require(type(payload.get("manipulation")) is bool, stage, "manipulation must be boolean")
@@ -724,11 +727,11 @@ def run(
     try:
         with contextlib.ExitStack() as stack:
             ui = ui_client or stack.enter_context(
-                httpx.Client(verify=True, trust_env=False, follow_redirects=False)
+                httpx.Client(verify=client_context(), trust_env=False, follow_redirects=False)
             )
             scitt = scitt_client or stack.enter_context(
                 httpx.Client(
-                    verify=not scitt_development,
+                    verify=scitt_context(scitt_url),
                     trust_env=False,
                     follow_redirects=False,
                 )
