@@ -1,0 +1,11 @@
+vita-fl-live-recovery: 1 run(s), base /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-full-campaign-20261124/live-recovery/sma.yaml
+
+[1/1] seq=0 517fbfc3b77e
+  FAIL       29.0s  /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-full-campaign-20261124/live-recovery/results/reports/2026_11_24_12_07_14_c91b6d03
+    |                              onTeardown                                         
+    |                     ERROR    [2026-11-24 12:07:43,080]               main.py:139
+    |                              kabylake.ise.tu-berlin.de/ERROR/sma.mai            
+    |                              n: SMA run finished with status error;             
+    |                              report and subprocess logs were saved.
+
+failed=1

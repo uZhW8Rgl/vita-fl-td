@@ -1,0 +1,6 @@
+vita-fl-live-configuration: 1 run(s), base /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-full-campaign-20261124/live-configuration/sma.yaml
+
+[1/1] seq=0 b0bb3eb79b70
+  ok         26.8s  /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-full-campaign-20261124/live-configuration/results/reports/2026_11_24_11_54_19_f4cdaf6b
+
+succeeded=1

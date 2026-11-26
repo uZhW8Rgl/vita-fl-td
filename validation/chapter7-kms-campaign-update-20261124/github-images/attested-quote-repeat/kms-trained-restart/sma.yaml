@@ -1,0 +1,33 @@
+sma:
+  version: 0.2.0
+  services: {}
+  modules:
+    subprocess:
+      module: SubprocessRunner
+      config:
+        workdir: .
+        treatment_command: /tmp/vita-fl-ci-quality312/bin/python /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-kms-restart-20261123/kms_inference.py
+          --deployment /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-kms-campaign-update-20261124/github-images/attested-quote-repeat/kms-trained-worker.json
+          --platform-policy /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-kms-restart-20261123/worker-platform-policy.json
+          --output .
+        treatment_parameters: {}
+        output_files:
+        - result.json
+        - junit.xml
+        - publication.json
+        - observations.jsonl
+        - before-inference.json
+        - after-inference.json
+        result_status_file: result.json
+        termination_grace_seconds: 600
+  observation:
+    mode: module
+    module_trigger: subprocess
+    max_duration: 3600s
+    window:
+      left: 1s
+      right: 1s
+  report:
+    location: reports/${startTime}_${runHash}
+    format: csv
+  measurements: []

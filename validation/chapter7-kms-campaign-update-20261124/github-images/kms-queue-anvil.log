@@ -1,0 +1,19 @@
+NOTE: web3.js is running without provider. You need to pass a provider in order to interact with the network!
+NOTE: web3.js is running without provider. You need to pass a provider in order to interact with the network!
+NOTE: web3.js is running without provider. You need to pass a provider in order to interact with the network!
+NOTE: web3.js is running without provider. You need to pass a provider in order to interact with the network!
+✔ one on-chain appraisal admits random identities, then restores their sealed bundle without an action private key (5910.249836ms)
+ℹ Contracts deployed, service started with pinned policy.
+ℹ Random four-key identity generated.
+ℹ Invalid evidence rejected without creating a root.
+ℹ Unlisted participant admitted through common workload policy; no administrative grant.
+ℹ A fresh worker session restored exactly the original four keys.
+ℹ Service restart lost roots; restoration denied without replacement.
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6274.068323

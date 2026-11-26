@@ -1,0 +1,23 @@
+{
+  "assessment_source": "agent-observed-phala-api-result",
+  "evidence_sha256": "13f994263a53eaa430cf22a5e0f9f583e12229444ee78a43130944e5e5cb2e8e",
+  "phala_signed": false,
+  "receiver_origin": "https://059be7bb0752f0a1911dd748483209c7febb8141-8443s.dstack-pha1-prod9.phala.network",
+  "session_id": "13f994263a53eaa430cf22a5e0f9f583e12229444ee78a43130944e5e5cb2e8e",
+  "tls_spki_sha256": "0503b71a28077dcc63a4a390dbac5693dc32d69f2fc5412ad9a7dadd3e9992d7",
+  "verifier_assessment": {
+    "endpoint": "https://cloud-api.phala.com/api/v1/attestations/verify",
+    "platform_measurements": {
+      "mrtd": "7fe60787222bd394cb516abca2435f22f035ab2cc9c0a4b4b3b148e46297f3d931a237b72f359052c6e657d8c1409173",
+      "rtmr0": "68102e7b524af310f7b7d426ce75481e36c40f5d513a9009c046e9d37e31551f0134d954b496a3357fd61d03f07ffe96",
+      "rtmr1": "4ae609807c765916a31d724786ed74bcb97e168a9d937b04936aeef2015c907eba5ac352c6bcd749c246fd62ffb659ec",
+      "rtmr2": "764489f277a8540189761e72b4238ba36d4d647e11bd958d8ab5522af2a4867b0ff63e06b0c4967f1857236244040a5d",
+      "rtmr3": "5cbecd182475aea7245a38ffeb9e7c9efd1e690b36990df138133352f5faae6cd4c6b6c2999d54986971f5352e0c1861"
+    },
+    "provider": "phala",
+    "provider_checksum": "82c691ae7ebccbc000d9a20624c30ecfe9b4c0e9b660b9dab2aa2b1fb534d28d",
+    "quote_sha256": "426959cb8e72d17c2c91a895ba5e1f20269a74c8f5bd1c78d834ce6135c147c0",
+    "verified": true,
+    "verified_at": 1795548832
+  }
+}

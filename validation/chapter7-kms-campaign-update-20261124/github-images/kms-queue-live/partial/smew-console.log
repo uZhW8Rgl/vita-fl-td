@@ -1,0 +1,6 @@
+vita-fl-phala-kms-partial: 1 run(s), base /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-kms-campaign-update-20261124/github-images/kms-queue-live/partial/sma.yaml
+
+[1/1] seq=0 ce04db50bbd3
+  ok        943.1s  /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-kms-campaign-update-20261124/github-images/kms-queue-live/partial/results/reports/2026_11_24_18_23_52_e0ed5bf4
+
+succeeded=1

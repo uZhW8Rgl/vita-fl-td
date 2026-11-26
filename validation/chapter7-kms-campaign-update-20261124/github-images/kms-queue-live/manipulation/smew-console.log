@@ -1,0 +1,6 @@
+vita-fl-phala-kms-manipulation: 1 run(s), base /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-kms-campaign-update-20261124/github-images/kms-queue-live/manipulation/sma.yaml
+
+[1/1] seq=0 4329a87eff87
+  ok        100.4s  /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-kms-campaign-update-20261124/github-images/kms-queue-live/manipulation/results/reports/2026_11_24_20_31_17_bbdfebea
+
+succeeded=1

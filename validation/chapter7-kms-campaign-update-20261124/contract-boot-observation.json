@@ -1,0 +1,7 @@
+{
+  "http": 200,
+  "last_diagnostics": [
+    "Provisioned worker policy hashes before admission: training-only=0xd28c83b06e20eaa4cb8ea813db1506d2d6abd51b7738ec3e62f49040eea7b31a training-and-inference=0x32c32181e14dc8f575bad76c2ccdf5bc3acb0d416202f484324a4d334f77be3",
+    "Compiling 1 files with Solc 0.8.36"
+  ]
+}

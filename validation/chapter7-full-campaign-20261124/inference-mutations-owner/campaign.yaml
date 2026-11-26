@@ -1,0 +1,22 @@
+campaign: vita-fl-inference-mutations
+base_config: /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-full-campaign-20261124/inference-mutations-owner/sma.yaml
+repetitions: 1
+seed: 20261012
+context:
+  execution: 2026-11-24 campaign
+  scope: fresh reappraisal of existing signed fixtures
+  evaluation_kind: evidence
+  condition:
+    scenario: inference-mutations
+    target:
+      policy_file: /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-integrity-20261013/archive-policy.json
+      archive_file: /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-security-20261013/recovery-inference-smew/results/c606bdb66fd44271b021fbccdcccd506/transparency-evidence.zip
+      vita_repo: /home/ramon/master/Master-Thesis/vita-fl
+      owner: true
+    context:
+      execution: 2026-11-24 campaign
+      scope: fresh reappraisal of existing signed fixtures
+    timeout_seconds: 1800
+axes: {}
+exclusive:
+- vita-fl-test-deployment

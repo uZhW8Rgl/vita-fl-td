@@ -1,0 +1,36 @@
+{
+  "INFERENCE_as_served": {
+    "worker_policy": {
+      "error": "user pre-launch script not allowed"
+    },
+    "compose_validation": "user pre-launch script not allowed"
+  },
+  "INFERENCE_workload_fields": {
+    "worker_policy": {
+      "matches_expected_policy": true,
+      "allowed": {
+        "values": [
+          true
+        ]
+      }
+    },
+    "compose_validation": "accepted"
+  },
+  "TRAINING_as_served": {
+    "worker_policy": {
+      "error": "user pre-launch script not allowed"
+    },
+    "compose_validation": "user pre-launch script not allowed"
+  },
+  "TRAINING_workload_fields": {
+    "worker_policy": {
+      "matches_expected_policy": true,
+      "allowed": {
+        "values": [
+          true
+        ]
+      }
+    },
+    "compose_validation": "accepted"
+  }
+}

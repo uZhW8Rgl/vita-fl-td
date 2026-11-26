@@ -1,0 +1,36 @@
+{
+  "app_id": "85d2e03f6febe0ac1b62ce93e8a903aabbd8263d",
+  "old_compose_hash": "a02f1bb02dec84ff5a48cd74b2063416fd9ec5d398bac11a27928bc7756877a2",
+  "proposed_compose_hash": "7c78e2c078a259802dc232703b34510e6ca5ff05a87c29c416a69b4093fdc3c8",
+  "service_policy": {
+    "version": 1,
+    "appId": "0x85d2e03f6febe0ac1b62ce93e8a903aabbd8263d",
+    "origin": "https://85d2e03f6febe0ac1b62ce93e8a903aabbd8263d-19002.dstack-pha-prod9.phala.network",
+    "composeHash": "7c78e2c078a259802dc232703b34510e6ca5ff05a87c29c416a69b4093fdc3c8",
+    "serviceImage": "ghcr.io/uzhw8rgl/master-thesis-dfl-worker@sha256:6aed52e0fb5fb8a1186147c0df99de773c1dfefdebcdeff4d7dc591fff45e449",
+    "platformMeasurements": [
+      {
+        "mrtd": "20038376b145055508e1a8538a864857e8180f989ea8aac4954d432c494872aa48e6946b381fe6bb28d8b9e703ed65d3",
+        "rtmr0": "68102e7b524af310f7b7d426ce75481e36c40f5d513a9009c046e9d37e31551f0134d954b496a3357fd61d03f07ffe96",
+        "rtmr1": "786417fa26b5d90d1289025506055e511ff09fd608f4727bb3cf159279a52af23117b6248024d0b186aceabebf6f86ec",
+        "rtmr2": "ab05769ea761be4c000e003eab0fa47ef1cbc174ba501364e5145f1d09f8db3b6764e2387b375bc6d5af4a17aa30f913"
+      }
+    ]
+  },
+  "worker_image": "ghcr.io/uzhw8rgl/master-thesis-dfl-worker@sha256:1f22fd635144a4f10c292170b9ae012333daa33efdd6c0f7787d251b34211823",
+  "worker_policy_hashes": {
+    "INFERENCE": "789dba8171828a976c2f0e6f9b59e38deabaf5a2d1101927802cb4c644d45ef5",
+    "TRAINING": "bdac31e7103aa52cbe176b53ae2234bf93bed8d0ca7ef2e98894be96621130f0"
+  },
+  "overlay_files": {
+    "control_api/server.py": "5535e451c992a848bf22216882c809a0b2b66d66dcabc6f89aa38b3e8cd31809",
+    "control_api/phala_workers.py": "917418686e60f75c63748a72cf712261e8f8a9daf3bdfd39f1fdb33347c99a77",
+    "phala/dynamic-workers/main.tf": "5883d4297a0af774ff20030b2da744bd3fec2626fc681ed43d35aeaa90a6d4be",
+    "phala/dynamic-workers/variables.tf": "ac9e93ef3497b30463ceb1a8c64d9e61396305013d1a5b2493c9c0b589955e3f",
+    "phala/dynamic-workers/worker-compose.tftpl": "2414e49e2b5dd5f3097271baf7e1f295cbd0502a14b328d50560039538c385ad",
+    "phala/dynamic-workers/.terraform.lock.hcl": "450cba368c86ab6ddcd40e541e7ee4652e1adc61bd1de475aa4f9cb838151f21"
+  },
+  "agent_scitt_ca_sha256": "d4f9bfa1f24234f2046247ba5a8277af60e5bb96d8a5ea3e3c0f8e98b70af72a",
+  "worker_node": "prod9",
+  "phala_provider": "0.3.0-beta.5"
+}

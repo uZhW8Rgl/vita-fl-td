@@ -1,0 +1,126 @@
+{
+  "skill": "run_and_verify_tee_inference",
+  "stage": "verified-and-transparency-logged",
+  "ok": true,
+  "endpoint": "https://60b31cd2a5291781da6c29e49a1910e2c7ac2a06-8443s.dstack-pha1-prod9.phala.network",
+  "job_id": "b3a81f5e494e604abac079187c23ddec",
+  "sample_index": 0,
+  "ground_truth": [],
+  "predicted_labels": [],
+  "probabilities": {
+    "atelectasis": 0.29798957837617374,
+    "cardiomegaly": 0.04911093431196891,
+    "effusion": 0.14672317893265255,
+    "infiltration": 0.4033279920389579,
+    "mass": 0.3148484805917237,
+    "nodule": 0.38186791755408966,
+    "pneumonia": 0.05516719327970577,
+    "pneumothorax": 0.20657980383275118,
+    "consolidation": 0.10306283994875932,
+    "edema": 0.03843652685346717,
+    "emphysema": 0.12142887989678121,
+    "fibrosis": 0.14555071239694503,
+    "pleural": 0.17495734870093435,
+    "hernia": 0.01587954511903631
+  },
+  "evidence_path": "/home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-kms-campaign-update-20261124/github-images/attested-quote-repeat/kms-trained-restart/after/b3a81f5e494e604abac079187c23ddec/evidence.cbor",
+  "verification": {
+    "verification_scope": "air-signature-reportdata-rtmr3-compose-image-contract-endpoint-trust-root-policy-ratls-session-phala-dcap",
+    "dcap_collateral_verified": true,
+    "ratls_session_id": "60e2498ac7d4b5b519137e30fb487336a10c7be6d1b06deccb7edb526e29d004",
+    "quote_verification": {
+      "provider": "phala",
+      "endpoint": "https://cloud-api.phala.com/api/v1/attestations/verify",
+      "verified": true,
+      "quote_sha256": "52490f8db59517fc3a9ef94456e617ce5af4c679bd7527ac86cf3b7602661b42",
+      "provider_checksum": "9f9c4c073de0fb0ea3775cd3e569f68f79611f12c722dd49ca8a5a0534d421e6",
+      "verified_at": 1795535893,
+      "platform_measurements": {
+        "mrtd": "7fe60787222bd394cb516abca2435f22f035ab2cc9c0a4b4b3b148e46297f3d931a237b72f359052c6e657d8c1409173",
+        "rtmr0": "68102e7b524af310f7b7d426ce75481e36c40f5d513a9009c046e9d37e31551f0134d954b496a3357fd61d03f07ffe96",
+        "rtmr1": "4ae609807c765916a31d724786ed74bcb97e168a9d937b04936aeef2015c907eba5ac352c6bcd749c246fd62ffb659ec",
+        "rtmr2": "764489f277a8540189761e72b4238ba36d4d647e11bd958d8ab5522af2a4867b0ff63e06b0c4967f1857236244040a5d",
+        "rtmr3": "b025b2c390b44f7ed6951654e7a43878d10c1f36cbca0e6fb76705e4d0bb1f7a6b931a43812cc288fd290d38586c232b"
+      }
+    },
+    "cryptographic_quote_verified_by": "phala-api",
+    "manifest_sha256": "6826db25befd04f00f4c966c0248a9edf81d60c9c6345247a47fac9f4171d924",
+    "model_id": "master-thesis/chestmnist-dfl",
+    "model_version": "round-6",
+    "image_reference": "ghcr.io/uzhw8rgl/master-thesis-dfl-worker@sha256:8b60d4ce80cf4b723f7d6a0cfa46886af0e77be993374d3542dc33ecb22a32d3",
+    "quote_sha256": "52490f8db59517fc3a9ef94456e617ce5af4c679bd7527ac86cf3b7602661b42",
+    "quote_bytes": 5010,
+    "reportdata": "baf162be4669fc9f966a4bbfb068b906a995905df0ad3e01dc7290e83f1b26d8413d82490c4ecbb02f7e9c1195d2dc6c5098221eeabf027c4f2ebe9f75908ea0",
+    "rtmr3": "b025b2c390b44f7ed6951654e7a43878d10c1f36cbca0e6fb76705e4d0bb1f7a6b931a43812cc288fd290d38586c232b",
+    "rtmr3_event_count": 10,
+    "air_sequence": 1,
+    "duration_microseconds": 24679,
+    "bundle_sha256": "ba49e1457a5ca7269e1cd8b4cca7e0bf356a55e6d5c4220cc83c0b16cb325297"
+  },
+  "transparency_log": {
+    "status": "registered-and-receipt-verified",
+    "service_url": "https://b71a944fd380571ab2a1b82c0718aaf82d0d94da-8000s.dstack-pha1-prod9.phala.network",
+    "development_tls": false,
+    "content_type": "application/vnd.master-thesis.tee-inference-evidence+cbor",
+    "transaction_id": "2.150",
+    "evidence_sha256": "ba49e1457a5ca7269e1cd8b4cca7e0bf356a55e6d5c4220cc83c0b16cb325297",
+    "signed_statement_sha256": "5c73d5d997db725cfea7036b0e9edac4dab1c6305c47c304d47315fbdf8c60a4",
+    "transparent_statement_sha256": "ad5f3c69f0dd552f0b5916dc9cdf57cb90662781f983609801fa7cb8bf0a3815",
+    "transparent_statement_bytes": 74494,
+    "transparent_statement_path": "/home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-kms-campaign-update-20261124/github-images/attested-quote-repeat/kms-trained-restart/statements/b3a81f5e494e604abac079187c23ddec/transparent-statement.cose",
+    "receipts": [
+      {
+        "iss": "localhost:8000",
+        "iat": 1795535895,
+        "sigtxid": "2.151",
+        "regtxid": "2.150"
+      }
+    ]
+  },
+  "transparency_record_id": "76301e935cee3e425922fcdc7f15757dbdd69a62a18f99c9d76df24fa43003c1",
+  "tool_receipt": {
+    "status": "receiver-published-and-scitt-receipt-verified",
+    "action": "run_and_verify_tee_inference",
+    "receiver": "tee-inference",
+    "call_id": "e6d7caa4eaab4e56898318f2c630782642f19c2756b52af02edd52e7350c5612",
+    "receiver_receipt_sha256": "bb443dbed7892a1f952260992aaeec382a20d54a744acbd37d2c19bbe70fb560",
+    "transaction_id": "2.144",
+    "transparency_record_id": "dcfe4467ee92bcf9faaff5d9c77d4b72ff25332f3091e0a6451ec40bc31e5c61",
+    "attestation_session": {
+      "session_id": "60e2498ac7d4b5b519137e30fb487336a10c7be6d1b06deccb7edb526e29d004",
+      "evidence_sha256": "60e2498ac7d4b5b519137e30fb487336a10c7be6d1b06deccb7edb526e29d004",
+      "tls_spki_sha256": "ac62ca8cd7147229b2c4ab90dda5d1215e00fd8f5a8cd1e1f25fc9ceb60c10f6",
+      "receiver_origin": "https://60b31cd2a5291781da6c29e49a1910e2c7ac2a06-8443s.dstack-pha1-prod9.phala.network",
+      "assessment_source": "agent-observed-phala-api-result",
+      "phala_signed": false,
+      "verifier_assessment": {
+        "provider": "phala",
+        "endpoint": "https://cloud-api.phala.com/api/v1/attestations/verify",
+        "verified": true,
+        "quote_sha256": "9361fa920ca63e7cbb62311f7bf634aa73dd3576ca02dd6dbc211dcaabb8cbaa",
+        "provider_checksum": "30d605b0fc5e8adc25f5c65c0c318cf4b7532d884612909b94af18ea9f394cb0",
+        "verified_at": 1795535874,
+        "platform_measurements": {
+          "mrtd": "7fe60787222bd394cb516abca2435f22f035ab2cc9c0a4b4b3b148e46297f3d931a237b72f359052c6e657d8c1409173",
+          "rtmr0": "68102e7b524af310f7b7d426ce75481e36c40f5d513a9009c046e9d37e31551f0134d954b496a3357fd61d03f07ffe96",
+          "rtmr1": "4ae609807c765916a31d724786ed74bcb97e168a9d937b04936aeef2015c907eba5ac352c6bcd749c246fd62ffb659ec",
+          "rtmr2": "764489f277a8540189761e72b4238ba36d4d647e11bd958d8ab5522af2a4867b0ff63e06b0c4967f1857236244040a5d",
+          "rtmr3": "b025b2c390b44f7ed6951654e7a43878d10c1f36cbca0e6fb76705e4d0bb1f7a6b931a43812cc288fd290d38586c232b"
+        }
+      },
+      "evidence_path": "/home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-kms-campaign-update-20261124/github-images/attested-quote-repeat/kms-trained-restart/after/tool-receipts/e6d7caa4eaab4e56898318f2c630782642f19c2756b52af02edd52e7350c5612/attestation-session.cbor",
+      "assessment_path": "/home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-kms-campaign-update-20261124/github-images/attested-quote-repeat/kms-trained-restart/after/tool-receipts/e6d7caa4eaab4e56898318f2c630782642f19c2756b52af02edd52e7350c5612/attestation-session-verification.json",
+      "publication_bundle_path": "/home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-kms-campaign-update-20261124/github-images/attested-quote-repeat/kms-trained-restart/after/tool-receipts/e6d7caa4eaab4e56898318f2c630782642f19c2756b52af02edd52e7350c5612/attestation-session-publication.cbor",
+      "transaction_id": "2.146",
+      "transparency_record_id": "9f86790b6992ef7e3d5f4054d327b4d091496db1b1ef7a678db54b012e782c30"
+    },
+    "owner_audit": {
+      "transaction_id": "2.148",
+      "transparency_record_id": "39a0512943ecb58eab1348cf457a8e164c7400992620b0968e2b90871e6078f5",
+      "evidence_sha256": "0d06afd84b22364a72bb9aece44ac25ba2873ff082ed3256236c454594a514f1",
+      "receipt_sha256": "bb443dbed7892a1f952260992aaeec382a20d54a744acbd37d2c19bbe70fb560",
+      "content_type": "application/vnd.master-thesis.sello-verification-context+cbor"
+    }
+  },
+  "input_tensor_sha256": "3c4de59542e47949580412abcdec933018343e3ec775886b8d092f9953af743b"
+}

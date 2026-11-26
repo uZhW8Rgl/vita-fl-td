@@ -1,0 +1,9 @@
+schema_version: 1
+scenario: training-audit
+policy_file: /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-20261012T185959Z/training-history-audit/training-policy.json
+history_file: /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-20261012T185959Z/training-history-audit/training-history.json
+artifact_directory: /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-20261012T185959Z/training-history-audit/artifacts
+context:
+  execution: 2026-11-24 standard campaign
+  scope: reappraisal of existing signed fixtures
+  fixture_config: chapter7-20261012T185959Z/training-audit-config.yaml

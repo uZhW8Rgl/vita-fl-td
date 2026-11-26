@@ -1,0 +1,10 @@
+{
+  "name": "chapter7-broker-bcb175f4b6e7",
+  "status": "stopped",
+  "in_progress": false,
+  "app_id": "a3a76246845038f94dc46ab4472da7a9b5732144",
+  "compose_hash": "6d2bc40168dcde9d7a3c7ae16fc9153e604b250c446802fd0da0c7db8ed6920e",
+  "gateway": "dstack-pha1-prod5.phala.network",
+  "authorisation_recorded": false,
+  "published_origin": null
+}

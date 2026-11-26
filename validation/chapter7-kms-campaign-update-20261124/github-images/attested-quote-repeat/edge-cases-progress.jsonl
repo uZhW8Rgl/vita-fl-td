@@ -1,0 +1,8 @@
+{"at": "2026-11-24T16:07:46Z", "case": "early", "cvm_status_counts": {"processing": 2, "running": 4}, "enrolled": 4, "round": 0, "completed": 0}
+{"at": "2026-11-24T16:09:28Z", "case": "early", "cvm_status_counts": {"running": 6}, "enrolled": 6, "round": 0, "completed": 0}
+{"at": "2026-11-24T16:10:02Z", "case": "early", "cvm_status_counts": {"running": 6}, "enrolled": 6, "round": 1, "completed": 1}
+{"at": "2026-11-24T16:12:17Z", "case": "early", "cvm_status_counts": {"running": 6}, "enrolled": 6, "round": 2, "completed": 1}
+{"at": "2026-11-24T16:12:51Z", "case": "early", "cvm_status_counts": {"running": 6}, "enrolled": 6, "round": 3, "completed": 2}
+{"at": "2026-11-24T16:13:24Z", "case": "early", "cvm_status_counts": {"running": 6}, "enrolled": 6, "round": 5, "completed": 4}
+{"at": "2026-11-24T16:13:58Z", "case": "early", "cvm_status_counts": {"running": 6}, "enrolled": 6, "round": 6, "completed": 5}
+{"at": "2026-11-24T16:14:32Z", "case": "early", "verdict": "ERROR", "cvm_status_counts": {"running": 6}, "enrolled": 6, "round": 7, "completed": 6}

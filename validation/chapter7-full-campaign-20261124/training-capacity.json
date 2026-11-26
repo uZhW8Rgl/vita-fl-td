@@ -1,0 +1,61 @@
+{
+  "quota": {
+    "vm_slots": {
+      "remaining": 4,
+      "per_worker": 1
+    },
+    "vcpu": {
+      "remaining": 12,
+      "per_worker": 1
+    },
+    "memory_mb": {
+      "remaining": 24576,
+      "per_worker": 2048
+    },
+    "disk_gb": {
+      "remaining": 80,
+      "per_worker": 20
+    }
+  },
+  "control": {
+    "training_phase": "setup",
+    "current_round": 0,
+    "contract_initialized": true,
+    "contract_admission_ready": true,
+    "worker_count": 0
+  },
+  "test_apps": [
+    {
+      "name": "chapter7-kms-campaign-worker-20261124",
+      "status": "processing"
+    },
+    {
+      "name": "chapter7-kms-restart-worker-scitt-20261123",
+      "status": "stopped"
+    },
+    {
+      "name": "chapter7-kms-restart-runtime-scitt-20261123",
+      "status": "running"
+    },
+    {
+      "name": "chapter7-kms-restart-worker-v2-20261123",
+      "status": "stopped"
+    },
+    {
+      "name": "chapter7-kms-restart-worker-20261123",
+      "status": "stopped"
+    },
+    {
+      "name": "chapter7-kms-restart-scitt-20261123",
+      "status": "running"
+    },
+    {
+      "name": "master-thesis-contract-runtime-phala",
+      "status": "running"
+    },
+    {
+      "name": "master-thesis-ollama",
+      "status": "stopped"
+    }
+  ]
+}

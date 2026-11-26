@@ -1,0 +1,11 @@
+{
+  "checked_at": "2026-11-23T18:44:18.301983+00:00",
+  "cvm_status": {
+    "chapter7-kms-restart-runtime-scitt-20261123": "stopped",
+    "chapter7-kms-restart-scitt-20261123": "stopped",
+    "chapter7-kms-restart-worker-20261123": "stopped",
+    "chapter7-kms-restart-worker-scitt-20261123": "stopped",
+    "chapter7-kms-restart-worker-v2-20261123": "stopped",
+    "master-thesis-contract-runtime-phala": "stopped"
+  }
+}

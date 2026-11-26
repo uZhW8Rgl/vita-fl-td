@@ -1,0 +1,260 @@
+[11/23/26 18:46:27] DEBUG    [2026-11-23 18:46:27,371]                main.py:74
+                             kabylake.ise.tu-berlin.de/DEBUG/sma.main           
+                             : Loading configuration...                         
+                    DEBUG    [2026-11-23 18:46:27,386]                main.py:77
+                             kabylake.ise.tu-berlin.de/DEBUG/sma.main           
+                             : Creating Agent...                                
+                    DEBUG    [2026-11-23 18:46:27,387]                 sma.py:55
+                             kabylake.ise.tu-berlin.de/DEBUG/sma.agent          
+                             : Running SMA 0.2.1 with config:                   
+                             <sma.config.Config object at                       
+                             0x7f3ac9269280>                                    
+                    INFO     [2026-11-23 18:46:27,388]                 sma.py:93
+                             kabylake.ise.tu-berlin.de/INFO/sma.agent:          
+                             Loading module: subprocess                         
+                    DEBUG    [2026-11-23 18:46:27,389]                sma.py:102
+                             kabylake.ise.tu-berlin.de/DEBUG/sma.agen           
+                             t: Importing module class                          
+                             SubprocessrunnerSmaModule from                     
+                             modules.SubprocessRunner.main...                   
+                    INFO     [2026-11-23 18:46:27,392]                sma.py:110
+                             kabylake.ise.tu-berlin.de/INFO/sma.agent           
+                             : Loaded modules: ['subprocess']                   
+                    DEBUG    [2026-11-23 18:46:27,392]                main.py:81
+                             kabylake.ise.tu-berlin.de/DEBUG/sma.main           
+                             : Loading Modules...                               
+                    DEBUG    [2026-11-23 18:46:27,393]                main.py:82
+                             kabylake.ise.tu-berlin.de/DEBUG/sma.main           
+                             : {'subprocess': {'module':                        
+                             'SubprocessRunner', 'config':                      
+                             {'workdir': '.', 'treatment_command':              
+                             '/tmp/vita-fl-ci-quality312/bin/python             
+                             /home/ramon/master/Master-Thesis/vita-fl           
+                             -td/validation/chapter7-kms-restart-2026           
+                             1123/kms_inference.py --deployment                 
+                             /home/ramon/master/Master-Thesis/vita-fl           
+                             -td/validation/chapter7-kms-restart-2026           
+                             1123/worker-deployment.json                        
+                             --platform-policy                                  
+                             /home/ramon/master/Master-Thesis/vita-fl           
+                             -td/validation/chapter7-kms-restart-2026           
+                             1123/worker-platform-policy.json                   
+                             --output .', 'treatment_parameters': {},           
+                             'output_files': ['result.json',                    
+                             'junit.xml', 'publication.json',                   
+                             'before-inference.json',                           
+                             'after-inference.json',                            
+                             'observations.jsonl'],                             
+                             'result_status_file': 'result.json',               
+                             'termination_grace_seconds': 600}}}                
+                    DEBUG    [2026-11-23 18:46:27,395]                main.py:88
+                             kabylake.ise.tu-berlin.de/DEBUG/sma.main           
+                             : Connecting to services...                        
+                    INFO     [2026-11-23 18:46:27,396]                main.py:92
+                             kabylake.ise.tu-berlin.de/INFO/sma.main:           
+                             Probing measurements...                            
+                    DEBUG    [2026-11-23 18:46:27,396]               main.py:115
+                             kabylake.ise.tu-berlin.de/DEBUG/sma.mai            
+                             n: Starting SMA run...                             
+                    DEBUG    [2026-11-23 18:46:27,397]                 sma.py:77
+                             kabylake.ise.tu-berlin.de/DEBUG/sma.agent          
+                             : Starting session...                              
+                    INFO     [2026-11-23 18:46:27,398]                sma.py:135
+                             kabylake.ise.tu-berlin.de/INFO/sma.agent           
+                             : Notifying observers of event: onSetup            
+                    DEBUG    [2026-11-23 18:46:27,399]                sma.py:120
+                             kabylake.ise.tu-berlin.de/DEBUG/sma.agen           
+                             t: Setting up logger with session                  
+                             SMASession(name='TestSession',                     
+                             extras=None)                                       
+                    INFO     [2026-11-23 18:46:27,400]                sma.py:135
+                             kabylake.ise.tu-berlin.de/INFO/sma.agent           
+                             : Notifying observers of event:                    
+                             onSessionStart                                     
+                    INFO     [2026-11-23 18:46:27,401]                sma.py:256
+                             kabylake.ise.tu-berlin.de/INFO/sma.agent           
+                             : Observation mode: module                         
+                    INFO     [2026-11-23 18:46:27,402]                sma.py:260
+                             kabylake.ise.tu-berlin.de/INFO/sma.agent           
+                             : Max duration: 3600s                              
+                    INFO     [2026-11-23 18:46:27,403]                sma.py:264
+                             kabylake.ise.tu-berlin.de/INFO/sma.agent           
+                             : Observation window: left=1s, right=1s            
+                    INFO     [2026-11-23 18:46:27,403]                sma.py:292
+                             kabylake.ise.tu-berlin.de/INFO/sma.agent           
+                             : Waiting for module trigger from                  
+                             module: subprocess                                 
+                    INFO     [2026-11-23 18:46:27,404]                sma.py:135
+                             kabylake.ise.tu-berlin.de/INFO/sma.agent           
+                             : Notifying observers of event:                    
+                             onRunStart                                         
+                    INFO     [2026-11-23 18:46:27,405]                sma.py:135
+                             kabylake.ise.tu-berlin.de/INFO/sma.agent           
+                             : Notifying observers of event:                    
+                             onLeftStart                                        
+                    WARNING  [2026-11-23 18:46:27,406]                sma.py:137
+                             kabylake.ise.tu-berlin.de/WARNING/sma.ag           
+                             ent: Observer does not implement event             
+                             onLeftStart                                        
+                    DEBUG    [2026-11-23 18:46:27,407]                sma.py:150
+                             kabylake.ise.tu-berlin.de/DEBUG/sma.agen           
+                             t: tried calling inexistent event                  
+                             onLeftStart on observer                            
+                             <modules.SubprocessRunner.main.Subproces           
+                             srunnerSmaModule object at                         
+                             0x7f3ac8ec6e70>                                    
+                    INFO     [2026-11-23 18:46:27,408]                sma.py:310
+                             kabylake.ise.tu-berlin.de/INFO/sma.agent           
+                             : Waiting for left window: 1s                      
+[11/23/26 18:46:28] INFO     [2026-11-23 18:46:28,409]                sma.py:135
+                             kabylake.ise.tu-berlin.de/INFO/sma.agent           
+                             : Notifying observers of event:                    
+                             onLeftEnd                                          
+                    WARNING  [2026-11-23 18:46:28,412]                sma.py:137
+                             kabylake.ise.tu-berlin.de/WARNING/sma.ag           
+                             ent: Observer does not implement event             
+                             onLeftEnd                                          
+                    DEBUG    [2026-11-23 18:46:28,413]                sma.py:150
+                             kabylake.ise.tu-berlin.de/DEBUG/sma.agen           
+                             t: tried calling inexistent event                  
+                             onLeftEnd on observer                              
+                             <modules.SubprocessRunner.main.Subproces           
+                             srunnerSmaModule object at                         
+                             0x7f3ac8ec6e70>                                    
+                    INFO     [2026-11-23 18:46:28,414]                sma.py:314
+                             kabylake.ise.tu-berlin.de/INFO/sma.agent           
+                             : Starting Treatment Phase                         
+                    INFO     [2026-11-23 18:46:28,415]                sma.py:135
+                             kabylake.ise.tu-berlin.de/INFO/sma.agent           
+                             : Notifying observers of event:                    
+                             onTreatmentStart                                   
+                    INFO     [2026-11-23 18:46:28,416]               main.py:143
+                             kabylake.ise.tu-berlin.de/INFO/modules.            
+                             SubprocessRunner.main: Running                     
+                             subprocess treatment                               
+[11/23/26 18:49:04] INFO     [2026-11-23 18:49:04,455]               main.py:165
+                             kabylake.ise.tu-berlin.de/INFO/modules.            
+                             SubprocessRunner.main: Subprocess                  
+                             treatment finished with exit code 1                
+                    INFO     [2026-11-23 18:49:04,456]                sma.py:350
+                             kabylake.ise.tu-berlin.de/INFO/sma.agent           
+                             : Trigger execution finished with                  
+                             status: error                                      
+                    DEBUG    [2026-11-23 18:49:04,457]                sma.py:351
+                             kabylake.ise.tu-berlin.de/DEBUG/sma.agen           
+                             t: Trigger metadata:                               
+                             {'subprocess_exit_code': 1,                        
+                             'subprocess_cancelled': False}                     
+                    INFO     [2026-11-23 18:49:04,458]                sma.py:354
+                             kabylake.ise.tu-berlin.de/INFO/sma.agent           
+                             : Treatment duration: 0:02:36.042712               
+                    INFO     [2026-11-23 18:49:04,459]                sma.py:135
+                             kabylake.ise.tu-berlin.de/INFO/sma.agent           
+                             : Notifying observers of event:                    
+                             onTreatmentEnd                                     
+                    INFO     [2026-11-23 18:49:04,460]                sma.py:135
+                             kabylake.ise.tu-berlin.de/INFO/sma.agent           
+                             : Notifying observers of event:                    
+                             onRightStart                                       
+                    WARNING  [2026-11-23 18:49:04,461]                sma.py:137
+                             kabylake.ise.tu-berlin.de/WARNING/sma.ag           
+                             ent: Observer does not implement event             
+                             onRightStart                                       
+                    DEBUG    [2026-11-23 18:49:04,461]                sma.py:150
+                             kabylake.ise.tu-berlin.de/DEBUG/sma.agen           
+                             t: tried calling inexistent event                  
+                             onRightStart on observer                           
+                             <modules.SubprocessRunner.main.Subproces           
+                             srunnerSmaModule object at                         
+                             0x7f3ac8ec6e70>                                    
+                    INFO     [2026-11-23 18:49:04,462]                sma.py:359
+                             kabylake.ise.tu-berlin.de/INFO/sma.agent           
+                             : Waiting for right window: 1s                     
+[11/23/26 18:49:05] INFO     [2026-11-23 18:49:05,464]                sma.py:135
+                             kabylake.ise.tu-berlin.de/INFO/sma.agent           
+                             : Notifying observers of event:                    
+                             onRightEnd                                         
+                    WARNING  [2026-11-23 18:49:05,468]                sma.py:137
+                             kabylake.ise.tu-berlin.de/WARNING/sma.ag           
+                             ent: Observer does not implement event             
+                             onRightEnd                                         
+                    DEBUG    [2026-11-23 18:49:05,472]                sma.py:150
+                             kabylake.ise.tu-berlin.de/DEBUG/sma.agen           
+                             t: tried calling inexistent event                  
+                             onRightEnd on observer                             
+                             <modules.SubprocessRunner.main.Subproces           
+                             srunnerSmaModule object at                         
+                             0x7f3ac8ec6e70>                                    
+                    INFO     [2026-11-23 18:49:05,477]                sma.py:368
+                             kabylake.ise.tu-berlin.de/INFO/sma.agent           
+                             : Total observation duration:                      
+                             0:02:38.073031                                     
+                    INFO     [2026-11-23 18:49:05,482]              report.py:83
+                             kabylake.ise.tu-berlin.de/INFO/sma.Rep             
+                             ort: Created report location                       
+                             reports/2026_11_23_18_46_27_a3a7f2be.              
+                    INFO     [2026-11-23 18:49:05,487]             report.py:139
+                             kabylake.ise.tu-berlin.de/INFO/sma.Re              
+                             port: Persisting report to                         
+                             reports/2026_11_23_18_46_27_a3a7f2be               
+                    INFO     [2026-11-23 18:49:05,492]             report.py:183
+                             kabylake.ise.tu-berlin.de/INFO/sma.Re              
+                             port: Copied config file to report                 
+                             location.                                          
+                    INFO     [2026-11-23 18:49:05,496]             report.py:203
+                             kabylake.ise.tu-berlin.de/INFO/sma.Re              
+                             port: Report persisted successfully                
+                             to                                                 
+                             reports/2026_11_23_18_46_27_a3a7f2be               
+                    INFO     [2026-11-23 18:49:05,501]                sma.py:135
+                             kabylake.ise.tu-berlin.de/INFO/sma.agent           
+                             : Notifying observers of event: onReport           
+                    WARNING  [2026-11-23 18:49:05,505]               main.py:101
+                             kabylake.ise.tu-berlin.de/WARNING/modul            
+                             es.SubprocessRunner.main: No new output            
+                             file for this run: publication.json                
+                    WARNING  [2026-11-23 18:49:05,507]               main.py:101
+                             kabylake.ise.tu-berlin.de/WARNING/modul            
+                             es.SubprocessRunner.main: No new output            
+                             file for this run:                                 
+                             before-inference.json                              
+                    WARNING  [2026-11-23 18:49:05,509]               main.py:101
+                             kabylake.ise.tu-berlin.de/WARNING/modul            
+                             es.SubprocessRunner.main: No new output            
+                             file for this run: after-inference.json            
+                    WARNING  [2026-11-23 18:49:05,511]               main.py:101
+                             kabylake.ise.tu-berlin.de/WARNING/modul            
+                             es.SubprocessRunner.main: No new output            
+                             file for this run: observations.jsonl              
+                    INFO     [2026-11-23 18:49:05,512]                sma.py:135
+                             kabylake.ise.tu-berlin.de/INFO/sma.agent           
+                             : Notifying observers of event: onRunEnd           
+                    INFO     [2026-11-23 18:49:05,514]                sma.py:135
+                             kabylake.ise.tu-berlin.de/INFO/sma.agent           
+                             : Notifying observers of event:                    
+                             onSessionEnd                                       
+                    INFO     [2026-11-23 18:49:05,515]                sma.py:135
+                             kabylake.ise.tu-berlin.de/INFO/sma.agent           
+                             : Notifying observers of event:                    
+                             onTeardown                                         
+                    WARNING  [2026-11-23 18:49:05,517]               main.py:101
+                             kabylake.ise.tu-berlin.de/WARNING/modul            
+                             es.SubprocessRunner.main: No new output            
+                             file for this run: publication.json                
+                    WARNING  [2026-11-23 18:49:05,519]               main.py:101
+                             kabylake.ise.tu-berlin.de/WARNING/modul            
+                             es.SubprocessRunner.main: No new output            
+                             file for this run:                                 
+                             before-inference.json                              
+                    WARNING  [2026-11-23 18:49:05,520]               main.py:101
+                             kabylake.ise.tu-berlin.de/WARNING/modul            
+                             es.SubprocessRunner.main: No new output            
+                             file for this run: after-inference.json            
+                    WARNING  [2026-11-23 18:49:05,521]               main.py:101
+                             kabylake.ise.tu-berlin.de/WARNING/modul            
+                             es.SubprocessRunner.main: No new output            
+                             file for this run: observations.jsonl              
+                    ERROR    [2026-11-23 18:49:05,522]               main.py:139
+                             kabylake.ise.tu-berlin.de/ERROR/sma.mai            
+                             n: SMA run finished with status error;             
+                             report and subprocess logs were saved.             

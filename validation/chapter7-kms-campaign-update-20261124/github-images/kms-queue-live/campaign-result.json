@@ -1,0 +1,143 @@
+{
+  "status": "PASS",
+  "completed_at": "2026-11-24T20:39:01+01:00",
+  "scope": "The nine Chapter 7 Phala standard scenarios and the listed KMS, component and fresh-evidence checks",
+  "runtime_compose_sha256": "8e7839c659a55dc7c152172dc57c519b709947fb5500f87dce5a0768e079fe99",
+  "os_image": "dstack-dev-0.5.15",
+  "image_references": {
+    "worker_image": "ghcr.io/uzhw8rgl/master-thesis-dfl-worker@sha256:8b60d4ce80cf4b723f7d6a0cfa46886af0e77be993374d3542dc33ecb22a32d3",
+    "control_api_image": "ghcr.io/uzhw8rgl/master-thesis-control-api@sha256:112cae92b8862004230579d2724b6de8c813ecd78f8555b3aab97457e28d3680",
+    "contracts_image": "ghcr.io/uzhw8rgl/master-thesis-smart-contracts@sha256:6c6c50fe4a0ea323c67cf65678ba5f85f135bbb876d63982c7ac674b41a0666f",
+    "agent_image": "ghcr.io/uzhw8rgl/master-thesis-agent@sha256:41ca39dee1c61c5a7d99664cfd4cbcb3ecf9e6c9ca5a474d598b393af1985650",
+    "kms_image": "ghcr.io/uzhw8rgl/master-thesis-dfl-worker@sha256:1e49f48ea0eb15b5fbefc956dd2d5b579be29f93fa83429303b84e30b9fed9b6"
+  },
+  "standard_cases": [
+    {
+      "name": "normal",
+      "status": "PASS",
+      "checks": 122,
+      "report": "normal/results/result.json"
+    },
+    {
+      "name": "early",
+      "status": "PASS",
+      "checks": 108,
+      "report": "early/results/result.json"
+    },
+    {
+      "name": "partial",
+      "status": "PASS",
+      "checks": 109,
+      "report": "partial/results/result.json"
+    },
+    {
+      "name": "zero",
+      "status": "PASS",
+      "checks": 181,
+      "report": "zero/results/result.json"
+    },
+    {
+      "name": "recovery",
+      "status": "PASS",
+      "checks": 195,
+      "report": "recovery/results/result.json"
+    },
+    {
+      "name": "configuration",
+      "status": "PASS",
+      "checks": 9,
+      "report": "configuration/results/result.json"
+    },
+    {
+      "name": "inference",
+      "status": "PASS",
+      "checks": 36,
+      "report": "inference/results/result.json"
+    },
+    {
+      "name": "manipulation",
+      "status": "PASS",
+      "checks": 44,
+      "report": "manipulation/results/result.json"
+    },
+    {
+      "name": "security",
+      "status": "PASS",
+      "execution": "Training verified and authorization probes repeated on the same finalized model",
+      "training_and_prefix_checks_passed": 87,
+      "training_report": "security/results/result.json",
+      "training_report_status": "ERROR",
+      "training_report_error": [
+        "RuntimeError: External security probe unavailable (security-inference_fetch_missing_authorization)"
+      ],
+      "repeated_probe_checks_passed": 16,
+      "repeated_probe_report": "security-probe-repeat/security.json"
+    }
+  ],
+  "additional_checks": [
+    {
+      "name": "KMS service verifier",
+      "status": "PASS",
+      "checks": 6,
+      "report": "kms-service/service-tamper-tests.json"
+    },
+    {
+      "name": "KMS Worker restart",
+      "status": "PASS",
+      "checks": 38,
+      "report": "kms-trained-restart/result.json"
+    },
+    {
+      "name": "components",
+      "status": "PASS",
+      "checks": 38,
+      "report": "components/results/result.json"
+    },
+    {
+      "name": "training-audit",
+      "status": "PASS",
+      "checks": 1,
+      "report": "training-audit/results/result.json"
+    },
+    {
+      "name": "training-mutations",
+      "status": "PASS",
+      "checks": 34,
+      "report": "training-mutations/results/result.json"
+    },
+    {
+      "name": "archive-replay-public",
+      "status": "PASS",
+      "checks": 2,
+      "report": "archive-replay-public/results/result.json"
+    },
+    {
+      "name": "archive-replay-owner",
+      "status": "PASS",
+      "checks": 2,
+      "report": "archive-replay-owner/results/result.json"
+    },
+    {
+      "name": "inference-mutations",
+      "status": "PASS",
+      "checks": 31,
+      "report": "inference-mutations/results/result.json"
+    }
+  ],
+  "normal_training": {
+    "workers": 6,
+    "training_rounds": 5,
+    "aborted_rounds": 0
+  },
+  "kms_restart": {
+    "stop_start_and_release_seconds": 50.75,
+    "unchanged_prediction": true
+  },
+  "local_vita_fl_td": {
+    "passed": 722,
+    "passed_subtests": 7,
+    "report": "../harness-vita-fl-td-campaign-tests.log"
+  },
+  "recovery_admission_retry": "A still-unadmitted Worker was restarted once after an appraisal error, before the planned aggregator fault.",
+  "recovery_admission_evidence": "recovery-bootstrap-resume.json"
+}

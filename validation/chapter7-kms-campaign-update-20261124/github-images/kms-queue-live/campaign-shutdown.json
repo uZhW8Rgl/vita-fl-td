@@ -1,0 +1,34 @@
+[
+  {
+    "name": "master-thesis-dfl-worker-0",
+    "status": "stopped"
+  },
+  {
+    "name": "master-thesis-dfl-worker-1",
+    "status": "stopped"
+  },
+  {
+    "name": "master-thesis-dfl-worker-2",
+    "status": "stopped"
+  },
+  {
+    "name": "master-thesis-dfl-worker-3",
+    "status": "stopped"
+  },
+  {
+    "name": "master-thesis-dfl-worker-4",
+    "status": "stopped"
+  },
+  {
+    "name": "master-thesis-dfl-worker-5",
+    "status": "stopped"
+  },
+  {
+    "name": "master-thesis-contract-runtime-phala",
+    "status": "stopped"
+  },
+  {
+    "name": "chapter7-kms-restart-scitt-20261123",
+    "status": "stopped"
+  }
+]

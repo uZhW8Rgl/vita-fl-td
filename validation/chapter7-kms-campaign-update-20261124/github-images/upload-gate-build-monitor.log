@@ -1,0 +1,85 @@
+Refreshing run status every 20 seconds. Press Ctrl+C to quit.
+
+* chapter7-upload-gate-0ef1a924bc8d Publish Phala Control API · 45434818380
+Triggered via workflow_dispatch about 1 minute ago
+
+JOBS
+* Test, build and publish Control API (ID 138589656556)
+  ✓ Set up job
+  ✓ Check out repository
+  ✓ Set up Python
+  ✓ Test fixed worker inventory and controller
+  ✓ Set up Docker Buildx
+  ✓ Log in to GitHub Container Registry
+  * Build and push Control API image
+  * Publish digest-pinned reference
+  * Post Build and push Control API image
+  * Post Log in to GitHub Container Registry
+  * Post Set up Docker Buildx
+  * Post Set up Python
+  * Post Check out repository
+Refreshing run status every 20 seconds. Press Ctrl+C to quit.
+
+* chapter7-upload-gate-0ef1a924bc8d Publish Phala Control API · 45434818380
+Triggered via workflow_dispatch about 1 minute ago
+
+JOBS
+* Test, build and publish Control API (ID 138589656556)
+  ✓ Set up job
+  ✓ Check out repository
+  ✓ Set up Python
+  ✓ Test fixed worker inventory and controller
+  ✓ Set up Docker Buildx
+  ✓ Log in to GitHub Container Registry
+  * Build and push Control API image
+  * Publish digest-pinned reference
+  * Post Build and push Control API image
+  * Post Log in to GitHub Container Registry
+  * Post Set up Docker Buildx
+  * Post Set up Python
+  * Post Check out repository
+Refreshing run status every 20 seconds. Press Ctrl+C to quit.
+
+* chapter7-upload-gate-0ef1a924bc8d Publish Phala Control API · 45434818380
+Triggered via workflow_dispatch about 2 minutes ago
+
+JOBS
+* Test, build and publish Control API (ID 138589656556)
+  ✓ Set up job
+  ✓ Check out repository
+  ✓ Set up Python
+  ✓ Test fixed worker inventory and controller
+  ✓ Set up Docker Buildx
+  ✓ Log in to GitHub Container Registry
+  * Build and push Control API image
+  * Publish digest-pinned reference
+  * Post Build and push Control API image
+  * Post Log in to GitHub Container Registry
+  * Post Set up Docker Buildx
+  * Post Set up Python
+  * Post Check out repository
+✓ chapter7-upload-gate-0ef1a924bc8d Publish Phala Control API · 45434818380
+Triggered via workflow_dispatch about 2 minutes ago
+
+JOBS
+✓ Test, build and publish Control API in 2m24s (ID 138589656556)
+  ✓ Set up job
+  ✓ Check out repository
+  ✓ Set up Python
+  ✓ Test fixed worker inventory and controller
+  ✓ Set up Docker Buildx
+  ✓ Log in to GitHub Container Registry
+  ✓ Build and push Control API image
+  ✓ Publish digest-pinned reference
+  ✓ Post Build and push Control API image
+  ✓ Post Log in to GitHub Container Registry
+  ✓ Post Set up Docker Buildx
+  ✓ Post Set up Python
+  ✓ Post Check out repository
+  ✓ Complete job
+- Deploy published image to Phala (ID 138591388760)
+
+ANNOTATIONS
+! Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5, docker/build-push-action@v6, docker/login-action@v3, docker/setup-buildx-action@v3. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+Test, build and publish Control API: .github#5
+

@@ -1,0 +1,30 @@
+sma:
+  version: 0.2.0
+  services: {}
+  modules:
+    subprocess:
+      module: SubprocessRunner
+      config:
+        workdir: .
+        treatment_command: /tmp/vita-fl-ci-quality312/bin/python -c 'import runpy,sys;sys.path[:0]=['"'"'/home/ramon/master/Master-Thesis/vita-fl'"'"',
+          '"'"'/home/ramon/master/Master-Thesis/vita-fl-td/src'"'"'];sys.stdin=open(sys.argv.pop(1));runpy.run_module('"'"'vita_fl_td.security_bridge'"'"',run_name='"'"'__main__'"'"')'
+          /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-kms-campaign-update-20261124/github-images/kms-queue-live/security-probe-repeat/payload.json
+          --agent-url https://85d2e03f6febe0ac1b62ce93e8a903aabbd8263d-8088.dstack-pha1-prod9.phala.network
+          --scitt-url https://b71a944fd380571ab2a1b82c0718aaf82d0d94da-8000s.dstack-pha1-prod9.phala.network
+          --vita-repo /home/ramon/master/Master-Thesis/vita-fl --audit-policy /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-kms-campaign-update-20261124/github-images/kms-queue-live/security-probe-repeat/audit-policy.json
+        treatment_parameters: {}
+        output_files:
+        - security.json
+        - security-steps.jsonl
+        result_status_file: security.json
+  observation:
+    mode: module
+    module_trigger: subprocess
+    max_duration: 420s
+    window:
+      left: 1s
+      right: 1s
+  report:
+    location: reports/${startTime}_${runHash}
+    format: csv
+  measurements: []

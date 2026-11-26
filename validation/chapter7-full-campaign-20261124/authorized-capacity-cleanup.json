@@ -1,0 +1,22 @@
+{
+  "at": "2026-11-24T11:01:30.405717+00:00",
+  "deleted": [
+    {
+      "name": "chapter7-kms-restart-worker-20261123",
+      "app_id": "7df8330f42c0ad36a9cf200f331e7a13ef109560",
+      "cvm_id": "app_7df8330f42c0ad36a9cf200f331e7a13ef109560"
+    },
+    {
+      "name": "chapter7-kms-restart-worker-v2-20261123",
+      "app_id": "9bec86ee1bb4e009a0aaa8ab0d25701c73e51e7d",
+      "cvm_id": "app_9bec86ee1bb4e009a0aaa8ab0d25701c73e51e7d"
+    }
+  ],
+  "confirmed_absent": true,
+  "available": {
+    "vm_slots": 7,
+    "vcpu": 15,
+    "memory_mb": 30720,
+    "disk_gb": 140
+  }
+}

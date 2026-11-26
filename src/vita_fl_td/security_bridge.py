@@ -120,6 +120,10 @@ def sha(raw):
     return hashlib.sha256(raw).hexdigest()
 
 
+class ReceiverTransportError(httpx.TransportError):
+    """Only carries the failed transport phase and exception type."""
+
+
 class Requests:
     """Shared absolute budget; CLI/Runner additionally enforce a process deadline."""
 
@@ -153,6 +157,8 @@ class Requests:
                 # The raw response is used in memory only. Artifacts contain
                 # known reasons, status codes and hashes, never arbitrary bodies.
                 return response.status_code, response.headers, bytes(raw)
+        except ReceiverTransportError as error:
+            raise cloud.BridgeError("security-" + stage, str(error)) from None
         except (httpx.HTTPError, OSError):
             raise cloud.BridgeError("security-" + stage, "HTTP transport failed") from None
         finally:
@@ -225,6 +231,22 @@ class PinnedReceiverTransport(httpx.BaseTransport):
         self.budget = budget
         self.factory = connection_factory or http.client.HTTPSConnection
 
+    def _connect(self, host, port, context):
+        for attempt in range(3):
+            connection = self.factory(host, port, timeout=min(30, self.budget.remaining()), context=context)
+            try:
+                connection.connect()
+            except (ssl.SSLEOFError, ConnectionResetError):
+                connection.close()
+                if attempt == 2:
+                    raise
+                time.sleep(min(0.25, self.budget.remaining()))
+            except BaseException:
+                connection.close()
+                raise
+            else:
+                return connection
+
     def handle_request(self, request):
         parsed = request.url
         need(
@@ -241,11 +263,12 @@ class PinnedReceiverTransport(httpx.BaseTransport):
         context = ssl.SSLContext(ssl.PROTOCOL_TLS_CLIENT)
         context.check_hostname = False
         context.verify_mode = ssl.CERT_NONE
-        connection = self.factory(
-            parsed.host, parsed.port or 443, timeout=min(30, self.budget.remaining()), context=context
-        )
+        context.minimum_version = ssl.TLSVersion.TLSv1_3
+        connection = None
+        phase = "TLS handshake"
         try:
-            connection.connect()
+            # Retry only a dropped handshake, before sending any HTTP bytes.
+            connection = self._connect(parsed.host, parsed.port or 443, context)
             certificate = connection.sock.getpeercert(binary_form=True)
             need(
                 isinstance(certificate, bytes) and bool(certificate),
@@ -262,6 +285,7 @@ class PinnedReceiverTransport(httpx.BaseTransport):
                 raise cloud.BridgeError("security-receiver-pin", "TLS peer certificate invalid") from None
             need(sha(peer_key) == self.pin, "receiver-pin", "TLS peer differs from agent-verified key")
             self.budget.remaining()
+            phase = "HTTP request"
             connection.request(
                 request.method,
                 parsed.raw_path.decode("ascii"),
@@ -269,6 +293,7 @@ class PinnedReceiverTransport(httpx.BaseTransport):
                 headers=dict(request.headers),
             )
             connection.sock.settimeout(min(30, self.budget.remaining()))
+            phase = "HTTP response"
             response = connection.getresponse()
             raw = bytearray()
             while True:
@@ -282,10 +307,11 @@ class PinnedReceiverTransport(httpx.BaseTransport):
             return httpx.Response(
                 response.status, headers=response.getheaders(), content=bytes(raw), request=request
             )
-        except (OSError, http.client.HTTPException):
-            raise httpx.TransportError("pinned receiver transport failed") from None
+        except (OSError, http.client.HTTPException) as error:
+            raise ReceiverTransportError(f"{phase} failed ({type(error).__name__})") from None
         finally:
-            connection.close()
+            if connection is not None:
+                connection.close()
 
 
 def _config(value):

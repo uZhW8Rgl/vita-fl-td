@@ -1,0 +1,9 @@
+{
+  "chainId": true,
+  "registry": true,
+  "policy": true,
+  "serviceId": false,
+  "service_id_matches_provisioned_record": false,
+  "registry_matches_rollout": true,
+  "policy_matches_rollout": true
+}

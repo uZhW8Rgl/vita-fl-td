@@ -1,0 +1,12 @@
+campaign: vita-fl-live-normal
+base_config: /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-full-campaign-20261124/live-normal/sma.yaml
+repetitions: 1
+seed: 20260925
+context:
+  environment: Phala dstack-dev-0.5.15
+  deployment: master-thesis-contract-runtime-phala
+  compose_hash: eab7eff48a09eceb770ced16972350f4b9e2c6dbe2291e9eabc9b7ef448a06aa
+  scope: training and frozen worker roster
+axes: {}
+exclusive:
+- vita-fl-test-deployment

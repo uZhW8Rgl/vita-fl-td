@@ -1,0 +1,21 @@
+{
+  "cvm_id": "app_a3a76246845038f94dc46ab4472da7a9b5732144",
+  "app_id": "a3a76246845038f94dc46ab4472da7a9b5732144",
+  "name": "chapter7-broker-bcb175f4b6e7",
+  "participant": "0x50a942b7ec5500f59e7524f809a815192a6c7887",
+  "original": {
+    "name": "chapter7-broker-key-probe",
+    "runner": "docker-compose",
+    "manifest_version": 2,
+    "docker_compose_file": "services:\n  dfl-worker:\n    image: ghcr.io/uzhw8rgl/master-thesis-dfl-worker@sha256:24efdccf3657ac3328b23ec8d41097b9cd9b4fe194fe01fdc2ad43c6c29684d4\n    restart: always\n    ports:\n      - 8001:8001\n    volumes:\n      - /var/run/dstack.sock:/var/run/dstack.sock\n      - participant-key-state:/var/lib/vita-fl\n    environment:\n      DOCKER: phala\n      EVALUATION_GATES_ENABLED: 'true'\n      ACCOUNT_ADDRESS: '0x50a942b7ec5500f59e7524f809a815192a6c7887'\n      PRIVATE_KEY: ${PRIVATE_KEY}\n      TEE_INFERENCE_ENABLED: '0'\n      EXPECTED_CHAIN_ID: '31337'\n      REGISTRY_ADDRESS: '0x5fbdb2315678afecb367f032d93f642f64180aa3'\n      PARTICIPANT_KEY_PROVIDER: broker\n      SELLO_SERVICE_KEY_PROVIDER: broker\n      KEY_SERVICE_URL: https://46f306e3266e27f795a5c2a0b312c5d7227493d3-19002.dstack-pha1-prod9.phala.network\n      KEY_SERVICE_POLICY: '0x70e0ba845a1a0f2da3359c97e0285013525ffc49'\n      KEY_SERVICE_ID: 52952813dc07a1b70c49d18f721ed5727b9996e8e17ac1db31af9e2b7ed89538\n      KEY_SERVICE_PROTOCOL: onchain-v3\n      RPC_URL: https://46f306e3266e27f795a5c2a0b312c5d7227493d3-8545.dstack-pha1-prod9.phala.network\n      KEY_SERVICE_TRUST_POLICY: '{\"appId\":\"0x46f306e3266e27f795a5c2a0b312c5d7227493d3\",\"composeHash\":\"31459441d9d6612cef2fa64f65be983caea67a842c49ed02f4d898b8419855b2\",\"origin\":\"https://46f306e3266e27f795a5c2a0b312c5d7227493d3-19002.dstack-pha1-prod9.phala.network\",\"platformMeasurements\":[{\"mrtd\":\"20038376b145055508e1a8538a864857e8180f989ea8aac4954d432c494872aa48e6946b381fe6bb28d8b9e703ed65d3\",\"rtmr0\":\"68102e7b524af310f7b7d426ce75481e36c40f5d513a9009c046e9d37e31551f0134d954b496a3357fd61d03f07ffe96\",\"rtmr1\":\"786417fa26b5d90d1289025506055e511ff09fd608f4727bb3cf159279a52af23117b6248024d0b186aceabebf6f86ec\",\"rtmr2\":\"ab05769ea761be4c000e003eab0fa47ef1cbc174ba501364e5145f1d09f8db3b6764e2387b375bc6d5af4a17aa30f913\"}],\"serviceImage\":\"ghcr.io/uzhw8rgl/master-thesis-dfl-worker@sha256:6aed52e0fb5fb8a1186147c0df99de773c1dfefdebcdeff4d7dc591fff45e449\",\"version\":1}'\n    tmpfs:\n      - /run/vita-fl:size=16m,mode=0700\n    command:\n      - node\n      - /evaluation/phala-broker-probe/server.mjs\nvolumes:\n  participant-key-state:\n",
+    "allowed_envs": [
+      "PRIVATE_KEY"
+    ],
+    "kms_enabled": true,
+    "gateway_enabled": true,
+    "public_logs": false,
+    "public_sysinfo": false,
+    "public_tcbinfo": true,
+    "storage_fs": "zfs"
+  }
+}

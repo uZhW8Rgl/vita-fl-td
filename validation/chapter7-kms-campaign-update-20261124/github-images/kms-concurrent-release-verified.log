@@ -1,0 +1,36 @@
+NOTE: web3.js is running without provider. You need to pass a provider in order to interact with the network!
+NOTE: web3.js is running without provider. You need to pass a provider in order to interact with the network!
+NOTE: web3.js is running without provider. You need to pass a provider in order to interact with the network!
+✔ HTTP release restores all four identities across independent service starts (246.251882ms)
+NOTE: web3.js is running without provider. You need to pass a provider in order to interact with the network!
+NOTE: web3.js is running without provider. You need to pass a provider in order to interact with the network!
+NOTE: web3.js is running without provider. You need to pass a provider in order to interact with the network!
+NOTE: web3.js is running without provider. You need to pass a provider in order to interact with the network!
+✔ image substitution, wrong owner and replay produce no key (55.798921ms)
+NOTE: web3.js is running without provider. You need to pass a provider in order to interact with the network!
+NOTE: web3.js is running without provider. You need to pass a provider in order to interact with the network!
+✔ expired challenges, invalid attestation and revocation during appraisal deny release (23.25514ms)
+NOTE: web3.js is running without provider. You need to pass a provider in order to interact with the network!
+NOTE: web3.js is running without provider. You need to pass a provider in order to interact with the network!
+✔ recipient binding and ciphertext integrity prevent interception (10.192897ms)
+NOTE: web3.js is running without provider. You need to pass a provider in order to interact with the network!
+NOTE: web3.js is running without provider. You need to pass a provider in order to interact with the network!
+✔ actual worker client authenticates context and consumes recipient-encrypted key (51.195236ms)
+✔ root loading rejects permissive files and never silently generates another root (2.249007ms)
+✔ fresh quote binds service signer; responses bind nonce, operation, status, epoch and exact payload (7.5839ms)
+✔ failed or expired self-authorisation closes the root-use gate; no configuration bypass exists (2.456425ms)
+NOTE: web3.js is running without provider. You need to pass a provider in order to interact with the network!
+✔ HTTP admission refuses before using roots or chain when service self-appraisal fails (37.22473ms)
+NOTE: web3.js is running without provider. You need to pass a provider in order to interact with the network!
+NOTE: web3.js is running without provider. You need to pass a provider in order to interact with the network!
+✔ overlapping valid releases wait for admission and consume each challenge once (101.687849ms)
+✔ independent in-memory roots restore keys within the same service lifetime (11.538405ms)
+✔ a new service process cannot restore a lost root or substitute a new one (0.480977ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 764.958161

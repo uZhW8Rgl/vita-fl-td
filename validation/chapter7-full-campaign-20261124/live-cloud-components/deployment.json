@@ -1,0 +1,9 @@
+{
+  "cvm_id": "app_5fbd8b304ef05a3d4157d6d33d228a9540e943bc",
+  "app_id": "5fbd8b304ef05a3d4157d6d33d228a9540e943bc",
+  "name": "chapter7-cloud-components-20261124",
+  "image": "ghcr.io/uzhw8rgl/master-thesis-dfl-worker@sha256:447236ea201c78febffdd92b1744e6f72caaa6ac549065bc06beee19a56b7291",
+  "origin": "https://5fbd8b304ef05a3d4157d6d33d228a9540e943bc-8001.dstack-pha1-prod5.phala.network",
+  "compose_hash": "e8787dd8f755d5c9c7d965bfb8e0e5f5832847b8d029fc4ee1557b36ab12fb58",
+  "os": "dstack-0.5.12"
+}

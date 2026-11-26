@@ -1,0 +1,9 @@
+[1/1] seq=0 -
+  FAIL        3.8s  /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-kms-campaign-update-20261124/github-images/attested-quote-kms-service/reports/2026_11_24_16_17_46_760e02c8
+    |                              service-tamper-reference.json                      
+    |                     ERROR    [2026-11-24 16:17:49,202]               main.py:139
+    |                              kabylake.ise.tu-berlin.de/ERROR/sma.mai            
+    |                              n: SMA run finished with status error;             
+    |                              report and subprocess logs were saved.
+
+failed=1

@@ -1,0 +1,14 @@
+{
+  "cvm_status": {
+    "chapter7-kms-restart-worker-scitt-20261123": "stopped",
+    "chapter7-kms-restart-scitt-20261123": "stopped",
+    "chapter7-kms-restart-runtime-scitt-20261123": "running",
+    "master-thesis-contract-runtime-phala": "running"
+  },
+  "scitt_public_keys_sha256": "a1d708874511e29a809eb4e568b382d387ee175df4f168f6f8625ae9421a057c",
+  "kms": {
+    "status": "ok",
+    "protocol": "onchain-v3",
+    "completedAdmissions": 2
+  }
+}

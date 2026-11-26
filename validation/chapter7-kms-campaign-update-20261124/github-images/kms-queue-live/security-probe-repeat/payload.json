@@ -1,0 +1,23 @@
+{
+  "output_directory": ".",
+  "timeout_seconds": 330,
+  "control_url": "https://85d2e03f6febe0ac1b62ce93e8a903aabbd8263d-8091.dstack-pha1-prod9.phala.network",
+  "rpc_url": "https://85d2e03f6febe0ac1b62ce93e8a903aabbd8263d-8545.dstack-pha-prod9.phala.network",
+  "admin_token_env": "CONTROL_ADMIN_TOKEN",
+  "expected_system": {
+    "chain_id": 31337,
+    "gm_storage": "0x9fE46736679d2D9a65F0992F2272dE9f3c7fa6e0",
+    "aggregation_policy": "0x610178da211fef7d417bc0e6fed39f05609ad788",
+    "aggregator_selection": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+    "device_registry": "0x5fbdb2315678afecb367f032d93f642f64180aa3"
+  },
+  "expected_model": {
+    "model": "bafybeialknpk5tsazsmruhhsvl3grfflircmosdkw6bt4u6egsixxdvzte",
+    "signature": "bafkreiaqzcuracbjpyatpqrfrkfq45lqmzwxmhwqzsipfd4dl5262buowq",
+    "key_bundle": "bafkreidljkvd4mvajt23aae3rnc53wv6qzqxw3itd2sdovs6jd7qtzoova",
+    "aggregator": "0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+    "model_round": 6,
+    "publisher_key": "0x308201a2300d06092a864886f70d01010105000382018f003082018a0282018100984ee3870cca2f7a9c11481fa81459b70acd2d0df72f7cee4b6db58df003a9faff862df52442454c3aac35e042b23d6fe2fdccf1b5a475b083566e46b2381f2894789b93a48d21d72ef0872625998fd681bb9de285ff5a4ef033687c76532a20650480805c0cdc7a89ec221e44ed072377b4cccbd774e1ee7aede13907a6cb3dfb241baae5e651e8ede1efe2e5c45694e728fde4929fcc49d51fa3006b9c68905e6c5b76b642906edda0376030bec09fe8ca9c4c8919cd2ee4f01f7884ec15cdaac90de4173590af872fc0d19a284b737c2b69af113a089bdac804ca9e22fcad9845687d1fb6dc48181de075cb46fb601db1b18eff1d4942bad44db5cb7dfbd61aa839c1d91ce8ab4c051fe062fe8b7b2139bd41da7066fea5662c375d9162378cd40663bf67e3db7cb7612602d0f6aac9d40b93b0ca19857b170f0812343864157f436f755e42cce30681240f624bbbaf1d6a8e84d37da901aa8f37f59f6ba5f90818761734d1949a1d048b416174d9cf5efe24c2535477eb4f7423d1a55b7d0203010001"
+  },
+  "expected_image_digest": "sha256:8b60d4ce80cf4b723f7d6a0cfa46886af0e77be993374d3542dc33ecb22a32d3"
+}

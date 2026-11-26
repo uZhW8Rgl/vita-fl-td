@@ -1,0 +1,25 @@
+sma:
+  version: 0.2.0
+  services: {}
+  modules:
+    subprocess:
+      module: SubprocessRunner
+      config:
+        workdir: .
+        treatment_command: /tmp/node-v24.18.0-linux-x64/bin/node /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-full-campaign-20261124/live-kms-service-proof/service-tamper-checks.mjs
+        treatment_parameters: {}
+        output_files:
+        - service-tamper-tests.json
+        - service-tamper-reference.json
+        result_status_file: service-tamper-tests.json
+  observation:
+    mode: module
+    module_trigger: subprocess
+    max_duration: 480s
+    window:
+      left: 1s
+      right: 1s
+  report:
+    location: reports/${startTime}_${runHash}
+    format: csv
+  measurements: []

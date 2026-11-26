@@ -1,0 +1,8 @@
+schema_version: 1
+context:
+  execution: This Phala evaluation
+  boundary: Signed ledger events and encrypted publications
+scenario: training-audit
+history_file: /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-kms-campaign-update-20261124/github-images/kms-queue-live/training-evidence/training-history.json
+policy_file: /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-kms-campaign-update-20261124/github-images/kms-queue-live/training-evidence/training-policy.json
+artifact_directory: /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-kms-campaign-update-20261124/github-images/kms-queue-live/training-evidence/artifacts

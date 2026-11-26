@@ -1,0 +1,68 @@
+........................................................................ [ 78%]
+...........F........                                                     [100%]
+=================================== FAILURES ===================================
+______ test_snapshot_pins_all_reads_to_one_block_and_keeps_abort_separate ______
+
+rpc_chain = (<test_clients.ContractRPC object at 0x7f1b6cebdee0>, <vita_fl_td.clients.Chain object at 0x7f1b6cebde50>)
+
+    def test_snapshot_pins_all_reads_to_one_block_and_keeps_abort_separate(rpc_chain):
+        rpc, chain = rpc_chain
+        chain.connect()
+        rpc.requests.clear()
+>       state = chain.snapshot(3)
+                ^^^^^^^^^^^^^^^^^
+
+vita-fl-td/tests/test_clients.py:161: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+vita-fl-td/src/vita_fl_td/clients.py:193: in snapshot
+    current_completed = self.round_flag("roundCompleted", round_number, block)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+vita-fl-td/src/vita_fl_td/clients.py:183: in round_flag
+    return self.call(self.gm, f"{name}(uint256)", ["bool"], [round_number], ["uint256"], block)[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+vita-fl-td/src/vita_fl_td/clients.py:149: in call
+    result = self.rpc("eth_call", [{"to": address, "data": data}, block])
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+vita-fl-td/src/vita_fl_td/clients.py:136: in rpc
+    response = self.http.post(
+/tmp/vita-fl-ci-quality312/lib/python3.12/site-packages/httpx/_client.py:1144: in post
+    return self.request(
+/tmp/vita-fl-ci-quality312/lib/python3.12/site-packages/httpx/_client.py:825: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/vita-fl-ci-quality312/lib/python3.12/site-packages/httpx/_client.py:914: in send
+    response = self._send_handling_auth(
+/tmp/vita-fl-ci-quality312/lib/python3.12/site-packages/httpx/_client.py:942: in _send_handling_auth
+    response = self._send_handling_redirects(
+/tmp/vita-fl-ci-quality312/lib/python3.12/site-packages/httpx/_client.py:979: in _send_handling_redirects
+    response = self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/vita-fl-ci-quality312/lib/python3.12/site-packages/httpx/_client.py:1014: in _send_single_request
+    response = transport.handle_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/vita-fl-ci-quality312/lib/python3.12/site-packages/httpx/_transports/mock.py:24: in handle_request
+    response = self.handler(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <test_clients.ContractRPC object at 0x7f1b6cebdee0>
+request = <Request('POST', 'http://127.0.0.1:8545/')>
+
+    def __call__(self, request):
+        payload = json.loads(request.content)
+        self.requests.append(payload)
+        method, params = payload["method"], payload["params"]
+        if method == "eth_call":
+            data = params[0]["data"]
+            types, values = self.answers[data[:10]]
+            if len(data) > 10:
+>               assert decode(["uint256"], bytes.fromhex(data[10:])) == (3,)
+E               assert (7,) == (3,)
+E                 
+E                 At index 0 diff: 7 != 3
+E                 Use -v to get more diff
+
+vita-fl-td/tests/test_clients.py:110: AssertionError
+=========================== short test summary info ============================
+FAILED vita-fl-td/tests/test_clients.py::test_snapshot_pins_all_reads_to_one_block_and_keeps_abort_separate
+1 failed, 91 passed in 3.49s

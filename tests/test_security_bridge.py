@@ -5,6 +5,7 @@ import io
 import json
 import signal
 import socket
+import ssl
 import time
 from pathlib import Path
 
@@ -529,6 +530,23 @@ def test_receiver_certificate_rotation_is_checked_on_every_connection(payload):
     assert services.connect_count == 2 and services.sent_http_count == 1
     checks = [check for check in result["checks"] if check["name"].startswith("inference_")]
     assert len(checks) == 1 and checks[0]["passed"] is True
+
+
+def test_receiver_reconnects_after_dropped_handshake_before_sending_request(payload, monkeypatch):
+    services = Services()
+    connect = Connection.connect
+
+    def connect_with_first_drop(connection):
+        connect(connection)
+        if services.connect_count == 1:
+            assert services.sent_http_count == 0
+            raise ssl.SSLEOFError("peer closed the handshake")
+
+    monkeypatch.setattr(Connection, "connect", connect_with_first_drop)
+    result = execute(payload, services)
+    assert result["status"] == "PASS"
+    assert services.connect_count == services.closed_count == 7
+    assert services.sent_http_count == 6
 
 
 def test_pinned_transport_rejects_real_credentials_and_changed_origin_before_connect():

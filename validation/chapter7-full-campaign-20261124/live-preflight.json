@@ -1,0 +1,32 @@
+{
+  "control": {
+    "root_url": "https://85d2e03f6febe0ac1b62ce93e8a903aabbd8263d-8091.dstack-pha1-prod9.phala.network",
+    "status": 200,
+    "training_phase": "setup",
+    "contract_initialized": true,
+    "contract_admission_ready": true,
+    "completed_round_count": 0,
+    "current_round": 0,
+    "worker_count": 6,
+    "worker_image": null
+  },
+  "gate": {
+    "root_url": "https://85d2e03f6febe0ac1b62ce93e8a903aabbd8263d-8091.dstack-pha1-prod9.phala.network",
+    "status": 200
+  },
+  "export": {
+    "root_url": "https://85d2e03f6febe0ac1b62ce93e8a903aabbd8263d-8091.dstack-pha1-prod9.phala.network",
+    "status": 200
+  },
+  "trust_anchors": {
+    "root_url": "https://85d2e03f6febe0ac1b62ce93e8a903aabbd8263d-8088.dstack-pha1-prod9.phala.network",
+    "status": 200
+  },
+  "kms": {
+    "root_url": "https://85d2e03f6febe0ac1b62ce93e8a903aabbd8263d-19002.dstack-pha1-prod9.phala.network",
+    "status": 200,
+    "protocol": "onchain-v3",
+    "completedAdmissions": 0,
+    "registry": "0x5fbdb2315678afecb367f032d93f642f64180aa3"
+  }
+}

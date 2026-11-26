@@ -1,0 +1,9 @@
+{
+  "http_status": 422,
+  "prepared_without_commit": false,
+  "cvm_count_before": 8,
+  "error_code": "ERR-03-041",
+  "message": "tproxy_enabled cannot be set when creating a CVM. Use gateway_enabled instead.",
+  "cvm_count_after": 8,
+  "inventory_unchanged": true
+}

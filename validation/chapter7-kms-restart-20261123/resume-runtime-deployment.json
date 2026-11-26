@@ -1,0 +1,19 @@
+{
+  "name": "chapter7-kms-restart-runtime-scitt-20261123",
+  "cvm_id": "app_46f306e3266e27f795a5c2a0b312c5d7227493d3",
+  "app_id": "46f306e3266e27f795a5c2a0b312c5d7227493d3",
+  "compose_hash": "31459441d9d6612cef2fa64f65be983caea67a842c49ed02f4d898b8419855b2",
+  "kms_origin": "https://46f306e3266e27f795a5c2a0b312c5d7227493d3-19002.dstack-pha1-prod9.phala.network",
+  "gateway": "dstack-pha1-prod9.phala.network",
+  "rpc_url": "https://46f306e3266e27f795a5c2a0b312c5d7227493d3-8545.dstack-pha1-prod9.phala.network",
+  "kubo_api": "https://46f306e3266e27f795a5c2a0b312c5d7227493d3-5001.dstack-pha1-prod9.phala.network",
+  "kubo_gateway": "https://46f306e3266e27f795a5c2a0b312c5d7227493d3-8080.dstack-pha1-prod9.phala.network",
+  "scitt_url": "https://b71a944fd380571ab2a1b82c0718aaf82d0d94da-8000s.dstack-pha1-prod9.phala.network",
+  "registry": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+  "gm_storage": "0x9fE46736679d2D9a65F0992F2272dE9f3c7fa6e0",
+  "aggregator": "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+  "medical_signer_registry": "0xCf7Ed3AccA5a467e9e704C703E8D87F634fB0Fc9",
+  "agent_pop_registry": "{\"master-thesis-agent\":\"QPpAULHkDb84ODss4yqYHpYEcN8CaHJUqP2KTlPkHjA\"}",
+  "worker_image": "ghcr.io/uzhw8rgl/master-thesis-dfl-worker@sha256:1f22fd635144a4f10c292170b9ae012333daa33efdd6c0f7787d251b34211823",
+  "os_image": "dstack-dev-0.5.15"
+}

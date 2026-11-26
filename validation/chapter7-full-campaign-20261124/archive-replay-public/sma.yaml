@@ -1,0 +1,33 @@
+sma:
+  version: 0.2.0
+  services: {}
+  modules:
+    subprocess:
+      module: SubprocessRunner
+      config:
+        workdir: .
+        treatment_command: /tmp/vita-fl-ci-quality312/bin/python -c 'import runpy,sys;
+          sys.path[:0]=['"'"'/home/ramon/master/Master-Thesis/SMEW'"'"', '"'"'/home/ramon/master/Master-Thesis/sustainability-measurement-agent'"'"',
+          '"'"'/home/ramon/master/Master-Thesis/vita-fl'"'"', '"'"'/home/ramon/master/Master-Thesis/vita-fl-td/src'"'"',
+          '"'"'/home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-kms-restart-20261123'"'"'];
+          runpy.run_module('"'"'vita_fl_td.audit_cli'"'"',run_name="__main__")' --config
+          /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-full-campaign-20261124/archive-replay-public/config.yaml
+          --publish-artifacts .
+        treatment_parameters: {}
+        output_files:
+        - result.json
+        - junit.xml
+        - run-artifacts.zip
+        result_status_file: result.json
+        termination_grace_seconds: 300
+  observation:
+    mode: module
+    module_trigger: subprocess
+    max_duration: 2100s
+    window:
+      left: 10s
+      right: 10s
+  report:
+    location: reports/${startTime}_${runHash}
+    format: csv
+  measurements: []

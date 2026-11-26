@@ -1,0 +1,28 @@
+{"at": "2026-11-24T17:59:10Z", "case": "recovery", "workers": {"processing": 2}, "kms_releases": 0, "enrolled": 0, "round": 0, "completed": 0}
+{"at": "2026-11-24T18:00:44Z", "case": "recovery", "workers": {"running": 2, "processing": 2}, "kms_releases": 2, "enrolled": 2, "round": 0, "completed": 0}
+{"at": "2026-11-24T18:02:17Z", "case": "recovery", "workers": {"running": 4, "processing": 2}, "kms_releases": 4, "enrolled": 4, "round": 0, "completed": 0}
+{"at": "2026-11-24T18:03:51Z", "case": "recovery", "workers": {"running": 6}, "kms_releases": 5, "enrolled": 5, "round": 0, "completed": 0}
+{"at": "2026-11-24T18:07:00Z", "case": "recovery", "workers": {"starting": 1, "running": 5}, "kms_releases": 5, "enrolled": 5, "round": 0, "completed": 0}
+{"at": "2026-11-24T18:07:31Z", "case": "recovery", "workers": {"running": 6}, "kms_releases": 6, "enrolled": 6, "round": 0, "completed": 0}
+{"at": "2026-11-24T18:08:04Z", "case": "recovery", "workers": {"running": 5, "stopping": 1}, "kms_releases": 6, "enrolled": 6, "round": 1, "completed": 1}
+{"at": "2026-11-24T18:08:35Z", "case": "recovery", "workers": {"running": 5, "stopped": 1}, "kms_releases": 6, "enrolled": 6, "round": 1, "completed": 1}
+{"at": "2026-11-24T18:11:49Z", "case": "recovery", "workers": {"running": 5, "stopped": 1}, "kms_releases": 6, "enrolled": 6, "round": 2, "completed": 1}
+{"at": "2026-11-24T18:15:05Z", "case": "recovery", "workers": {"running": 5, "stopped": 1}, "kms_releases": 6, "enrolled": 6, "round": 3, "completed": 2}
+{"at": "2026-11-24T18:15:37Z", "case": "recovery", "workers": {"running": 5, "starting": 1}, "kms_releases": 6, "enrolled": 6, "round": 3, "completed": 2}
+{"at": "2026-11-24T18:16:08Z", "case": "recovery", "workers": {"running": 6}, "kms_releases": 7, "enrolled": 6, "round": 4, "completed": 3}
+{"at": "2026-11-24T18:16:40Z", "case": "recovery", "workers": {"running": 6}, "kms_releases": 7, "enrolled": 6, "round": 5, "completed": 4}
+{"at": "2026-11-24T18:17:13Z", "case": "recovery", "workers": {"running": 6}, "kms_releases": 7, "enrolled": 6, "round": 7, "completed": 6}
+{"at": "2026-11-24T18:18:17Z", "case": "security", "workers": {"running": 6}, "kms_releases": 7, "enrolled": 6, "round": 7, "completed": 6}
+{"at": "2026-11-24T18:18:49Z", "case": "security", "workers": {"running": 4, "deleting": 2}, "kms_releases": 7, "enrolled": 6, "round": 7, "completed": 6}
+{"at": "2026-11-24T18:19:20Z", "case": "security", "workers": {"deleting": 2}, "kms_releases": 7, "enrolled": 6, "round": 7, "completed": 6}
+{"at": "2026-11-24T18:19:56Z", "case": "security", "workers": {}}
+{"at": "2026-11-24T18:22:52Z", "case": "security", "workers": {"processing": 2}, "kms_releases": 0, "enrolled": 0, "round": 0, "completed": 0}
+{"at": "2026-11-24T18:24:25Z", "case": "security", "workers": {"running": 2}, "kms_releases": 1, "enrolled": 0, "round": 0, "completed": 0}
+{"at": "2026-11-24T18:24:57Z", "case": "security", "workers": {"running": 2, "processing": 2}, "kms_releases": 2, "enrolled": 2, "round": 0, "completed": 0}
+{"at": "2026-11-24T18:26:01Z", "case": "security", "workers": {"running": 4, "processing": 2}, "kms_releases": 4, "enrolled": 4, "round": 0, "completed": 0}
+{"at": "2026-11-24T18:27:37Z", "case": "security", "workers": {"running": 6}, "kms_releases": 6, "enrolled": 6, "round": 1, "completed": 1}
+{"at": "2026-11-24T18:28:09Z", "case": "security", "workers": {"running": 6}, "kms_releases": 6, "enrolled": 6, "round": 2, "completed": 2}
+{"at": "2026-11-24T18:28:41Z", "case": "security", "workers": {"running": 6}, "kms_releases": 6, "enrolled": 6, "round": 3, "completed": 3}
+{"at": "2026-11-24T18:29:12Z", "case": "security", "workers": {"running": 6}, "kms_releases": 6, "enrolled": 6, "round": 5, "completed": 5}
+{"at": "2026-11-24T18:29:43Z", "case": "security", "workers": {"running": 6}, "kms_releases": 6, "enrolled": 6, "round": 6, "completed": 6}
+{"at": "2026-11-24T18:31:50Z", "case": "security", "status": "ERROR", "workers": {"running": 6}, "kms_releases": 6, "enrolled": 6, "round": 6, "completed": 6}

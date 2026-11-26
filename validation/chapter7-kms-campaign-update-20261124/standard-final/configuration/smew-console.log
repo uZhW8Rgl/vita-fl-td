@@ -1,0 +1,6 @@
+vita-fl-phala-kms-configuration: 1 run(s), base /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-kms-campaign-update-20261124/standard-final/configuration/sma.yaml
+
+[1/1] seq=0 f4848537f204
+  ok         31.0s  /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-kms-campaign-update-20261124/standard-final/configuration/results/reports/2026_11_24_12_54_08_55ee4d65
+
+succeeded=1

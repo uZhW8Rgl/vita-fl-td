@@ -1,0 +1,28 @@
+campaign: vita-fl-training-mutations
+base_config: /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-kms-campaign-update-20261124/github-images/kms-queue-live/training-mutations/sma.yaml
+repetitions: 1
+seed: 20261012
+context:
+  execution: This Phala evaluation
+  boundary: Signed ledger events and encrypted publications
+  evaluation_kind: evidence
+  condition:
+    scenario: training-mutations
+    target:
+      history_file: /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-kms-campaign-update-20261124/github-images/kms-queue-live/training-evidence/training-history.json
+      policy_file: /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-kms-campaign-update-20261124/github-images/kms-queue-live/training-evidence/training-policy.json
+      artifact_directory: /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-kms-campaign-update-20261124/github-images/kms-queue-live/training-evidence/artifacts
+      expected_rounds:
+      - 0
+      - 1
+      - 2
+      - 3
+      - 4
+      - 5
+    context:
+      execution: This Phala evaluation
+      boundary: Signed ledger events and encrypted publications
+    timeout_seconds: 1800
+axes: {}
+exclusive:
+- vita-fl-test-deployment

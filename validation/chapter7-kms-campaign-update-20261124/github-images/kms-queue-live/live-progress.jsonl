@@ -1,0 +1,46 @@
+{"at": "2026-11-24T17:16:50Z", "case": "early", "worker_states": {"processing": 2}, "kms_releases": 0, "enrolled": 0, "round": 0, "completed": 0}
+{"at": "2026-11-24T17:17:22Z", "case": "early", "worker_states": {"running": 2}, "kms_releases": 0, "enrolled": 0, "round": 0, "completed": 0}
+{"at": "2026-11-24T17:17:54Z", "case": "early", "worker_states": {"processing": 2, "running": 2}, "kms_releases": 2, "enrolled": 2, "round": 0, "completed": 0}
+{"at": "2026-11-24T17:18:59Z", "case": "early", "worker_states": {"running": 4}, "kms_releases": 2, "enrolled": 2, "round": 0, "completed": 0}
+{"at": "2026-11-24T17:19:32Z", "case": "early", "worker_states": {"processing": 2, "running": 4}, "kms_releases": 4, "enrolled": 4, "round": 0, "completed": 0}
+{"at": "2026-11-24T17:20:36Z", "case": "early", "worker_states": {"processing": 1, "running": 5}, "kms_releases": 4, "enrolled": 4, "round": 0, "completed": 0}
+{"at": "2026-11-24T17:21:10Z", "case": "early", "worker_states": {"running": 6}, "kms_releases": 6, "enrolled": 6, "round": 1, "completed": 1}
+{"at": "2026-11-24T17:21:42Z", "case": "early", "worker_states": {"running": 6}, "kms_releases": 6, "enrolled": 6, "round": 2, "completed": 2}
+{"at": "2026-11-24T17:22:14Z", "case": "early", "worker_states": {"running": 6}, "kms_releases": 6, "enrolled": 6, "round": 4, "completed": 4}
+{"at": "2026-11-24T17:22:47Z", "case": "early", "worker_states": {"running": 6}, "kms_releases": 6, "enrolled": 6, "round": 5, "completed": 5}
+{"at": "2026-11-24T17:23:19Z", "case": "early", "worker_states": {"running": 6}, "kms_releases": 6, "enrolled": 6, "round": 6, "completed": 6}
+{"at": "2026-11-24T17:23:52Z", "case": "early", "verdict": "PASS", "worker_states": {"running": 6}, "kms_releases": 6, "enrolled": 6, "round": 6, "completed": 6}
+{"at": "2026-11-24T17:24:24Z", "case": "partial", "worker_states": {"deleting": 2, "running": 4}, "kms_releases": 6, "enrolled": 6, "round": 6, "completed": 6}
+{"at": "2026-11-24T17:24:56Z", "case": "partial", "worker_states": {"deleting": 2, "running": 2}, "kms_releases": 6, "enrolled": 6, "round": 6, "completed": 6}
+{"at": "2026-11-24T17:25:26Z", "case": "partial", "worker_states": {}}
+{"at": "2026-11-24T17:29:58Z", "case": "partial", "worker_states": {}, "kms_releases": 0, "enrolled": 0, "round": 0, "completed": 0}
+{"at": "2026-11-24T17:30:30Z", "case": "partial", "worker_states": {"processing": 2}, "kms_releases": 0, "enrolled": 0, "round": 0, "completed": 0}
+{"at": "2026-11-24T17:32:08Z", "case": "partial", "worker_states": {"processing": 2, "running": 2}, "kms_releases": 2, "enrolled": 2, "round": 0, "completed": 0}
+{"at": "2026-11-24T17:33:13Z", "case": "partial", "worker_states": {"processing": 2, "running": 3}, "kms_releases": 3, "enrolled": 3, "round": 0, "completed": 0}
+{"at": "2026-11-24T17:33:46Z", "case": "partial", "worker_states": {"processing": 2, "running": 4}, "kms_releases": 4, "enrolled": 4, "round": 0, "completed": 0}
+{"at": "2026-11-24T17:34:51Z", "case": "partial", "worker_states": {"processing": 1, "running": 5}, "kms_releases": 5, "enrolled": 5, "round": 0, "completed": 0}
+{"at": "2026-11-24T17:35:23Z", "case": "partial", "worker_states": {"running": 6}, "kms_releases": 6, "enrolled": 6, "round": 1, "completed": 1}
+{"at": "2026-11-24T17:37:33Z", "case": "partial", "worker_states": {"running": 6}, "kms_releases": 6, "enrolled": 6, "round": 2, "completed": 2}
+{"at": "2026-11-24T17:38:06Z", "case": "partial", "worker_states": {"running": 6}, "kms_releases": 6, "enrolled": 6, "round": 4, "completed": 4}
+{"at": "2026-11-24T17:38:38Z", "case": "partial", "worker_states": {"running": 6}, "kms_releases": 6, "enrolled": 6, "round": 5, "completed": 5}
+{"at": "2026-11-24T17:39:10Z", "case": "partial", "worker_states": {"running": 6}, "kms_releases": 6, "enrolled": 6, "round": 6, "completed": 6}
+{"at": "2026-11-24T17:39:42Z", "case": "zero", "worker_states": {"running": 6}, "kms_releases": 6, "enrolled": 6, "round": 6, "completed": 6}
+{"at": "2026-11-24T17:40:15Z", "case": "zero", "worker_states": {"deleting": 2, "running": 4}, "kms_releases": 6, "enrolled": 6, "round": 6, "completed": 6}
+{"at": "2026-11-24T17:40:47Z", "case": "zero", "worker_states": {"deleting": 1, "running": 1}, "kms_releases": 6, "enrolled": 6, "round": 6, "completed": 6}
+{"at": "2026-11-24T17:41:17Z", "case": "zero", "worker_states": {}}
+{"at": "2026-11-24T17:43:49Z", "case": "zero", "worker_states": {}, "kms_releases": 0, "enrolled": 0, "round": 0, "completed": 0}
+{"at": "2026-11-24T17:44:21Z", "case": "zero", "worker_states": {"processing": 2}, "kms_releases": 0, "enrolled": 0, "round": 0, "completed": 0}
+{"at": "2026-11-24T17:45:58Z", "case": "zero", "worker_states": {"processing": 2, "running": 2}, "kms_releases": 2, "enrolled": 2, "round": 0, "completed": 0}
+{"at": "2026-11-24T17:47:02Z", "case": "zero", "worker_states": {"running": 4}, "kms_releases": 2, "enrolled": 2, "round": 0, "completed": 0}
+{"at": "2026-11-24T17:47:35Z", "case": "zero", "worker_states": {"processing": 2, "running": 4}, "kms_releases": 4, "enrolled": 4, "round": 0, "completed": 0}
+{"at": "2026-11-24T17:48:39Z", "case": "zero", "worker_states": {"running": 6}, "kms_releases": 6, "enrolled": 5, "round": 0, "completed": 0}
+{"at": "2026-11-24T17:49:12Z", "case": "zero", "worker_states": {"running": 6}, "kms_releases": 6, "enrolled": 6, "round": 1, "completed": 1}
+{"at": "2026-11-24T17:51:54Z", "case": "zero", "worker_states": {"running": 6}, "kms_releases": 6, "enrolled": 6, "round": 3, "completed": 2}
+{"at": "2026-11-24T17:52:26Z", "case": "zero", "worker_states": {"running": 6}, "kms_releases": 6, "enrolled": 6, "round": 4, "completed": 3}
+{"at": "2026-11-24T17:52:59Z", "case": "zero", "worker_states": {"running": 6}, "kms_releases": 6, "enrolled": 6, "round": 6, "completed": 5}
+{"at": "2026-11-24T17:53:32Z", "case": "zero", "worker_states": {"running": 6}, "kms_releases": 6, "enrolled": 6, "round": 7, "completed": 6}
+{"at": "2026-11-24T17:54:36Z", "case": "recovery", "worker_states": {"running": 6}, "kms_releases": 6, "enrolled": 6, "round": 7, "completed": 6}
+{"at": "2026-11-24T17:55:09Z", "case": "recovery", "worker_states": {"deleting": 2, "running": 2}, "kms_releases": 6, "enrolled": 6, "round": 7, "completed": 6}
+{"at": "2026-11-24T17:55:41Z", "case": "recovery", "worker_states": {"deleting": 2}, "kms_releases": 6, "enrolled": 6, "round": 7, "completed": 6}
+{"at": "2026-11-24T17:56:10Z", "case": "recovery", "worker_states": {}}
+{"at": "2026-11-24T17:56:40Z", "case": "recovery", "verdict": "ERROR", "worker_states": {}}

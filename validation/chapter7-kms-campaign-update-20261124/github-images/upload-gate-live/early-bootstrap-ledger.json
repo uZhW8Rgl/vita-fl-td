@@ -1,0 +1,7 @@
+{
+  "chain_block": "0x31",
+  "confirmed_kms_releases": 5,
+  "admission_transactions_in_window": 5,
+  "transactions_for_expected_inference_worker": 0,
+  "unadmitted_inference_worker": true
+}

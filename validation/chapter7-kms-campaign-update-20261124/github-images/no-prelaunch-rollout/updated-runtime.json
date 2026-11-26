@@ -1,0 +1,37 @@
+{
+  "name": "master-thesis-contract-runtime-phala",
+  "cvm_id": "cvm_NKqYrlK4",
+  "app_id": "85d2e03f6febe0ac1b62ce93e8a903aabbd8263d",
+  "compose_hash": "ac4b5a4305bb7febb318d0ee473d0af79a7972538a24b3cee15ccb76d0ee8c0f",
+  "kms_origin": "https://85d2e03f6febe0ac1b62ce93e8a903aabbd8263d-19002.dstack-pha-prod9.phala.network",
+  "gateway": "dstack-pha1-prod9.phala.network",
+  "rpc_url": "https://85d2e03f6febe0ac1b62ce93e8a903aabbd8263d-8545.dstack-pha-prod9.phala.network",
+  "kubo_api": "https://85d2e03f6febe0ac1b62ce93e8a903aabbd8263d-5001.dstack-pha-prod9.phala.network",
+  "kubo_gateway": "https://85d2e03f6febe0ac1b62ce93e8a903aabbd8263d-8080.dstack-pha-prod9.phala.network",
+  "scitt_url": "https://b71a944fd380571ab2a1b82c0718aaf82d0d94da-8000s.dstack-pha1-prod9.phala.network",
+  "registry": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+  "gm_storage": "0x9fE46736679d2D9a65F0992F2272dE9f3c7fa6e0",
+  "aggregator": "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+  "medical_signer_registry": "0xCf7Ed3AccA5a467e9e704C703E8D87F634fB0Fc9",
+  "agent_pop_registry": "{\"master-thesis-agent\":\"QPpAULHkDb84ODss4yqYHpYEcN8CaHJUqP2KTlPkHjA\"}",
+  "worker_image": "ghcr.io/uzhw8rgl/master-thesis-dfl-worker@sha256:c0d768eaaae9bceed84fbdd6544b6c45ca36096f1e2387391be6db29c620b825",
+  "os_image": "dstack-dev-0.5.15",
+  "activated_at": "2026-11-24T11:27:05.035149+00:00",
+  "settings": {
+    "status": "ok",
+    "protocol": "onchain-v3",
+    "chainId": "31337",
+    "policy": "0x70e0ba845a1a0f2da3359c97e0285013525ffc49",
+    "registry": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+    "serviceId": "459f0b25a7f627ed447cce63aacd7a24b1b42bc1f7f82bf2d74964e3db8c2d2a",
+    "codeHash": "0x27688cf390c93cf9ff507a46a570bdcffd3804089612196b2ef92bce60039974",
+    "rootMode": "per-worker-memory-v1",
+    "completedAdmissions": 0
+  },
+  "control_api_image": "ghcr.io/uzhw8rgl/master-thesis-control-api@sha256:eaf8d189b083dd089a3841cbcb5fa79f51a2c96d63c77a6329db18f7287754c4",
+  "agent_image": "ghcr.io/uzhw8rgl/master-thesis-agent@sha256:41ca39dee1c61c5a7d99664cfd4cbcb3ecf9e6c9ca5a474d598b393af1985650",
+  "worker_policy_hashes": {
+    "INFERENCE": "0c45432a619cd7a476fa13d4b19aedc621a31492f7fbc9fa98b6b5732eceea71",
+    "TRAINING": "f8d13d954b84978883f27ac1c02e757809d87cf417b8c2f2e20b90e0b3848281"
+  }
+}

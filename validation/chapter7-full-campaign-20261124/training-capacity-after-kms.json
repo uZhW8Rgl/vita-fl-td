@@ -1,0 +1,6 @@
+{
+  "vm_slots": 7,
+  "vcpu": 15,
+  "memory_mb": 30720,
+  "disk_gb": 140
+}

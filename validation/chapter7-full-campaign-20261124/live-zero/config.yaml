@@ -1,0 +1,23 @@
+scenario: zero
+control_url: https://85d2e03f6febe0ac1b62ce93e8a903aabbd8263d-8091.dstack-pha1-prod9.phala.network
+rpc_url: https://85d2e03f6febe0ac1b62ce93e8a903aabbd8263d-8545.dstack-pha-prod9.phala.network
+gm_storage_address: '0x9fE46736679d2D9a65F0992F2272dE9f3c7fa6e0'
+training:
+  worker_count: 6
+  client_limit: 5
+  rounds: 5
+  epoch: 1
+  model_submission_deadline_ms: 45000
+reset: false
+scenario_timeout_seconds: 1200
+poll_seconds: 2
+verify_inference: false
+verify_worker_participation: true
+context:
+  environment: Phala dstack-dev-0.5.15
+  deployment: master-thesis-contract-runtime-phala
+  compose_hash: eab7eff48a09eceb770ced16972350f4b9e2c6dbe2291e9eabc9b7ef448a06aa
+  scope: training and frozen worker roster
+upload_gate:
+  kind: control
+allowed_clients: 0

@@ -1,0 +1,8 @@
+{
+  "kms_completed_releases": 1,
+  "worker_registered": true,
+  "bootstrap_publication_completed": false,
+  "observed_error": "getAuthorizedDevices is not defined",
+  "attempt": "attempt-03",
+  "worker_compose_hash": "f36f6b101f0360253bad8164c0b60c0668bc9cfb47f4ad29f99ab45fa453ca10"
+}

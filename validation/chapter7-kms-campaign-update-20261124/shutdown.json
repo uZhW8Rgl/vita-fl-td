@@ -1,0 +1,16 @@
+{
+  "checked_at": "2026-11-24T12:22:07.076925+00:00",
+  "applications": [
+    {
+      "name": "master-thesis-contract-runtime-phala",
+      "status": "stopped",
+      "app_id": "85d2e03f6febe0ac1b62ce93e8a903aabbd8263d"
+    },
+    {
+      "name": "chapter7-kms-restart-scitt-20261123",
+      "status": "stopped",
+      "app_id": "b71a944fd380571ab2a1b82c0718aaf82d0d94da"
+    }
+  ],
+  "worker_inventory": []
+}

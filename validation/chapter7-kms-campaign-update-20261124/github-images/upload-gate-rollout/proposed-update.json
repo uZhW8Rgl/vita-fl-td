@@ -1,0 +1,32 @@
+{
+  "app_id": "85d2e03f6febe0ac1b62ce93e8a903aabbd8263d",
+  "old_compose_hash": "ecde36926f65c746f3b2fddb192ae075e3b428584e7ee2d002f01239ef11b3c4",
+  "proposed_compose_hash": "1e2d6a1c9b8ef858fbfc117772f4c4b81ce0583044971cc2bb3f6c8e0c21f347",
+  "service_policy": {
+    "version": 1,
+    "appId": "0x85d2e03f6febe0ac1b62ce93e8a903aabbd8263d",
+    "origin": "https://85d2e03f6febe0ac1b62ce93e8a903aabbd8263d-19002.dstack-pha-prod9.phala.network",
+    "composeHash": "1e2d6a1c9b8ef858fbfc117772f4c4b81ce0583044971cc2bb3f6c8e0c21f347",
+    "serviceImage": "ghcr.io/uzhw8rgl/master-thesis-dfl-worker@sha256:6aed52e0fb5fb8a1186147c0df99de773c1dfefdebcdeff4d7dc591fff45e449",
+    "platformMeasurements": [
+      {
+        "mrtd": "20038376b145055508e1a8538a864857e8180f989ea8aac4954d432c494872aa48e6946b381fe6bb28d8b9e703ed65d3",
+        "rtmr0": "68102e7b524af310f7b7d426ce75481e36c40f5d513a9009c046e9d37e31551f0134d954b496a3357fd61d03f07ffe96",
+        "rtmr1": "786417fa26b5d90d1289025506055e511ff09fd608f4727bb3cf159279a52af23117b6248024d0b186aceabebf6f86ec",
+        "rtmr2": "ab05769ea761be4c000e003eab0fa47ef1cbc174ba501364e5145f1d09f8db3b6764e2387b375bc6d5af4a17aa30f913"
+      }
+    ]
+  },
+  "worker_image": "ghcr.io/uzhw8rgl/master-thesis-dfl-worker@sha256:8b60d4ce80cf4b723f7d6a0cfa46886af0e77be993374d3542dc33ecb22a32d3",
+  "control_api_image": "ghcr.io/uzhw8rgl/master-thesis-control-api@sha256:112cae92b8862004230579d2724b6de8c813ecd78f8555b3aab97457e28d3680",
+  "agent_image": "ghcr.io/uzhw8rgl/master-thesis-agent@sha256:41ca39dee1c61c5a7d99664cfd4cbcb3ecf9e6c9ca5a474d598b393af1985650",
+  "contracts_image": "ghcr.io/uzhw8rgl/master-thesis-smart-contracts@sha256:6c6c50fe4a0ea323c67cf65678ba5f85f135bbb876d63982c7ac674b41a0666f",
+  "worker_policy_hashes": {
+    "INFERENCE": "284dc670cb200d03313089fd5589bf236defb87dffb5383c6d7e42f71bbb246b",
+    "TRAINING": "a5493885135e64b5be1b770eaf3430bb72f6286f16010ae20cb61d3dedc5c369"
+  },
+  "worker_template_sha256": "90429dc29fb1ac98d290149fbeb505d2662e9276df56f0ebccca72bc117c26f0",
+  "agent_scitt_ca_sha256": "3aec7fdb55f27b67bd85e86cd82b513b98278526535511dec55882a153bf4980",
+  "worker_node": "prod9",
+  "phala_provider": "0.3.0-beta.5"
+}

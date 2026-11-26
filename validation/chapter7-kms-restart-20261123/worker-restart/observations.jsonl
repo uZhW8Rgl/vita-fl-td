@@ -1,0 +1,5 @@
+{"elapsed_seconds": 6.240120381116867, "observed_at": "2026-11-23T18:09:16.930104+00:00", "kind": "registered_receiver_origin", "value": "https://9bec86ee1bb4e009a0aaa8ab0d25701c73e51e7d-8443s.dstack-pha1-prod9.phala.network"}
+{"elapsed_seconds": 7.580451875925064, "observed_at": "2026-11-23T18:09:18.270434+00:00", "kind": "completed_releases_before_restart", "value": 1}
+{"elapsed_seconds": 17.32451218366623, "observed_at": "2026-11-23T18:09:28.014491+00:00", "kind": "worker_cvm_stopped", "value": true}
+{"elapsed_seconds": 56.23624947667122, "observed_at": "2026-11-23T18:10:06.926226+00:00", "kind": "worker_cvm_started", "value": true}
+{"elapsed_seconds": 70.06779345870018, "observed_at": "2026-11-23T18:10:20.757770+00:00", "kind": "exception_frames", "value": ["kms_inference.py:164 run", "results.py:77 check", "results.py:103 save", "__init__.py:231 dumps", "encoder.py:200 encode", "encoder.py:258 iterencode", "encoder.py:180 default"]}

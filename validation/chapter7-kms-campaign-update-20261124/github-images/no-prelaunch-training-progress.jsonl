@@ -1,0 +1,5 @@
+{"workers": {}, "kms_admissions": 0, "progress": {"training_phase": "setup", "current_round": 0, "completed_round_count": 0, "registered": 0}}
+{"workers": {"master-thesis-dfl-worker-3": "processing", "master-thesis-dfl-worker-2": "processing"}, "kms_admissions": 0, "progress": {}}
+{"workers": {"master-thesis-dfl-worker-3": "processing", "master-thesis-dfl-worker-2": "processing"}, "kms_admissions": 1, "progress": {}}
+{"workers": {"master-thesis-dfl-worker-5": "processing", "master-thesis-dfl-worker-0": "processing", "master-thesis-dfl-worker-3": "running", "master-thesis-dfl-worker-2": "running"}, "kms_admissions": 2, "progress": {}}
+{"workers": {"master-thesis-dfl-worker-5": "processing", "master-thesis-dfl-worker-0": "processing", "master-thesis-dfl-worker-3": "running", "master-thesis-dfl-worker-2": "running"}, "kms_admissions": 3, "progress": {}}

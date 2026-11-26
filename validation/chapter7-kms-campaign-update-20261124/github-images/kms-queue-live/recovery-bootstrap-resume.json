@@ -1,0 +1,6 @@
+{
+  "worker_slot": 5,
+  "same_measured_image": true,
+  "prior_identity_absent": true,
+  "prior_error": "Service quote appraisal rejected"
+}

@@ -1,0 +1,11 @@
+campaign: vita-fl-phala-kms-normal
+base_config: /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-kms-campaign-update-20261124/standard-auto-placement/normal/sma.yaml
+repetitions: 1
+seed: 20260925
+context:
+  environment: Phala, dstack-dev-0.5.15 runtime, onchain-v3 KMS
+  runtime_compose_hash: 2ec3616e7c673e74ceac177d6738aa4d9da1628a3984230a6169305b0e376538
+  worker_image: ghcr.io/uzhw8rgl/master-thesis-dfl-worker@sha256:1f22fd635144a4f10c292170b9ae012333daa33efdd6c0f7787d251b34211823
+axes: {}
+exclusive:
+- vita-fl-test-deployment

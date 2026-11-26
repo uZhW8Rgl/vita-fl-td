@@ -1,0 +1,10 @@
+schema_version: 1
+scenario: archive-replay
+policy_file: /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-20261012T185959Z/archive-policy.json
+archive_file: /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-20261012T185959Z/live-security-smew/results/384f412cea424e56b6f26535af896211/transparency-evidence.zip
+vita_repo: /home/ramon/master/Master-Thesis/vita-fl
+owner: false
+trust_log_time: true
+context:
+  execution: 2026-11-24 campaign
+  scope: fresh reappraisal of existing signed fixtures

@@ -1,0 +1,36 @@
+[
+  {
+    "id": "cvm_NKqYrlK4",
+    "name": "master-thesis-contract-runtime-phala",
+    "status": "running",
+    "app_id": "85d2e03f6febe0ac1b62ce93e8a903aabbd8263d",
+    "gateway": {
+      "base_domain": "dstack-pha1-prod9.phala.network",
+      "cname": "gateway.dstack-pha1-prod9.phala.network"
+    },
+    "os": {
+      "name": "dstack-dev-0.5.15",
+      "version": "0.5.15",
+      "is_dev": true,
+      "os_image_hash": "432b8a1e82ec8a90b3d30bb201e5d20a8bc5c05b69f1d8ba13687232dda5aebd"
+    },
+    "compose_hash": "eab7eff48a09eceb770ced16972350f4b9e2c6dbe2291e9eabc9b7ef448a06aa"
+  },
+  {
+    "id": "cvm_dwMd2aKG",
+    "name": "chapter7-kms-restart-scitt-20261123",
+    "status": "running",
+    "app_id": "b71a944fd380571ab2a1b82c0718aaf82d0d94da",
+    "gateway": {
+      "base_domain": "dstack-pha1-prod9.phala.network",
+      "cname": "gateway.dstack-pha1-prod9.phala.network"
+    },
+    "os": {
+      "name": "dstack-dev-0.5.15",
+      "version": "0.5.15",
+      "is_dev": true,
+      "os_image_hash": "432b8a1e82ec8a90b3d30bb201e5d20a8bc5c05b69f1d8ba13687232dda5aebd"
+    },
+    "compose_hash": "6c7ef1c4f7981c9e7ec65e7beb884521b22a5ee59c7e09774064d30329af2d51"
+  }
+]

@@ -1,0 +1,126 @@
+{
+  "skill": "run_and_verify_tee_inference",
+  "stage": "verified-and-transparency-logged",
+  "ok": true,
+  "endpoint": "https://059be7bb0752f0a1911dd748483209c7febb8141-8443s.dstack-pha1-prod9.phala.network",
+  "job_id": "d0436fa789cda6d0a04f9b97ddd0600e",
+  "sample_index": 0,
+  "ground_truth": [],
+  "predicted_labels": [],
+  "probabilities": {
+    "atelectasis": 0.2858384003000321,
+    "cardiomegaly": 0.05373817591623053,
+    "effusion": 0.1271681079496388,
+    "infiltration": 0.3987206130880454,
+    "mass": 0.30406400111129,
+    "nodule": 0.4139618968336365,
+    "pneumonia": 0.06357171278158248,
+    "pneumothorax": 0.18723495354526531,
+    "consolidation": 0.0962843540004693,
+    "edema": 0.052912800502027485,
+    "emphysema": 0.12229007804852453,
+    "fibrosis": 0.1369405636165701,
+    "pleural": 0.16373188732181093,
+    "hernia": 0.01997400572244471
+  },
+  "evidence_path": "/home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-kms-campaign-update-20261124/github-images/kms-queue-live/kms-trained-restart/after/d0436fa789cda6d0a04f9b97ddd0600e/evidence.cbor",
+  "verification": {
+    "verification_scope": "air-signature-reportdata-rtmr3-compose-image-contract-endpoint-trust-root-policy-ratls-session-phala-dcap",
+    "dcap_collateral_verified": true,
+    "ratls_session_id": "fbe971c7c5d92ed7c6d89a4e1911fde43c2518c7013811713d3573db1de6ecf3",
+    "quote_verification": {
+      "provider": "phala",
+      "endpoint": "https://cloud-api.phala.com/api/v1/attestations/verify",
+      "verified": true,
+      "quote_sha256": "c4101d8a170c66eab45459285de53ec30295a4eeca95fbc5f01aac88d5701add",
+      "provider_checksum": "e9d6ebafe63dc026215b9552bd614c9026b06df43f38d376fc68d08c60a0fc09",
+      "verified_at": 1795549004,
+      "platform_measurements": {
+        "mrtd": "7fe60787222bd394cb516abca2435f22f035ab2cc9c0a4b4b3b148e46297f3d931a237b72f359052c6e657d8c1409173",
+        "rtmr0": "68102e7b524af310f7b7d426ce75481e36c40f5d513a9009c046e9d37e31551f0134d954b496a3357fd61d03f07ffe96",
+        "rtmr1": "4ae609807c765916a31d724786ed74bcb97e168a9d937b04936aeef2015c907eba5ac352c6bcd749c246fd62ffb659ec",
+        "rtmr2": "764489f277a8540189761e72b4238ba36d4d647e11bd958d8ab5522af2a4867b0ff63e06b0c4967f1857236244040a5d",
+        "rtmr3": "5cbecd182475aea7245a38ffeb9e7c9efd1e690b36990df138133352f5faae6cd4c6b6c2999d54986971f5352e0c1861"
+      }
+    },
+    "cryptographic_quote_verified_by": "phala-api",
+    "manifest_sha256": "4a0892ccf20959322922784491efbf497c4171181d125267f7a58bb2077c6a7e",
+    "model_id": "master-thesis/chestmnist-dfl",
+    "model_version": "round-6",
+    "image_reference": "ghcr.io/uzhw8rgl/master-thesis-dfl-worker@sha256:8b60d4ce80cf4b723f7d6a0cfa46886af0e77be993374d3542dc33ecb22a32d3",
+    "quote_sha256": "c4101d8a170c66eab45459285de53ec30295a4eeca95fbc5f01aac88d5701add",
+    "quote_bytes": 5010,
+    "reportdata": "e58eebcb07a669e186e9886374f30b7d26fd39287606c425098d55efc96a9819c6dae819e6dc8690b58a9532717f4768c8f84d12d1e249f3e54b9fab280f506f",
+    "rtmr3": "5cbecd182475aea7245a38ffeb9e7c9efd1e690b36990df138133352f5faae6cd4c6b6c2999d54986971f5352e0c1861",
+    "rtmr3_event_count": 10,
+    "air_sequence": 1,
+    "duration_microseconds": 20796,
+    "bundle_sha256": "0f425ec7f59d11a3fa9051f8550f7061fbc6e874d25b7b6cb8aad2677c6813a0"
+  },
+  "transparency_log": {
+    "status": "registered-and-receipt-verified",
+    "service_url": "https://b71a944fd380571ab2a1b82c0718aaf82d0d94da-8000s.dstack-pha1-prod9.phala.network",
+    "development_tls": false,
+    "content_type": "application/vnd.master-thesis.tee-inference-evidence+cbor",
+    "transaction_id": "2.330",
+    "evidence_sha256": "0f425ec7f59d11a3fa9051f8550f7061fbc6e874d25b7b6cb8aad2677c6813a0",
+    "signed_statement_sha256": "2ca14c9fc2d71c2aaf7215b9c7b2915def9f9f440c262b0637fcce322b6d1807",
+    "transparent_statement_sha256": "acc347ce2237dcc506036a8c2d1ded4c79cdb7e7da3d3b9fd3dcea8db69c9115",
+    "transparent_statement_bytes": 74493,
+    "transparent_statement_path": "/home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-kms-campaign-update-20261124/github-images/kms-queue-live/kms-trained-restart/statements/d0436fa789cda6d0a04f9b97ddd0600e/transparent-statement.cose",
+    "receipts": [
+      {
+        "iss": "localhost:8000",
+        "iat": 1795549007,
+        "sigtxid": "2.331",
+        "regtxid": "2.330"
+      }
+    ]
+  },
+  "transparency_record_id": "05179b87712505b3c98b95f7ffbea2bb86ec1c0978bcb541fbeb5256bb4358de",
+  "tool_receipt": {
+    "status": "receiver-published-and-scitt-receipt-verified",
+    "action": "run_and_verify_tee_inference",
+    "receiver": "tee-inference",
+    "call_id": "0155095ad07e7c41c273268a71aa22e90aa005faf2d1c75868ba73bea588392a",
+    "receiver_receipt_sha256": "0cbe8484e1dfad0a641cbadcae588accb8cb4dee49dc30aa0c8cb03ed1ec5ffc",
+    "transaction_id": "2.324",
+    "transparency_record_id": "27c5c68caa62651a5b38af037c4bdfd2a1e55892bb85acc7dc318b49fcbfc6db",
+    "attestation_session": {
+      "session_id": "fbe971c7c5d92ed7c6d89a4e1911fde43c2518c7013811713d3573db1de6ecf3",
+      "evidence_sha256": "fbe971c7c5d92ed7c6d89a4e1911fde43c2518c7013811713d3573db1de6ecf3",
+      "tls_spki_sha256": "ed76be1a98f6c99204291baad43e0a5c59055b6780d0aa1dac7bb4d172d08440",
+      "receiver_origin": "https://059be7bb0752f0a1911dd748483209c7febb8141-8443s.dstack-pha1-prod9.phala.network",
+      "assessment_source": "agent-observed-phala-api-result",
+      "phala_signed": false,
+      "verifier_assessment": {
+        "provider": "phala",
+        "endpoint": "https://cloud-api.phala.com/api/v1/attestations/verify",
+        "verified": true,
+        "quote_sha256": "ca15775b68ceb7ead3c6f43624b47ea4e18c78d7334636b0675480e9b3adac89",
+        "provider_checksum": "540543c1b32c678e52b09de2593d7237deb25f724dda0a610bd9bb1be273aeef",
+        "verified_at": 1795548988,
+        "platform_measurements": {
+          "mrtd": "7fe60787222bd394cb516abca2435f22f035ab2cc9c0a4b4b3b148e46297f3d931a237b72f359052c6e657d8c1409173",
+          "rtmr0": "68102e7b524af310f7b7d426ce75481e36c40f5d513a9009c046e9d37e31551f0134d954b496a3357fd61d03f07ffe96",
+          "rtmr1": "4ae609807c765916a31d724786ed74bcb97e168a9d937b04936aeef2015c907eba5ac352c6bcd749c246fd62ffb659ec",
+          "rtmr2": "764489f277a8540189761e72b4238ba36d4d647e11bd958d8ab5522af2a4867b0ff63e06b0c4967f1857236244040a5d",
+          "rtmr3": "5cbecd182475aea7245a38ffeb9e7c9efd1e690b36990df138133352f5faae6cd4c6b6c2999d54986971f5352e0c1861"
+        }
+      },
+      "evidence_path": "/home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-kms-campaign-update-20261124/github-images/kms-queue-live/kms-trained-restart/after/tool-receipts/0155095ad07e7c41c273268a71aa22e90aa005faf2d1c75868ba73bea588392a/attestation-session.cbor",
+      "assessment_path": "/home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-kms-campaign-update-20261124/github-images/kms-queue-live/kms-trained-restart/after/tool-receipts/0155095ad07e7c41c273268a71aa22e90aa005faf2d1c75868ba73bea588392a/attestation-session-verification.json",
+      "publication_bundle_path": "/home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-kms-campaign-update-20261124/github-images/kms-queue-live/kms-trained-restart/after/tool-receipts/0155095ad07e7c41c273268a71aa22e90aa005faf2d1c75868ba73bea588392a/attestation-session-publication.cbor",
+      "transaction_id": "2.326",
+      "transparency_record_id": "c0b72ea7a7b93396e12e206a0c723d31e5a429442f09ffce8437f4bec19be9d1"
+    },
+    "owner_audit": {
+      "transaction_id": "2.328",
+      "transparency_record_id": "327e55537fff7cca8a1785e89b6997891f2b75b1c1be154e0ef5e6afe8c559c4",
+      "evidence_sha256": "e381b2784c4c0204202f5f68dd51d3bdf98e70405e7f421ed65fa82d21a74973",
+      "receipt_sha256": "0cbe8484e1dfad0a641cbadcae588accb8cb4dee49dc30aa0c8cb03ed1ec5ffc",
+      "content_type": "application/vnd.master-thesis.sello-verification-context+cbor"
+    }
+  },
+  "input_tensor_sha256": "3c4de59542e47949580412abcdec933018343e3ec775886b8d092f9953af743b"
+}

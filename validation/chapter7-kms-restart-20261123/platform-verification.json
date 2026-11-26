@@ -1,0 +1,28 @@
+{
+  "os_image": "dstack-dev-0.5.15",
+  "published_os_image_hash": "432b8a1e82ec8a90b3d30bb201e5d20a8bc5c05b69f1d8ba13687232dda5aebd",
+  "measurement_inputs": {
+    "os_image_hash": "432b8a1e82ec8a90b3d30bb201e5d20a8bc5c05b69f1d8ba13687232dda5aebd",
+    "cpu_count": 1,
+    "memory_size": 2147483648,
+    "image": "dstack-dev-0.5.15",
+    "qemu_single_pass_add_pages": true,
+    "host_share_mode": "9p",
+    "pic": true,
+    "hotplug_off": false,
+    "qemu_version": "8.2.2"
+  },
+  "measurements": {
+    "mrtd": "20038376b145055508e1a8538a864857e8180f989ea8aac4954d432c494872aa48e6946b381fe6bb28d8b9e703ed65d3",
+    "rtmr0": "68102e7b524af310f7b7d426ce75481e36c40f5d513a9009c046e9d37e31551f0134d954b496a3357fd61d03f07ffe96",
+    "rtmr1": "786417fa26b5d90d1289025506055e511ff09fd608f4727bb3cf159279a52af23117b6248024d0b186aceabebf6f86ec",
+    "rtmr2": "ab05769ea761be4c000e003eab0fa47ef1cbc174ba501364e5145f1d09f8db3b6764e2387b375bc6d5af4a17aa30f913"
+  },
+  "quote_verified": true,
+  "event_log_verified": true,
+  "os_image_hash_verified": true,
+  "verification_result_sha256": "b5f7147ff454b6cadc1138e19c349d5baf26754e0c1a53297ffbb10237ffd6c3",
+  "verifier": "ghcr.io/dstack-tee/dstack-verifier@sha256:9f2c07a94efd3d8a1a89268e5faa35e91e3cb345b9c4ab859c86d35142f4f788",
+  "worker_image": "ghcr.io/uzhw8rgl/master-thesis-dfl-worker@sha256:1f22fd635144a4f10c292170b9ae012333daa33efdd6c0f7787d251b34211823",
+  "worker_build": "https://github.com/uZhW8Rgl/vita-fl/actions/runs/45223231525"
+}

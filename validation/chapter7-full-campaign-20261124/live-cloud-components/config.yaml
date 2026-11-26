@@ -1,0 +1,13 @@
+schema_version: 1
+scenario: cloud-components
+target:
+  probe_url: https://5fbd8b304ef05a3d4157d6d33d228a9540e943bc-8001.dstack-pha1-prod5.phala.network/v1/evaluation/security
+  expected_app_id: 5fbd8b304ef05a3d4157d6d33d228a9540e943bc
+  image_digest: ghcr.io/uzhw8rgl/master-thesis-dfl-worker@sha256:447236ea201c78febffdd92b1744e6f72caaa6ac549065bc06beee19a56b7291
+  policy_file: /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-full-campaign-20261124/live-cloud-components/hardware-policy.json
+  vita_repo: /home/ramon/master/Master-Thesis/vita-fl
+  token_env: VITA_EVALUATION_PROBE_TOKEN
+timeout_seconds: 300
+context:
+  environment: fresh Phala component probe
+  fixture: dedicated published ephemeral component image

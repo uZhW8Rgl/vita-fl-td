@@ -1,0 +1,27 @@
+{
+  "name": "chapter7-kms-campaign-worker-20261124",
+  "cvm_id": "app_87851b159d7fad79c397b48b38d217dbdfa23878",
+  "app_id": "87851b159d7fad79c397b48b38d217dbdfa23878",
+  "compose_hash": "de61eda9ce9ff56c00a6ecc1a3ddf57ba3a2bb3a5189de98aa92bb2f685704d2",
+  "participant": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+  "image": "ghcr.io/uzhw8rgl/master-thesis-dfl-worker@sha256:1f22fd635144a4f10c292170b9ae012333daa33efdd6c0f7787d251b34211823",
+  "gm_storage": "0x9fE46736679d2D9a65F0992F2272dE9f3c7fa6e0",
+  "rpc_url": "https://46f306e3266e27f795a5c2a0b312c5d7227493d3-8545.dstack-pha1-prod9.phala.network",
+  "control_url": "https://46f306e3266e27f795a5c2a0b312c5d7227493d3-8091.dstack-pha1-prod9.phala.network",
+  "scitt_url": "https://b71a944fd380571ab2a1b82c0718aaf82d0d94da-8000s.dstack-pha1-prod9.phala.network",
+  "kms": {
+    "status": "ok",
+    "protocol": "onchain-v3",
+    "chainId": "31337",
+    "policy": "0x70e0ba845a1a0f2da3359c97e0285013525ffc49",
+    "registry": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+    "serviceId": "d07271d709c28cb82c65a1cd966fcc5aca59adeea1e38eb1c5ec43298758b11c",
+    "codeHash": "0x42af6d52f715950cccc2c424839cd6b6b306701665317e77d00a79ef5917ca0b",
+    "rootMode": "per-worker-memory-v1",
+    "completedAdmissions": 0,
+    "runtimeAppId": "46f306e3266e27f795a5c2a0b312c5d7227493d3",
+    "rpcUrl": "https://46f306e3266e27f795a5c2a0b312c5d7227493d3-8545.dstack-pha1-prod9.phala.network"
+  },
+  "kms_origin": "https://46f306e3266e27f795a5c2a0b312c5d7227493d3-19002.dstack-pha1-prod9.phala.network",
+  "runtime_cvm_id": "cvm_2eaQy1en"
+}

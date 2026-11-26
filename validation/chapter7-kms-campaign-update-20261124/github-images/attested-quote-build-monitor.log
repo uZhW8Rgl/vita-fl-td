@@ -1,0 +1,166 @@
+Refreshing run status every 20 seconds. Press Ctrl+C to quit.
+
+* chapter7-contracts-quote-2b0de5af8631 Publish Smart Contracts Image · 45420706458
+Triggered via workflow_dispatch about 2 minutes ago
+
+JOBS
+* Build and publish smart-contracts (ID 138539121082)
+  ✓ Set up job
+  ✓ Check out repository
+  ✓ Set up Node.js for bootstrap tests
+  ✓ Install Foundry
+  ✓ Test smart-contract bootstrap helpers
+  ✓ Build and test smart contracts
+  ✓ Set up Docker Buildx
+  ✓ Log in to GitHub Container Registry
+  * Build and push smart-contracts image
+  * Write digest summary
+  * Post Build and push smart-contracts image
+  * Post Log in to GitHub Container Registry
+  * Post Set up Docker Buildx
+  * Post Install Foundry
+  * Post Set up Node.js for bootstrap tests
+  * Post Check out repository
+Refreshing run status every 20 seconds. Press Ctrl+C to quit.
+
+* chapter7-contracts-quote-2b0de5af8631 Publish Smart Contracts Image · 45420706458
+Triggered via workflow_dispatch about 2 minutes ago
+
+JOBS
+* Build and publish smart-contracts (ID 138539121082)
+  ✓ Set up job
+  ✓ Check out repository
+  ✓ Set up Node.js for bootstrap tests
+  ✓ Install Foundry
+  ✓ Test smart-contract bootstrap helpers
+  ✓ Build and test smart contracts
+  ✓ Set up Docker Buildx
+  ✓ Log in to GitHub Container Registry
+  * Build and push smart-contracts image
+  * Write digest summary
+  * Post Build and push smart-contracts image
+  * Post Log in to GitHub Container Registry
+  * Post Set up Docker Buildx
+  * Post Install Foundry
+  * Post Set up Node.js for bootstrap tests
+  * Post Check out repository
+Refreshing run status every 20 seconds. Press Ctrl+C to quit.
+
+* chapter7-contracts-quote-2b0de5af8631 Publish Smart Contracts Image · 45420706458
+Triggered via workflow_dispatch about 2 minutes ago
+
+JOBS
+* Build and publish smart-contracts (ID 138539121082)
+  ✓ Set up job
+  ✓ Check out repository
+  ✓ Set up Node.js for bootstrap tests
+  ✓ Install Foundry
+  ✓ Test smart-contract bootstrap helpers
+  ✓ Build and test smart contracts
+  ✓ Set up Docker Buildx
+  ✓ Log in to GitHub Container Registry
+  * Build and push smart-contracts image
+  * Write digest summary
+  * Post Build and push smart-contracts image
+  * Post Log in to GitHub Container Registry
+  * Post Set up Docker Buildx
+  * Post Install Foundry
+  * Post Set up Node.js for bootstrap tests
+  * Post Check out repository
+Refreshing run status every 20 seconds. Press Ctrl+C to quit.
+
+* chapter7-contracts-quote-2b0de5af8631 Publish Smart Contracts Image · 45420706458
+Triggered via workflow_dispatch about 3 minutes ago
+
+JOBS
+* Build and publish smart-contracts (ID 138539121082)
+  ✓ Set up job
+  ✓ Check out repository
+  ✓ Set up Node.js for bootstrap tests
+  ✓ Install Foundry
+  ✓ Test smart-contract bootstrap helpers
+  ✓ Build and test smart contracts
+  ✓ Set up Docker Buildx
+  ✓ Log in to GitHub Container Registry
+  * Build and push smart-contracts image
+  * Write digest summary
+  * Post Build and push smart-contracts image
+  * Post Log in to GitHub Container Registry
+  * Post Set up Docker Buildx
+  * Post Install Foundry
+  * Post Set up Node.js for bootstrap tests
+  * Post Check out repository
+Refreshing run status every 20 seconds. Press Ctrl+C to quit.
+
+* chapter7-contracts-quote-2b0de5af8631 Publish Smart Contracts Image · 45420706458
+Triggered via workflow_dispatch about 3 minutes ago
+
+JOBS
+* Build and publish smart-contracts (ID 138539121082)
+  ✓ Set up job
+  ✓ Check out repository
+  ✓ Set up Node.js for bootstrap tests
+  ✓ Install Foundry
+  ✓ Test smart-contract bootstrap helpers
+  ✓ Build and test smart contracts
+  ✓ Set up Docker Buildx
+  ✓ Log in to GitHub Container Registry
+  * Build and push smart-contracts image
+  * Write digest summary
+  * Post Build and push smart-contracts image
+  * Post Log in to GitHub Container Registry
+  * Post Set up Docker Buildx
+  * Post Install Foundry
+  * Post Set up Node.js for bootstrap tests
+  * Post Check out repository
+Refreshing run status every 20 seconds. Press Ctrl+C to quit.
+
+* chapter7-contracts-quote-2b0de5af8631 Publish Smart Contracts Image · 45420706458
+Triggered via workflow_dispatch about 3 minutes ago
+
+JOBS
+* Build and publish smart-contracts (ID 138539121082)
+  ✓ Set up job
+  ✓ Check out repository
+  ✓ Set up Node.js for bootstrap tests
+  ✓ Install Foundry
+  ✓ Test smart-contract bootstrap helpers
+  ✓ Build and test smart contracts
+  ✓ Set up Docker Buildx
+  ✓ Log in to GitHub Container Registry
+  * Build and push smart-contracts image
+  * Write digest summary
+  * Post Build and push smart-contracts image
+  * Post Log in to GitHub Container Registry
+  * Post Set up Docker Buildx
+  * Post Install Foundry
+  * Post Set up Node.js for bootstrap tests
+  * Post Check out repository
+✓ chapter7-contracts-quote-2b0de5af8631 Publish Smart Contracts Image · 45420706458
+Triggered via workflow_dispatch about 4 minutes ago
+
+JOBS
+✓ Build and publish smart-contracts in 4m2s (ID 138539121082)
+  ✓ Set up job
+  ✓ Check out repository
+  ✓ Set up Node.js for bootstrap tests
+  ✓ Install Foundry
+  ✓ Test smart-contract bootstrap helpers
+  ✓ Build and test smart contracts
+  ✓ Set up Docker Buildx
+  ✓ Log in to GitHub Container Registry
+  ✓ Build and push smart-contracts image
+  ✓ Write digest summary
+  ✓ Post Build and push smart-contracts image
+  ✓ Post Log in to GitHub Container Registry
+  ✓ Post Set up Docker Buildx
+  ✓ Post Install Foundry
+  ✓ Post Set up Node.js for bootstrap tests
+  ✓ Post Check out repository
+  ✓ Complete job
+- Deploy published image to Phala (ID 138541942851)
+
+ANNOTATIONS
+! Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4, docker/build-push-action@v6, docker/login-action@v3, docker/setup-buildx-action@v3. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+Build and publish smart-contracts: .github#5
+

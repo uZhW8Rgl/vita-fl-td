@@ -1,0 +1,54 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.14, pytest-9.1.1, pluggy-1.6.0
+rootdir: /home/ramon/master/Master-Thesis/sustainability-measurement-agent
+configfile: pyproject.toml
+plugins: anyio-4.15.1
+collected 36 items
+
+tests/test_prometheus_sources.py .....                                   [ 13%]
+tests/test_subprocess_execution.py ..................FFF                 [ 72%]
+tests/test_tls.py .........F                                             [100%]
+
+=================================== FAILURES ===================================
+______ test_empty_optional_series_is_warning_but_query_errors_fail[empty] ______
+tests/test_subprocess_execution.py:397: in test_empty_optional_series_is_warning_but_query_errors_fail
+    server = ThreadingHTTPServer(('127.0.0.1', 0), Handler)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/vita-fl-ci-python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/socketserver.py:453: in __init__
+    self.socket = socket.socket(self.address_family,
+/tmp/vita-fl-ci-python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/socket.py:233: in __init__
+    _socket.socket.__init__(self, family, type, proto, fileno)
+E   PermissionError: [Errno 1] Operation not permitted
+___ test_empty_optional_series_is_warning_but_query_errors_fail[http_error] ____
+tests/test_subprocess_execution.py:397: in test_empty_optional_series_is_warning_but_query_errors_fail
+    server = ThreadingHTTPServer(('127.0.0.1', 0), Handler)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/vita-fl-ci-python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/socketserver.py:453: in __init__
+    self.socket = socket.socket(self.address_family,
+/tmp/vita-fl-ci-python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/socket.py:233: in __init__
+    _socket.socket.__init__(self, family, type, proto, fileno)
+E   PermissionError: [Errno 1] Operation not permitted
+____ test_empty_optional_series_is_warning_but_query_errors_fail[api_error] ____
+tests/test_subprocess_execution.py:397: in test_empty_optional_series_is_warning_but_query_errors_fail
+    server = ThreadingHTTPServer(('127.0.0.1', 0), Handler)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/vita-fl-ci-python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/socketserver.py:453: in __init__
+    self.socket = socket.socket(self.address_family,
+/tmp/vita-fl-ci-python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/socket.py:233: in __init__
+    _socket.socket.__init__(self, family, type, proto, fileno)
+E   PermissionError: [Errno 1] Operation not permitted
+_________________ test_real_https_measurement_with_private_ca __________________
+tests/test_tls.py:102: in test_real_https_measurement_with_private_ca
+    server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/vita-fl-ci-python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/socketserver.py:453: in __init__
+    self.socket = socket.socket(self.address_family,
+/tmp/vita-fl-ci-python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/socket.py:233: in __init__
+    _socket.socket.__init__(self, family, type, proto, fileno)
+E   PermissionError: [Errno 1] Operation not permitted
+=========================== short test summary info ============================
+FAILED tests/test_subprocess_execution.py::test_empty_optional_series_is_warning_but_query_errors_fail[empty]
+FAILED tests/test_subprocess_execution.py::test_empty_optional_series_is_warning_but_query_errors_fail[http_error]
+FAILED tests/test_subprocess_execution.py::test_empty_optional_series_is_warning_but_query_errors_fail[api_error]
+FAILED tests/test_tls.py::test_real_https_measurement_with_private_ca - Permi...
+========================= 4 failed, 32 passed in 8.29s =========================

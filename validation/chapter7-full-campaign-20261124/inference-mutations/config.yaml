@@ -1,0 +1,12 @@
+schema_version: 1
+scenario: inference-mutations
+target:
+  policy_file: /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-integrity-20261013/archive-policy.json
+  archive_file: /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-security-20261013/recovery-inference-smew/results/c606bdb66fd44271b021fbccdcccd506/transparency-evidence.zip
+  vita_repo: /home/ramon/master/Master-Thesis/vita-fl
+  owner: true
+timeout_seconds: 1800
+context:
+  execution: 2026-11-24 standard campaign
+  scope: reappraisal of existing signed fixtures
+  fixture_config: chapter7-followup-20261014/inference-mutations-cross-session-final-config.yaml

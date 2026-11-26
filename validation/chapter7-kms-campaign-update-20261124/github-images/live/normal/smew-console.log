@@ -1,0 +1,11 @@
+vita-fl-phala-kms-normal: 1 run(s), base /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-kms-campaign-update-20261124/github-images/live/normal/sma.yaml
+
+[1/1] seq=0 b800f55f203e
+  FAIL      764.9s  /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-kms-campaign-update-20261124/github-images/live/normal/results/reports/2026_11_24_14_28_21_a0d54564
+    |                              onTeardown                                         
+    |                     ERROR    [2026-11-24 14:41:03,522]               main.py:139
+    |                              kabylake.ise.tu-berlin.de/ERROR/sma.mai            
+    |                              n: SMA run finished with status error;             
+    |                              report and subprocess logs were saved.
+
+failed=1

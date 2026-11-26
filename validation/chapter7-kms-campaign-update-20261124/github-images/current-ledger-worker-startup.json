@@ -1,0 +1,16 @@
+{
+  "master-thesis-dfl-worker-0": {
+    "exit": 0,
+    "lines": [
+      "Runtime key initialization failed: Error: Authenticated key service refusal",
+      "    at async initializeFromEnvironment (file:///dfl/node_server/dist/runtime_keys.js:70:9) {"
+    ]
+  },
+  "master-thesis-dfl-worker-2": {
+    "exit": 0,
+    "lines": [
+      "Runtime key initialization failed: Error: Authenticated key service refusal",
+      "    at async initializeFromEnvironment (file:///dfl/node_server/dist/runtime_keys.js:70:9) {"
+    ]
+  }
+}

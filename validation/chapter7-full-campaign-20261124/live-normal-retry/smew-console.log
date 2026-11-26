@@ -1,0 +1,11 @@
+vita-fl-live-normal: 1 run(s), base /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-full-campaign-20261124/live-normal-retry/sma.yaml
+
+[1/1] seq=0 b24bbbfb3122
+  FAIL       31.0s  /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-full-campaign-20261124/live-normal-retry/results/reports/2026_11_24_12_01_30_2816dfad
+    |                              onTeardown                                         
+    |                     ERROR    [2026-11-24 12:02:00,933]               main.py:139
+    |                              kabylake.ise.tu-berlin.de/ERROR/sma.mai            
+    |                              n: SMA run finished with status error;             
+    |                              report and subprocess logs were saved.
+
+failed=1

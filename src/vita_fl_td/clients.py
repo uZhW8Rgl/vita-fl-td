@@ -186,6 +186,12 @@ class Chain:
         block = self.rpc("eth_blockNumber", [])
         round_number = self.call(self.gm, "getRound()", ["uint256"], block=block)[0]
         target = round_number if target_round is None else target_round
+        target_completed = self.round_flag("roundCompleted", target, block)
+        target_aborted = self.round_flag("roundAborted", target, block)
+        current_completed, current_aborted = target_completed, target_aborted
+        if target != round_number:
+            current_completed = self.round_flag("roundCompleted", round_number, block)
+            current_aborted = self.round_flag("roundAborted", round_number, block)
         return {
             "block": block,
             "round": round_number,
@@ -200,8 +206,10 @@ class Chain:
             "target_round": target,
             "policy": self.policy(target, block),
             "evidence": self.evidence(target, block),
-            "target_completed": self.round_flag("roundCompleted", target, block),
-            "target_aborted": self.round_flag("roundAborted", target, block),
+            "target_completed": target_completed,
+            "target_aborted": target_aborted,
+            "current_completed": current_completed,
+            "current_aborted": current_aborted,
         }
 
     def finalized(self):

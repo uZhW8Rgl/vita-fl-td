@@ -1,0 +1,31 @@
+{
+  "app_id": "85d2e03f6febe0ac1b62ce93e8a903aabbd8263d",
+  "old_compose_hash": "6a5c3cdefc0e8a1dadb0abb08c1b34f944752abb34b3b207ffc983c57ee1d1c9",
+  "proposed_compose_hash": "7148f03275abb0fbb5e5ecd53df4bd0775aa2b013b9f1d361c8b8efc905e9931",
+  "service_policy": {
+    "version": 1,
+    "appId": "0x85d2e03f6febe0ac1b62ce93e8a903aabbd8263d",
+    "origin": "https://85d2e03f6febe0ac1b62ce93e8a903aabbd8263d-19002.dstack-pha-prod9.phala.network",
+    "composeHash": "7148f03275abb0fbb5e5ecd53df4bd0775aa2b013b9f1d361c8b8efc905e9931",
+    "serviceImage": "ghcr.io/uzhw8rgl/master-thesis-dfl-worker@sha256:6aed52e0fb5fb8a1186147c0df99de773c1dfefdebcdeff4d7dc591fff45e449",
+    "platformMeasurements": [
+      {
+        "mrtd": "20038376b145055508e1a8538a864857e8180f989ea8aac4954d432c494872aa48e6946b381fe6bb28d8b9e703ed65d3",
+        "rtmr0": "68102e7b524af310f7b7d426ce75481e36c40f5d513a9009c046e9d37e31551f0134d954b496a3357fd61d03f07ffe96",
+        "rtmr1": "786417fa26b5d90d1289025506055e511ff09fd608f4727bb3cf159279a52af23117b6248024d0b186aceabebf6f86ec",
+        "rtmr2": "ab05769ea761be4c000e003eab0fa47ef1cbc174ba501364e5145f1d09f8db3b6764e2387b375bc6d5af4a17aa30f913"
+      }
+    ]
+  },
+  "worker_image": "ghcr.io/uzhw8rgl/master-thesis-dfl-worker@sha256:c0d768eaaae9bceed84fbdd6544b6c45ca36096f1e2387391be6db29c620b825",
+  "control_api_image": "ghcr.io/uzhw8rgl/master-thesis-control-api@sha256:fde18424ebdbfbf90e72ab56d68d9e79dfad9cf90ffb6c92b26cb3fc1e86e156",
+  "agent_image": "ghcr.io/uzhw8rgl/master-thesis-agent@sha256:41ca39dee1c61c5a7d99664cfd4cbcb3ecf9e6c9ca5a474d598b393af1985650",
+  "worker_policy_hashes": {
+    "INFERENCE": "92c7950137d18dde725350886b0b17f64b62ef333b06cdc8382951ad2486c459",
+    "TRAINING": "83d025d2003f114d2a3e4e63bd2cbc6abe011c7aca683d2a032769097772012b"
+  },
+  "worker_template_sha256": "90429dc29fb1ac98d290149fbeb505d2662e9276df56f0ebccca72bc117c26f0",
+  "agent_scitt_ca_sha256": "04046560ac016a4afcf8c34c6898aaa1f2fa1fc94beaef9c19e73510aa6ec4b5",
+  "worker_node": "prod9",
+  "phala_provider": "0.3.0-beta.5"
+}

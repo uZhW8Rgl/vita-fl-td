@@ -1,0 +1,9 @@
+{
+  "status": 200,
+  "cleared_previous_workers": 6,
+  "read_only_draft": true,
+  "candidate_script_sha256": "2589e09ed5910ec59c62ae7260d1b95f1ed56c04bcef07b4bd5f62985b2392f2",
+  "draft_generated": true,
+  "script_preserved_byte_for_byte": true,
+  "preflight_cvm_exists": false
+}

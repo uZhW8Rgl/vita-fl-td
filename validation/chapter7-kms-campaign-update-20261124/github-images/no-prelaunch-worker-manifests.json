@@ -1,0 +1,32 @@
+{
+  "master-thesis-dfl-worker-4": {
+    "script_field_present": false,
+    "nonempty_script": false,
+    "status": "processing"
+  },
+  "master-thesis-dfl-worker-1": {
+    "script_field_present": false,
+    "nonempty_script": false,
+    "status": "running"
+  },
+  "master-thesis-dfl-worker-5": {
+    "script_field_present": false,
+    "nonempty_script": false,
+    "status": "running"
+  },
+  "master-thesis-dfl-worker-0": {
+    "script_field_present": false,
+    "nonempty_script": false,
+    "status": "running"
+  },
+  "master-thesis-dfl-worker-3": {
+    "script_field_present": false,
+    "nonempty_script": false,
+    "status": "running"
+  },
+  "master-thesis-dfl-worker-2": {
+    "script_field_present": false,
+    "nonempty_script": false,
+    "status": "running"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "http_status": 200,
+  "provision_only": true,
+  "explicit_empty_pre_launch_script": true,
+  "draft_generated": true,
+  "resulting_pre_launch_script_empty": true,
+  "inventory_unchanged": false,
+  "preflight_cvm_exists": false,
+  "remaining_managed_worker_cvms": 0
+}

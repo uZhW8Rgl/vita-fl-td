@@ -1,0 +1,9 @@
+[1/1] seq=0 -
+  FAIL       15.8s  /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-kms-restart-20261123/resume-scitt-02/reports/2026_11_23_19_29_27_db6e845f
+    |                              file for this run: after-inference.json            
+    |                     ERROR    [2026-11-23 19:29:42,318]               main.py:139
+    |                              kabylake.ise.tu-berlin.de/ERROR/sma.mai            
+    |                              n: SMA run finished with status error;             
+    |                              report and subprocess logs were saved.
+
+failed=1

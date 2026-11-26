@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "run_id": "e38ff8afd4d9437ab97f8b1700c711e0",
+  "scenario": "kms-worker-restart",
+  "condition_id": "7fb28a2fd84da91d51780eae536f8e351b1dc15c6828ff2f1027544d70217fe9",
+  "condition": {
+    "scenario": "kms-worker-restart",
+    "context": {
+      "name": "chapter7-kms-restart-worker-v2-20261123",
+      "app_id": "9bec86ee1bb4e009a0aaa8ab0d25701c73e51e7d",
+      "compose_hash": "a6006cac231bc0a22834a932f46e6d1597051919a9588e81b4ce615f114e37a9",
+      "image": "ghcr.io/uzhw8rgl/master-thesis-dfl-worker@sha256:1f22fd635144a4f10c292170b9ae012333daa33efdd6c0f7787d251b34211823",
+      "participant": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "platform": "phala",
+      "model_source": "encrypted-bootstrap"
+    }
+  },
+  "status": "ERROR",
+  "checks": [
+    {
+      "name": "worker_name",
+      "actual": "chapter7-kms-restart-worker-v2-20261123",
+      "expected": "chapter7-kms-restart-worker-v2-20261123",
+      "passed": true
+    },
+    {
+      "name": "worker_app_id",
+      "actual": "9bec86ee1bb4e009a0aaa8ab0d25701c73e51e7d",
+      "expected": "9bec86ee1bb4e009a0aaa8ab0d25701c73e51e7d",
+      "passed": true
+    },
+    {
+      "name": "worker_compose_hash",
+      "actual": "a6006cac231bc0a22834a932f46e6d1597051919a9588e81b4ce615f114e37a9",
+      "expected": "a6006cac231bc0a22834a932f46e6d1597051919a9588e81b4ce615f114e37a9",
+      "passed": true
+    },
+    {
+      "name": "registry_chain",
+      "actual": 31337,
+      "expected": 31337,
+      "passed": true
+    },
+    {
+      "name": "encrypted_bootstrap_publication",
+      "actual": 1,
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "name": "before_receiver_registered",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "four_admitted_public_keys",
+      "actual": [
+        "action",
+        "air",
+        "rsa",
+        "sello"
+      ],
+      "expected": [
+        "action",
+        "air",
+        "rsa",
+        "sello"
+      ],
+      "passed": true
+    },
+    {
+      "name": "one_new_kms_release",
+      "actual": 2,
+      "expected": 2,
+      "passed": true
+    },
+    {
+      "name": "restarted_worker_app_id",
+      "actual": "9bec86ee1bb4e009a0aaa8ab0d25701c73e51e7d",
+      "expected": "9bec86ee1bb4e009a0aaa8ab0d25701c73e51e7d",
+      "passed": true
+    },
+    {
+      "name": "restarted_worker_compose_hash",
+      "actual": "a6006cac231bc0a22834a932f46e6d1597051919a9588e81b4ce615f114e37a9",
+      "expected": "a6006cac231bc0a22834a932f46e6d1597051919a9588e81b4ce615f114e37a9",
+      "passed": true
+    },
+    {
+      "name": "restarted_worker_container_healthy",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "registered_receiver_unchanged",
+      "actual": [
+        true,
+        "https://9bec86ee1bb4e009a0aaa8ab0d25701c73e51e7d-8443s.dstack-pha1-prod9.phala.network",
+        "b'\\x97\\xb6n>\\x1aP@\\x16q\\x10\\xb98R\\\\\\x88\\\\\\x9b#\\xe3&V\\xdeZ\\xc9-T*\\x14\\x02\\xfd\\xea\\x8c'"
+      ],
+      "expected": [
+        true,
+        "https://9bec86ee1bb4e009a0aaa8ab0d25701c73e51e7d-8443s.dstack-pha1-prod9.phala.network",
+        "b'\\x97\\xb6n>\\x1aP@\\x16q\\x10\\xb98R\\\\\\x88\\\\\\x9b#\\xe3&V\\xdeZ\\xc9-T*\\x14\\x02\\xfd\\xea\\x8c'"
+      ],
+      "passed": true
+    }
+  ],
+  "started_at": "2026-11-23T18:09:10.690037+00:00",
+  "timings_seconds": {
+    "stop_start_and_release": 53.7459072470665
+  },
+  "errors": [
+    "TypeError: Object of type bytes is not JSON serializable"
+  ],
+  "measurement_errors": [],
+  "boundary": "deployed-system",
+  "context": {
+    "name": "chapter7-kms-restart-worker-v2-20261123",
+    "app_id": "9bec86ee1bb4e009a0aaa8ab0d25701c73e51e7d",
+    "compose_hash": "a6006cac231bc0a22834a932f46e6d1597051919a9588e81b4ce615f114e37a9",
+    "image": "ghcr.io/uzhw8rgl/master-thesis-dfl-worker@sha256:1f22fd635144a4f10c292170b9ae012333daa33efdd6c0f7787d251b34211823",
+    "participant": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+    "platform": "phala",
+    "model_source": "encrypted-bootstrap"
+  },
+  "elapsed_seconds": 70.06786864995956
+}

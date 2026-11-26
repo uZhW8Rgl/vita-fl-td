@@ -1,0 +1,64 @@
+........................................................................ [ 10%]
+........................................................................ [ 20%]
+........................................................................ [ 30%]
+........................................................................ [ 40%]
+................................................................. [ 49%]
+........................................................................ [ 59%]
+........................................................................ [ 69%]
+.......................................F.......ssFFFF................... [ 79%]
+........................................................................ [ 89%]
+........................................................................ [ 99%]
+.....                                                                    [100%]
+=================================== FAILURES ===================================
+______ test_pinned_transport_with_real_loopback_tls_and_connection_close _______
+tests/test_security_bridge.py:606: in test_pinned_transport_with_real_loopback_tls_and_connection_close
+    with HTTPServer(("127.0.0.1", 0), Handler) as server:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/vita-fl-ci-python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/socketserver.py:453: in __init__
+    self.socket = socket.socket(self.address_family,
+/tmp/vita-fl-ci-python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/socket.py:233: in __init__
+    _socket.socket.__init__(self, family, type, proto, fileno)
+E   PermissionError: [Errno 1] Operation not permitted
+_________ test_scitt_real_tls_accepts_only_a_valid_trusted_peer[None] __________
+tests/test_tls.py:70: in test_scitt_real_tls_accepts_only_a_valid_trusted_peer
+    server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/vita-fl-ci-python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/socketserver.py:453: in __init__
+    self.socket = socket.socket(self.address_family,
+/tmp/vita-fl-ci-python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/socket.py:233: in __init__
+    _socket.socket.__init__(self, family, type, proto, fileno)
+E   PermissionError: [Errno 1] Operation not permitted
+_______ test_scitt_real_tls_accepts_only_a_valid_trusted_peer[hostname] ________
+tests/test_tls.py:70: in test_scitt_real_tls_accepts_only_a_valid_trusted_peer
+    server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/vita-fl-ci-python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/socketserver.py:453: in __init__
+    self.socket = socket.socket(self.address_family,
+/tmp/vita-fl-ci-python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/socket.py:233: in __init__
+    _socket.socket.__init__(self, family, type, proto, fileno)
+E   PermissionError: [Errno 1] Operation not permitted
+________ test_scitt_real_tls_accepts_only_a_valid_trusted_peer[expired] ________
+tests/test_tls.py:70: in test_scitt_real_tls_accepts_only_a_valid_trusted_peer
+    server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/vita-fl-ci-python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/socketserver.py:453: in __init__
+    self.socket = socket.socket(self.address_family,
+/tmp/vita-fl-ci-python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/socket.py:233: in __init__
+    _socket.socket.__init__(self, family, type, proto, fileno)
+E   PermissionError: [Errno 1] Operation not permitted
+_______ test_scitt_real_tls_accepts_only_a_valid_trusted_peer[untrusted] _______
+tests/test_tls.py:70: in test_scitt_real_tls_accepts_only_a_valid_trusted_peer
+    server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/vita-fl-ci-python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/socketserver.py:453: in __init__
+    self.socket = socket.socket(self.address_family,
+/tmp/vita-fl-ci-python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/socket.py:233: in __init__
+    _socket.socket.__init__(self, family, type, proto, fileno)
+E   PermissionError: [Errno 1] Operation not permitted
+=========================== short test summary info ============================
+FAILED tests/test_security_bridge.py::test_pinned_transport_with_real_loopback_tls_and_connection_close
+FAILED tests/test_tls.py::test_scitt_real_tls_accepts_only_a_valid_trusted_peer[None]
+FAILED tests/test_tls.py::test_scitt_real_tls_accepts_only_a_valid_trusted_peer[hostname]
+FAILED tests/test_tls.py::test_scitt_real_tls_accepts_only_a_valid_trusted_peer[expired]
+FAILED tests/test_tls.py::test_scitt_real_tls_accepts_only_a_valid_trusted_peer[untrusted]
+5 failed, 711 passed, 2 skipped, 7 subtests passed in 12.82s

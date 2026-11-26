@@ -1,0 +1,281 @@
+Compiling 99 files with Solc 0.8.34
+Solc 0.8.34 finished in 50.89s
+Compiler run successful with warnings:
+Warning (3860): Contract initcode size is 71360 bytes and exceeds 49152 bytes (a limit introduced in Shanghai). This contract may not be deployable on Mainnet. Consider enabling the optimizer (with a low "runs" value!), turning off revert strings, or using libraries.
+  --> test/AggregatorSelectionAccess.t.sol:80:1:
+   |
+80 | contract AggregatorSelectionAccessTest is ActionKeyTest {
+   | ^ (Relevant source part starts here and spans across multiple lines).
+
+Warning (3860): Contract initcode size is 66238 bytes and exceeds 49152 bytes (a limit introduced in Shanghai). This contract may not be deployable on Mainnet. Consider enabling the optimizer (with a low "runs" value!), turning off revert strings, or using libraries.
+  --> test/AttestedKeyAdmission.t.sol:22:1:
+   |
+22 | contract AttestedKeyAdmissionTest is Test {
+   | ^ (Relevant source part starts here and spans across multiple lines).
+
+Warning (3860): Contract initcode size is 79871 bytes and exceeds 49152 bytes (a limit introduced in Shanghai). This contract may not be deployable on Mainnet. Consider enabling the optimizer (with a low "runs" value!), turning off revert strings, or using libraries.
+   --> test/DeviceRegistryAttestationBinding.t.sol:188:1:
+    |
+188 | contract DeviceRegistryAttestationBindingTest is DeviceRegistryAttestationFixture {
+    | ^ (Relevant source part starts here and spans across multiple lines).
+
+Warning (3860): Contract initcode size is 106659 bytes and exceeds 49152 bytes (a limit introduced in Shanghai). This contract may not be deployable on Mainnet. Consider enabling the optimizer (with a low "runs" value!), turning off revert strings, or using libraries.
+   --> test/DeviceRegistryAttestationBinding.t.sol:746:1:
+    |
+746 | contract KmsAdmissionTest is DeviceRegistryAttestationFixture {
+    | ^ (Relevant source part starts here and spans across multiple lines).
+
+Warning (3860): Contract initcode size is 60854 bytes and exceeds 49152 bytes (a limit introduced in Shanghai). This contract may not be deployable on Mainnet. Consider enabling the optimizer (with a low "runs" value!), turning off revert strings, or using libraries.
+  --> test/GMStorageAggregatorReward.t.sol:73:1:
+   |
+73 | contract GMStorageAggregatorRewardTest is ActionKeyTest {
+   | ^ (Relevant source part starts here and spans across multiple lines).
+
+Warning (3860): Contract initcode size is 59697 bytes and exceeds 49152 bytes (a limit introduced in Shanghai). This contract may not be deployable on Mainnet. Consider enabling the optimizer (with a low "runs" value!), turning off revert strings, or using libraries.
+  --> test/GMStorageContribution.t.sol:79:1:
+   |
+79 | contract GMStorageContributionTest is Test {
+   | ^ (Relevant source part starts here and spans across multiple lines).
+
+Warning (3860): Contract initcode size is 57219 bytes and exceeds 49152 bytes (a limit introduced in Shanghai). This contract may not be deployable on Mainnet. Consider enabling the optimizer (with a low "runs" value!), turning off revert strings, or using libraries.
+  --> test/GMStoragePenalty.t.sol:67:1:
+   |
+67 | contract GMStoragePenaltyTest is ActionKeyTest {
+   | ^ (Relevant source part starts here and spans across multiple lines).
+
+Warning (3860): Contract initcode size is 65286 bytes and exceeds 49152 bytes (a limit introduced in Shanghai). This contract may not be deployable on Mainnet. Consider enabling the optimizer (with a low "runs" value!), turning off revert strings, or using libraries.
+  --> test/OwnKms.t.sol:10:1:
+   |
+10 | contract OwnKmsTest is DeviceRegistryAttestationFixture {
+   | ^ (Relevant source part starts here and spans across multiple lines).
+
+
+Ran 3 tests for test/MedicalSignerRegistry.t.sol:MedicalSignerRegistryTest
+[PASS] testOnlyOwnerCanConfigureOrChangeSigners() (gas: 18841)
+[PASS] testOwnerConfiguresSeparateSignerRoles() (gas: 351969)
+[PASS] testRevokedSignerDisappearsFromActiveList() (gas: 205276)
+Suite result: ok. 3 passed; 0 failed; 0 skipped; finished in 879.42µs (373.69µs CPU time)
+
+Ran 4 tests for test/GMStorageAbort.t.sol:GMStorageAbortTest
+[PASS] testAbortAfterRejectedPublicationKeepsLastCompletedArtifacts() (gas: 465928)
+[PASS] testAbortBeforePublicationLeavesActiveArtifactsUnchanged() (gas: 98244)
+[PASS] testAbortRejectsNonCurrentFailedAggregator() (gas: 48795)
+[PASS] testNonFinalizedAggregatorCannotOverwriteLastCompletedSigner() (gas: 39750)
+Suite result: ok. 4 passed; 0 failed; 0 skipped; finished in 3.15ms (999.43µs CPU time)
+
+Ran 13 tests for test/GMStorageAggregatorReward.t.sol:GMStorageAggregatorRewardTest
+[PASS] testAggregationPolicyPointerRejectsAccountsAndWrongLedgerBinding() (gas: 4624215)
+[PASS] testAtomicFinalizationPromotesPublisherKeyAndFinalizedBundle() (gas: 925421)
+[PASS] testAtomicFinalizationPublishesAdvancesAndRewardsExactlyOnce() (gas: 927744)
+[PASS] testAuthorizedAggregatorFinalizesPartialSetWithoutBlockTimeAdvance() (gas: 1981850)
+[PASS] testDeauthorizedAggregatorCannotFinalize() (gas: 108380)
+[PASS] testDeploymentKeepsUnsignedPlaintextInitialModelAsCidAnchor() (gas: 102903)
+[PASS] testLegacyPublishAndIncrementSelectorsCannotBypassStatement() (gas: 17866)
+[PASS] testNextRoundRequiresFreshSelectionAndFreshPolicySnapshot() (gas: 1956272)
+[PASS] testNonBootstrapRoundCannotCloseWithoutContributions() (gas: 1076098)
+[PASS] testPublisherKeyIsSnapshottedInsideAtomicFinalization() (gas: 927244)
+[PASS] testRoundZeroCannotBeAbortedOrSkipped() (gas: 41462)
+[PASS] testSignedLatePublicationAfterAbortCannotReplaceModelOrReceiveCredit() (gas: 1555446)
+[PASS] testWrongAggregationStatementCannotPublishOrReward() (gas: 131944)
+Suite result: ok. 13 passed; 0 failed; 0 skipped; finished in 6.33ms (5.33ms CPU time)
+
+Ran 22 tests for test/AggregatorSelectionAccess.t.sol:AggregatorSelectionAccessTest
+[PASS] testAggregatorStateMutationUsesActionKeyButKeepsLogicalIdentity() (gas: 96923)
+[PASS] testAuthorizedNonAggregatorCanRecoverSelectionGapAfterCompletedRound() (gas: 1027048)
+[PASS] testBootstrapRoundCannotBeAbortedOrSkipped() (gas: 34217)
+[PASS] testBootstrapTimeoutQuorumCannotSelectReplacement() (gas: 442212)
+[PASS] testCompletedRoundAggregatorCannotMutateNextRoundBeforeSelection() (gas: 955267)
+[PASS] testConstructorRejectsZeroInitialAggregator() (gas: 38796)
+[PASS] testCurrentAggregatorCanSelectAfterCompletedRound() (gas: 1007533)
+[PASS] testDeauthorizedSelectedAggregatorCannotMutateStateOrEndpoint() (gas: 47197)
+[PASS] testExternalStateSetterRejectsUnknownState() (gas: 46508)
+[PASS] testOwnerCannotOverrideSelectedAggregatorAfterGMStorageConfiguration() (gas: 40641)
+[PASS] testOwnerCannotResetSelectionRoundByReconfiguringGMStorage() (gas: 927573)
+[PASS] testRevokedSnapshotMemberCannotReportButDoesNotShrinkQuorum() (gas: 298295)
+[PASS] testSelectionCannotRunBeforeGMStorageRoundAdvanced() (gas: 33850)
+[PASS] testStaleAggregatorExpectationRevertsWithoutCounting() (gas: 51219)
+[PASS] testStaleRoundExpectationRevertsWithoutCounting() (gas: 941926)
+[PASS] testTimeoutCannotTargetSuccessfulAggregatorBeforeNextRoundSelection() (gas: 955404)
+[PASS] testTimeoutQuorumDoesNotShrinkAfterRegistryContraction() (gas: 331776)
+[PASS] testTimeoutReportCannotAbortAnActiveSubmissionWindow() (gas: 1166773)
+[PASS] testTimeoutReportFromActionKeyIsAttributedToLogicalReporter() (gas: 292179)
+[PASS] testTimeoutReporterMembershipCannotBeSubstitutedAfterSnapshot() (gas: 417673)
+[PASS] testTimeoutReportsAreScopedByRoundAggregatorAndReporter() (gas: 287032)
+[PASS] testUnauthorizedCallerCannotTriggerRegularSelection() (gas: 929795)
+Suite result: ok. 22 passed; 0 failed; 0 skipped; finished in 11.03ms (8.93ms CPU time)
+
+Ran 6 tests for test/OwnKms.t.sol:OwnKmsTest
+[PASS] testKmsSelfAdmissionNeedsOsMeasurementAndDevice() (gas: 110754)
+[PASS] testOperatorCannotChangeWorkerAllowlistOrUpgradeIt() (gas: 26096)
+[PASS] testOriginalKmsDelegatesToImmutableWorkerPolicy() (gas: 71142)
+[PASS] testPermissionlessSecondOperatorAndUnknownApp() (gas: 1117689)
+[PASS] testSameAppCannotRecoverThroughChangedWorkloadPolicy() (gas: 50348)
+[PASS] testUnknownOsAndStaleTcbDenied() (gas: 55707)
+Suite result: ok. 6 passed; 0 failed; 0 skipped; finished in 11.04ms (3.54ms CPU time)
+
+Ran 1 test for test/V4ParserMeasurements.t.sol:V4ParserMeasurementsTest
+[PASS] testParsesAllDstackBootMeasurementsAtTdReportOffsets() (gas: 67222)
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 392.31µs (299.03µs CPU time)
+
+Ran 5 tests for test/AttestedKeyPolicy.t.sol:AttestedKeyPolicyTest
+[PASS] testExactBindingSurvivesRepeatedChecks() (gas: 60111)
+[PASS] testOperatorCannotBroadenPolicy() (gas: 47013)
+[PASS] testRejectsEmptyGrant() (gas: 19673)
+[PASS] testRejectsPublicChainDeployment() (gas: 36775)
+[PASS] testRevocationIsPermanent() (gas: 69637)
+Suite result: ok. 5 passed; 0 failed; 0 skipped; finished in 463.12µs (282.36µs CPU time)
+
+Ran 23 tests for test/GMStorageContribution.t.sol:GMStorageContributionTest
+[PASS] testAcceptedContributionIncreasesWorkerSelectionWeight() (gas: 373574)
+[PASS] testAggregatorCannotAssignWorkerScoreToItself() (gas: 70539)
+[PASS] testAggregatorConfirmationAwardsWorkerExactlyOnePoint() (gas: 335512)
+[PASS] testDeauthorizedAggregatorCannotRecordSubmission() (gas: 63502)
+[PASS] testDifferentHashForSameWorkerAndRoundReverts() (gas: 350089)
+[PASS] testExactRetryDoesNotRequireSignatureReverificationOrMutateState() (gas: 343770)
+[PASS] testFirstSubmissionRejectsSignatureFromReplacedWorkerActionKey() (gas: 114039)
+[PASS] testFirstSubmissionRejectsWrongActionKeySignature() (gas: 87028)
+[PASS] testFirstSubmissionRejectsWrongNonce() (gas: 84524)
+[PASS] testIdenticalRetryIsIdempotent() (gas: 354834)
+[PASS] testOnlyActiveAuthorizedAggregatorCanCloseSubmissionWindow() (gas: 51771)
+[PASS] testParentHashCommitsToModelSignatureAndKeyBundle() (gas: 919656)
+[PASS] testRetryWithChangedPackageHashReverts() (gas: 337141)
+[PASS] testRetryWithChangedParentHashReverts() (gas: 337432)
+[PASS] testRevokedAggregatorActionKeyCannotMutateProtocol() (gas: 82341)
+[PASS] testSubmissionForFinalizedRoundReverts() (gas: 966092)
+[PASS] testSubmissionWindowClosureRejectsNewModelsButAllowsIdenticalRetry() (gas: 548855)
+[PASS] testUnauthorizedWorkerCannotReceivePoint() (gas: 142470)
+[PASS] testWorkerCallableSubmissionEntryPointsAreUnavailable() (gas: 19065)
+[PASS] testWorkerCanReceiveOneNewPointInNextRound() (gas: 1543889)
+[PASS] testWorkerCannotRecordItsOwnSubmission() (gas: 67241)
+[PASS] testWrongExpectedRoundReverts() (gas: 72774)
+[PASS] testZeroModelHashReverts() (gas: 74311)
+Suite result: ok. 23 passed; 0 failed; 0 skipped; finished in 15.49ms (14.64ms CPU time)
+
+Ran 3 tests for test/Sha384RtmrReplay.t.sol:Sha384RtmrReplayTest
+[PASS] testMultiBlockSha384() (gas: 969636)
+[PASS] testPhalaComposeHashEventDigest() (gas: 381936)
+[PASS] testReplayPhalaRtmr3EventLog() (gas: 11353824)
+Suite result: ok. 3 passed; 0 failed; 0 skipped; finished in 24.32ms (24.10ms CPU time)
+
+Ran 9 tests for test/AppComposePolicyV2.t.sol:AppComposePolicyV2Test
+[PASS] testPolicyV2GoldenVector() (gas: 604746)
+[PASS] testRejectsModifiedPlatformPreLaunch() (gas: 8290856)
+[PASS] testRejectsOuterAdminEnvironmentAndDuplicateFields() (gas: 205928)
+[PASS] testRejectsRootCodeAndAlternativeExecutionFields() (gas: 293395)
+[PASS] testRejectsWrongManifestVersionAndRunner() (gas: 265046)
+[PASS] testReviewedPlatformPreLaunchV20() (gas: 8720471)
+[PASS] testReviewedPlatformPreLaunchV21() (gas: 8725925)
+[PASS] testRuntimeRpcEndpointChangesPolicyHash() (gas: 1965429)
+[PASS] testVariableNameAndSafePlatformMetadataDoNotChangePolicy() (gas: 2085673)
+Suite result: ok. 9 passed; 0 failed; 0 skipped; finished in 72.77ms (138.51ms CPU time)
+
+Ran 11 tests for test/DeviceRegistryAttestationBinding.t.sol:KmsAdmissionTest
+[PASS] testKmsAppIsCreatedAutomaticallyWithoutParticipantAllowlist() (gas: 3574364)
+[PASS] testKmsCurrentBootRejectsReplacementEvenForSameAppId() (gas: 1957692)
+[PASS] testKmsEnrollmentRejectsOperatorControlledProvider() (gas: 3208825)
+[PASS] testKmsEnrollmentRejectsUnprotectedAppEvenWithApprovedImage() (gas: 3213741)
+[PASS] testKmsFactoryRejectsWrongImageBeforeKeyProvisioning() (gas: 2584655)
+[PASS] testKmsRejectsDifferentAppIdentityAndUnacceptableTcb() (gas: 1954803)
+[PASS] testKmsRenewalPreservesEarnedScoreOnTheRealModelLedger() (gas: 14408488)
+[PASS] testKmsRestartReattestsSameKeysWithoutChangingLogicalIdentity() (gas: 5602683)
+[PASS] testOperatorFundingAmountsDoNotRequirePerParticipantPolicyApproval() (gas: 1247479)
+[PASS] testRegistrationRemainsOpenAfterTrainingSnapshot() (gas: 3334444)
+[PASS] testSnapshotCannotOmitAnAlreadyRegisteredParticipant() (gas: 3356265)
+Suite result: ok. 11 passed; 0 failed; 0 skipped; finished in 63.36ms (105.20ms CPU time)
+
+Ran 14 tests for test/AggregationPolicy.t.sol:AggregationPolicyTest
+[PASS] testAuthorizedPartialSetClosesBeforeCoordinationDeadlineWithExactCount() (gas: 164010)
+[PASS] testBootstrapRoundSnapshotsRolloverWithoutAggregationInputs() (gas: 141837)
+[PASS] testEmptyTrainingRoundCannotCloseAfterDeadline() (gas: 150179)
+[PASS] testInputRootCommitsToOrderedWorkersAndCommitments() (gas: 159108)
+[PASS] testOnlyGMStorageCanMutateAcceptedInputSet() (gas: 150826)
+[PASS] testOnlyOwnerCanReconfigureDefaults() (gas: 13579)
+[PASS] testOpenRoundKeepsItsPolicySnapshotAfterDefaultReconfiguration() (gas: 276684)
+[PASS] testPartialPublicationBindsActualInputCountAndRoot() (gas: 546865)
+[PASS] testRoundSnapshotsConfiguredDeadlineTargetAndAlgorithm() (gas: 146352)
+[PASS] testStaleAggregationNonceSignatureReverts() (gas: 664378)
+[PASS] testSubmissionAtDeadlineCanReachTargetAndClose() (gas: 157116)
+[PASS] testSubmissionCutoffUsesClosedStateRatherThanBlockDeadline() (gas: 155389)
+[PASS] testTargetReachedBeforeDeadlineClosesImmediately() (gas: 154840)
+[PASS] testWrongAggregationActionKeySignatureReverts() (gas: 193021)
+Suite result: ok. 14 passed; 0 failed; 0 skipped; finished in 71.48ms (3.65ms CPU time)
+
+Ran 10 tests for test/AttestedKeyAdmission.t.sol:AttestedKeyAdmissionTest
+[PASS] testCannotReplaceIdentityOrPretendRestoreOnFirstBoot() (gas: 776364)
+[PASS] testInitialAdmissionAndRegistrationNeedOnlyOneAppraisal() (gas: 1460003)
+[PASS] testQuoteCannotBeReusedForDifferentChallenge() (gas: 491268)
+[PASS] testRegistryRejectsMissingAdmittedSelloKey() (gas: 1059328)
+[PASS] testReplayAndExpiryDenyRelease() (gas: 711394)
+[PASS] testRestoreNeedsNoExistingActionPrivateKey() (gas: 1147270)
+[PASS] testRevocationAndRecipientChangeDenyRelease() (gas: 718062)
+[PASS] testTrainingIdentityKeepsItsSelloKeyWithoutBecomingBootstrap() (gas: 4188341)
+[PASS] testUnlistedParticipantNeedsNoAdministratorGrant() (gas: 694068)
+[PASS] testWorkerQuoteCannotBeMovedToAnotherServiceSigner() (gas: 488471)
+Suite result: ok. 10 passed; 0 failed; 0 skipped; finished in 83.90ms (42.65ms CPU time)
+
+Ran 17 tests for test/GMStoragePenalty.t.sol:GMStoragePenaltyTest
+[PASS] testAggregatorCanPenalizeAuthorizedMissingWorker() (gas: 128785)
+[PASS] testAggregatorCannotPenalizeCurrentAggregator() (gas: 87123)
+[PASS] testAggregatorCannotPenalizeWorkerThatSubmittedCurrentRound() (gas: 131789)
+[PASS] testAggregatorCannotUseArbitraryPenaltyReason() (gas: 88128)
+[PASS] testAggregatorSelectionCanOnlyPenalizeCurrentAggregatorOnTimeout() (gas: 62611)
+[PASS] testAggregatorSelectionCannotPenalizeDifferentTarget() (gas: 25083)
+[PASS] testAggregatorSelectionCannotPenalizeMultipleTargets() (gas: 25748)
+[PASS] testAggregatorSelectionCannotUseWrongReason() (gas: 23259)
+[PASS] testDeregisteredScoreBearingWorkerCanStillBePenalized() (gas: 130561)
+[PASS] testOutsiderCannotPenalize() (gas: 34266)
+[PASS] testRepeatedPenaltyDecrementsPositiveScoreOnlyOnce() (gas: 1391227)
+[PASS] testStalePenaltyAggregatorRevertsWithoutMutation() (gas: 96900)
+[PASS] testStalePenaltyRoundRevertsWithoutMutation() (gas: 28463)
+[PASS] testUnknownOutsiderDoesNotRevertPenaltyBatch() (gas: 144728)
+[PASS] testUnknownZeroScoreOutsiderIsSkipped() (gas: 101588)
+[PASS] testWorkerPenaltyAfterPublicationReverts() (gas: 800665)
+[PASS] testWorkerPenaltyRequiresClosedSubmissionWindow() (gas: 47977)
+Suite result: ok. 17 passed; 0 failed; 0 skipped; finished in 74.30ms (3.90ms CPU time)
+
+Ran 42 tests for test/DeviceRegistryAttestationBinding.t.sol:DeviceRegistryAttestationBindingTest
+[PASS] testAdmissionPolicyCannotChangeAfterRosterCommit() (gas: 2517800)
+[PASS] testAnyUnselectedParticipantCanPrepareBoundEnrollment() (gas: 652982)
+[PASS] testChangedAppComposeDoesNotMatchQuotedReportData() (gas: 1286837)
+[PASS] testCurrentRegistrationRequiresExactBoundEndpoints() (gas: 4190760)
+[PASS] testDeregistrationDeletesSelloReceiptKeyBeforeRosterFreeze() (gas: 10010994)
+[PASS] testDerivesImageAndComposeIdentityOnChain() (gas: 1234031)
+[PASS] testDifferentComposeHashesWithSameImageAreAccepted() (gas: 1777075)
+[PASS] testDigestInCommentDoesNotAuthorizeWrongImage() (gas: 1191093)
+[PASS] testEnrollmentRejectsMalleableHighSSignature() (gas: 1278851)
+[PASS] testEnrollmentRequiresLogicalParticipantSignature() (gas: 1284449)
+[PASS] testEvaluationRunIdentifierIsVariableButGateOriginIsFixed() (gas: 3609071)
+[PASS] testFrozenRosterRejectsActionKeyRotation() (gas: 1779089)
+[PASS] testFrozenRunMemberCannotDeregisterOrBeDeauthorized() (gas: 1796162)
+[PASS] testImagePolicyIsFailClosed() (gas: 9232692)
+[PASS] testLegacySelectorCannotBypassAppComposeEvidence() (gas: 19237)
+[PASS] testOwnerCanProvisionBothWorkerRolePoliciesBeforeRegistration() (gas: 12333152)
+[PASS] testOwnerCannotPreselectOrBypassAttestation() (gas: 20022)
+[PASS] testPublicParticipantAccountCannotExerciseActionAuthority() (gas: 1776000)
+[PASS] testRegisteredDeviceCannotRotateActionKeyWithoutDeregistering() (gas: 1819600)
+[PASS] testRegisteredDeviceCannotSubmitSecondRegistration() (gas: 1804934)
+[PASS] testRegistersOnlyWithBoundAppComposeEvidence() (gas: 2410162)
+[PASS] testRegistrationAndEnrollmentDomainsAreVersionSix() (gas: 15535)
+[PASS] testRegistrationNeedsNoOwnerSelectedAddresses() (gas: 1773638)
+[PASS] testRejectsDummyOrSidecarService() (gas: 382500)
+[PASS] testRejectsDuplicateEnvironmentKey() (gas: 496731)
+[PASS] testRejectsDuplicateTopLevelServicesField() (gas: 163413)
+[PASS] testRejectsFlowStyleSidecarService() (gas: 377787)
+[PASS] testRejectsLegacyPackedVerifierOutput() (gas: 10825716)
+[PASS] testRejectsMalformedVerifierOutput() (gas: 9545509)
+[PASS] testRejectsTagOnlyImage() (gas: 286053)
+[PASS] testRejectsThirdPartyRegistrationForWorker() (gas: 679399)
+[PASS] testRejectsTopLevelVolumeBindOptions() (gas: 561871)
+[PASS] testRejectsUnknownWorkerServiceField() (gas: 497109)
+[PASS] testRejectsWrongImageDigestDerivedFromAppCompose() (gas: 1006521)
+[PASS] testReportDataAndEnrollmentDigestBindActionAndSelloKeys() (gas: 1891228)
+[PASS] testReportDataPreparationRequiresPublicKey() (gas: 642844)
+[PASS] testReportDataRejectsZeroActionKey() (gas: 41970)
+[PASS] testSelloReceiverResolutionFailsClosed() (gas: 1780538)
+[PASS] testUnknownEnvironmentValueChangesPolicyAndIsRejected() (gas: 2350670)
+[PASS] testVariableEnvironmentValuesDoNotChangeWorkerPolicy() (gas: 1517575)
+[PASS] testVerifierCannotRotateAfterRosterCommit() (gas: 1909353)
+[PASS] testWorkerPolicySetIsFailClosed() (gas: 8631133)
+Suite result: ok. 42 passed; 0 failed; 0 skipped; finished in 71.52ms (241.93ms CPU time)
+
+Ran 15 test suites in 84.99ms (510.43ms CPU time): 183 tests passed, 0 failed, 0 skipped (183 total tests)

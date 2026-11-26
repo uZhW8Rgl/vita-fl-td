@@ -1,0 +1,12 @@
+campaign: vita-fl-phala-kms-configuration
+base_config: /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-kms-campaign-update-20261124/github-images/live/configuration/sma.yaml
+repetitions: 1
+seed: 20260925
+context:
+  environment: Phala, dstack-dev-0.5.15 runtime, onchain-v3 KMS
+  runtime_compose_hash: 6a5c3cdefc0e8a1dadb0abb08c1b34f944752abb34b3b207ffc983c57ee1d1c9
+  worker_image: ghcr.io/uzhw8rgl/master-thesis-dfl-worker@sha256:8d100be318332e1d64ac3564411a7c063d8b6802223e551d550fa02179702a13
+  control_api_image: ghcr.io/uzhw8rgl/master-thesis-control-api@sha256:2ddb56d171afb873308ee7d4a44ef707557a631390d560ddb27f74f1e056b905
+axes: {}
+exclusive:
+- vita-fl-test-deployment

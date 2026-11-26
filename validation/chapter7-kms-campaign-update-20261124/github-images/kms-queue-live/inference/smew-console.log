@@ -1,0 +1,6 @@
+vita-fl-phala-kms-inference: 1 run(s), base /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-kms-campaign-update-20261124/github-images/kms-queue-live/inference/sma.yaml
+
+[1/1] seq=0 f0b712c9913d
+  ok         94.9s  /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-kms-campaign-update-20261124/github-images/kms-queue-live/inference/results/reports/2026_11_24_20_29_41_61de7174
+
+succeeded=1

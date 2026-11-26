@@ -1,0 +1,19 @@
+scenario: configuration
+control_url: https://85d2e03f6febe0ac1b62ce93e8a903aabbd8263d-8091.dstack-pha1-prod9.phala.network
+rpc_url: https://85d2e03f6febe0ac1b62ce93e8a903aabbd8263d-8545.dstack-pha-prod9.phala.network
+gm_storage_address: '0x9fE46736679d2D9a65F0992F2272dE9f3c7fa6e0'
+training:
+  worker_count: 6
+  client_limit: 5
+  rounds: 5
+  epoch: 1
+  model_submission_deadline_ms: 45000
+reset: false
+scenario_timeout_seconds: 2100
+poll_seconds: 2
+verify_inference: false
+verify_worker_participation: true
+context:
+  environment: Phala, dstack-dev-0.5.15 runtime, onchain-v3 KMS
+  runtime_compose_hash: 9c6dbcacb9e634b8f75a74c8e46453cd2d8fccefbc93b5bf4b5ca70c835b7202
+  worker_image: ghcr.io/uzhw8rgl/master-thesis-dfl-worker@sha256:1f22fd635144a4f10c292170b9ae012333daa33efdd6c0f7787d251b34211823

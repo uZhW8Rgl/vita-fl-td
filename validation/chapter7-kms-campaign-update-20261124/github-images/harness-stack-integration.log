@@ -1,0 +1,39 @@
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+______ test_real_smew_sma_td_stack_preserves_verdict_and_artifacts[pass] _______
+tests/test_stack_integration.py:221: in test_real_smew_sma_td_stack_preserves_verdict_and_artifacts
+    assert outcome.report_dir is not None, outcome.log_tail
+E   AssertionError: Traceback (most recent call last):
+E       File "<frozen runpy>", line 198, in _run_module_as_main
+E       File "<frozen runpy>", line 88, in _run_code
+E       File "/home/ramon/master/Master-Thesis/sustainability-measurement-agent/cli/main.py", line 10, in <module>
+E         import sma
+E       File "/home/ramon/master/Master-Thesis/sustainability-measurement-agent/sma/__init__.py", line 3, in <module>
+E         from sma.config import Config
+E       File "/home/ramon/master/Master-Thesis/sustainability-measurement-agent/sma/config.py", line 29, in <module>
+E         from sma.prometheus import Prometheus, PrometheusMetric, measurement_config_to_prometheus_query
+E       File "/home/ramon/master/Master-Thesis/sustainability-measurement-agent/sma/prometheus.py", line 21, in <module>
+E         import pandas as pd
+E     ModuleNotFoundError: No module named 'pandas'
+E     
+E   assert None is not None
+E    +  where None = RunOutcome(state='failed', exit_code=1, report_dir=None, run_hash=None, started_at=datetime.datetime(2026, 11, 24, 15,..., 11, 24, 15, 10, 12, 720538, tzinfo=datetime.timezone.utc), kind='exited', detail={'exit_code': 1})], validation=None).report_dir
+_ test_real_smew_sma_td_stack_preserves_verdict_and_artifacts[oracle-failure] __
+tests/test_stack_integration.py:221: in test_real_smew_sma_td_stack_preserves_verdict_and_artifacts
+    assert outcome.report_dir is not None, outcome.log_tail
+E   AssertionError: Traceback (most recent call last):
+E       File "<frozen runpy>", line 198, in _run_module_as_main
+E       File "<frozen runpy>", line 88, in _run_code
+E       File "/home/ramon/master/Master-Thesis/sustainability-measurement-agent/cli/main.py", line 10, in <module>
+E         import sma
+E       File "/home/ramon/master/Master-Thesis/sustainability-measurement-agent/sma/__init__.py", line 3, in <module>
+E         from sma.config import Config
+E       File "/home/ramon/master/Master-Thesis/sustainability-measurement-agent/sma/config.py", line 29, in <module>
+E         from sma.prometheus import Prometheus, PrometheusMetric, measurement_config_to_prometheus_query
+E       File "/home/ramon/master/Master-Thesis/sustainability-measurement-agent/sma/prometheus.py", line 21, in <module>
+E         import pandas as pd
+E     ModuleNotFoundError: No module named 'pandas'
+E     
+E   assert None is not None
+E    +  where None = RunOutcome(state='failed', exit_code=1, report_dir=None, run_hash=None, started_at=datetime.datetime(2026, 11, 24, 15,..., 11, 24, 15, 10, 13, 250223, tzinfo=datetime.timezone.utc), kind='exited', detail={'exit_code': 1})], validation=None).report_dir
+2 failed in 1.31s

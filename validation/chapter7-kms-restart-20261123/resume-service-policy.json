@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "appId": "0x46f306e3266e27f795a5c2a0b312c5d7227493d3",
+  "origin": "https://46f306e3266e27f795a5c2a0b312c5d7227493d3-19002.dstack-pha1-prod9.phala.network",
+  "composeHash": "31459441d9d6612cef2fa64f65be983caea67a842c49ed02f4d898b8419855b2",
+  "serviceImage": "ghcr.io/uzhw8rgl/master-thesis-dfl-worker@sha256:6aed52e0fb5fb8a1186147c0df99de773c1dfefdebcdeff4d7dc591fff45e449",
+  "platformMeasurements": [
+    {
+      "mrtd": "20038376b145055508e1a8538a864857e8180f989ea8aac4954d432c494872aa48e6946b381fe6bb28d8b9e703ed65d3",
+      "rtmr0": "68102e7b524af310f7b7d426ce75481e36c40f5d513a9009c046e9d37e31551f0134d954b496a3357fd61d03f07ffe96",
+      "rtmr1": "786417fa26b5d90d1289025506055e511ff09fd608f4727bb3cf159279a52af23117b6248024d0b186aceabebf6f86ec",
+      "rtmr2": "ab05769ea761be4c000e003eab0fa47ef1cbc174ba501364e5145f1d09f8db3b6764e2387b375bc6d5af4a17aa30f913"
+    }
+  ]
+}

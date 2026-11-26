@@ -1,0 +1,13 @@
+{
+  "scenario": "kms-resumed-inference",
+  "context": {
+    "name": "master-thesis-dfl-worker-0",
+    "app_id": "60b31cd2a5291781da6c29e49a1910e2c7ac2a06",
+    "compose_hash": "54cf5671be93531c03b9f6b45001c69af5ba174711e53241eff4409a650e12ac",
+    "image": "ghcr.io/uzhw8rgl/master-thesis-dfl-worker@sha256:8b60d4ce80cf4b723f7d6a0cfa46886af0e77be993374d3542dc33ecb22a32d3",
+    "participant": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+    "platform": "phala",
+    "model_source": "encrypted-trained-model",
+    "sample_index": 0
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "verified": true,
+  "os_image": "dstack-dev-0.5.15",
+  "kms_app_id": "46f306e3266e27f795a5c2a0b312c5d7227493d3",
+  "compose_hash": "31459441d9d6612cef2fa64f65be983caea67a842c49ed02f4d898b8419855b2",
+  "quote_sha256": "b7cf39798c134c4a023d34e3a2b3cd365a70a8f4cba1fff3596c7cd3742e7c98",
+  "scitt_tls_verified": true,
+  "scitt_signing_keys": 1
+}

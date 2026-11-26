@@ -1,0 +1,9 @@
+{
+  "live": true,
+  "self_appraisal": true,
+  "independent_fresh_quote_appraisal": true,
+  "quote_sha256": "be343ea95681204d9ad32462701928b5aadbdbc455c944015a4ec1dfb0bdf2b9",
+  "platform": "dstack-dev-0.5.15",
+  "app_id": "0x85d2e03f6febe0ac1b62ce93e8a903aabbd8263d",
+  "compose_hash": "eab7eff48a09eceb770ced16972350f4b9e2c6dbe2291e9eabc9b7ef448a06aa"
+}

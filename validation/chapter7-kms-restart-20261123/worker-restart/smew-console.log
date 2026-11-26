@@ -1,0 +1,9 @@
+[1/1] seq=0 -
+  FAIL       72.9s  /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-kms-restart-20261123/worker-restart/reports/2026_11_23_19_09_09_011dbbe3
+    |                              onTeardown                                         
+    |                     ERROR    [2026-11-23 19:10:21,856]               main.py:139
+    |                              kabylake.ise.tu-berlin.de/ERROR/sma.mai            
+    |                              n: SMA run finished with status error;             
+    |                              report and subprocess logs were saved.
+
+failed=1

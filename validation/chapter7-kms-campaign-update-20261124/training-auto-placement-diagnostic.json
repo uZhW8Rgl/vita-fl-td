@@ -1,0 +1,4 @@
+{
+  "http": 500,
+  "detail": "Terraform failed with exit code 1: Error: Operation failed\n\n  on variables.tf line 132, in variable \"node_id\":\n 132:     condition     = var.node_id == null || (var.node_id > 0 && floor(var.node_id) == var.node_id)\n    \u251c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n    \u2502 var.node_id is null\n\nError during operation: argument must not be null.\n\nError: Invalid function argument\n\n  on variables.tf line 132, in variable \"node_id\":\n 132:     condition     = var.node_id == null || (var.node_id > 0 && floor(var.node_id) == var.node_id)\n    \u251c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n    \u2502 while calling floor(num)\n    \u2502 var.node_id is null\n\nInvalid value for \"num\" parameter: argument must not be null."
+}

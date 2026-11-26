@@ -1,0 +1,11 @@
+vita-fl-live-partial: 1 run(s), base /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-full-campaign-20261124/live-partial/sma.yaml
+
+[1/1] seq=0 1f8ee51da77e
+  FAIL       28.8s  /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-full-campaign-20261124/live-partial/results/reports/2026_11_24_12_06_14_9225272f
+    |                              onTeardown                                         
+    |                     ERROR    [2026-11-24 12:06:42,407]               main.py:139
+    |                              kabylake.ise.tu-berlin.de/ERROR/sma.mai            
+    |                              n: SMA run finished with status error;             
+    |                              report and subprocess logs were saved.
+
+failed=1

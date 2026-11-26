@@ -108,7 +108,7 @@ def rpc(settings, method, params):
             not re.fullmatch(r"[a-f0-9]{40}", app_id)
             or url.scheme != "https"
             or not re.fullmatch(
-                re.escape(app_id) + r"-8545\.dstack(?:-pha)?-prod[0-9]+\.phala\.network", url.hostname or ""
+                re.escape(app_id) + r"-8545\.dstack(?:-pha1?)?-prod[0-9]+\.phala\.network", url.hostname or ""
             )
             or method
             not in {"eth_chainId", "eth_getCode", "eth_call", "eth_getLogs", "eth_getTransactionReceipt"}

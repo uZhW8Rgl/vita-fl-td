@@ -1,0 +1,13 @@
+{
+  "scenario": "kms-resumed-inference",
+  "context": {
+    "name": "chapter7-kms-restart-worker-scitt-20261123",
+    "app_id": "f721ca9b992b217d75c5d6306fc58f6f35329b60",
+    "compose_hash": "9202f3401ac1ee3a6f49a565bdc49349b5a715cc0aaff73e2b7698e93c1c0346",
+    "image": "ghcr.io/uzhw8rgl/master-thesis-dfl-worker@sha256:1f22fd635144a4f10c292170b9ae012333daa33efdd6c0f7787d251b34211823",
+    "participant": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+    "platform": "phala",
+    "model_source": "encrypted-bootstrap",
+    "sample_index": 0
+  }
+}

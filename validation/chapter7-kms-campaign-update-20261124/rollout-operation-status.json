@@ -1,0 +1,10 @@
+{
+  "time": "2026-11-24T12:16:26.355766+00:00",
+  "name": "master-thesis-contract-runtime-phala",
+  "status": "updating",
+  "in_progress": true,
+  "provider_state": "running",
+  "compose_hash": "7c78e2c078a259802dc232703b34510e6ca5ff05a87c29c416a69b4093fdc3c8",
+  "managed_stop_http_status": 200,
+  "provider_running_after_recovery": true
+}

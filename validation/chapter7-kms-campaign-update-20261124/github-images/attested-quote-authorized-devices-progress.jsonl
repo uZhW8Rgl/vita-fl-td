@@ -1,0 +1,11 @@
+{"at": "2026-11-24T15:20:05Z", "registered_workers": 2, "bootstrap_assigned": false, "round": 0, "completed_rounds": 0}
+{"at": "2026-11-24T15:20:22Z", "registered_workers": 2, "bootstrap_assigned": true, "round": 0, "completed_rounds": 0}
+{"at": "2026-11-24T15:20:40Z", "registered_workers": 4, "bootstrap_assigned": true, "round": 0, "completed_rounds": 0}
+{"at": "2026-11-24T15:22:09Z", "registered_workers": 5, "bootstrap_assigned": true, "round": 0, "completed_rounds": 0}
+{"at": "2026-11-24T15:22:26Z", "registered_workers": 6, "bootstrap_assigned": true, "round": 1, "completed_rounds": 1}
+{"at": "2026-11-24T15:24:12Z", "registered_workers": 6, "bootstrap_assigned": true, "round": 2, "completed_rounds": 1}
+{"at": "2026-11-24T15:24:29Z", "registered_workers": 6, "bootstrap_assigned": true, "round": 3, "completed_rounds": 2}
+{"at": "2026-11-24T15:25:04Z", "registered_workers": 6, "bootstrap_assigned": true, "round": 4, "completed_rounds": 3}
+{"at": "2026-11-24T15:25:22Z", "registered_workers": 6, "bootstrap_assigned": true, "round": 5, "completed_rounds": 4}
+{"at": "2026-11-24T15:25:39Z", "registered_workers": 6, "bootstrap_assigned": true, "round": 6, "completed_rounds": 5}
+{"at": "2026-11-24T15:26:15Z", "registered_workers": 6, "bootstrap_assigned": true, "round": 7, "completed_rounds": 6}

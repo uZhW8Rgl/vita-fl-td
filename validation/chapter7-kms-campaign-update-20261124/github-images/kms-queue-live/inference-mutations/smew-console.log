@@ -1,0 +1,6 @@
+vita-fl-inference-mutations: 1 run(s), base /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-kms-campaign-update-20261124/github-images/kms-queue-live/inference-mutations/sma.yaml
+
+[1/1] seq=0 260929e400e2
+  ok         26.0s  /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-kms-campaign-update-20261124/github-images/kms-queue-live/inference-mutations/results/reports/2026_11_24_20_37_45_e47e50fe
+
+succeeded=1

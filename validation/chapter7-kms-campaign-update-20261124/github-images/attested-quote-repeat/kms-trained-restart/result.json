@@ -1,0 +1,340 @@
+{
+  "schema_version": 1,
+  "run_id": "055e5e4ca0bb4b95af76abd1fb11bf77",
+  "scenario": "kms-resumed-inference",
+  "condition_id": "73da67320ec474fd8a0c76d1c4a7a2276115438ea4ba8c2fc92bd505e5ce1d84",
+  "condition": {
+    "scenario": "kms-resumed-inference",
+    "context": {
+      "name": "master-thesis-dfl-worker-0",
+      "app_id": "60b31cd2a5291781da6c29e49a1910e2c7ac2a06",
+      "compose_hash": "54cf5671be93531c03b9f6b45001c69af5ba174711e53241eff4409a650e12ac",
+      "image": "ghcr.io/uzhw8rgl/master-thesis-dfl-worker@sha256:8b60d4ce80cf4b723f7d6a0cfa46886af0e77be993374d3542dc33ecb22a32d3",
+      "participant": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+      "platform": "phala",
+      "model_source": "encrypted-trained-model",
+      "sample_index": 0
+    }
+  },
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "worker_name",
+      "actual": "master-thesis-dfl-worker-0",
+      "expected": "master-thesis-dfl-worker-0",
+      "passed": true
+    },
+    {
+      "name": "worker_app_id",
+      "actual": "60b31cd2a5291781da6c29e49a1910e2c7ac2a06",
+      "expected": "60b31cd2a5291781da6c29e49a1910e2c7ac2a06",
+      "passed": true
+    },
+    {
+      "name": "worker_compose_hash",
+      "actual": "54cf5671be93531c03b9f6b45001c69af5ba174711e53241eff4409a650e12ac",
+      "expected": "54cf5671be93531c03b9f6b45001c69af5ba174711e53241eff4409a650e12ac",
+      "passed": true
+    },
+    {
+      "name": "registry_chain",
+      "actual": 31337,
+      "expected": 31337,
+      "passed": true
+    },
+    {
+      "name": "expected_encrypted_publication_round",
+      "actual": 6,
+      "expected": 6,
+      "passed": true
+    },
+    {
+      "name": "before_receiver_registered",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "four_admitted_public_keys",
+      "actual": [
+        "action",
+        "air",
+        "rsa",
+        "sello"
+      ],
+      "expected": [
+        "action",
+        "air",
+        "rsa",
+        "sello"
+      ],
+      "passed": true
+    },
+    {
+      "name": "worker_scitt_development_disabled",
+      "actual": "0",
+      "expected": "0",
+      "passed": true
+    },
+    {
+      "name": "worker_scitt_origin",
+      "actual": "https://b71a944fd380571ab2a1b82c0718aaf82d0d94da-8000s.dstack-pha1-prod9.phala.network",
+      "expected": "https://b71a944fd380571ab2a1b82c0718aaf82d0d94da-8000s.dstack-pha1-prod9.phala.network",
+      "passed": true
+    },
+    {
+      "name": "before_verified",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "before_quote_appraised",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "before_published",
+      "actual": "verified-and-transparency-logged",
+      "expected": "verified-and-transparency-logged",
+      "passed": true
+    },
+    {
+      "name": "before_scitt_receipt_verified",
+      "actual": "registered-and-receipt-verified",
+      "expected": "registered-and-receipt-verified",
+      "passed": true
+    },
+    {
+      "name": "before_scitt_tls_verified",
+      "actual": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "name": "before_model_cid_matches_ledger",
+      "actual": "bafybeicetcc5lvuvp3fmoiupfbtlwxr7vgqezic6haklfmob6b6zaobjdi",
+      "expected": "bafybeicetcc5lvuvp3fmoiupfbtlwxr7vgqezic6haklfmob6b6zaobjdi",
+      "passed": true
+    },
+    {
+      "name": "before_model_round_matches_ledger",
+      "actual": 6,
+      "expected": 6,
+      "passed": true
+    },
+    {
+      "name": "one_new_kms_release",
+      "actual": 7,
+      "expected": 7,
+      "passed": true
+    },
+    {
+      "name": "restarted_worker_app_id",
+      "actual": "60b31cd2a5291781da6c29e49a1910e2c7ac2a06",
+      "expected": "60b31cd2a5291781da6c29e49a1910e2c7ac2a06",
+      "passed": true
+    },
+    {
+      "name": "restarted_worker_compose_hash",
+      "actual": "54cf5671be93531c03b9f6b45001c69af5ba174711e53241eff4409a650e12ac",
+      "expected": "54cf5671be93531c03b9f6b45001c69af5ba174711e53241eff4409a650e12ac",
+      "passed": true
+    },
+    {
+      "name": "restarted_worker_container_healthy",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "registered_receiver_unchanged",
+      "actual": {
+        "authorized": true,
+        "origin": "https://60b31cd2a5291781da6c29e49a1910e2c7ac2a06-8443s.dstack-pha1-prod9.phala.network",
+        "sello_key": "0xc1d7c40c4a18bf6322cf6ee00f67f126e09d407512afb105dc6ff30a224ca193"
+      },
+      "expected": {
+        "authorized": true,
+        "origin": "https://60b31cd2a5291781da6c29e49a1910e2c7ac2a06-8443s.dstack-pha1-prod9.phala.network",
+        "sello_key": "0xc1d7c40c4a18bf6322cf6ee00f67f126e09d407512afb105dc6ff30a224ca193"
+      },
+      "passed": true
+    },
+    {
+      "name": "four_public_keys_unchanged",
+      "actual": {
+        "action": "37c7125a67ea34aa6e1dac6293a79342cb4edf6035066c9e5c212e4a21a14583",
+        "rsa": "eaff0e0999295c64521ef819345151f67e2c4f386bc7d0c803855be17b733831",
+        "sello": "ca8728abc60af08f6f8c1a28e60f2c83a8ad0756ce8393a8704ed14d4608ec60",
+        "air": "d1ff27c7e31a15bac7de1760ab019e8b26cac704c808d3aaefcd00baac810a10"
+      },
+      "expected": {
+        "action": "37c7125a67ea34aa6e1dac6293a79342cb4edf6035066c9e5c212e4a21a14583",
+        "rsa": "eaff0e0999295c64521ef819345151f67e2c4f386bc7d0c803855be17b733831",
+        "sello": "ca8728abc60af08f6f8c1a28e60f2c83a8ad0756ce8393a8704ed14d4608ec60",
+        "air": "d1ff27c7e31a15bac7de1760ab019e8b26cac704c808d3aaefcd00baac810a10"
+      },
+      "passed": true
+    },
+    {
+      "name": "finalized_publication_unchanged",
+      "actual": {
+        "model": "bafybeicetcc5lvuvp3fmoiupfbtlwxr7vgqezic6haklfmob6b6zaobjdi",
+        "signature": "bafkreidadspyzomyqryy323lasmapjiunm2otp6aemlhr7pvpxr2tn7iqy",
+        "key_bundle": "bafkreigaixunr6p4lykcgcacmgigh2i5hi465wbepn45ozbf5ydjrdroai",
+        "aggregator": "0x15d34aaf54267db7d7c367839aaf71a00a2c6a65",
+        "model_round": 6,
+        "publisher_key": "0x308201a2300d06092a864886f70d01010105000382018f003082018a0282018100f5621ffb28e48df3948dd1549854e3714592c1492831d21e1faf85558ab4afb96adcb708fb889932cb2e7c8585cf78772607c6c97c9f3accf7d385ab268ce16b163d8cf9e9b5ed7bea6fa8d200f910c933134f72c1e9703ef6d904c68fdf7578bd46fd262cceab52c34d8c5e6b3747f0ed86057428d75f57aa768aca8e584805e71eff17943af7419c0b89d00098a22b71bd3c738dbe1405d3cf11b5f1efc073396fef8a7ab4351559f1b6963148d8b2e9cb0e0fc70d8b890afcb934be173adad5f9ae5652d6559a01f9331ef02a202952323c8fe290dee2e431022c29717ab2b3698624f46775d0f56eefeb8e8d8dc830bc5e502a8c792fb3ca670d6250d43e4b8e0b2d66b3421ecfe2fbe6fd19298c37353eb6ed31bd352947e04e024ffcc418e8e2f112a70789ad3da01df43e8e7950c813008d82b9918da8257629be11a030f7857d922a17bf24f2953de79d84ab86656624800df72013a34d225fef361e460d70f72f23bcc05a6e73069721e208fc7c1fda19db893d91418d102eeb188f0203010001"
+      },
+      "expected": {
+        "model": "bafybeicetcc5lvuvp3fmoiupfbtlwxr7vgqezic6haklfmob6b6zaobjdi",
+        "signature": "bafkreidadspyzomyqryy323lasmapjiunm2otp6aemlhr7pvpxr2tn7iqy",
+        "key_bundle": "bafkreigaixunr6p4lykcgcacmgigh2i5hi465wbepn45ozbf5ydjrdroai",
+        "aggregator": "0x15d34aaf54267db7d7c367839aaf71a00a2c6a65",
+        "model_round": 6,
+        "publisher_key": "0x308201a2300d06092a864886f70d01010105000382018f003082018a0282018100f5621ffb28e48df3948dd1549854e3714592c1492831d21e1faf85558ab4afb96adcb708fb889932cb2e7c8585cf78772607c6c97c9f3accf7d385ab268ce16b163d8cf9e9b5ed7bea6fa8d200f910c933134f72c1e9703ef6d904c68fdf7578bd46fd262cceab52c34d8c5e6b3747f0ed86057428d75f57aa768aca8e584805e71eff17943af7419c0b89d00098a22b71bd3c738dbe1405d3cf11b5f1efc073396fef8a7ab4351559f1b6963148d8b2e9cb0e0fc70d8b890afcb934be173adad5f9ae5652d6559a01f9331ef02a202952323c8fe290dee2e431022c29717ab2b3698624f46775d0f56eefeb8e8d8dc830bc5e502a8c792fb3ca670d6250d43e4b8e0b2d66b3421ecfe2fbe6fd19298c37353eb6ed31bd352947e04e024ffcc418e8e2f112a70789ad3da01df43e8e7950c813008d82b9918da8257629be11a030f7857d922a17bf24f2953de79d84ab86656624800df72013a34d225fef361e460d70f72f23bcc05a6e73069721e208fc7c1fda19db893d91418d102eeb188f0203010001"
+      },
+      "passed": true
+    },
+    {
+      "name": "after_verified",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "after_quote_appraised",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "after_published",
+      "actual": "verified-and-transparency-logged",
+      "expected": "verified-and-transparency-logged",
+      "passed": true
+    },
+    {
+      "name": "after_scitt_receipt_verified",
+      "actual": "registered-and-receipt-verified",
+      "expected": "registered-and-receipt-verified",
+      "passed": true
+    },
+    {
+      "name": "after_scitt_tls_verified",
+      "actual": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "name": "after_model_cid_matches_ledger",
+      "actual": "bafybeicetcc5lvuvp3fmoiupfbtlwxr7vgqezic6haklfmob6b6zaobjdi",
+      "expected": "bafybeicetcc5lvuvp3fmoiupfbtlwxr7vgqezic6haklfmob6b6zaobjdi",
+      "passed": true
+    },
+    {
+      "name": "after_model_round_matches_ledger",
+      "actual": 6,
+      "expected": 6,
+      "passed": true
+    },
+    {
+      "name": "fresh_inference_job",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "fresh_attested_session",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "before_sample_index",
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "name": "after_sample_index",
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "name": "same_input_tensor",
+      "actual": "3c4de59542e47949580412abcdec933018343e3ec775886b8d092f9953af743b",
+      "expected": "3c4de59542e47949580412abcdec933018343e3ec775886b8d092f9953af743b",
+      "passed": true
+    },
+    {
+      "name": "same_model_manifest",
+      "actual": "6826db25befd04f00f4c966c0248a9edf81d60c9c6345247a47fac9f4171d924",
+      "expected": "6826db25befd04f00f4c966c0248a9edf81d60c9c6345247a47fac9f4171d924",
+      "passed": true
+    },
+    {
+      "name": "same_prediction",
+      "actual": {
+        "atelectasis": 0.29798957837617374,
+        "cardiomegaly": 0.04911093431196891,
+        "effusion": 0.14672317893265255,
+        "infiltration": 0.4033279920389579,
+        "mass": 0.3148484805917237,
+        "nodule": 0.38186791755408966,
+        "pneumonia": 0.05516719327970577,
+        "pneumothorax": 0.20657980383275118,
+        "consolidation": 0.10306283994875932,
+        "edema": 0.03843652685346717,
+        "emphysema": 0.12142887989678121,
+        "fibrosis": 0.14555071239694503,
+        "pleural": 0.17495734870093435,
+        "hernia": 0.01587954511903631
+      },
+      "expected": {
+        "atelectasis": 0.29798957837617374,
+        "cardiomegaly": 0.04911093431196891,
+        "effusion": 0.14672317893265255,
+        "infiltration": 0.4033279920389579,
+        "mass": 0.3148484805917237,
+        "nodule": 0.38186791755408966,
+        "pneumonia": 0.05516719327970577,
+        "pneumothorax": 0.20657980383275118,
+        "consolidation": 0.10306283994875932,
+        "edema": 0.03843652685346717,
+        "emphysema": 0.12142887989678121,
+        "fibrosis": 0.14555071239694503,
+        "pleural": 0.17495734870093435,
+        "hernia": 0.01587954511903631
+      },
+      "passed": true
+    },
+    {
+      "name": "fresh_scitt_receipt",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    }
+  ],
+  "started_at": "2026-11-24T15:54:37.115422+00:00",
+  "timings_seconds": {
+    "stop_start_and_release": 50.2475623190403
+  },
+  "errors": [],
+  "measurement_errors": [],
+  "boundary": "deployed-system",
+  "context": {
+    "name": "master-thesis-dfl-worker-0",
+    "app_id": "60b31cd2a5291781da6c29e49a1910e2c7ac2a06",
+    "compose_hash": "54cf5671be93531c03b9f6b45001c69af5ba174711e53241eff4409a650e12ac",
+    "image": "ghcr.io/uzhw8rgl/master-thesis-dfl-worker@sha256:8b60d4ce80cf4b723f7d6a0cfa46886af0e77be993374d3542dc33ecb22a32d3",
+    "participant": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+    "platform": "phala",
+    "model_source": "encrypted-trained-model",
+    "sample_index": 0
+  },
+  "elapsed_seconds": 222.97466099262238
+}

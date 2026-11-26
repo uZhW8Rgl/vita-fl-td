@@ -1,0 +1,9 @@
+{
+  "local_date": "2026-11-24",
+  "stage": "Phala Compose provisioning after confirmed managed restart",
+  "http_status": 400,
+  "provider_message": "You are not allowed to deploy the target applications since it violates our terms of use.",
+  "correction_under_test": "Initialize the selected Terraform provider before reading persisted worker state.",
+  "training_workers_observed_before_restart": 0,
+  "complete_system_campaign": "incomplete"
+}

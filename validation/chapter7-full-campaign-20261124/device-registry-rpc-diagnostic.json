@@ -1,0 +1,13 @@
+{
+  "registry": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+  "selector": "94f4461c",
+  "call_signature": "commitRunRoster(address[])",
+  "selector_in_deployed_bytecode": false,
+  "estimate_result": null,
+  "estimate_error": {
+    "code": 3,
+    "message": "execution reverted",
+    "data": "0x"
+  },
+  "source": "Control API image c5654557b54e4a50bc5b15c424ccc4973ee35e0b8fdb4e4767cb6ca753feba90"
+}

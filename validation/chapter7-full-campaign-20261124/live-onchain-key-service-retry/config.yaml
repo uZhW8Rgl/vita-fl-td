@@ -1,0 +1,16 @@
+vita_repo: /home/ramon/master/Master-Thesis/vita-fl
+settings_file: /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-full-campaign-20261124/live-onchain-key-service-retry/settings.json
+policy_file: /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-attested-service-20261021/hardware-policy.json
+state_file: /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-full-campaign-20261124/live-onchain-key-service-retry/deployment.json
+service_url: https://46f306e3266e27f795a5c2a0b312c5d7227493d3-19002.dstack-pha1-prod9.phala.network
+original_image: ghcr.io/uzhw8rgl/master-thesis-dfl-worker@sha256:24efdccf3657ac3328b23ec8d41097b9cd9b4fe194fe01fdc2ad43c6c29684d4
+replacement_image: ghcr.io/uzhw8rgl/master-thesis-dfl-worker@sha256:3397d7a403df6ca956c083ab724b10bfc2ee0f4219aa5a40e23da66302381b1a
+os_image: dstack-0.5.12
+region: US-WEST-1
+protocol: onchain-v3
+context:
+  environment: isolated Phala 0.5.15 onchain-v3
+  deployment: chapter7-kms-restart-runtime-scitt-20261123
+  campaign: '2026-11-24'
+service_trust_policy_file: /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-kms-restart-20261123/resume-service-policy.json
+scenario: attested-key-service

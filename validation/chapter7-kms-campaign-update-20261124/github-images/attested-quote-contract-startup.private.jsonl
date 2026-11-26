@@ -1,0 +1,101 @@
+{"loki_http_status": 502}
+{"loki_http_status": 200}
+{"timestamp": "1795532846756599986", "message": "Estimated amount required: 0.009788034885752227 ETH"}
+{"timestamp": "1795532846756624672", "message": "ONCHAIN EXECUTION COMPLETE & SUCCESSFUL."}
+{"timestamp": "1795532846756637969", "message": "Deployed contracts (chain 31337):"}
+{"timestamp": "1795532846756671513", "message": "No files changed, compilation skipped"}
+{"timestamp": "1795532846756685959", "message": "Script ran successfully."}
+{"timestamp": "1795532846761087524", "message": "Estimated amount required: 0.005150221032037786 ETH"}
+{"timestamp": "1795532846761125650", "message": "ONCHAIN EXECUTION COMPLETE & SUCCESSFUL."}
+{"timestamp": "1795532846761143316", "message": "Deployed contracts (chain 31337):"}
+{"timestamp": "1795532846761178480", "message": "No files changed, compilation skipped"}
+{"timestamp": "1795532846761193389", "message": "Script ran successfully."}
+{"timestamp": "1795532846761261184", "message": "Estimated amount required: 0.003710910262079313 ETH"}
+{"timestamp": "1795532846761308082", "message": "ONCHAIN EXECUTION COMPLETE & SUCCESSFUL."}
+{"timestamp": "1795532846761327597", "message": "Deployed contracts (chain 31337):"}
+{"timestamp": "1795532846761402681", "message": "No files changed, compilation skipped"}
+{"timestamp": "1795532846761415971", "message": "Script ran successfully."}
+{"timestamp": "1795532846761422903", "message": "  [LOG] AutomataDaoStorage deployed at  [redacted]"}
+{"timestamp": "1795532846761447790", "message": "  [LOG] AutomataPcsDao deployed at:  [redacted]"}
+{"timestamp": "1795532846761450541", "message": "  [LOG] AutomataEnclaveIdDao deployed at:  [redacted]"}
+{"timestamp": "1795532846761455500", "message": "  [LOG] AutomataFmspcTcbDao deployed at:  [redacted]"}
+{"timestamp": "1795532846761514974", "message": "Estimated amount required: 0.013206233075805681 ETH"}
+{"timestamp": "1795532846761575033", "message": "ONCHAIN EXECUTION COMPLETE & SUCCESSFUL."}
+{"timestamp": "1795532846761577413", "message": "Deployed contracts (chain 31337):"}
+{"timestamp": "1795532846761641804", "message": "  \"deployedTo\": \"[redacted]\","}
+{"timestamp": "1795532955052028139", "message": "Clearing stale runtime marker from Kubo MFS: /runtime/admission-ready.json"}
+{"timestamp": "1795532955052056190", "message": "Clearing stale runtime marker from Kubo MFS: /runtime/bootstrap-recipients.json"}
+{"timestamp": "1795532956809257065", "message": "Compiling 64 files with Solc 0.8.39"}
+{"timestamp": "1795532958843995625", "message": "Successfully installed solc 0.8.39"}
+{"timestamp": "1795533056373225485", "message": "Compiler run successful with warnings:"}
+{"timestamp": "1795533056625958576", "message": "Script ran successfully."}
+{"timestamp": "1795533056626028137", "message": "  Deployed DeviceRegistry to [redacted]"}
+{"timestamp": "1795533056626041105", "message": "  Deployed AggregatorSelection to [redacted]"}
+{"timestamp": "1795533056626096272", "message": "  Deployed GMStorage to [redacted]"}
+{"timestamp": "1795533056626097366", "message": "  Deployed MedicalSignerRegistry to [redacted]"}
+{"timestamp": "1795533056626099607", "message": "  Deployed AggregationPolicy to [redacted]"}
+{"timestamp": "1795533056626165656", "message": "Estimated amount required: 0.066371564033185782 ETH"}
+{"timestamp": "1795533057380721768", "message": "ONCHAIN EXECUTION COMPLETE & SUCCESSFUL."}
+{"timestamp": "1795533057380842460", "message": "Deployed contracts (chain 31337):"}
+{"timestamp": "1795533057884044596", "message": "Compiling 1 files with Solc 0.8.21"}
+{"timestamp": "1795533058640971243", "message": "Successfully installed solc 0.8.21"}
+{"timestamp": "1795533059900119089", "message": "Compiler run successful!"}
+{"timestamp": "1795533061156959862", "message": "Compiling 62 files with Solc 0.8.27"}
+{"timestamp": "1795533116987007988", "message": "Compiler run successful!"}
+{"timestamp": "1795533117237397561", "message": "Script ran successfully."}
+{"timestamp": "1795533117242060506", "message": "Estimated amount required: 0.003721932958085609 ETH"}
+{"timestamp": "1795533117493451189", "message": "ONCHAIN EXECUTION COMPLETE & SUCCESSFUL."}
+{"timestamp": "1795533117493525839", "message": "Deployed contracts (chain 31337):"}
+{"timestamp": "1795533118248039140", "message": "No files changed, compilation skipped"}
+{"timestamp": "1795533118500053723", "message": "Script ran successfully."}
+{"timestamp": "1795533118751157133", "message": "Estimated amount required: 0.005020412413148985 ETH"}
+{"timestamp": "1795533118751196005", "message": "ONCHAIN EXECUTION COMPLETE & SUCCESSFUL."}
+{"timestamp": "1795533118751222303", "message": "Deployed contracts (chain 31337):"}
+{"timestamp": "1795533119253239072", "message": "No files changed, compilation skipped"}
+{"timestamp": "1795533119253284306", "message": "Script ran successfully."}
+{"timestamp": "1795533119504341878", "message": "Estimated amount required: 0.002641616414046598 ETH"}
+{"timestamp": "1795533119504374406", "message": "ONCHAIN EXECUTION COMPLETE & SUCCESSFUL."}
+{"timestamp": "1795533119504411524", "message": "Deployed contracts (chain 31337):"}
+{"timestamp": "1795533120005979548", "message": "No files changed, compilation skipped"}
+{"timestamp": "1795533120257020432", "message": "Script ran successfully."}
+{"timestamp": "1795533120257212910", "message": "Estimated amount required: 0.001903374906552801 ETH"}
+{"timestamp": "1795533120510033137", "message": "ONCHAIN EXECUTION COMPLETE & SUCCESSFUL."}
+{"timestamp": "1795533120510083365", "message": "Deployed contracts (chain 31337):"}
+{"timestamp": "1795533120760982978", "message": "Compiling 4 files with Solc 0.8.27"}
+{"timestamp": "1795533168757224333", "message": "Compiler run successful!"}
+{"timestamp": "1795533169010003697", "message": "Script ran successfully."}
+{"timestamp": "1795533169010092663", "message": "  [LOG] AutomataDaoStorage deployed at  [redacted]"}
+{"timestamp": "1795533169010197301", "message": "  [LOG] AutomataPcsDao deployed at:  [redacted]"}
+{"timestamp": "1795533169010215162", "message": "  [LOG] AutomataEnclaveIdDao deployed at:  [redacted]"}
+{"timestamp": "1795533169010221352", "message": "  [LOG] AutomataFmspcTcbDao deployed at:  [redacted]"}
+{"timestamp": "1795533169010339136", "message": "Estimated amount required: 0.006773651449391475 ETH"}
+{"timestamp": "1795533169533488727", "message": "ONCHAIN EXECUTION COMPLETE & SUCCESSFUL."}
+{"timestamp": "1795533169533577643", "message": "Deployed contracts (chain 31337):"}
+{"timestamp": "1795533190134110776", "message": "  \"deployedTo\": \"[redacted]\","}
+{"timestamp": "1795533190386007244", "message": "Configuring expected dstack MRTD and RTMR0-2 from reference quote: ../data/dstack-0.5.12-reference-tdx-quote"}
+{"timestamp": "1795533190888429519", "message": "status               1 (success)"}
+{"timestamp": "1795533191139062103", "message": "Compiling 3 files with Solc 0.8.27"}
+{"timestamp": "1795533230095021920", "message": "Compiler run successful!"}
+{"timestamp": "1795533230095037414", "message": "Script ran successfully."}
+{"timestamp": "1795533230095245423", "message": "Estimated amount required: 0.000014586488149101 ETH"}
+{"timestamp": "1795533230346066758", "message": "ONCHAIN EXECUTION COMPLETE & SUCCESSFUL."}
+{"timestamp": "1795533230346219157", "message": "status               1 (success)"}
+{"timestamp": "1795533231600005015", "message": "Compiling 73 files with Solc 0.8.39"}
+{"timestamp": "1795533291131997285", "message": "Compiler run successful with warnings:"}
+{"timestamp": "1795533291635042456", "message": "Script ran successfully."}
+{"timestamp": "1795533291886152092", "message": "Estimated amount required: 0.004231886848454133 ETH"}
+{"timestamp": "1795533291886188056", "message": "ONCHAIN EXECUTION COMPLETE & SUCCESSFUL."}
+{"timestamp": "1795533291886282648", "message": "PCCS Collaterals uploaded successfully"}
+{"timestamp": "1795533292137130996", "message": "status               1 (success)"}
+{"timestamp": "1795533292137223403", "message": "status               1 (success)"}
+{"timestamp": "1795533292387987040", "message": "Provisioned worker policy hashes before admission: training-[redacted] training-and-[redacted]"}
+{"timestamp": "1795533292890997962", "message": "Compiling 1 files with Solc 0.8.39"}
+{"timestamp": "1795533297665956466", "message": "Compiler run successful with warnings:"}
+{"timestamp": "1795533297666217292", "message": "Script ran successfully."}
+{"timestamp": "1795533297666320288", "message": "Estimated amount required: 0.000118286281069282 ETH"}
+{"timestamp": "1795533297666346728", "message": "ONCHAIN EXECUTION COMPLETE & SUCCESSFUL."}
+{"timestamp": "1795533297666364288", "message": "Deployed contracts (chain 31337):"}
+{"timestamp": "1795533297666365078", "message": "  AttestedKeyAdmission  [redacted]"}
+{"timestamp": "1795533297666369895", "message": "Transactions saved to: /dfl/smart_[redacted].s.sol/31337/run-latest.json"}
+{"timestamp": "1795533297666389515", "message": "Sensitive values saved to: /dfl/smart_[redacted].s.sol/31337/run-latest.json"}
+{"timestamp": "1795533297917076928", "message": "Publishing runtime admission marker to Kubo MFS: /runtime/admission-ready.json"}

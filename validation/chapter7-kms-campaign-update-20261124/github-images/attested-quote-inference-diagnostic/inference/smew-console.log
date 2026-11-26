@@ -1,0 +1,11 @@
+vita-fl-phala-kms-inference: 1 run(s), base /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-kms-campaign-update-20261124/github-images/attested-quote-inference-diagnostic/inference/sma.yaml
+
+[1/1] seq=0 a86d2cdadf3d
+  FAIL       31.8s  /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-kms-campaign-update-20261124/github-images/attested-quote-inference-diagnostic/inference/results/reports/2026_11_24_16_26_32_add6d9d0
+    |                              onTeardown                                         
+    |                     ERROR    [2026-11-24 16:27:01,397]               main.py:139
+    |                              kabylake.ise.tu-berlin.de/ERROR/sma.mai            
+    |                              n: SMA run finished with status error;             
+    |                              report and subprocess logs were saved.
+
+failed=1

@@ -1,0 +1,8 @@
+{
+  "control_http": 500,
+  "detail": "Terraform failed with exit code 1: \u001b[31m\u2577\u001b[0m\u001b[0m\n\u001b[31m\u2502\u001b[0m \u001b[0m\u001b[1m\u001b[31mError: \u001b[0m\u001b[0m\u001b[1mRequired plugins are not installed\u001b[0m\n\u001b[31m\u2502\u001b[0m \u001b[0m\n\u001b[31m\u2502\u001b[0m \u001b[0m\u001b[0mThe installed provider plugins are not consistent with the packages\n\u001b[31m\u2502\u001b[0m \u001b[0mselected in the dependency lock file:\n\u001b[31m\u2502\u001b[0m \u001b[0m  - registry.terraform.io/phala-network/phala: there is no package for registry.terraform.io/phala-network/phala 0.3.0-beta.5 cached in /run/master-thesis/dynamic-workers/.terraform/providers\n\u001b[31m\u2502\u001b[0m \u001b[0m\n\u001b[31m\u2502\u001b[0m \u001b[0mTerraform uses external plugins to integrate with a variety of different\n\u001b[31m\u2502\u001b[0m \u001b[0minfrastructure services. You must install the required plugins before\n\u001b[31m\u2502\u001b[0m \u001b[0mrunning Terraform operations.\n\u001b[31m\u2575\u001b[0m\u001b[0m",
+  "loki_http": 200,
+  "boot_messages": [
+    "Clearing stale runtime marker from Kubo MFS: /runtime/admission-ready.json"
+  ]
+}

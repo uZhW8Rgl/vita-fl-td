@@ -1,0 +1,14 @@
+{
+  "state": {
+    "training_phase": "setup",
+    "current_round": 0,
+    "contract_initialized": true,
+    "contract_admission_ready": true,
+    "worker_count": 0,
+    "workers": []
+  },
+  "control_image": "ghcr.io/uzhw8rgl/master-thesis-control-api@sha256:c5654557b54e4a50bc5b15c424ccc4973ee35e0b8fdb4e4767cb6ca753feba90",
+  "http_status": 500,
+  "error_excerpt": "Ethereum RPC eth_estimateGas failed: execution reverted",
+  "excerpt_sha256": "0ef79acfcbd8d87e7c67c1679638921e14eddcec40555bf3a34a7de27adcfea3"
+}

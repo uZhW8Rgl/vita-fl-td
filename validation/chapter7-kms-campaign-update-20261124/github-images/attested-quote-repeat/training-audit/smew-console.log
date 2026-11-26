@@ -1,0 +1,6 @@
+vita-fl-training-audit: 1 run(s), base /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-kms-campaign-update-20261124/github-images/attested-quote-repeat/training-audit/sma.yaml
+
+[1/1] seq=0 a15baa16e344
+  ok         21.0s  /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-kms-campaign-update-20261124/github-images/attested-quote-repeat/training-audit/results/reports/2026_11_24_16_53_20_2a4a9faa
+
+succeeded=1

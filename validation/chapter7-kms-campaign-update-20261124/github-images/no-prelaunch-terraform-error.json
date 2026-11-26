@@ -1,0 +1,29 @@
+{
+  "diagnostic_lines": [
+    "phala_app.worker[\"worker4\"]: Still creating... [50s elapsed]",
+    "phala_app.worker[\"worker1\"]: Still creating... [1m0s elapsed]",
+    "phala_app.worker[\"worker4\"]: Still creating... [1m0s elapsed]",
+    "phala_app.worker[\"worker1\"]: Still creating... [1m10s elapsed]",
+    "phala_app.worker[\"worker4\"]: Still creating... [1m10s elapsed]",
+    "phala_app.worker[\"worker1\"]: Still creating... [1m20s elapsed]",
+    "phala_app.worker[\"worker4\"]: Still creating... [1m20s elapsed]",
+    "Error: Provider produced inconsistent result after apply",
+    "When applying changes to phala_app.worker[\"worker0\"], provider",
+    "unexpected new value: .pre_launch_script: was cty.StringVal(\"\"), but now",
+    "Error: Provider produced inconsistent result after apply",
+    "When applying changes to phala_app.worker[\"worker1\"], provider",
+    "unexpected new value: .pre_launch_script: was cty.StringVal(\"\"), but now",
+    "Error: Provider produced inconsistent result after apply",
+    "When applying changes to phala_app.worker[\"worker2\"], provider",
+    "unexpected new value: .pre_launch_script: was cty.StringVal(\"\"), but now",
+    "Error: Provider produced inconsistent result after apply",
+    "When applying changes to phala_app.worker[\"worker5\"], provider",
+    "unexpected new value: .pre_launch_script: was cty.StringVal(\"\"), but now",
+    "Error: Provider produced inconsistent result after apply",
+    "When applying changes to phala_app.worker[\"worker3\"], provider",
+    "unexpected new value: .pre_launch_script: was cty.StringVal(\"\"), but now",
+    "Error: Provider produced inconsistent result after apply",
+    "When applying changes to phala_app.worker[\"worker4\"], provider",
+    "unexpected new value: .pre_launch_script: was cty.StringVal(\"\"), but now"
+  ]
+}

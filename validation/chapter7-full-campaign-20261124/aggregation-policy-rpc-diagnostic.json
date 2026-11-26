@@ -1,0 +1,15 @@
+{
+  "policy": "0x610178da211fef7d417bc0e6fed39f05609ad788",
+  "owner": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+  "bytecode_sha256": "2ed7ce1552a2433114e69d3d167786a2ac4aecee01b22c2aeb64e1f55ecde70a",
+  "correct_selector": "0x95b40727",
+  "selector_in_deployed_bytecode": true,
+  "readback": {
+    "defaultRequiredSubmissions()": 5,
+    "defaultSubmissionWindowSeconds()": 45,
+    "configurationVersion()": 3,
+    "MAX_REQUIRED_SUBMISSIONS()": 500
+  },
+  "estimate_result": "0x7c61",
+  "estimate_error": null
+}

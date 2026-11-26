@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "scitt_url": "https://b71a944fd380571ab2a1b82c0718aaf82d0d94da-8000s.dstack-pha1-prod9.phala.network",
+  "scitt_service_url": "https://b71a944fd380571ab2a1b82c0718aaf82d0d94da-8000s.dstack-pha1-prod9.phala.network",
+  "scitt_keys_cbor_base64": "gaUBAgJYQGZlNzY0OGY2YWJiYTg3ZGFhNDVlYTRlZmM1MmVmYzUxMmM4MTBlY2UzMzY0Nzc1NTU1YWVhNzFkNjE4YjFkMWQgAiFYMF8WC8w9JnXZHajBigOj99cTAaWA8V5P0rAGEtFjTQIGv4VcLy7d87AdBEpON65qLCJYMKYem4LAsxeLN+k+AnWFwhKnuELy3mX2s6TjWtSSrpiQFkm/Es1E7loYDH0GyB6CtQ==",
+  "scitt_keys_sha256": "d4b230ef7cf3a86ff5aa946df47910e9d7f77680c4c354b4fbfa695a43d0dda0",
+  "trust_bootstrap": "authenticated-deployment-ui",
+  "expected_runtime_rpc_url": "https://85d2e03f6febe0ac1b62ce93e8a903aabbd8263d-8545.dstack-pha-prod9.phala.network",
+  "allowed_platform_measurements": [
+    {
+      "mrtd": "7fe60787222bd394cb516abca2435f22f035ab2cc9c0a4b4b3b148e46297f3d931a237b72f359052c6e657d8c1409173",
+      "rtmr0": "68102e7b524af310f7b7d426ce75481e36c40f5d513a9009c046e9d37e31551f0134d954b496a3357fd61d03f07ffe96",
+      "rtmr1": "4ae609807c765916a31d724786ed74bcb97e168a9d937b04936aeef2015c907eba5ac352c6bcd749c246fd62ffb659ec",
+      "rtmr2": "764489f277a8540189761e72b4238ba36d4d647e11bd958d8ab5522af2a4867b0ff63e06b0c4967f1857236244040a5d"
+    }
+  ],
+  "token_issuer_public_key": "87db5c171399255086cfcba343436dcfc15a7e29745c57e5d7aea9c5e630049d",
+  "owner_subject": "master-thesis-agent",
+  "owner_key_env": "SELLO_OWNER_HPKE_PRIVATE_KEY",
+  "quote_timeout_seconds": 30,
+  "expected_system": {
+    "chain_id": 31337,
+    "gm_storage": "0x9fE46736679d2D9a65F0992F2272dE9f3c7fa6e0",
+    "aggregation_policy": "0x610178da211fef7d417bc0e6fed39f05609ad788",
+    "aggregator_selection": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+    "device_registry": "0x5fbdb2315678afecb367f032d93f642f64180aa3"
+  },
+  "expected_model": {
+    "model": "bafybeicetcc5lvuvp3fmoiupfbtlwxr7vgqezic6haklfmob6b6zaobjdi",
+    "signature": "bafkreidadspyzomyqryy323lasmapjiunm2otp6aemlhr7pvpxr2tn7iqy",
+    "key_bundle": "bafkreigaixunr6p4lykcgcacmgigh2i5hi465wbepn45ozbf5ydjrdroai",
+    "aggregator": "0x15d34aaf54267db7d7c367839aaf71a00a2c6a65",
+    "model_round": 6,
+    "publisher_key": "0x308201a2300d06092a864886f70d01010105000382018f003082018a0282018100f5621ffb28e48df3948dd1549854e3714592c1492831d21e1faf85558ab4afb96adcb708fb889932cb2e7c8585cf78772607c6c97c9f3accf7d385ab268ce16b163d8cf9e9b5ed7bea6fa8d200f910c933134f72c1e9703ef6d904c68fdf7578bd46fd262cceab52c34d8c5e6b3747f0ed86057428d75f57aa768aca8e584805e71eff17943af7419c0b89d00098a22b71bd3c738dbe1405d3cf11b5f1efc073396fef8a7ab4351559f1b6963148d8b2e9cb0e0fc70d8b890afcb934be173adad5f9ae5652d6559a01f9331ef02a202952323c8fe290dee2e431022c29717ab2b3698624f46775d0f56eefeb8e8d8dc830bc5e502a8c792fb3ca670d6250d43e4b8e0b2d66b3421ecfe2fbe6fd19298c37353eb6ed31bd352947e04e024ffcc418e8e2f112a70789ad3da01df43e8e7950c813008d82b9918da8257629be11a030f7857d922a17bf24f2953de79d84ab86656624800df72013a34d225fef361e460d70f72f23bcc05a6e73069721e208fc7c1fda19db893d91418d102eeb188f0203010001"
+  },
+  "expected_image_digest": "sha256:8b60d4ce80cf4b723f7d6a0cfa46886af0e77be993374d3542dc33ecb22a32d3",
+  "receiver_origin": "https://60b31cd2a5291781da6c29e49a1910e2c7ac2a06-8443s.dstack-pha1-prod9.phala.network",
+  "receiver_sello_public_key": "c1d7c40c4a18bf6322cf6ee00f67f126e09d407512afb105dc6ff30a224ca193"
+}

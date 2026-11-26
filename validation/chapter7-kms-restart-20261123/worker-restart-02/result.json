@@ -1,0 +1,164 @@
+{
+  "schema_version": 1,
+  "run_id": "8a3b7b6d3dc6496497c8e946dfabc9b1",
+  "scenario": "kms-worker-restart",
+  "condition_id": "7fb28a2fd84da91d51780eae536f8e351b1dc15c6828ff2f1027544d70217fe9",
+  "condition": {
+    "scenario": "kms-worker-restart",
+    "context": {
+      "name": "chapter7-kms-restart-worker-v2-20261123",
+      "app_id": "9bec86ee1bb4e009a0aaa8ab0d25701c73e51e7d",
+      "compose_hash": "a6006cac231bc0a22834a932f46e6d1597051919a9588e81b4ce615f114e37a9",
+      "image": "ghcr.io/uzhw8rgl/master-thesis-dfl-worker@sha256:1f22fd635144a4f10c292170b9ae012333daa33efdd6c0f7787d251b34211823",
+      "participant": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "platform": "phala",
+      "model_source": "encrypted-bootstrap"
+    }
+  },
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "worker_name",
+      "actual": "chapter7-kms-restart-worker-v2-20261123",
+      "expected": "chapter7-kms-restart-worker-v2-20261123",
+      "passed": true
+    },
+    {
+      "name": "worker_app_id",
+      "actual": "9bec86ee1bb4e009a0aaa8ab0d25701c73e51e7d",
+      "expected": "9bec86ee1bb4e009a0aaa8ab0d25701c73e51e7d",
+      "passed": true
+    },
+    {
+      "name": "worker_compose_hash",
+      "actual": "a6006cac231bc0a22834a932f46e6d1597051919a9588e81b4ce615f114e37a9",
+      "expected": "a6006cac231bc0a22834a932f46e6d1597051919a9588e81b4ce615f114e37a9",
+      "passed": true
+    },
+    {
+      "name": "registry_chain",
+      "actual": 31337,
+      "expected": 31337,
+      "passed": true
+    },
+    {
+      "name": "encrypted_bootstrap_publication",
+      "actual": 1,
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "name": "before_receiver_registered",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "four_admitted_public_keys",
+      "actual": [
+        "action",
+        "air",
+        "rsa",
+        "sello"
+      ],
+      "expected": [
+        "action",
+        "air",
+        "rsa",
+        "sello"
+      ],
+      "passed": true
+    },
+    {
+      "name": "one_new_kms_release",
+      "actual": 3,
+      "expected": 3,
+      "passed": true
+    },
+    {
+      "name": "restarted_worker_app_id",
+      "actual": "9bec86ee1bb4e009a0aaa8ab0d25701c73e51e7d",
+      "expected": "9bec86ee1bb4e009a0aaa8ab0d25701c73e51e7d",
+      "passed": true
+    },
+    {
+      "name": "restarted_worker_compose_hash",
+      "actual": "a6006cac231bc0a22834a932f46e6d1597051919a9588e81b4ce615f114e37a9",
+      "expected": "a6006cac231bc0a22834a932f46e6d1597051919a9588e81b4ce615f114e37a9",
+      "passed": true
+    },
+    {
+      "name": "restarted_worker_container_healthy",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "registered_receiver_unchanged",
+      "actual": {
+        "authorized": true,
+        "origin": "https://9bec86ee1bb4e009a0aaa8ab0d25701c73e51e7d-8443s.dstack-pha1-prod9.phala.network",
+        "sello_key": "0x97b66e3e1a5040167110b938525c885c9b23e32656de5ac92d542a1402fdea8c"
+      },
+      "expected": {
+        "authorized": true,
+        "origin": "https://9bec86ee1bb4e009a0aaa8ab0d25701c73e51e7d-8443s.dstack-pha1-prod9.phala.network",
+        "sello_key": "0x97b66e3e1a5040167110b938525c885c9b23e32656de5ac92d542a1402fdea8c"
+      },
+      "passed": true
+    },
+    {
+      "name": "four_public_keys_unchanged",
+      "actual": {
+        "action": "1992af9d09defba0e4fae56f853f831a5e8acdafda8d240c51bd6b68fc015f0c",
+        "rsa": "3835d139978a2467975bfee318d414f438448315f65f623dad7fc01784dfd0a3",
+        "sello": "d75b3c1a2d5c8913c758316b9b2e220c8b92ec9ce4ec74c207f1e05fc1c6dd9d",
+        "air": "ee2cbcb4669b2b27ab7adb5fe06e43141bce16ed73c0cda9b3bc6dc71e7f988c"
+      },
+      "expected": {
+        "action": "1992af9d09defba0e4fae56f853f831a5e8acdafda8d240c51bd6b68fc015f0c",
+        "rsa": "3835d139978a2467975bfee318d414f438448315f65f623dad7fc01784dfd0a3",
+        "sello": "d75b3c1a2d5c8913c758316b9b2e220c8b92ec9ce4ec74c207f1e05fc1c6dd9d",
+        "air": "ee2cbcb4669b2b27ab7adb5fe06e43141bce16ed73c0cda9b3bc6dc71e7f988c"
+      },
+      "passed": true
+    },
+    {
+      "name": "finalized_publication_unchanged",
+      "actual": {
+        "model": "bafybeihavqehpiupgkslh552wq6ldjmkmn6ty4bu72gf43ufe7uusaptbu",
+        "signature": "bafkreid4ooaiavudtspm4md2ktouyr6554t2wlnrhgrzssjh7cskhbi7mm",
+        "key_bundle": "bafkreidaithtoxsenvm436i3543vxeimzbkxejjj4csm2uafixxotssi7e",
+        "aggregator": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+        "model_round": 1,
+        "publisher_key": "0x308201a2300d06092a864886f70d01010105000382018f003082018a0282018100dce1f054207a577614ef5e8fc5e3daddef854d67a7adc8b98d17293c65d3b07b9ba9f9621700230256b6d8e14f54e7ff5ede45ff9a200d4f3ad3d1241255417021fb11b2ee191786df8f65a13952fb42624b156c8471b1adffdca2179ff86faab6da8251a69f08677b30c5ad40a0682dc09f026eb803afc6f514f9291120caa916dfff293ad3829e5745a3a82694db716867a5dbc648d7176d320f9c94e06863308a768efc82de82df1e93aede66c68728f3c14fc0caa87daee8adc29911610a2be32c60be2ae870f00df58ca4c0303bc19feca6d6d89bbd6c06b24aca30e994eb43804864d4b9e7ca32bacac43c5fbfc5a2633d9d07851f511b257f911791df3a1bb75197b99da954d4c887ae6807286d4d8477fd19e0254cd3dacbd5cb57b6f457433bfd4ad34bb6e919753a5a3228394c09d31ce208704d0fa2c49fb12f46a12b5f94c57d267081586bd81326b4c4435b09c1481f0ee02cfdff42418f644f82fe6bb086d944ec3d919c3bebd035de1efe49c876ae515bd30fd411c839dbe30203010001"
+      },
+      "expected": {
+        "model": "bafybeihavqehpiupgkslh552wq6ldjmkmn6ty4bu72gf43ufe7uusaptbu",
+        "signature": "bafkreid4ooaiavudtspm4md2ktouyr6554t2wlnrhgrzssjh7cskhbi7mm",
+        "key_bundle": "bafkreidaithtoxsenvm436i3543vxeimzbkxejjj4csm2uafixxotssi7e",
+        "aggregator": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+        "model_round": 1,
+        "publisher_key": "0x308201a2300d06092a864886f70d01010105000382018f003082018a0282018100dce1f054207a577614ef5e8fc5e3daddef854d67a7adc8b98d17293c65d3b07b9ba9f9621700230256b6d8e14f54e7ff5ede45ff9a200d4f3ad3d1241255417021fb11b2ee191786df8f65a13952fb42624b156c8471b1adffdca2179ff86faab6da8251a69f08677b30c5ad40a0682dc09f026eb803afc6f514f9291120caa916dfff293ad3829e5745a3a82694db716867a5dbc648d7176d320f9c94e06863308a768efc82de82df1e93aede66c68728f3c14fc0caa87daee8adc29911610a2be32c60be2ae870f00df58ca4c0303bc19feca6d6d89bbd6c06b24aca30e994eb43804864d4b9e7ca32bacac43c5fbfc5a2633d9d07851f511b257f911791df3a1bb75197b99da954d4c887ae6807286d4d8477fd19e0254cd3dacbd5cb57b6f457433bfd4ad34bb6e919753a5a3228394c09d31ce208704d0fa2c49fb12f46a12b5f94c57d267081586bd81326b4c4435b09c1481f0ee02cfdff42418f644f82fe6bb086d944ec3d919c3bebd035de1efe49c876ae515bd30fd411c839dbe30203010001"
+      },
+      "passed": true
+    }
+  ],
+  "started_at": "2026-11-23T18:11:12.179309+00:00",
+  "timings_seconds": {
+    "stop_start_and_release": 49.99643802642822
+  },
+  "errors": [],
+  "measurement_errors": [],
+  "boundary": "deployed-system",
+  "context": {
+    "name": "chapter7-kms-restart-worker-v2-20261123",
+    "app_id": "9bec86ee1bb4e009a0aaa8ab0d25701c73e51e7d",
+    "compose_hash": "a6006cac231bc0a22834a932f46e6d1597051919a9588e81b4ce615f114e37a9",
+    "image": "ghcr.io/uzhw8rgl/master-thesis-dfl-worker@sha256:1f22fd635144a4f10c292170b9ae012333daa33efdd6c0f7787d251b34211823",
+    "participant": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+    "platform": "phala",
+    "model_source": "encrypted-bootstrap"
+  },
+  "elapsed_seconds": 64.31331679224968
+}

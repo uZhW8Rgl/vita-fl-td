@@ -1,0 +1,23 @@
+{
+  "worker": {
+    "exit": 0,
+    "lines": [
+      "Runtime key initialization failed: Error: Authenticated key service refusal",
+      "    at Object.request (file:///dfl/node_server/dist/key_admission.js:56:20)",
+      "    at async Module.initialiseOnchainKeys (file:///dfl/node_server/dist/key_admission.js:126:22)",
+      "    at async initializeFromEnvironment (file:///dfl/node_server/dist/runtime_keys.js:70:9) {",
+      "  statusCode: 403"
+    ]
+  },
+  "startup": {
+    "exit": 0,
+    "lines": [
+      "[   72.584039] app-compose.sh[744]:  655230c8b60e Extracting [============>                                      ]  3.604MB/14.09MB",
+      "[   74.403168] app-compose.sh[744]:  30e22141e10c Extracting [[redacted]>          ]  7.963MB/9.793MB",
+      "[   75.426945] app-compose.sh[744]:  Volume \"dstack_participant-key-state\"  Creating",
+      "[   75.433399] app-compose.sh[744]:  Volume \"dstack_participant-key-state\"  Created",
+      "[   75.501548] app-compose.sh[744]:  Container dstack-dfl-worker-1  Starting",
+      "         Starting Record Runlevel Change in UTMP..."
+    ]
+  }
+}

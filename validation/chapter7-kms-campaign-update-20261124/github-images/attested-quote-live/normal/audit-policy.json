@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "scitt_url": "https://b71a944fd380571ab2a1b82c0718aaf82d0d94da-8000s.dstack-pha1-prod9.phala.network",
+  "scitt_service_url": "https://b71a944fd380571ab2a1b82c0718aaf82d0d94da-8000s.dstack-pha1-prod9.phala.network",
+  "scitt_keys_cbor_base64": "gaUBAgJYQGZlNzY0OGY2YWJiYTg3ZGFhNDVlYTRlZmM1MmVmYzUxMmM4MTBlY2UzMzY0Nzc1NTU1YWVhNzFkNjE4YjFkMWQgAiFYMF8WC8w9JnXZHajBigOj99cTAaWA8V5P0rAGEtFjTQIGv4VcLy7d87AdBEpON65qLCJYMKYem4LAsxeLN+k+AnWFwhKnuELy3mX2s6TjWtSSrpiQFkm/Es1E7loYDH0GyB6CtQ==",
+  "scitt_keys_sha256": "d4b230ef7cf3a86ff5aa946df47910e9d7f77680c4c354b4fbfa695a43d0dda0",
+  "trust_bootstrap": "authenticated-deployment-ui",
+  "expected_runtime_rpc_url": "https://85d2e03f6febe0ac1b62ce93e8a903aabbd8263d-8545.dstack-pha-prod9.phala.network",
+  "allowed_platform_measurements": [
+    {
+      "mrtd": "7fe60787222bd394cb516abca2435f22f035ab2cc9c0a4b4b3b148e46297f3d931a237b72f359052c6e657d8c1409173",
+      "rtmr0": "68102e7b524af310f7b7d426ce75481e36c40f5d513a9009c046e9d37e31551f0134d954b496a3357fd61d03f07ffe96",
+      "rtmr1": "4ae609807c765916a31d724786ed74bcb97e168a9d937b04936aeef2015c907eba5ac352c6bcd749c246fd62ffb659ec",
+      "rtmr2": "764489f277a8540189761e72b4238ba36d4d647e11bd958d8ab5522af2a4867b0ff63e06b0c4967f1857236244040a5d"
+    }
+  ],
+  "token_issuer_public_key": "87db5c171399255086cfcba343436dcfc15a7e29745c57e5d7aea9c5e630049d",
+  "owner_subject": "master-thesis-agent",
+  "owner_key_env": "SELLO_OWNER_HPKE_PRIVATE_KEY",
+  "quote_timeout_seconds": 30
+}

@@ -1,0 +1,11 @@
+vita-fl-archive-replay: 1 run(s), base /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-full-campaign-20261124/archive-replay/sma.yaml
+
+[1/1] seq=0 f77d560d5cd5
+  FAIL       21.0s  /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-full-campaign-20261124/archive-replay/results/reports/2026_11_24_11_52_29_04d4044c
+    |                              onTeardown                                         
+    |                     ERROR    [2026-11-24 11:52:50,167]               main.py:139
+    |                              kabylake.ise.tu-berlin.de/ERROR/sma.mai            
+    |                              n: SMA run finished with status error;             
+    |                              report and subprocess logs were saved.
+
+failed=1

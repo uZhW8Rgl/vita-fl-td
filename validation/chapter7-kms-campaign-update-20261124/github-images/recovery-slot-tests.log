@@ -1,0 +1,64 @@
+...................................................................F.... [ 76%]
+......................                                                   [100%]
+=================================== FAILURES ===================================
+__ test_phala_fault_uses_deployment_slot_even_if_it_differs_from_ledger_order __
+
+make_runner = <function make_runner.<locals>.build at 0x7fa186aea700>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fa186ac2060>
+
+    def test_phala_fault_uses_deployment_slot_even_if_it_differs_from_ledger_order(make_runner, monkeypatch):
+        monkeypatch.setenv("PHALA_CLOUD_API_KEY", "offline-test-placeholder")
+        fast = snapshot(round_number=3, completed=2, target_aborted=True, aggregator=REPLACEMENT)
+        runner, api, ledger = make_runner(
+            scenario="recovery",
+            states=[snapshot(), fast, fast],
+            faults={
+                "kind": "phala",
+                "target_allowlist": ["worker-3"],
+                "timeout": 4,
+                "transition_timeout": 100,
+                "poll_interval": 0.25,
+                "api_prefix": "https://provider.example/api/v1",
+                "api_version": "2026-01-21",
+            },
+        )
+        roster = ROSTER["roster"]
+        api.workers = _phala_worker_inventory([*roster[1:3], roster[0], *roster[3:]])
+        ledger.completed_rounds, ledger.aborted_rounds = {0, 2}, {1}
+        monkeypatch.setattr(faults, "PhalaFaultController", MemoryController)
+        set_clock(monkeypatch, runner, Clock(duration=30))
+>       runner.recovery(snapshot(), ROSTER)
+
+vita-fl-td/tests/test_runner.py:925: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+vita-fl-td/src/vita_fl_td/runner.py:516: in recovery
+    self.fault_scope.enter_context(
+/tmp/vita-fl-ci-python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/contextlib.py:526: in enter_context
+    result = _enter(cm)
+             ^^^^^^^^^^
+/tmp/vita-fl-ci-python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/contextlib.py:137: in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+vita-fl-td/src/vita_fl_td/faults.py:514: in activated_fault
+    if controller.inspect(target) != FaultState.RUNNING:
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^
+vita-fl-td/tests/test_runner.py:492: in inspect
+    self._allowed(target)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <test_runner.MemoryController object at 0x7fa186a77920>
+target = 'worker-3'
+
+    def _allowed(self, target):
+>       assert target == "worker-1"
+E       AssertionError: assert 'worker-3' == 'worker-1'
+E         
+E         - worker-1
+E         ?        ^
+E         + worker-3
+E         ?        ^
+
+vita-fl-td/tests/test_runner.py:488: AssertionError
+=========================== short test summary info ============================
+FAILED vita-fl-td/tests/test_runner.py::test_phala_fault_uses_deployment_slot_even_if_it_differs_from_ledger_order
+1 failed, 93 passed in 3.60s

@@ -1,0 +1,26 @@
+{
+  "quota": {
+    "vm_slots": 4,
+    "disk_gb": 80,
+    "memory_mb": 24576,
+    "vcpu": 12
+  },
+  "apps": [
+    {
+      "name": "chapter7-kms-campaign-worker-20261124",
+      "status": "running"
+    },
+    {
+      "name": "chapter7-kms-restart-worker-scitt-20261123",
+      "status": "stopped"
+    },
+    {
+      "name": "chapter7-kms-restart-runtime-scitt-20261123",
+      "status": "running"
+    },
+    {
+      "name": "chapter7-kms-restart-scitt-20261123",
+      "status": "running"
+    }
+  ]
+}

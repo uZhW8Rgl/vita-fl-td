@@ -1,0 +1,21 @@
+scenario: normal
+control_url: https://85d2e03f6febe0ac1b62ce93e8a903aabbd8263d-8091.dstack-pha1-prod9.phala.network
+rpc_url: https://85d2e03f6febe0ac1b62ce93e8a903aabbd8263d-8545.dstack-pha-prod9.phala.network
+gm_storage_address: '0x9fE46736679d2D9a65F0992F2272dE9f3c7fa6e0'
+training:
+  worker_count: 6
+  client_limit: 5
+  rounds: 5
+  epoch: 1
+  model_submission_deadline_ms: 45000
+reset: false
+scenario_timeout_seconds: 2100
+poll_seconds: 2
+verify_inference: false
+verify_worker_participation: true
+context:
+  environment: Phala, dstack-dev-0.5.15 runtime, onchain-v3 KMS
+  runtime_compose_hash: 6a5c3cdefc0e8a1dadb0abb08c1b34f944752abb34b3b207ffc983c57ee1d1c9
+  worker_image: ghcr.io/uzhw8rgl/master-thesis-dfl-worker@sha256:8d100be318332e1d64ac3564411a7c063d8b6802223e551d550fa02179702a13
+  control_api_image: ghcr.io/uzhw8rgl/master-thesis-control-api@sha256:2ddb56d171afb873308ee7d4a44ef707557a631390d560ddb27f74f1e056b905
+  scope: Training only; independent inference check is outstanding

@@ -1,0 +1,13 @@
+{
+  "scenario": "kms-resumed-inference",
+  "context": {
+    "name": "chapter7-kms-campaign-worker-20261124",
+    "app_id": "87851b159d7fad79c397b48b38d217dbdfa23878",
+    "compose_hash": "de61eda9ce9ff56c00a6ecc1a3ddf57ba3a2bb3a5189de98aa92bb2f685704d2",
+    "image": "ghcr.io/uzhw8rgl/master-thesis-dfl-worker@sha256:1f22fd635144a4f10c292170b9ae012333daa33efdd6c0f7787d251b34211823",
+    "participant": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+    "platform": "phala",
+    "model_source": "encrypted-bootstrap",
+    "sample_index": 0
+  }
+}

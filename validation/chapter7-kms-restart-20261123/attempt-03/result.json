@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "run_id": "7b5715dc862b4169a9a3f24c65eccf54",
+  "scenario": "kms-resumed-inference",
+  "condition_id": "609514ca67e32cd323f854606258f35736222942f843555081e72bdcd6c836bd",
+  "condition": {
+    "scenario": "kms-resumed-inference",
+    "context": {
+      "name": "chapter7-kms-restart-worker-20261123",
+      "app_id": "7df8330f42c0ad36a9cf200f331e7a13ef109560",
+      "compose_hash": "f36f6b101f0360253bad8164c0b60c0668bc9cfb47f4ad29f99ab45fa453ca10",
+      "image": "ghcr.io/uzhw8rgl/master-thesis-dfl-worker@sha256:1f22fd635144a4f10c292170b9ae012333daa33efdd6c0f7787d251b34211823",
+      "participant": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "platform": "phala",
+      "model_source": "encrypted-bootstrap",
+      "sample_index": 0
+    }
+  },
+  "status": "ERROR",
+  "checks": [
+    {
+      "name": "worker_name",
+      "actual": "chapter7-kms-restart-worker-20261123",
+      "expected": "chapter7-kms-restart-worker-20261123",
+      "passed": true
+    },
+    {
+      "name": "worker_app_id",
+      "actual": "7df8330f42c0ad36a9cf200f331e7a13ef109560",
+      "expected": "7df8330f42c0ad36a9cf200f331e7a13ef109560",
+      "passed": true
+    },
+    {
+      "name": "worker_compose_hash",
+      "actual": "f36f6b101f0360253bad8164c0b60c0668bc9cfb47f4ad29f99ab45fa453ca10",
+      "expected": "f36f6b101f0360253bad8164c0b60c0668bc9cfb47f4ad29f99ab45fa453ca10",
+      "passed": true
+    },
+    {
+      "name": "registry_chain",
+      "actual": 31337,
+      "expected": 31337,
+      "passed": true
+    }
+  ],
+  "started_at": "2026-11-23T17:50:14.729444+00:00",
+  "timings_seconds": {},
+  "errors": [
+    "KeyboardInterrupt: "
+  ],
+  "measurement_errors": [],
+  "boundary": "deployed-system",
+  "context": {
+    "name": "chapter7-kms-restart-worker-20261123",
+    "app_id": "7df8330f42c0ad36a9cf200f331e7a13ef109560",
+    "compose_hash": "f36f6b101f0360253bad8164c0b60c0668bc9cfb47f4ad29f99ab45fa453ca10",
+    "image": "ghcr.io/uzhw8rgl/master-thesis-dfl-worker@sha256:1f22fd635144a4f10c292170b9ae012333daa33efdd6c0f7787d251b34211823",
+    "participant": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+    "platform": "phala",
+    "model_source": "encrypted-bootstrap",
+    "sample_index": 0
+  },
+  "elapsed_seconds": 133.6701000034809
+}

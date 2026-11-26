@@ -1,0 +1,6 @@
+vita-fl-training-audit: 1 run(s), base /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-full-campaign-20261124/training-audit/sma.yaml
+
+[1/1] seq=0 100390f52e44
+  ok         21.0s  /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-full-campaign-20261124/training-audit/results/reports/2026_11_24_11_52_29_974dd114
+
+succeeded=1

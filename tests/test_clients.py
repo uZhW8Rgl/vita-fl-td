@@ -105,9 +105,15 @@ class ContractRPC:
         method, params = payload["method"], payload["params"]
         if method == "eth_call":
             data = params[0]["data"]
-            types, values = self.answers[data[:10]]
+            method_selector = data[:10]
+            types, values = self.answers[method_selector]
             if len(data) > 10:
-                assert decode(["uint256"], bytes.fromhex(data[10:])) == (3,)
+                (round_number,) = decode(["uint256"], bytes.fromhex(data[10:]))
+                terminal_flags = {selector("roundCompleted(uint256)"), selector("roundAborted(uint256)")}
+                if method_selector in terminal_flags and round_number == 7:
+                    values = [False]
+                else:
+                    assert round_number == 3
             result = "0x" + encode(types, values).hex()
         elif method == "eth_getCode":
             result = self.code
@@ -164,6 +170,8 @@ def test_snapshot_pins_all_reads_to_one_block_and_keeps_abort_separate(rpc_chain
     assert state["target_round"] == 3
     assert state["target_aborted"] is True
     assert state["target_completed"] is False
+    assert state["current_aborted"] is False
+    assert state["current_completed"] is False
     calls = [r for r in rpc.requests if r["method"] == "eth_call"]
     assert len(calls) >= 8
     assert {r["params"][1] for r in calls} == {"0x2a"}

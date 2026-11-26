@@ -1,0 +1,42 @@
+scenario: inference
+control_url: https://85d2e03f6febe0ac1b62ce93e8a903aabbd8263d-8091.dstack-pha1-prod9.phala.network
+rpc_url: https://85d2e03f6febe0ac1b62ce93e8a903aabbd8263d-8545.dstack-pha-prod9.phala.network
+gm_storage_address: '0x9fE46736679d2D9a65F0992F2272dE9f3c7fa6e0'
+training:
+  worker_count: 6
+  client_limit: 5
+  rounds: 5
+  epoch: 1
+  model_submission_deadline_ms: 120000
+reset: false
+scenario_timeout_seconds: 2100
+poll_seconds: 2
+verify_inference: true
+verify_worker_participation: true
+context:
+  environment: Phala, dstack-dev-0.5.15 runtime, onchain-v3 KMS
+  runtime_compose_hash: ecde36926f65c746f3b2fddb192ae075e3b428584e7ee2d002f01239ef11b3c4
+  worker_image: ghcr.io/uzhw8rgl/master-thesis-dfl-worker@sha256:8b60d4ce80cf4b723f7d6a0cfa46886af0e77be993374d3542dc33ecb22a32d3
+  control_api_image: ghcr.io/uzhw8rgl/master-thesis-control-api@sha256:83ee6fa92cd2811387ce0ee643a4c3c314119281f24f14d206787797f5ace71d
+  agent_image: ghcr.io/uzhw8rgl/master-thesis-agent@sha256:41ca39dee1c61c5a7d99664cfd4cbcb3ecf9e6c9ca5a474d598b393af1985650
+  contracts_image: ghcr.io/uzhw8rgl/master-thesis-smart-contracts@sha256:6c6c50fe4a0ea323c67cf65678ba5f85f135bbb876d63982c7ac674b41a0666f
+inference:
+  mode: cloud-agent
+  command:
+  - /tmp/vita-fl-ci-quality312/bin/python
+  - -c
+  - import runpy, sys; sys.path[:0] = ['/home/ramon/master/Master-Thesis/vita-fl',
+    '/home/ramon/master/Master-Thesis/vita-fl-td/src']; runpy.run_module('vita_fl_td.cloud_agent_bridge',
+    run_name='__main__')
+  - --agent-url
+  - https://85d2e03f6febe0ac1b62ce93e8a903aabbd8263d-8088.dstack-pha1-prod9.phala.network
+  - --scitt-url
+  - https://b71a944fd380571ab2a1b82c0718aaf82d0d94da-8000s.dstack-pha1-prod9.phala.network
+  - --vita-repo
+  - /home/ramon/master/Master-Thesis/vita-fl
+  - --audit-policy
+  - /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-kms-campaign-update-20261124/github-images/attested-quote-inference-diagnostic/inference/audit-policy.json
+  require_dcap: true
+  timeout_seconds: 600
+  expected_image_digest: sha256:8b60d4ce80cf4b723f7d6a0cfa46886af0e77be993374d3542dc33ecb22a32d3
+  transparency_audit: true

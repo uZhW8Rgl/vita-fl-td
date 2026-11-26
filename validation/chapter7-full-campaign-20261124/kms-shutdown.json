@@ -1,0 +1,17 @@
+{
+  "at": "2026-11-24T11:01:28.014612+00:00",
+  "apps": [
+    {
+      "name": "chapter7-kms-campaign-worker-20261124",
+      "status": "stopped"
+    },
+    {
+      "name": "chapter7-kms-restart-runtime-scitt-20261123",
+      "status": "stopped"
+    },
+    {
+      "name": "chapter7-kms-restart-scitt-20261123",
+      "status": "stopped"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+vita-fl-component-security: 1 run(s), base /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-kms-campaign-update-20261124/components/sma.yaml
+
+[1/1] seq=0 733ad7e1b085
+  ok         87.1s  /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-kms-campaign-update-20261124/github-images/current-ledger-components/results/reports/2026_11_24_14_47_58_ab3f4bef
+
+succeeded=1

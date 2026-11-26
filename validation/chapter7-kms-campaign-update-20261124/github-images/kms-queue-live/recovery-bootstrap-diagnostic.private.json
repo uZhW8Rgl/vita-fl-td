@@ -1,0 +1,17 @@
+{
+  "enrolled": 5,
+  "completed_kms_releases": 5,
+  "round": 0,
+  "workers": [
+    {
+      "slot": 5,
+      "cvms": "cvm_vKGzxpe8",
+      "log_exit": 0,
+      "lines": [
+        "Runtime key initialization failed: Error: Service quote appraisal rejected",
+        "    at ChildProcess.exithandler (node:child_process:430:5)",
+        "    at ChildProcess._handle.onexit (node:internal/child_process:304:5)"
+      ]
+    }
+  ]
+}

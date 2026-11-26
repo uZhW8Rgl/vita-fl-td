@@ -1,0 +1,36 @@
+{
+  "name": "master-thesis-contract-runtime-phala",
+  "cvm_id": "cvm_NKqYrlK4",
+  "app_id": "85d2e03f6febe0ac1b62ce93e8a903aabbd8263d",
+  "compose_hash": "6a5c3cdefc0e8a1dadb0abb08c1b34f944752abb34b3b207ffc983c57ee1d1c9",
+  "kms_origin": "https://85d2e03f6febe0ac1b62ce93e8a903aabbd8263d-19002.dstack-pha-prod9.phala.network",
+  "gateway": "dstack-pha1-prod9.phala.network",
+  "rpc_url": "https://85d2e03f6febe0ac1b62ce93e8a903aabbd8263d-8545.dstack-pha-prod9.phala.network",
+  "kubo_api": "https://85d2e03f6febe0ac1b62ce93e8a903aabbd8263d-5001.dstack-pha-prod9.phala.network",
+  "kubo_gateway": "https://85d2e03f6febe0ac1b62ce93e8a903aabbd8263d-8080.dstack-pha-prod9.phala.network",
+  "scitt_url": "https://b71a944fd380571ab2a1b82c0718aaf82d0d94da-8000s.dstack-pha1-prod9.phala.network",
+  "registry": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+  "gm_storage": "0x9fE46736679d2D9a65F0992F2272dE9f3c7fa6e0",
+  "aggregator": "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+  "medical_signer_registry": "0xCf7Ed3AccA5a467e9e704C703E8D87F634fB0Fc9",
+  "agent_pop_registry": "{\"master-thesis-agent\":\"QPpAULHkDb84ODss4yqYHpYEcN8CaHJUqP2KTlPkHjA\"}",
+  "worker_image": "ghcr.io/uzhw8rgl/master-thesis-dfl-worker@sha256:8d100be318332e1d64ac3564411a7c063d8b6802223e551d550fa02179702a13",
+  "os_image": "dstack-dev-0.5.15",
+  "activated_at": "2026-11-24T11:27:05.035149+00:00",
+  "settings": {
+    "status": "ok",
+    "protocol": "onchain-v3",
+    "chainId": "31337",
+    "policy": "0x70e0ba845a1a0f2da3359c97e0285013525ffc49",
+    "registry": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+    "serviceId": "459f0b25a7f627ed447cce63aacd7a24b1b42bc1f7f82bf2d74964e3db8c2d2a",
+    "codeHash": "0x27688cf390c93cf9ff507a46a570bdcffd3804089612196b2ef92bce60039974",
+    "rootMode": "per-worker-memory-v1",
+    "completedAdmissions": 0
+  },
+  "control_api_image": "ghcr.io/uzhw8rgl/master-thesis-control-api@sha256:2ddb56d171afb873308ee7d4a44ef707557a631390d560ddb27f74f1e056b905",
+  "worker_policy_hashes": {
+    "INFERENCE": "4a0b435f90d676dbe3aa7ad7c3997f9436da0353c5ad7916eae7afcbc8696895",
+    "TRAINING": "e0a52b3bd356c0c9d4c6b477599d691a193174ce294c76827c06dc122bfe5656"
+  }
+}

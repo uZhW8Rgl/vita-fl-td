@@ -1,0 +1,19 @@
+[
+  {
+    "source": "--serial",
+    "exit": 0,
+    "lines": [
+      "[   83.512343] app-compose.sh[1002]:  Container dstack-observability-init-1  Exited",
+      "[   83.548979] app-compose.sh[1002]:  Container dstack-observability-init-1  Exited[   83.914294] br-0f1a126b6966: port 2(vethb0857ce) entered blocking state",
+      "[   87.266502] app-compose.sh[1002]:  Container dstack-observability-init-1  Exited",
+      "[   87.309984] app-compose.sh[1002]:  Container dstack-observability-init-1  Exited",
+      "[  401.856877] app-compose.sh[1002]:  Container dstack-smart-contracts-1  service \"smart-contracts\" didn't complete successfully: exit 1",
+      "[  401.892663] app-compose.sh[1002]: service \"smart-contracts\" didn't complete successfully: exit 1"
+    ]
+  },
+  {
+    "source": "--cvm-stderr",
+    "exit": 0,
+    "lines": []
+  }
+]

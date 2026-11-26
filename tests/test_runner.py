@@ -81,6 +81,8 @@ def snapshot(
     closed=False,
     target_completed=False,
     target_aborted=False,
+    current_completed=False,
+    current_aborted=False,
     aggregator=AGGREGATOR,
     deadline=100,
 ):
@@ -96,6 +98,8 @@ def snapshot(
         "evidence": evidence(count=accepted, published=target_completed),
         "target_completed": target_completed,
         "target_aborted": target_aborted,
+        "current_completed": current_completed,
+        "current_aborted": current_aborted,
     }
 
 
@@ -617,6 +621,13 @@ def test_early_requires_full_target_before_deadline(make_runner, monkeypatch, ob
         assert released == []
 
 
+@pytest.mark.parametrize("scenario", ["early", "partial"])
+def test_collection_rejects_an_aborted_round_immediately(make_runner, scenario):
+    runner, _, _ = make_runner(scenario=scenario, states=[snapshot(target_aborted=True)])
+    with pytest.raises(CheckFailed, match="collection_round_not_aborted"):
+        runner.collection(scenario)
+
+
 def verified_inference(round_number=3):
     return {
         "ok": True,
@@ -721,6 +732,13 @@ def test_final_counter_must_be_explained_by_completed_attempt_flags(make_runner)
         runner.verify_attempts(snapshot(round_number=3, completed=3), expected_aborts=[1])
 
 
+def test_current_round_counts_after_publication_before_advancing(make_runner):
+    runner, _, ledger = make_runner()
+    ledger.completed_rounds = {0, 1, 2}
+    final = snapshot(round_number=2, completed=3, current_completed=True)
+    assert runner.verify_attempts(final, expected_aborts=[]) == [0, 1, 2]
+
+
 def test_fast_recovery_may_publish_before_reselection_is_observed(make_runner, monkeypatch):
     fast = snapshot(round_number=3, completed=2, target_aborted=True, aggregator=REPLACEMENT)
     runner, _, ledger = make_runner(scenario="recovery", states=[snapshot(), fast, fast])
@@ -757,12 +775,18 @@ def test_valid_recovery_finishes_with_exact_successes_and_one_abort(make_runner,
     assert result["restoration"]["application_readiness"] == "not independently checked"
 
 
-def test_phala_target_must_match_saved_roster_slot_before_any_mutation(make_runner, monkeypatch):
+def _phala_worker_inventory(participants):
+    return [
+        {"account_address": account, "slot": slot, "worker": f"worker{slot}", "primary_cvm_id": f"worker-{slot + 1}"}
+        for slot, account in enumerate(participants)
+    ]
+
+
+def test_phala_target_rejects_out_of_range_deployment_slot_before_any_mutation(make_runner, monkeypatch):
     monkeypatch.setenv("PHALA_CLOUD_API_KEY", "offline-test-placeholder")
     runner, api, _ = make_runner(scenario="recovery", faults={"kind": "phala"})
-    api.workers = [
-        {"account_address": AGGREGATOR, "slot": 4, "worker": "worker4", "primary_cvm_id": "worker-1"}
-    ]
+    api.workers = _phala_worker_inventory(ROSTER["roster"])
+    api.workers[0]["slot"] = len(api.workers)
     created = []
     monkeypatch.setattr(faults, "PhalaFaultController", lambda *args, **kwargs: created.append(True))
     with pytest.raises(CheckFailed, match="phala_selected_worker_slot"):
@@ -877,7 +901,7 @@ def test_missing_or_unrelated_report_event_does_not_prove_recovery_quorum(make_r
     assert "recovery_quorum" not in runner.results.data
 
 
-def test_configured_fault_options_and_allowlist_reach_phala_adapter(make_runner, monkeypatch):
+def test_phala_fault_uses_deployment_slot_even_if_it_differs_from_ledger_order(make_runner, monkeypatch):
     monkeypatch.setenv("PHALA_CLOUD_API_KEY", "offline-test-placeholder")
     fast = snapshot(round_number=3, completed=2, target_aborted=True, aggregator=REPLACEMENT)
     runner, api, ledger = make_runner(
@@ -893,9 +917,10 @@ def test_configured_fault_options_and_allowlist_reach_phala_adapter(make_runner,
             "api_version": "2026-01-21",
         },
     )
-    api.workers = [
-        {"account_address": AGGREGATOR, "slot": 0, "worker": "worker0", "primary_cvm_id": "worker-1"}
-    ]
+    roster = ROSTER["roster"]
+    api.workers = _phala_worker_inventory([*roster[1:3], roster[0], *roster[3:]])
+    api.workers[0]["primary_cvm_id"] = "other-cvm"
+    api.workers[2]["primary_cvm_id"] = "worker-1"
     ledger.completed_rounds, ledger.aborted_rounds = {0, 2}, {1}
     monkeypatch.setattr(faults, "PhalaFaultController", MemoryController)
     set_clock(monkeypatch, runner, Clock(duration=30))

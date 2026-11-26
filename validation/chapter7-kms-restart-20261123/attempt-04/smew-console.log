@@ -1,0 +1,9 @@
+[1/1] seq=0 -
+  FAIL      120.2s  /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-kms-restart-20261123/attempt-04/reports/2026_11_23_18_58_26_96eaf628
+    |                              file for this run: observations.jsonl              
+    |                     ERROR    [2026-11-23 19:00:26,376]               main.py:139
+    |                              kabylake.ise.tu-berlin.de/ERROR/sma.mai            
+    |                              n: SMA run finished with status error;             
+    |                              report and subprocess logs were saved.
+
+failed=1

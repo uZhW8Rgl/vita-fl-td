@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "status": "PASS",
+  "hardware_reference": "Fresh genuine service TDX evidence, independently positively appraised before mutations",
+  "checks": [
+    {
+      "name": "fresh challenge prevents proof replay",
+      "status": "PASS"
+    },
+    {
+      "name": "payload substitution invalidates response signature",
+      "status": "PASS"
+    },
+    {
+      "name": "operation substitution invalidates response binding",
+      "status": "PASS"
+    },
+    {
+      "name": "HTTP status substitution invalidates response binding",
+      "status": "PASS"
+    },
+    {
+      "name": "different approved manifest cannot reuse the proof",
+      "status": "PASS"
+    },
+    {
+      "name": "valid attacker signature cannot rebind the genuine TDX quote",
+      "status": "PASS"
+    }
+  ]
+}

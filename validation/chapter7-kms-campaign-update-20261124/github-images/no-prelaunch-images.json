@@ -1,0 +1,7 @@
+{
+  "control-api": "ghcr.io/uzhw8rgl/master-thesis-control-api@sha256:eaf8d189b083dd089a3841cbcb5fa79f51a2c96d63c77a6329db18f7287754c4",
+  "dfl-worker": "ghcr.io/uzhw8rgl/master-thesis-dfl-worker@sha256:c0d768eaaae9bceed84fbdd6544b6c45ca36096f1e2387391be6db29c620b825",
+  "agent": "ghcr.io/uzhw8rgl/master-thesis-agent@sha256:41ca39dee1c61c5a7d99664cfd4cbcb3ecf9e6c9ca5a474d598b393af1985650",
+  "revision": "64af4b8b78de103b9db9f569a0ca179daa54dfe1",
+  "control_api_revision": "644738a752b4b29c18d26062ed58e450a0c46ff9"
+}

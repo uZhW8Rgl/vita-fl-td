@@ -1,0 +1,12 @@
+{
+  "runtime_compose_hash": "ecde36926f65c746f3b2fddb192ae075e3b428584e7ee2d002f01239ef11b3c4",
+  "bootstrap_policy": "262a9c583522582b73380f3f0d3ae773068905958f2f44add956404051cc9e75",
+  "worker_policy_hashes": {
+    "INFERENCE": "262a9c583522582b73380f3f0d3ae773068905958f2f44add956404051cc9e75",
+    "TRAINING": "35029a9b5b4200b47b4ab39bf640ddc00edfd06c46626cd132524f0e54fe2c9d"
+  },
+  "policy_approved": {
+    "INFERENCE": true,
+    "TRAINING": true
+  }
+}

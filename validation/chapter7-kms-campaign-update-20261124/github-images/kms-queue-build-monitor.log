@@ -1,0 +1,303 @@
+Refreshing run status every 20 seconds. Press Ctrl+C to quit.
+
+* chapter7-kms-admission-queue-058e5cfb7267 Publish DFL Worker Image · 45439972726
+Triggered via workflow_dispatch about 2 minutes ago
+
+JOBS
+* Build and publish DFL worker (ID 138608055302)
+  ✓ Set up job
+  ✓ Check out repository
+  ✓ Set up Node.js
+  ✓ Install worker Node.js dependencies
+  ✓ Install Foundry for transaction integration tests
+  ✓ Build and test worker Node.js service
+  ✓ Set up Python
+  ✓ Install combined worker test dependencies
+  ✓ Test combined worker and TEE inference
+  ✓ Set up Docker Buildx
+  ✓ Log in to GitHub Container Registry
+  * Build and push DFL worker image
+  * Write digest summary
+  * Post Build and push DFL worker image
+  * Post Log in to GitHub Container Registry
+  * Post Set up Docker Buildx
+  * Post Set up Python
+  * Post Install Foundry for transaction integration tests
+  * Post Set up Node.js
+  * Post Check out repository
+Refreshing run status every 20 seconds. Press Ctrl+C to quit.
+
+* chapter7-kms-admission-queue-058e5cfb7267 Publish DFL Worker Image · 45439972726
+Triggered via workflow_dispatch about 2 minutes ago
+
+JOBS
+* Build and publish DFL worker (ID 138608055302)
+  ✓ Set up job
+  ✓ Check out repository
+  ✓ Set up Node.js
+  ✓ Install worker Node.js dependencies
+  ✓ Install Foundry for transaction integration tests
+  ✓ Build and test worker Node.js service
+  ✓ Set up Python
+  ✓ Install combined worker test dependencies
+  ✓ Test combined worker and TEE inference
+  ✓ Set up Docker Buildx
+  ✓ Log in to GitHub Container Registry
+  * Build and push DFL worker image
+  * Write digest summary
+  * Post Build and push DFL worker image
+  * Post Log in to GitHub Container Registry
+  * Post Set up Docker Buildx
+  * Post Set up Python
+  * Post Install Foundry for transaction integration tests
+  * Post Set up Node.js
+  * Post Check out repository
+Refreshing run status every 20 seconds. Press Ctrl+C to quit.
+
+* chapter7-kms-admission-queue-058e5cfb7267 Publish DFL Worker Image · 45439972726
+Triggered via workflow_dispatch about 3 minutes ago
+
+JOBS
+* Build and publish DFL worker (ID 138608055302)
+  ✓ Set up job
+  ✓ Check out repository
+  ✓ Set up Node.js
+  ✓ Install worker Node.js dependencies
+  ✓ Install Foundry for transaction integration tests
+  ✓ Build and test worker Node.js service
+  ✓ Set up Python
+  ✓ Install combined worker test dependencies
+  ✓ Test combined worker and TEE inference
+  ✓ Set up Docker Buildx
+  ✓ Log in to GitHub Container Registry
+  * Build and push DFL worker image
+  * Write digest summary
+  * Post Build and push DFL worker image
+  * Post Log in to GitHub Container Registry
+  * Post Set up Docker Buildx
+  * Post Set up Python
+  * Post Install Foundry for transaction integration tests
+  * Post Set up Node.js
+  * Post Check out repository
+Refreshing run status every 20 seconds. Press Ctrl+C to quit.
+
+* chapter7-kms-admission-queue-058e5cfb7267 Publish DFL Worker Image · 45439972726
+Triggered via workflow_dispatch about 3 minutes ago
+
+JOBS
+* Build and publish DFL worker (ID 138608055302)
+  ✓ Set up job
+  ✓ Check out repository
+  ✓ Set up Node.js
+  ✓ Install worker Node.js dependencies
+  ✓ Install Foundry for transaction integration tests
+  ✓ Build and test worker Node.js service
+  ✓ Set up Python
+  ✓ Install combined worker test dependencies
+  ✓ Test combined worker and TEE inference
+  ✓ Set up Docker Buildx
+  ✓ Log in to GitHub Container Registry
+  * Build and push DFL worker image
+  * Write digest summary
+  * Post Build and push DFL worker image
+  * Post Log in to GitHub Container Registry
+  * Post Set up Docker Buildx
+  * Post Set up Python
+  * Post Install Foundry for transaction integration tests
+  * Post Set up Node.js
+  * Post Check out repository
+Refreshing run status every 20 seconds. Press Ctrl+C to quit.
+
+* chapter7-kms-admission-queue-058e5cfb7267 Publish DFL Worker Image · 45439972726
+Triggered via workflow_dispatch about 3 minutes ago
+
+JOBS
+* Build and publish DFL worker (ID 138608055302)
+  ✓ Set up job
+  ✓ Check out repository
+  ✓ Set up Node.js
+  ✓ Install worker Node.js dependencies
+  ✓ Install Foundry for transaction integration tests
+  ✓ Build and test worker Node.js service
+  ✓ Set up Python
+  ✓ Install combined worker test dependencies
+  ✓ Test combined worker and TEE inference
+  ✓ Set up Docker Buildx
+  ✓ Log in to GitHub Container Registry
+  * Build and push DFL worker image
+  * Write digest summary
+  * Post Build and push DFL worker image
+  * Post Log in to GitHub Container Registry
+  * Post Set up Docker Buildx
+  * Post Set up Python
+  * Post Install Foundry for transaction integration tests
+  * Post Set up Node.js
+  * Post Check out repository
+Refreshing run status every 20 seconds. Press Ctrl+C to quit.
+
+* chapter7-kms-admission-queue-058e5cfb7267 Publish DFL Worker Image · 45439972726
+Triggered via workflow_dispatch about 4 minutes ago
+
+JOBS
+* Build and publish DFL worker (ID 138608055302)
+  ✓ Set up job
+  ✓ Check out repository
+  ✓ Set up Node.js
+  ✓ Install worker Node.js dependencies
+  ✓ Install Foundry for transaction integration tests
+  ✓ Build and test worker Node.js service
+  ✓ Set up Python
+  ✓ Install combined worker test dependencies
+  ✓ Test combined worker and TEE inference
+  ✓ Set up Docker Buildx
+  ✓ Log in to GitHub Container Registry
+  * Build and push DFL worker image
+  * Write digest summary
+  * Post Build and push DFL worker image
+  * Post Log in to GitHub Container Registry
+  * Post Set up Docker Buildx
+  * Post Set up Python
+  * Post Install Foundry for transaction integration tests
+  * Post Set up Node.js
+  * Post Check out repository
+Refreshing run status every 20 seconds. Press Ctrl+C to quit.
+
+* chapter7-kms-admission-queue-058e5cfb7267 Publish DFL Worker Image · 45439972726
+Triggered via workflow_dispatch about 4 minutes ago
+
+JOBS
+* Build and publish DFL worker (ID 138608055302)
+  ✓ Set up job
+  ✓ Check out repository
+  ✓ Set up Node.js
+  ✓ Install worker Node.js dependencies
+  ✓ Install Foundry for transaction integration tests
+  ✓ Build and test worker Node.js service
+  ✓ Set up Python
+  ✓ Install combined worker test dependencies
+  ✓ Test combined worker and TEE inference
+  ✓ Set up Docker Buildx
+  ✓ Log in to GitHub Container Registry
+  * Build and push DFL worker image
+  * Write digest summary
+  * Post Build and push DFL worker image
+  * Post Log in to GitHub Container Registry
+  * Post Set up Docker Buildx
+  * Post Set up Python
+  * Post Install Foundry for transaction integration tests
+  * Post Set up Node.js
+  * Post Check out repository
+Refreshing run status every 20 seconds. Press Ctrl+C to quit.
+
+* chapter7-kms-admission-queue-058e5cfb7267 Publish DFL Worker Image · 45439972726
+Triggered via workflow_dispatch about 4 minutes ago
+
+JOBS
+* Build and publish DFL worker (ID 138608055302)
+  ✓ Set up job
+  ✓ Check out repository
+  ✓ Set up Node.js
+  ✓ Install worker Node.js dependencies
+  ✓ Install Foundry for transaction integration tests
+  ✓ Build and test worker Node.js service
+  ✓ Set up Python
+  ✓ Install combined worker test dependencies
+  ✓ Test combined worker and TEE inference
+  ✓ Set up Docker Buildx
+  ✓ Log in to GitHub Container Registry
+  * Build and push DFL worker image
+  * Write digest summary
+  * Post Build and push DFL worker image
+  * Post Log in to GitHub Container Registry
+  * Post Set up Docker Buildx
+  * Post Set up Python
+  * Post Install Foundry for transaction integration tests
+  * Post Set up Node.js
+  * Post Check out repository
+Refreshing run status every 20 seconds. Press Ctrl+C to quit.
+
+* chapter7-kms-admission-queue-058e5cfb7267 Publish DFL Worker Image · 45439972726
+Triggered via workflow_dispatch about 5 minutes ago
+
+JOBS
+* Build and publish DFL worker (ID 138608055302)
+  ✓ Set up job
+  ✓ Check out repository
+  ✓ Set up Node.js
+  ✓ Install worker Node.js dependencies
+  ✓ Install Foundry for transaction integration tests
+  ✓ Build and test worker Node.js service
+  ✓ Set up Python
+  ✓ Install combined worker test dependencies
+  ✓ Test combined worker and TEE inference
+  ✓ Set up Docker Buildx
+  ✓ Log in to GitHub Container Registry
+  * Build and push DFL worker image
+  * Write digest summary
+  * Post Build and push DFL worker image
+  * Post Log in to GitHub Container Registry
+  * Post Set up Docker Buildx
+  * Post Set up Python
+  * Post Install Foundry for transaction integration tests
+  * Post Set up Node.js
+  * Post Check out repository
+Refreshing run status every 20 seconds. Press Ctrl+C to quit.
+
+* chapter7-kms-admission-queue-058e5cfb7267 Publish DFL Worker Image · 45439972726
+Triggered via workflow_dispatch about 5 minutes ago
+
+JOBS
+* Build and publish DFL worker (ID 138608055302)
+  ✓ Set up job
+  ✓ Check out repository
+  ✓ Set up Node.js
+  ✓ Install worker Node.js dependencies
+  ✓ Install Foundry for transaction integration tests
+  ✓ Build and test worker Node.js service
+  ✓ Set up Python
+  ✓ Install combined worker test dependencies
+  ✓ Test combined worker and TEE inference
+  ✓ Set up Docker Buildx
+  ✓ Log in to GitHub Container Registry
+  ✓ Build and push DFL worker image
+  ✓ Write digest summary
+  ✓ Post Build and push DFL worker image
+  ✓ Post Log in to GitHub Container Registry
+  ✓ Post Set up Docker Buildx
+  ✓ Post Set up Python
+  ✓ Post Install Foundry for transaction integration tests
+  ✓ Post Set up Node.js
+  ✓ Post Check out repository
+  ✓ Complete job
+✓ chapter7-kms-admission-queue-058e5cfb7267 Publish DFL Worker Image · 45439972726
+Triggered via workflow_dispatch about 6 minutes ago
+
+JOBS
+✓ Build and publish DFL worker in 5m37s (ID 138608055302)
+  ✓ Set up job
+  ✓ Check out repository
+  ✓ Set up Node.js
+  ✓ Install worker Node.js dependencies
+  ✓ Install Foundry for transaction integration tests
+  ✓ Build and test worker Node.js service
+  ✓ Set up Python
+  ✓ Install combined worker test dependencies
+  ✓ Test combined worker and TEE inference
+  ✓ Set up Docker Buildx
+  ✓ Log in to GitHub Container Registry
+  ✓ Build and push DFL worker image
+  ✓ Write digest summary
+  ✓ Post Build and push DFL worker image
+  ✓ Post Log in to GitHub Container Registry
+  ✓ Post Set up Docker Buildx
+  ✓ Post Set up Python
+  ✓ Post Install Foundry for transaction integration tests
+  ✓ Post Set up Node.js
+  ✓ Post Check out repository
+  ✓ Complete job
+- Deploy published image to Phala in 0s (ID 138611972930)
+
+ANNOTATIONS
+! Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4, actions/setup-python@v5, docker/build-push-action@v6, docker/login-action@v3, docker/setup-buildx-action@v3. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+Build and publish DFL worker: .github#5
+

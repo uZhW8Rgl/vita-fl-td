@@ -1,0 +1,7 @@
+{
+  "http_status": 200,
+  "elapsed_seconds": 274.49,
+  "training_phase": "setup",
+  "contract_admission_ready": true,
+  "deployed_workers": 0
+}

@@ -1,0 +1,18 @@
+{
+  "vm_slots": {
+    "limit": 8,
+    "remaining": 4
+  },
+  "disk_gb": {
+    "limit": 160,
+    "remaining": 80
+  },
+  "memory_mb": {
+    "limit": 32768,
+    "remaining": 24576
+  },
+  "vcpu": {
+    "limit": 16,
+    "remaining": 12
+  }
+}

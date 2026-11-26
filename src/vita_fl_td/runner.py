@@ -188,14 +188,19 @@ class Runner:
         """Attribute the counter to terminal attempts at the snapshot's own block.
 
         Reading a later counter after reselection can legitimately include the
-        replacement's publication. Enumerating flags at the same block avoids
-        requiring the observer to catch the brief counter==1 transition.
+        replacement's publication. A publication can also increment the
+        successful counter before the protocol advances to the next round.
         """
         block = state["block"]
         completed, aborted = [], []
-        for number in range(state["round"]):
-            success = self.chain.round_flag("roundCompleted", number, block)
-            failed = self.chain.round_flag("roundAborted", number, block)
+        current = state["round"]
+        current_terminal = state["current_completed"] or state["current_aborted"]
+        for number in range(current + int(current_terminal)):
+            if number == current:
+                success, failed = state["current_completed"], state["current_aborted"]
+            else:
+                success = self.chain.round_flag("roundCompleted", number, block)
+                failed = self.chain.round_flag("roundAborted", number, block)
             self.results.check(f"attempt_{number}_one_terminal_state", int(success) + int(failed), 1)
             if success:
                 completed.append(number)
@@ -365,7 +370,12 @@ class Runner:
             return
         # Timestamp the first observation of closure. Partial timing is further
         # checked against the closure transaction's block timestamp below.
-        closed = self.wait(lambda: self.chain.snapshot(1), lambda s: s["policy"]["closed"], "collection")
+        closed = self.wait(
+            lambda: self.chain.snapshot(1),
+            lambda s: s["policy"]["closed"] or s["target_aborted"],
+            "collection",
+        )
+        self.results.check("collection_round_not_aborted", closed["target_aborted"], False)
         self.results.check("closed_input_count", closed["policy"]["accepted"], self.config.allowed_clients)
         if scenario == "early":
             self.results.check("observed_close_before_deadline", time.time() < deadline)
@@ -447,16 +457,25 @@ class Runner:
 
         if kind == "phala":
             workers = self.control.request("GET", "/api/phala/workers")["workers"]
+            # The ledger order reflects admission. Deployment slots come from
+            # the Control API and are bound through the participant address.
+            self.results.check(
+                "phala_deployed_roster_matches_chain",
+                sorted(worker["account_address"].lower() for worker in workers),
+                sorted(roster["roster"]),
+            )
             selected = [w for w in workers if w["account_address"].lower() == account]
             if len(selected) != 1:
                 raise RuntimeError("aggregator does not map to exactly one deployed worker")
             selected_worker = selected[0]
-            index = roster["roster"].index(account)
+            slot = selected_worker.get("slot")
             self.results.check(
                 "phala_selected_worker_slot",
-                type(selected_worker.get("slot")) is int and selected_worker["slot"] == index,
+                type(slot) is int
+                and 0 <= slot < len(workers)
+                and sum(worker.get("slot") == slot for worker in workers) == 1,
             )
-            self.results.check("phala_selected_worker_name", selected_worker.get("worker"), f"worker{index}")
+            self.results.check("phala_selected_worker_name", selected_worker.get("worker"), f"worker{slot}")
             target = selected_worker["primary_cvm_id"]
             self.results.check(
                 "phala_selected_cvm_unique",

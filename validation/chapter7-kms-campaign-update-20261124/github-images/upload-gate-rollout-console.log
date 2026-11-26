@@ -1,0 +1,4 @@
+Success! The configuration is valid.
+
+The chain parsed both reviewed Worker policies: {'INFERENCE': '284dc670cb200d03313089fd5589bf236defb87dffb5383c6d7e42f71bbb246b', 'TRAINING': 'a5493885135e64b5be1b770eaf3430bb72f6286f16010ae20cb61d3dedc5c369'}
+Runtime update confirmed

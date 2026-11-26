@@ -1,0 +1,30 @@
+campaign: vita-fl-training-mutations
+base_config: /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-full-campaign-20261124/training-mutations/sma.yaml
+repetitions: 1
+seed: 20261012
+context:
+  execution: 2026-11-24 standard campaign
+  scope: reappraisal of existing signed fixtures
+  fixture_config: chapter7-followup-20261014/training-mutations-environment-repaired-config.yaml
+  evaluation_kind: evidence
+  condition:
+    scenario: training-mutations
+    target:
+      policy_file: /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-security-20261013/positive-training-archive/training-policy.json
+      history_file: /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-security-20261013/positive-training-archive/training-history.json
+      artifact_directory: /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-security-20261013/positive-training-archive/artifacts
+      expected_rounds:
+      - 0
+      - 1
+      - 2
+      - 3
+      - 4
+      - 5
+    context:
+      execution: 2026-11-24 standard campaign
+      scope: reappraisal of existing signed fixtures
+      fixture_config: chapter7-followup-20261014/training-mutations-environment-repaired-config.yaml
+    timeout_seconds: 1800
+axes: {}
+exclusive:
+- vita-fl-test-deployment

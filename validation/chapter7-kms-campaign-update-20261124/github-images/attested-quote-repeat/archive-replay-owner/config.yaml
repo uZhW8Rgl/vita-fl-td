@@ -1,0 +1,11 @@
+schema_version: 1
+context:
+  execution: Fresh Phala inference evidence
+  independent_pins: Rollout digest, test ledger, independently verified receiver and
+    SCITT trust policy
+scenario: archive-replay
+policy_file: /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-kms-campaign-update-20261124/github-images/attested-quote-repeat/inference-audit-pins.json
+archive_file: /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-kms-campaign-update-20261124/github-images/attested-quote-repeat/inference/results/results/919bd82cc87c4db1bdc0017a38a75c29/transparency-evidence.zip
+vita_repo: /home/ramon/master/Master-Thesis/vita-fl
+owner: true
+trust_log_time: true

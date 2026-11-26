@@ -1,0 +1,8 @@
+{
+  "http_status": 200,
+  "prepared_without_commit": true,
+  "cvm_count_before": 8,
+  "provisioning_draft_returned": true,
+  "cvm_count_after": 8,
+  "inventory_unchanged": true
+}

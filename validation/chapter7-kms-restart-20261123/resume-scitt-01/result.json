@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "run_id": "4a4fd430fad249e283d6e0c348e5e031",
+  "scenario": "kms-resumed-inference",
+  "condition_id": "9fe7921e1df55d0278b730b38e1273faba20f2bafe3717e0ba2717791de1a915",
+  "condition": {
+    "scenario": "kms-resumed-inference",
+    "context": {
+      "name": "chapter7-kms-restart-worker-scitt-20261123",
+      "app_id": "f721ca9b992b217d75c5d6306fc58f6f35329b60",
+      "compose_hash": "9202f3401ac1ee3a6f49a565bdc49349b5a715cc0aaff73e2b7698e93c1c0346",
+      "image": "ghcr.io/uzhw8rgl/master-thesis-dfl-worker@sha256:1f22fd635144a4f10c292170b9ae012333daa33efdd6c0f7787d251b34211823",
+      "participant": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "platform": "phala",
+      "model_source": "encrypted-bootstrap",
+      "sample_index": 0
+    }
+  },
+  "status": "ERROR",
+  "checks": [
+    {
+      "name": "worker_name",
+      "actual": "chapter7-kms-restart-worker-scitt-20261123",
+      "expected": "chapter7-kms-restart-worker-scitt-20261123",
+      "passed": true
+    },
+    {
+      "name": "worker_app_id",
+      "actual": "f721ca9b992b217d75c5d6306fc58f6f35329b60",
+      "expected": "f721ca9b992b217d75c5d6306fc58f6f35329b60",
+      "passed": true
+    },
+    {
+      "name": "worker_compose_hash",
+      "actual": "9202f3401ac1ee3a6f49a565bdc49349b5a715cc0aaff73e2b7698e93c1c0346",
+      "expected": "9202f3401ac1ee3a6f49a565bdc49349b5a715cc0aaff73e2b7698e93c1c0346",
+      "passed": true
+    },
+    {
+      "name": "registry_chain",
+      "actual": 31337,
+      "expected": 31337,
+      "passed": true
+    },
+    {
+      "name": "encrypted_bootstrap_publication",
+      "actual": 1,
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "name": "before_receiver_registered",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    }
+  ],
+  "started_at": "2026-11-23T18:27:18.438952+00:00",
+  "timings_seconds": {},
+  "errors": [
+    "ValueError: Explicit Phala Anvil identity and read-only method required"
+  ],
+  "measurement_errors": [],
+  "boundary": "deployed-system",
+  "context": {
+    "name": "chapter7-kms-restart-worker-scitt-20261123",
+    "app_id": "f721ca9b992b217d75c5d6306fc58f6f35329b60",
+    "compose_hash": "9202f3401ac1ee3a6f49a565bdc49349b5a715cc0aaff73e2b7698e93c1c0346",
+    "image": "ghcr.io/uzhw8rgl/master-thesis-dfl-worker@sha256:1f22fd635144a4f10c292170b9ae012333daa33efdd6c0f7787d251b34211823",
+    "participant": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+    "platform": "phala",
+    "model_source": "encrypted-bootstrap",
+    "sample_index": 0
+  },
+  "elapsed_seconds": 97.14808988571167
+}

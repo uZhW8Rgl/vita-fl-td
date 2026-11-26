@@ -1,0 +1,12 @@
+schema_version: 1
+scenario: component-security
+vita_repo: /home/ramon/master/Master-Thesis/vita-fl
+td_repo: /home/ramon/master/Master-Thesis/vita-fl-td
+python: /tmp/vita-fl-ci-quality312/bin/python
+node: /tmp/node-v24.18.0-linux-x64/bin/node
+forge: /tmp/vita-fl-tools-foundry-backup-20260830/forge
+solc: /tmp/vita-fl-foundry-home/.svm/0.8.34/solc-0.8.34
+timeout_seconds: 1800
+context:
+  environment: local
+  hardware_appraisal: synthetic fixtures

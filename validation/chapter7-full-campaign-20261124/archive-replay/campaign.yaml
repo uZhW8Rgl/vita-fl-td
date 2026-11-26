@@ -1,0 +1,25 @@
+campaign: vita-fl-archive-replay
+base_config: /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-full-campaign-20261124/archive-replay/sma.yaml
+repetitions: 1
+seed: 20261012
+context:
+  execution: 2026-11-24 standard campaign
+  scope: reappraisal of existing signed fixtures
+  fixture_config: chapter7-20261012T185959Z/archive-replay-owner-config.yaml
+  evaluation_kind: audit
+  condition:
+    scenario: archive-replay
+    policy_file: /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-20261012T185959Z/archive-policy.json
+    history_file: null
+    artifact_directory: null
+    archive_file: /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-20261012T185959Z/live-security-smew/results/384f412cea424e56b6f26535af896211/transparency-evidence.zip
+    vita_repo: /home/ramon/master/Master-Thesis/vita-fl
+    owner: true
+    trust_log_time: true
+    context:
+      execution: 2026-11-24 standard campaign
+      scope: reappraisal of existing signed fixtures
+      fixture_config: chapter7-20261012T185959Z/archive-replay-owner-config.yaml
+axes: {}
+exclusive:
+- vita-fl-test-deployment

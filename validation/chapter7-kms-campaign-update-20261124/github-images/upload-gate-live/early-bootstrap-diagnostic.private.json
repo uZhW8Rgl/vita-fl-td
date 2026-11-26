@@ -1,0 +1,23 @@
+[
+  {
+    "source": "worker-0",
+    "exit": 0,
+    "lines": [
+      "Runtime key initialization failed: Error: Authenticated key service refusal",
+      "    at Object.request (file:///dfl/node_server/dist/key_admission.js:56:20)",
+      "    at async Module.initialiseOnchainKeys (file:///dfl/node_server/dist/key_admission.js:126:22)",
+      "  statusCode: 403"
+    ]
+  },
+  {
+    "source": "kms",
+    "exit": 0,
+    "lines": [
+      "NOTE: web3.js is running without provider. You need to pass a provider in order to interact with the network!",
+      "NOTE: web3.js is running without provider. You need to pass a provider in order to interact with the network!",
+      "NOTE: web3.js is running without provider. You need to pass a provider in order to interact with the network!",
+      "NOTE: web3.js is running without provider. You need to pass a provider in order to interact with the network!",
+      "NOTE: web3.js is running without provider. You need to pass a provider in order to interact with the network!"
+    ]
+  }
+]

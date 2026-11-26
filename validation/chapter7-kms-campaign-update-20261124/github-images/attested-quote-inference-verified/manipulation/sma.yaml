@@ -1,0 +1,58 @@
+sma:
+  version: 0.2.0
+  services:
+    prometheus:
+      address: http://127.0.0.1:33473
+  modules:
+    subprocess:
+      module: SubprocessRunner
+      config:
+        workdir: .
+        treatment_command: /tmp/vita-fl-ci-quality312/bin/python -c 'import runpy,
+          sys; sys.path[:0] = ['"'"'/home/ramon/master/Master-Thesis/vita-fl'"'"',
+          '"'"'/home/ramon/master/Master-Thesis/vita-fl-td/src'"'"']; runpy.run_module('"'"'vita_fl_td'"'"',
+          run_name='"'"'__main__'"'"')' run --config /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-kms-campaign-update-20261124/github-images/attested-quote-inference-verified/manipulation/config.yaml
+          --publish-artifacts .
+        treatment_parameters:
+          scenario: manipulation
+          worker_count: 6
+          client_limit: 5
+          rounds: 5
+          epoch: 1
+          model_submission_deadline_ms: 120000
+          allowed_clients: 2
+        output_files:
+        - result.json
+        - junit.xml
+        - run-artifacts.zip
+        result_status_file: result.json
+        termination_grace_seconds: 90
+  observation:
+    mode: module
+    module_trigger: subprocess
+    max_duration: 2190s
+    window:
+      left: 10s
+      right: 10s
+  report:
+    location: reports/${startTime}_${runHash}
+    format: csv
+  measurements:
+  - successful_training_rounds:
+      type: gauge
+      layer: service
+      step: 5
+      unit: rounds
+      query: dfl_successful_training_rounds{job="control-api"}
+  - aborted_round_attempts:
+      type: gauge
+      layer: service
+      step: 5
+      unit: rounds
+      query: dfl_aborted_round_attempts{job="control-api"}
+  - transaction_gas:
+      type: gauge
+      layer: service
+      step: 5
+      unit: gas
+      query: dfl_transaction_gas_used_total{job="control-api"}

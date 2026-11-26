@@ -1,0 +1,11 @@
+{
+  "status": "ok",
+  "protocol": "onchain-v3",
+  "chainId": "31337",
+  "policy": "0x70e0ba845a1a0f2da3359c97e0285013525ffc49",
+  "registry": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+  "serviceId": "52952813dc07a1b70c49d18f721ed5727b9996e8e17ac1db31af9e2b7ed89538",
+  "codeHash": "0x3d0bf8be700ab01f1108bb4ca97aa6d6f886b523230177c49a243564474cc7c1",
+  "rootMode": "per-worker-memory-v1",
+  "completedAdmissions": 0
+}

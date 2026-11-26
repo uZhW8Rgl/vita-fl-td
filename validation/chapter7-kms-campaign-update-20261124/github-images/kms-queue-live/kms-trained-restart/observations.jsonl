@@ -1,0 +1,4 @@
+{"elapsed_seconds": 6.236774235963821, "observed_at": "2026-11-24T19:33:07.939863+00:00", "kind": "registered_receiver_origin", "value": "https://059be7bb0752f0a1911dd748483209c7febb8141-8443s.dstack-pha1-prod9.phala.network"}
+{"elapsed_seconds": 7.617668509483337, "observed_at": "2026-11-24T19:33:09.320756+00:00", "kind": "completed_releases_before_restart", "value": 6}
+{"elapsed_seconds": 106.20020973682404, "observed_at": "2026-11-24T19:34:47.903294+00:00", "kind": "worker_cvm_stopped", "value": true}
+{"elapsed_seconds": 146.0680010318756, "observed_at": "2026-11-24T19:35:27.771086+00:00", "kind": "worker_cvm_started", "value": true}

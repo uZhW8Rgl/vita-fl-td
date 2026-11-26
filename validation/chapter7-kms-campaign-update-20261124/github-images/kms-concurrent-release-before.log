@@ -1,0 +1,36 @@
+NOTE: web3.js is running without provider. You need to pass a provider in order to interact with the network!
+NOTE: web3.js is running without provider. You need to pass a provider in order to interact with the network!
+✖ overlapping valid releases wait for admission and consume each challenge once (108.473006ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 311.729255
+
+✖ failing tests:
+
+test at key_service/service_identity.test.mjs:64:1
+✖ overlapping valid releases wait for admission and consume each challenge once (108.473006ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      200,
+  +   403
+  -   200
+    ]
+  
+      at TestContext.<anonymous> (file:///home/ramon/master/Master-Thesis/vita-fl/key_service/service_identity.test.mjs:136:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1332:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 200, 403 ],
+    expected: [ 200, 200 ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

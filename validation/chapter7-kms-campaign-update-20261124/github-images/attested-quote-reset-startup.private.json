@@ -1,0 +1,150 @@
+[
+  {
+    "timestamp": "1795534554437044316",
+    "message": "Compiling 2 files with Solc 0.8.27"
+  },
+  {
+    "timestamp": "1795534554186206309",
+    "message": "Deployed contracts (chain 31337):"
+  },
+  {
+    "timestamp": "1795534554186126969",
+    "message": "ONCHAIN EXECUTION COMPLETE & SUCCESSFUL."
+  },
+  {
+    "timestamp": "1795534553933841186",
+    "message": "Estimated amount required: 0.003247055323956171 ETH"
+  },
+  {
+    "timestamp": "1795534553933579717",
+    "message": "Script ran successfully."
+  },
+  {
+    "timestamp": "1795534553933553760",
+    "message": "No files changed, compilation skipped"
+  },
+  {
+    "timestamp": "1795534553682366216",
+    "message": "Deployed contracts (chain 31337):"
+  },
+  {
+    "timestamp": "1795534553682362841",
+    "message": "ONCHAIN EXECUTION COMPLETE & SUCCESSFUL."
+  },
+  {
+    "timestamp": "1795534553682313990",
+    "message": "Estimated amount required: 0.004506455676621526 ETH"
+  },
+  {
+    "timestamp": "1795534553682075925",
+    "message": "Script ran successfully."
+  },
+  {
+    "timestamp": "1795534553682036480",
+    "message": "No files changed, compilation skipped"
+  },
+  {
+    "timestamp": "1795534553180394043",
+    "message": "Deployed contracts (chain 31337):"
+  },
+  {
+    "timestamp": "1795534553180380935",
+    "message": "ONCHAIN EXECUTION COMPLETE & SUCCESSFUL."
+  },
+  {
+    "timestamp": "1795534553180335289",
+    "message": "Estimated amount required: 0.008564553855477319 ETH"
+  },
+  {
+    "timestamp": "1795534553180050032",
+    "message": "Script ran successfully."
+  },
+  {
+    "timestamp": "1795534552929044845",
+    "message": "No files changed, compilation skipped"
+  },
+  {
+    "timestamp": "1795534552427340233",
+    "message": "Deployed contracts (chain 31337):"
+  },
+  {
+    "timestamp": "1795534552427234897",
+    "message": "ONCHAIN EXECUTION COMPLETE & SUCCESSFUL."
+  },
+  {
+    "timestamp": "1795534551923174584",
+    "message": "Estimated amount required: 0.006333079597765887 ETH"
+  },
+  {
+    "timestamp": "1795534551161085462",
+    "message": "Script ran successfully."
+  },
+  {
+    "timestamp": "1795534547613097336",
+    "message": "Compiler run successful!"
+  },
+  {
+    "timestamp": "1795534507906120246",
+    "message": "Compiling 2 files with Solc 0.8.27"
+  },
+  {
+    "timestamp": "1795534507403117158",
+    "message": "Compiler run successful!"
+  },
+  {
+    "timestamp": "1795534506398937493",
+    "message": "Compiling 1 files with Solc 0.8.21"
+  },
+  {
+    "timestamp": "1795534505894090220",
+    "message": "Deployed contracts (chain 31337):"
+  },
+  {
+    "timestamp": "1795534505894018995",
+    "message": "ONCHAIN EXECUTION COMPLETE & SUCCESSFUL."
+  },
+  {
+    "timestamp": "1795534505392125229",
+    "message": "Estimated amount required: 0.066371564033185782 ETH"
+  },
+  {
+    "timestamp": "1795534505141156677",
+    "message": "  Deployed AggregationPolicy to [redacted]"
+  },
+  {
+    "timestamp": "1795534505141152071",
+    "message": "  Deployed MedicalSignerRegistry to [redacted]"
+  },
+  {
+    "timestamp": "1795534505141150537",
+    "message": "  Deployed GMStorage to [redacted]"
+  },
+  {
+    "timestamp": "1795534505141078978",
+    "message": "  Deployed AggregatorSelection to [redacted]"
+  },
+  {
+    "timestamp": "1795534505141063506",
+    "message": "  Deployed DeviceRegistry to [redacted]"
+  },
+  {
+    "timestamp": "1795534505141001311",
+    "message": "Script ran successfully."
+  },
+  {
+    "timestamp": "1795534504889487225",
+    "message": "Compiler run successful with warnings:"
+  },
+  {
+    "timestamp": "1795534462156062208",
+    "message": "Compiling 1 files with Solc 0.8.39"
+  },
+  {
+    "timestamp": "1795534459392273987",
+    "message": "Clearing stale runtime marker from Kubo MFS: /runtime/bootstrap-recipients.json"
+  },
+  {
+    "timestamp": "1795534459392227272",
+    "message": "Clearing stale runtime marker from Kubo MFS: /runtime/admission-ready.json"
+  }
+]

@@ -1,0 +1,23 @@
+campaign: vita-fl-archive-replay
+base_config: /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-kms-campaign-update-20261124/github-images/kms-queue-live/archive-replay-public/sma.yaml
+repetitions: 1
+seed: 20261012
+context:
+  execution: This Phala evaluation
+  boundary: Fresh signed inference evidence with separate rollout/ledger pins
+  evaluation_kind: audit
+  condition:
+    scenario: archive-replay
+    policy_file: /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-kms-campaign-update-20261124/github-images/kms-queue-live/inference-audit-pins.json
+    history_file: null
+    artifact_directory: null
+    archive_file: /home/ramon/master/Master-Thesis/vita-fl-td/validation/chapter7-kms-campaign-update-20261124/github-images/kms-queue-live/inference/results/results/aab26d688bc24cdfa25ad0df6e184c17/transparency-evidence.zip
+    vita_repo: /home/ramon/master/Master-Thesis/vita-fl
+    owner: false
+    trust_log_time: true
+    context:
+      execution: This Phala evaluation
+      boundary: Fresh signed inference evidence with separate rollout/ledger pins
+axes: {}
+exclusive:
+- vita-fl-test-deployment
